@@ -1,93 +1,136 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prédio IA — Agência Bombom Trader</title>
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prédio IA — Agência Bombom Trader · Noir Techwear Cinematográfico</title>
 <style>
-*{box-sizing:border-box;margin:0}body{background:#07080d;color:#fff;font-family:system-ui,Segoe UI,Arial;overflow-x:hidden}
-header{padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(90deg,#14101f,#0b1220)}
-h1{font-size:26px;letter-spacing:.5px}h1 span{color:#f5c542}.sub{color:#aab;font-size:14px}
-nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;background:#0d0f17;position:sticky;top:0;z-index:20}
-nav button{font-size:17px;font-weight:700;padding:11px 18px;border-radius:999px;border:2px solid #333;background:#171a26;color:#fff;cursor:pointer;transition:.2s}
-nav button:hover{transform:translateY(-2px);border-color:#f5c542}nav button.on{background:#f5c542;color:#111;border-color:#f5c542}
-main{display:grid;grid-template-columns:1fr 360px;gap:16px;padding:16px 20px;max-width:1900px;margin:auto}
-@media(max-width:950px){main{grid-template-columns:1fr}}
-.stage{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px #000,0 0 0 1px #ffffff22;aspect-ratio:16/9;background:#000}
-.stage img.bg{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;animation:kb 28s ease-in-out infinite alternate;transition:filter .6s,opacity .5s}
-@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.2%,-1%)}}
-.stage:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 45%,#000a 100%),linear-gradient(transparent 55%,#000d);pointer-events:none}
-.floorTitle{position:absolute;left:22px;bottom:18px;z-index:5;text-shadow:0 3px 18px #000}
-.floorTitle h2{font-size:clamp(28px,4vw,54px)}.floorTitle p{font-size:clamp(14px,1.5vw,20px);color:#ffe9a8}
-.chip{position:absolute;z-index:6;transform:translate(-50%,-100%);background:#000c;border:1.5px solid #f5c542;color:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);white-space:nowrap;animation:float 3s ease-in-out infinite}
-.chip:hover{background:#f5c542;color:#111}.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-@keyframes float{0%,100%{margin-top:0}50%{margin-top:-6px}}
-.panel{background:#12141f;border:1px solid #ffffff1f;border-radius:20px;padding:16px;max-height:82vh;overflow:auto}
-.panel h3{font-size:20px;margin-bottom:4px}.counts{color:#f5c542;font-weight:800;margin:6px 0 12px}
-.row{display:flex;gap:9px;align-items:flex-start;padding:9px;border-radius:12px;cursor:pointer}.row:hover{background:#ffffff14}
-.dot{width:11px;height:11px;border-radius:50%;margin-top:5px;flex:none}.row b{font-size:15px}.row small{display:block;color:#b9c0d4;font-size:13px;line-height:1.35}
-dialog{border:none;border-radius:22px;background:#161926;color:#fff;padding:26px;max-width:520px;width:92vw;box-shadow:0 40px 100px #000}
-dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}dialog h2{font-size:28px;margin-bottom:6px}dialog p{font-size:17px;line-height:1.55;color:#dde}
-dialog button{margin-top:16px;font-size:16px;font-weight:800;padding:11px 20px;border-radius:999px;border:none;background:#f5c542;cursor:pointer}
-.note{padding:0 20px 18px;color:#889;font-size:13px}
-
-.stage{cursor:zoom-in}
-.stage img.bg{will-change:transform,translate;transition:filter .6s}
-.stage.zoom img.bg{animation-duration:9s}
+/* ============================================================
+   ESTILO: NOIR TECHWEAR CINEMATOGRÁFICO
+   Pintura digital cyberpunk/techwear (colete utilitário, máscara,
+   cargo, neon azul/laranja) + máfia clássica (terno risca de giz,
+   fedora, dourado) sobre luz de cinema: vinheta, feixe de luz,
+   poeira dourada e profundidade. Não é desenho chapado nem
+   bonequinho: é cena pintada com atores vivos por cima.
+   ============================================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#f5c542;--bg:#05060a;--panel:#0d1019f2;--line:#ffffff1f;--txt:#fff;--mut:#aeb6cc}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;height:100dvh}
+/* ---------- barra superior: uma linha só, nada sobrando ---------- */
+header{flex:none;display:flex;align-items:center;gap:14px;padding:8px 14px;background:linear-gradient(90deg,#171126,#0a1120 60%,#120d1e);border-bottom:1px solid var(--line);z-index:40;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+header::-webkit-scrollbar{display:none}
+h1{font-size:21px;white-space:nowrap;letter-spacing:.3px}h1 span{color:var(--gold)}
+.styleTag{white-space:nowrap;font-size:12px;font-weight:800;letter-spacing:1.6px;color:#111;background:linear-gradient(90deg,var(--gold),#ff9d3c);padding:5px 11px;border-radius:999px;cursor:pointer;border:none}
+.styleTag:hover{filter:brightness(1.12)}
+nav{display:flex;gap:7px;margin-left:auto}
+nav button{font-size:15px;font-weight:800;padding:9px 15px;border-radius:999px;border:2px solid #333a4d;background:#151926;color:#fff;cursor:pointer;transition:.18s;white-space:nowrap}
+nav button:hover{transform:translateY(-2px);border-color:var(--gold)}
+nav button.on{background:var(--gold);color:#111;border-color:var(--gold);box-shadow:0 6px 22px #f5c54255}
+.hbtn{font-size:14px;font-weight:800;padding:9px 13px;border-radius:999px;border:1.5px solid #f5c54277;background:#171a26;color:#fff;cursor:pointer;white-space:nowrap}
+.hbtn:hover{background:var(--gold);color:#111}
+#clock{font-weight:900;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* ---------- corpo: palco + painel ocupam 100% da altura ---------- */
+main{flex:1;display:flex;min-height:0}
+.stage{position:relative;flex:1;min-width:0;overflow:hidden;background:#000;cursor:zoom-in}
+.stage img.bg{position:absolute;inset:-3.5%;width:107%;height:107%;object-fit:cover;animation:kb 30s ease-in-out infinite alternate;transition:filter .6s;will-change:transform,translate}
+@keyframes kb{from{transform:scale(1.01) translate(0,0)}to{transform:scale(1.11) translate(-1.4%,-1.1%)}}
+.stage.zoom img.bg{animation-duration:10s}
+.stage:after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at 50% 38%,transparent 42%,#000b 100%),linear-gradient(transparent 52%,#000e);pointer-events:none}
 #fx{position:absolute;inset:0;z-index:3;pointer-events:none}
-.glow{position:absolute;z-index:2;pointer-events:none;border-radius:50%;mix-blend-mode:screen;filter:blur(30px)}
-.g1{width:42%;height:55%;left:4%;top:2%;background:radial-gradient(circle,#ffd76a55,transparent 70%);animation:flick 4.2s steps(1) infinite}
-.g2{width:36%;height:50%;right:2%;top:8%;background:radial-gradient(circle,#3fd0ff44,transparent 70%);animation:flick 5.7s steps(1) infinite reverse}
-.g3{width:60%;height:34%;left:20%;bottom:-8%;background:radial-gradient(circle,#ff5a8a33,transparent 70%);animation:breathe 6s ease-in-out infinite}
+.glow{position:absolute;z-index:2;pointer-events:none;border-radius:50%;mix-blend-mode:screen;filter:blur(34px)}
+.g1{width:44%;height:56%;left:3%;top:1%;background:radial-gradient(circle,#ffd76a50,transparent 70%);animation:flick 4.2s steps(1) infinite}
+.g2{width:38%;height:52%;right:1%;top:7%;background:radial-gradient(circle,#3fd0ff40,transparent 70%);animation:flick 5.7s steps(1) infinite reverse}
+.g3{width:64%;height:36%;left:18%;bottom:-9%;background:radial-gradient(circle,#ff5a8a30,transparent 70%);animation:breathe 6s ease-in-out infinite}
 @keyframes flick{0%,100%{opacity:.85}7%{opacity:.35}9%{opacity:.95}23%{opacity:.5}25%{opacity:.9}61%{opacity:.45}63%{opacity:1}82%{opacity:.6}}
-@keyframes breathe{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
-.sweep{position:absolute;inset:-20% -60%;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#ffffff14 50%,transparent 58%);animation:sweep 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.13)}}
+.sweep{position:absolute;inset:-20% -60%;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#ffffff16 50%,transparent 58%);animation:sweep 9s ease-in-out infinite}
 @keyframes sweep{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
-.chip{transition:transform .25s,background .2s}
-.chip:hover{transform:translate(-50%,-100%) scale(1.18);z-index:9}
-.chip i{box-shadow:0 0 0 0 currentColor}
-.chip.work i{animation:pulseG 1.4s ease-out infinite}
-.chip.wait i{animation:blinkA .8s steps(2) infinite}
-.chip.free i{animation:pulseB 3.2s ease-out infinite}
-@keyframes pulseG{0%{box-shadow:0 0 0 0 #2ee66baa}100%{box-shadow:0 0 0 11px transparent}}
-@keyframes pulseB{0%{box-shadow:0 0 0 0 #4da3ff88}100%{box-shadow:0 0 0 9px transparent}}
-@keyframes blinkA{50%{opacity:.15}}
-.chip.wait{animation:float 3s ease-in-out infinite,shake 2.4s ease-in-out infinite}
-@keyframes shake{0%,88%,100%{rotate:0deg}90%{rotate:-2.5deg}94%{rotate:2.5deg}97%{rotate:-1.5deg}}
-.floorTitle{transition:transform .3s}.floorTitle h2{animation:titleIn .7s cubic-bezier(.2,1.4,.3,1)}
-@keyframes titleIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-/* elevador */
-#lift{position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden}
-.door{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(90deg,#2a2d38,#454a5c 45%,#22252f);box-shadow:inset 0 0 60px #000c;transition:transform .55s cubic-bezier(.7,0,.3,1)}
-.door:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,#00000033 46px 48px)}
-.doorL{left:0;transform:translateX(-102%)}.doorR{right:0;transform:translateX(102%)}
+.floorTitle{position:absolute;left:20px;bottom:16px;z-index:8;text-shadow:0 3px 20px #000;pointer-events:none;max-width:62%}
+.floorTitle h2{font-size:clamp(30px,4.2vw,58px);line-height:1.02;animation:titleIn .7s cubic-bezier(.2,1.4,.3,1)}
+.floorTitle p{font-size:clamp(14px,1.5vw,20px);color:#ffe9a8;margin-top:4px}
+.floorTitle .styleLine{font-size:12px;letter-spacing:2px;font-weight:800;color:#ffffffcc;text-transform:uppercase}
+@keyframes titleIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.floorMeta{position:absolute;right:16px;top:14px;z-index:8;text-align:right;text-shadow:0 2px 14px #000;pointer-events:none}
+.floorMeta b{font-size:clamp(22px,2.6vw,36px);color:var(--gold)}
+.floorMeta small{display:block;color:#e8ecf7;font-size:13px;font-weight:700}
+/* ---------- elevador ---------- */
+#lift{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.door{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(90deg,#262a36,#4a5064 45%,#1e212c);box-shadow:inset 0 0 70px #000d;transition:transform .55s cubic-bezier(.7,0,.3,1)}
+.door:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,#00000038 46px 48px),linear-gradient(180deg,#ffffff14,transparent 30%,transparent 70%,#00000055)}
+.doorL{left:0;transform:translateX(-103%)}.doorR{right:0;transform:translateX(103%)}
 #lift.closed .doorL,#lift.closed .doorR{transform:none}
-#liftNum{position:absolute;left:50%;top:12%;transform:translate(-50%,-50%);z-index:16;font-size:clamp(44px,7vw,92px);font-weight:900;color:#f5c542;text-shadow:0 0 34px #f5c54288,0 4px 0 #000;opacity:0;transition:opacity .25s;text-align:center}
+#liftNum{position:absolute;left:50%;top:16%;transform:translate(-50%,-50%);z-index:21;font-size:clamp(52px,8vw,104px);font-weight:900;color:var(--gold);text-shadow:0 0 38px #f5c54299,0 4px 0 #000;opacity:0;transition:opacity .25s;text-align:center;line-height:1}
 #lift.closed #liftNum{opacity:1}
-#liftNum small{display:block;font-size:clamp(14px,2vw,22px);color:#fff;letter-spacing:3px}
+#liftNum small{display:block;font-size:clamp(14px,2vw,23px);color:#fff;letter-spacing:4px;margin-top:6px}
 .stage.moving{animation:liftShake .5s linear infinite}
-@keyframes liftShake{0%,100%{transform:translateY(0)}25%{transform:translateY(1.5px)}75%{transform:translateY(-1.5px)}}
-/* painel vivo */
-.row{transition:background .3s,transform .3s}
-.row.hot{background:#f5c54226;transform:translateX(4px)}
-.dot.work{animation:pulseG 1.4s ease-out infinite}.dot.wait{animation:blinkA .8s steps(2) infinite}
-#ticker{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#f5c54214;border:1px solid #f5c54244;font-size:14px;line-height:1.45}
-#ticker b{color:#f5c542}
-.counts.tick{animation:tickPop .5s ease}
-@keyframes tickPop{40%{transform:scale(1.06)}}
-dialog[open]{animation:dlgIn .35s cubic-bezier(.2,1.5,.3,1)}
-@keyframes dlgIn{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
-
-
-/* ===== ATORES: animação própria por agente ===== */
-#chips{position:absolute;inset:0;z-index:6;pointer-events:none}
-.actor{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;background:none;border:none;color:#fff;cursor:pointer;text-align:center;width:118px;font-family:inherit}
-.actor .scene{position:relative;width:62px;height:62px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff33,#00000088 70%);border:2px solid var(--c,#f5c542);box-shadow:0 10px 28px #000c,0 0 22px color-mix(in srgb,var(--c) 55%,transparent);display:grid;place-items:center;backdrop-filter:blur(3px)}
-.actor .ic{font-size:31px;line-height:1;filter:drop-shadow(0 3px 5px #000);display:block}
-.actor .tag{margin-top:5px;display:inline-block;background:#000d;border:1px solid var(--c);border-radius:12px;padding:4px 8px;font-size:12px;font-weight:800;line-height:1.25;max-width:118px}
-.actor .tag small{display:block;font-weight:600;color:#ffe9a8;font-size:10.5px}
-.actor:hover{z-index:12}.actor:hover .scene{transform:scale(1.22)}
-.actor .scene{transition:transform .25s}
-.actor .ring{position:absolute;inset:-7px;border-radius:50%;border:2px dashed var(--c);opacity:.55;animation:spinSlow 9s linear infinite}
+@keyframes liftShake{0%,100%{transform:translateY(0)}25%{transform:translateY(1.6px)}75%{transform:translateY(-1.6px)}}
+/* ---------- atores: estação viva por agente ---------- */
+#chips{position:absolute;inset:0;z-index:7;pointer-events:none}
+.actor{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;background:none;border:none;color:#fff;cursor:pointer;text-align:center;width:clamp(112px,11.5vw,158px);font-family:inherit;padding:0}
+.actor .scene{position:relative;width:100%;aspect-ratio:138/98;margin:0 auto;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#1c2440e6,#060914f5);border:2px solid var(--c,#f5c542);box-shadow:0 14px 34px #000d,0 0 24px color-mix(in srgb,var(--c) 55%,transparent);display:block;transition:transform .25s;backdrop-filter:blur(3px)}
+.actor:hover{z-index:14}.actor:hover .scene{transform:scale(1.16)}
+.actor:focus-visible .scene{outline:3px solid #fff;outline-offset:2px}
+.actor .tag{margin-top:5px;display:inline-block;background:#000e;border:1px solid var(--c);border-radius:12px;padding:4px 9px;font-size:12.5px;font-weight:800;line-height:1.3;max-width:100%}
+.actor .tag small{display:block;font-weight:600;color:#ffe9a8;font-size:11px}
+.actor .ring{position:absolute;inset:3px;border-radius:14px;border:2px dashed var(--c);opacity:.35;animation:ringPulse 2.6s ease-in-out infinite;pointer-events:none;z-index:5}
+@keyframes ringPulse{50%{opacity:.75}}
+.actor .prog{position:absolute;left:8px;right:8px;bottom:24px;height:5px;border-radius:99px;background:#ffffff26;overflow:hidden;z-index:4}
+.actor .prog i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--c),#fff);animation:progMove 3.4s ease-in-out infinite}
+@keyframes progMove{0%{width:8%}55%{width:86%}100%{width:8%}}
+.ws{position:absolute;inset:0}
+.ws .person{position:absolute;left:7%;bottom:21%;width:25%;height:56%;animation:personBob 1.6s ease-in-out infinite;z-index:2}
+.ws .head{width:62%;aspect-ratio:1;border-radius:50%;margin:0 auto;background:radial-gradient(circle at 35% 30%,#ffd9b0,#a96c40);box-shadow:inset -4px -3px 0 #0003}
+.ws .body{width:100%;height:58%;margin-top:3%;border-radius:13px 13px 4px 4px;background:linear-gradient(135deg,var(--c),#0d1424);box-shadow:inset 0 -8px 12px #0008}
+@keyframes personBob{50%{transform:translateY(-3px)}}
+.ws .desk{position:absolute;left:0;right:0;bottom:0;height:21%;background:linear-gradient(180deg,#6b4426,#241407);border-top:2px solid #f5c54277;z-index:3}
+.ws .mon{position:absolute;right:7%;bottom:36%;width:49%;height:47%;border-radius:7px;background:#020617;border:2px solid #3b4a63;overflow:hidden;box-shadow:0 0 18px #3fd0ff55;z-index:2}
+.ws .mon:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 9px,#ffffff12 9px 10px),repeating-linear-gradient(90deg,transparent 0 11px,#ffffff10 11px 12px)}
+.ws .stand{position:absolute;right:29%;bottom:21%;width:5%;height:15%;background:#3b4a63}
+.ws .kb{position:absolute;right:9%;bottom:24%;width:43%;height:13%;border-radius:4px;background:#0d1424;border:1px solid #4b5b78;display:grid;grid-template-columns:repeat(7,1fr);gap:1.5px;padding:2px;z-index:4}
+.ws .kb i{background:#334155;border-radius:1.5px;transition:background .12s}
+.ws .kb i.on{background:var(--gold);box-shadow:0 0 7px var(--gold)}
+.ws .hand{position:absolute;bottom:32%;width:11%;height:10%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd9b0,#a96c40);z-index:5}
+.ws .h1{right:38%;animation:handL .4s ease-in-out infinite alternate}
+.ws .h2{right:16%;animation:handR .4s ease-in-out infinite alternate-reverse}
+@keyframes handL{from{transform:translate(0,0)}to{transform:translate(-5px,3px)}}
+@keyframes handR{from{transform:translate(0,3px)}to{transform:translate(5px,0)}}
+.ws svg.chart{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}
+.ws .line{fill:none;stroke:#2ee66b;stroke-width:2.4;stroke-dasharray:120;animation:drawLine 2.2s linear infinite;filter:drop-shadow(0 0 4px #2ee66b)}
+@keyframes drawLine{from{stroke-dashoffset:120}to{stroke-dashoffset:-120}}
+.ws .cdot{fill:var(--gold);animation:cdotMove 2.2s linear infinite}
+@keyframes cdotMove{0%{transform:translate(0,10px)}25%{transform:translate(15px,-4px)}50%{transform:translate(30px,6px)}75%{transform:translate(45px,-9px)}100%{transform:translate(58px,-2px)}}
+.ws .bars{position:absolute;left:7%;right:7%;bottom:6%;height:66%;display:flex;align-items:flex-end;gap:4px}
+.ws .bars i{flex:1;background:linear-gradient(180deg,var(--gold),#b45309);border-radius:2px 2px 0 0;animation:barUp 1.25s ease-in-out infinite alternate}
+.ws .bars i:nth-child(2){animation-delay:.14s}.ws .bars i:nth-child(3){animation-delay:.28s}.ws .bars i:nth-child(4){animation-delay:.42s}.ws .bars i:nth-child(5){animation-delay:.56s}
+@keyframes barUp{from{height:20%}to{height:94%}}
+.ws .codeLines{position:absolute;inset:6px;font:700 8.5px/1.55 monospace;color:#2ee66b;text-align:left;white-space:pre;animation:codeScroll 2.4s steps(4) infinite}
+@keyframes codeScroll{50%{transform:translateY(-7px);opacity:.75}}
+.ws .phone{position:absolute;right:26%;bottom:25%;width:23%;height:56%;border-radius:8px;background:#020617;border:2px solid #4b5b78;overflow:hidden;transform:rotate(-7deg);box-shadow:0 0 16px #4da3ff66;z-index:2}
+.ws .phone:before{content:"";position:absolute;left:12%;right:12%;top:9%;height:11%;border-radius:3px;background:var(--gold);animation:notifBar 1.8s ease-in-out infinite}
+.ws .phone:after{content:"";position:absolute;left:12%;right:26%;top:30%;height:46%;border-radius:4px;background:repeating-linear-gradient(180deg,#334155 0 4px,transparent 4px 8px)}
+@keyframes notifBar{50%{transform:translateY(3px);opacity:.55}}
+.ws .thumb{position:absolute;right:20%;bottom:40%;width:10%;height:22%;border-radius:7px;background:radial-gradient(circle at 35% 30%,#ffd9b0,#a96c40);animation:thumbSwipe 1.05s ease-in-out infinite;z-index:5}
+@keyframes thumbSwipe{50%{transform:translateY(-14px) rotate(-9deg)}}
+.ws .cup{position:absolute;right:32%;bottom:23%;width:23%;height:26%;border-radius:4px 4px 10px 10px;background:linear-gradient(180deg,#fff,#c3cede);box-shadow:inset 0 6px 0 #6f4e37;z-index:2}
+.ws .cup:after{content:"";position:absolute;right:-38%;top:20%;width:42%;height:50%;border:3px solid #e2e8f0;border-left:none;border-radius:0 8px 8px 0}
+.ws .steam{position:absolute;right:37%;bottom:54%;width:4%;height:26%;border-radius:50%;background:linear-gradient(180deg,transparent,#fff);filter:blur(2px);opacity:.85;animation:steamUp 1.7s ease-in-out infinite}
+.ws .steam.s2{right:45%;animation-delay:.55s}
+@keyframes steamUp{0%{transform:translateY(7px) scaleY(.6);opacity:0}45%{opacity:.95}100%{transform:translateY(-13px) translateX(4px) scaleY(1.3);opacity:0}}
+.ws .bubble{position:absolute;right:8%;top:7%;background:#fff;color:#111;font-size:10.5px;font-weight:900;border-radius:10px;padding:4px 8px;animation:bubblePop 2s ease-in-out infinite;box-shadow:0 6px 16px #0009;z-index:6;white-space:nowrap}
+.ws .bubble:after{content:"";position:absolute;left:10px;bottom:-5px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes bubblePop{50%{transform:translateY(-4px) scale(1.08)}}
+.ws .notif{position:absolute;right:5%;top:6%;background:#ff3355;color:#fff;font-size:10.5px;font-weight:900;border-radius:999px;padding:3px 8px;animation:notifPop 2.6s ease-in-out infinite;box-shadow:0 0 15px #ff335588;z-index:6;white-space:nowrap}
+@keyframes notifPop{0%,70%,100%{transform:scale(.55);opacity:0}79%,94%{transform:scale(1.14);opacity:1}}
+.ws .bigic{position:absolute;right:17%;bottom:34%;font-size:clamp(30px,3.4vw,46px);filter:drop-shadow(0 5px 9px #000);z-index:2}
+.ws .timeline{position:absolute;right:6%;bottom:40%;width:54%;height:37%;border-radius:7px;background:#0d1424;border:2px solid #3b4a63;overflow:hidden;z-index:2}
+.ws .timeline i{position:absolute;left:0;top:0;bottom:0;width:3px;background:#ff3355;box-shadow:0 0 9px #ff3355;animation:playhead 2.4s linear infinite;z-index:2}
+.ws .timeline:before{content:"";position:absolute;inset:7px;background:repeating-linear-gradient(90deg,var(--gold) 0 9px,#3fd0ff 9px 18px,#2ee66b 18px 27px);opacity:.8;border-radius:3px}
+@keyframes playhead{to{left:calc(100% - 3px)}}
+.ws .map{position:absolute;right:6%;bottom:34%;width:56%;height:52%;border-radius:8px;background:radial-gradient(circle at 28% 40%,#2ee66b66,transparent 34%),radial-gradient(circle at 68% 55%,#f5c54266,transparent 32%),#06283d;border:2px solid #17617c;overflow:hidden;z-index:2}
+.ws .map i{position:absolute;width:8px;height:8px;border-radius:50%;background:#ff3355;box-shadow:0 0 0 0 #ff3355aa;animation:mapPing 1.5s ease-out infinite}
+@keyframes mapPing{100%{box-shadow:0 0 0 14px transparent}}
+.ws .globeSpin{position:absolute;right:15%;bottom:36%;font-size:clamp(34px,3.8vw,52px);animation:spinSlow 4.5s linear infinite;filter:drop-shadow(0 0 14px #3fd0ff88);z-index:2}
 @keyframes spinSlow{to{transform:rotate(360deg)}}
-/* animações por ação */
+.ic{display:block;line-height:1}
 .a-crown .ic{animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px) rotate(-4deg)}}
 .a-compass .ic{animation:swing 2.2s ease-in-out infinite}@keyframes swing{50%{transform:rotate(28deg)}}
 .a-chess .ic{animation:hop 1.6s ease-in-out infinite}@keyframes hop{50%{transform:translate(6px,-9px)}}
@@ -102,106 +145,109 @@ dialog[open]{animation:dlgIn .35s cubic-bezier(.2,1.5,.3,1)}
 .a-wrench .ic{animation:turn 1.4s ease-in-out infinite}@keyframes turn{50%{transform:rotate(38deg)}}
 .a-cal .ic{animation:flip 2s ease-in-out infinite}@keyframes flip{50%{transform:rotateX(38deg) translateY(-4px)}}
 .a-heart .ic{animation:beat 1s ease-in-out infinite}@keyframes beat{30%{transform:scale(1.3)}55%{transform:scale(1.05)}}
-.a-mic .ic{animation:live 1.2s ease-in-out infinite}@keyframes live{50%{transform:scale(1.18);filter:drop-shadow(0 0 12px #ff3355)}}
+.a-mic .ic{animation:live 1.2s ease-in-out infinite}@keyframes live{50%{transform:scale(1.18);filter:drop-shadow(0 0 13px #ff3355)}}
 .a-clap .ic{animation:clap 1.3s ease-in-out infinite}@keyframes clap{50%{transform:rotate(-16deg) translateY(-4px)}}
-.a-play .ic{animation:playPulse 1.4s ease-in-out infinite}@keyframes playPulse{50%{transform:scale(1.25);filter:drop-shadow(0 0 12px #ff0033)}}
-.a-bulb .ic{animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{transform:scale(1.16);filter:drop-shadow(0 0 16px #ffd76a)}}
+.a-play .ic{animation:playPulse 1.4s ease-in-out infinite}@keyframes playPulse{50%{transform:scale(1.25);filter:drop-shadow(0 0 13px #ff0033)}}
+.a-bulb .ic{animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{transform:scale(1.16);filter:drop-shadow(0 0 17px #ffd76a)}}
 .a-image .ic{animation:zoomImg 2s ease-in-out infinite}@keyframes zoomImg{50%{transform:scale(1.2) rotate(4deg)}}
 .a-cut .ic{animation:snip .85s ease-in-out infinite}@keyframes snip{50%{transform:rotate(-24deg) scale(1.15)}}
-.a-bars .ic{animation:bars 1.4s ease-in-out infinite}@keyframes bars{50%{transform:translateY(-6px) scaleY(1.14)}}
+.a-bars .ic{animation:barsA 1.4s ease-in-out infinite}@keyframes barsA{50%{transform:translateY(-6px) scaleY(1.14)}}
 .a-spy .ic{animation:peek 2s ease-in-out infinite}@keyframes peek{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
 .a-money .ic{animation:coin 1.6s ease-in-out infinite}@keyframes coin{50%{transform:rotateY(70deg) translateY(-6px)}}
-.a-shield .ic{animation:guard 1.7s ease-in-out infinite}@keyframes guard{50%{transform:scale(1.16);filter:drop-shadow(0 0 14px #2ee66b)}}
+.a-shield .ic{animation:guard 1.7s ease-in-out infinite}@keyframes guard{50%{transform:scale(1.16);filter:drop-shadow(0 0 15px #2ee66b)}}
 .a-gear .ic{animation:spinSlow 2.6s linear infinite}
-.a-plug .ic{animation:spark 1.1s steps(2) infinite}@keyframes spark{50%{transform:translateY(-5px);filter:drop-shadow(0 0 13px #3fd0ff)}}
-.a-flow .ic{animation:flow 1.8s ease-in-out infinite}@keyframes flow{50%{transform:rotate(16deg) scale(1.12)}}
+.a-plug .ic{animation:spark 1.1s steps(2) infinite}@keyframes spark{50%{transform:translateY(-5px);filter:drop-shadow(0 0 14px #3fd0ff)}}
+.a-flow .ic{animation:flowA 1.8s ease-in-out infinite}@keyframes flowA{50%{transform:rotate(16deg) scale(1.12)}}
 .a-code .ic{animation:blinkCode 1.1s steps(2) infinite}@keyframes blinkCode{50%{opacity:.45;transform:scale(1.1)}}
-.a-globe .ic{animation:spinSlow 4s linear infinite;font-size:36px}
 .a-flag .ic{animation:wave 1.6s ease-in-out infinite}@keyframes wave{50%{transform:rotate(9deg) translateY(-4px)}}
-.a-type .ic{animation:typeKeys .55s ease-in-out infinite}@keyframes typeKeys{50%{transform:translateY(3px) scale(.96)}}
-/* funcional */
-.links{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;background:#0a0c14}
-.links a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;border:1.5px solid #f5c54266;background:#171a26}
-.links a:hover{background:#f5c542;color:#111}
-.crm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
-.crm div{background:#0d1020;border:1px solid #ffffff1c;border-radius:12px;padding:9px}
-.crm b{font-size:19px;color:#f5c542;display:block}.crm small{color:#b9c0d4;font-size:12px}
-.tools{display:grid;gap:8px;margin-bottom:12px}
-.tools input,.tools select{width:100%;padding:11px;border-radius:12px;border:1.5px solid #ffffff33;background:#0d1020;color:#fff;font-size:15px}
-
-/* ===== CENA VIVA: ação real por agente ===== */
-.actor{width:154px}
-.actor .scene{width:138px;height:96px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#1a2138dd,#070a14ee);display:block}
-.actor .tag{max-width:154px}
-.ws{position:absolute;inset:0}
-.ws .person{position:absolute;left:8px;bottom:20px;width:34px;height:52px;animation:personBob 1.6s ease-in-out infinite}
-.ws .head{width:22px;height:22px;border-radius:50%;margin:0 auto;background:radial-gradient(circle at 35% 30%,#ffd9b0,#b97a4e);box-shadow:inset -4px -3px 0 #0003}
-.ws .body{width:34px;height:32px;margin-top:2px;border-radius:12px 12px 4px 4px;background:linear-gradient(135deg,var(--c),#111827)}
-@keyframes personBob{50%{transform:translateY(-2.5px)}}
-.ws .desk{position:absolute;left:0;right:0;bottom:0;height:20px;background:linear-gradient(180deg,#5b3a22,#2a1a0e);border-top:2px solid #f5c54266}
-.ws .mon{position:absolute;right:10px;bottom:34px;width:66px;height:44px;border-radius:6px;background:#020617;border:2px solid #334155;overflow:hidden;box-shadow:0 0 16px #3fd0ff55}
-.ws .mon:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 9px,#ffffff12 9px 10px),repeating-linear-gradient(90deg,transparent 0 11px,#ffffff10 11px 12px)}
-.ws .stand{position:absolute;right:38px;bottom:20px;width:6px;height:14px;background:#334155}
-.ws .kb{position:absolute;right:14px;bottom:23px;width:58px;height:13px;border-radius:4px;background:#111827;border:1px solid #475569;display:grid;grid-template-columns:repeat(7,1fr);gap:1.5px;padding:2px}
-.ws .kb i{background:#334155;border-radius:1.5px}
-.ws .kb i.on{background:#f5c542;box-shadow:0 0 6px #f5c542}
-.ws .hand{position:absolute;bottom:31px;width:15px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd9b0,#b97a4e);z-index:3}
-.ws .h1{right:52px;animation:handL .42s ease-in-out infinite alternate}
-.ws .h2{right:22px;animation:handR .42s ease-in-out infinite alternate-reverse}
-@keyframes handL{from{transform:translate(0,0)}to{transform:translate(-5px,3px)}}
-@keyframes handR{from{transform:translate(0,3px)}to{transform:translate(5px,0)}}
-.ws svg.chart{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}
-.ws .line{fill:none;stroke:#2ee66b;stroke-width:2.4;stroke-dasharray:120;animation:drawLine 2.2s linear infinite;filter:drop-shadow(0 0 4px #2ee66b)}
-@keyframes drawLine{from{stroke-dashoffset:120}to{stroke-dashoffset:-120}}
-.ws .cdot{fill:#f5c542;animation:cdotMove 2.2s linear infinite}
-@keyframes cdotMove{0%{transform:translate(0,10px)}25%{transform:translate(15px,-4px)}50%{transform:translate(30px,6px)}75%{transform:translate(45px,-9px)}100%{transform:translate(58px,-2px)}}
-.ws .bars{position:absolute;left:6px;right:6px;bottom:5px;height:30px;display:flex;align-items:flex-end;gap:4px}
-.ws .bars i{flex:1;background:linear-gradient(180deg,#f5c542,#b45309);border-radius:2px 2px 0 0;animation:barUp 1.3s ease-in-out infinite alternate}
-.ws .bars i:nth-child(2){animation-delay:.15s}.ws .bars i:nth-child(3){animation-delay:.3s}.ws .bars i:nth-child(4){animation-delay:.45s}.ws .bars i:nth-child(5){animation-delay:.6s}
-@keyframes barUp{from{height:22%}to{height:92%}}
-.ws .codeLines{position:absolute;inset:6px;font:700 8px/1.5 monospace;color:#2ee66b;text-align:left;white-space:pre;animation:codeScroll 2.4s steps(4) infinite}
-@keyframes codeScroll{50%{transform:translateY(-7px);opacity:.75}}
-.ws .phone{position:absolute;right:34px;bottom:24px;width:30px;height:52px;border-radius:7px;background:#020617;border:2px solid #475569;overflow:hidden;transform:rotate(-7deg);box-shadow:0 0 14px #4da3ff66}
-.ws .phone:before{content:"";position:absolute;left:4px;right:4px;top:7px;height:6px;border-radius:3px;background:#f5c542;animation:notifBar 1.8s ease-in-out infinite}
-.ws .phone:after{content:"";position:absolute;left:4px;right:9px;top:19px;height:22px;border-radius:4px;background:repeating-linear-gradient(180deg,#334155 0 4px,transparent 4px 8px)}
-@keyframes notifBar{50%{transform:translateY(3px);opacity:.55}}
-.ws .thumb{position:absolute;right:28px;bottom:38px;width:13px;height:20px;border-radius:7px;background:radial-gradient(circle at 35% 30%,#ffd9b0,#b97a4e);animation:thumbSwipe 1.1s ease-in-out infinite;z-index:3}
-@keyframes thumbSwipe{50%{transform:translateY(-13px) rotate(-8deg)}}
-.ws .cup{position:absolute;right:42px;bottom:22px;width:30px;height:24px;border-radius:4px 4px 9px 9px;background:linear-gradient(180deg,#fff,#cbd5e1);box-shadow:inset 0 5px 0 #6f4e37}
-.ws .cup:after{content:"";position:absolute;right:-11px;top:5px;width:13px;height:12px;border:3px solid #e2e8f0;border-left:none;border-radius:0 8px 8px 0}
-.ws .steam{position:absolute;right:48px;bottom:50px;width:5px;height:24px;border-radius:50%;background:linear-gradient(180deg,transparent,#fff);filter:blur(2px);opacity:.8;animation:steamUp 1.7s ease-in-out infinite}
-.ws .steam.s2{right:58px;animation-delay:.55s}
-@keyframes steamUp{0%{transform:translateY(6px) scaleY(.6);opacity:0}45%{opacity:.9}100%{transform:translateY(-12px) translateX(4px) scaleY(1.25);opacity:0}}
-.ws .bubble{position:absolute;right:12px;top:7px;background:#fff;color:#111;font-size:10px;font-weight:900;border-radius:10px;padding:4px 7px;animation:bubblePop 2s ease-in-out infinite;box-shadow:0 5px 14px #0008}
-.ws .bubble:after{content:"";position:absolute;left:9px;bottom:-5px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
-@keyframes bubblePop{50%{transform:translateY(-4px) scale(1.07)}}
-.ws .notif{position:absolute;right:6px;top:6px;background:#ff3355;color:#fff;font-size:10px;font-weight:900;border-radius:999px;padding:3px 7px;animation:notifPop 2.6s ease-in-out infinite;box-shadow:0 0 14px #ff335588;z-index:4}
-@keyframes notifPop{0%,72%,100%{transform:scale(.6);opacity:0}80%,94%{transform:scale(1.12);opacity:1}}
-.ws .bigic{position:absolute;right:24px;bottom:34px;font-size:42px;filter:drop-shadow(0 5px 8px #000)}
-.ws .timeline{position:absolute;right:8px;bottom:38px;width:72px;height:34px;border-radius:6px;background:#111827;border:2px solid #334155;overflow:hidden}
-.ws .timeline i{position:absolute;left:0;top:0;bottom:0;width:3px;background:#ff3355;box-shadow:0 0 8px #ff3355;animation:playhead 2.4s linear infinite}
-.ws .timeline:before{content:"";position:absolute;inset:6px;background:repeating-linear-gradient(90deg,#f5c542 0 9px,#3fd0ff 9px 18px,#2ee66b 18px 27px);opacity:.75;border-radius:3px}
-@keyframes playhead{to{left:calc(100% - 3px)}}
-.ws .map{position:absolute;right:8px;bottom:32px;width:74px;height:48px;border-radius:7px;background:radial-gradient(circle at 30% 40%,#2ee66b55,transparent 32%),radial-gradient(circle at 68% 55%,#f5c54255,transparent 30%),#06283d;border:2px solid #155e75;overflow:hidden}
-.ws .map i{position:absolute;width:7px;height:7px;border-radius:50%;background:#ff3355;box-shadow:0 0 0 0 #ff3355aa;animation:mapPing 1.5s ease-out infinite}
-@keyframes mapPing{100%{box-shadow:0 0 0 13px transparent}}
-#soundBtn{cursor:pointer}
-</style></head><body>
-<header><h1>🏢 Prédio <span>IA</span> — Agência Bombom Trader</h1><div class="sub">33 agentes · pintura de verdade · <span id="clock"></span> BRT</div></header>
+</style></head>
+<style>
+/* ---------- painel lateral: altura total, rolagem interna ---------- */
+.panel{flex:none;width:348px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;z-index:30;transition:margin-right .35s}
+body.panelOff .panel{margin-right:-348px}
+.panelHead{flex:none;padding:13px 15px 9px;border-bottom:1px solid var(--line)}
+.panelHead h3{font-size:20px}
+.counts{color:var(--gold);font-weight:900;margin-top:4px;font-size:14.5px}
+.counts.tick{animation:tickPop .5s ease}@keyframes tickPop{40%{transform:scale(1.05)}}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.links a{color:#fff;text-decoration:none;font-weight:800;font-size:12.5px;padding:7px 10px;border-radius:999px;border:1.5px solid #f5c54266;background:#171a26}
+.links a:hover{background:var(--gold);color:#111}
+.crm{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.crm div{background:#0a0e1c;border:1px solid #ffffff1c;border-radius:12px;padding:8px 9px}
+.crm b{font-size:18px;color:var(--gold);display:block;line-height:1.15}.crm small{color:var(--mut);font-size:11.5px;line-height:1.3;display:block}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.tools input{grid-column:1/-1}
+.tools input,.tools select{width:100%;padding:10px;border-radius:11px;border:1.5px solid #ffffff33;background:#0a0e1c;color:#fff;font-size:14.5px}
+#ticker{margin-top:10px;padding:9px 11px;border-radius:12px;background:#f5c54216;border:1px solid #f5c54244;font-size:13.5px;line-height:1.45}
+#ticker b{color:var(--gold)}
+#list{flex:1;overflow-y:auto;padding:8px 10px 14px;scrollbar-width:thin;scrollbar-color:#f5c54288 transparent}
+.row{display:flex;gap:9px;align-items:flex-start;padding:9px;border-radius:12px;cursor:pointer;transition:background .3s,transform .3s}
+.row:hover{background:#ffffff14}
+.row.hot{background:#f5c54226;transform:translateX(4px)}
+.dot{width:11px;height:11px;border-radius:50%;margin-top:5px;flex:none}
+.dot.work{animation:pulseG 1.4s ease-out infinite}.dot.wait{animation:blinkA .8s steps(2) infinite}
+@keyframes pulseG{0%{box-shadow:0 0 0 0 #2ee66baa}100%{box-shadow:0 0 0 11px transparent}}
+@keyframes blinkA{50%{opacity:.15}}
+.row b{font-size:15px}.row small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+.panelFoot{flex:none;padding:9px 14px;border-top:1px solid var(--line);color:#8b93a9;font-size:12px;line-height:1.45}
+/* ---------- rodapé ticker: faixa viva, sem sobra ---------- */
+footer{flex:none;display:flex;align-items:center;gap:14px;padding:7px 14px;background:linear-gradient(90deg,#120d1e,#0a1120);border-top:1px solid var(--line);font-size:13.5px;overflow:hidden;white-space:nowrap;z-index:40}
+footer .live{color:#ff5a6e;font-weight:900;animation:blinkA 1.6s steps(2) infinite}
+#footTick{overflow:hidden;text-overflow:ellipsis;color:#ffe9a8;font-weight:700}
+footer .keys{margin-left:auto;color:#8b93a9;font-size:12px}
+/* ---------- ficha ---------- */
+dialog{border:none;border-radius:22px;background:#141827;color:#fff;padding:26px;max-width:560px;width:92vw;box-shadow:0 40px 110px #000;margin:auto}
+dialog::backdrop{background:#000c;backdrop-filter:blur(5px)}
+dialog[open]{animation:dlgIn .35s cubic-bezier(.2,1.5,.3,1)}
+@keyframes dlgIn{from{opacity:0;transform:scale(.85) translateY(22px)}to{opacity:1;transform:none}}
+dialog h2{font-size:29px;margin-bottom:8px}dialog p{font-size:16.5px;line-height:1.6;color:#e3e8f5}
+dialog .dlgBtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+dialog button,dialog a.dlgLink{font-size:15.5px;font-weight:900;padding:11px 19px;border-radius:999px;border:none;background:var(--gold);color:#111;cursor:pointer;text-decoration:none}
+dialog button.ghost{background:#232842;color:#fff}
+.styleBox{background:#0a0e1c;border:1px solid #f5c54255;border-radius:14px;padding:13px 15px;margin-top:12px}
+.styleBox b{color:var(--gold)}
+@media(max-width:900px){
+ .panel{position:fixed;right:0;top:0;bottom:0;width:min(88vw,348px);box-shadow:-30px 0 70px #000}
+ body.panelOff .panel{margin-right:min(-88vw,-348px)}
+ .floorTitle{max-width:88%}footer .keys{display:none}h1{font-size:17px}.styleTag{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+<body>
+<header>
+<h1>🏢 Prédio <span>IA</span> — Agência Bombom Trader</h1>
+<button class="styleTag" onclick="styleInfo()" title="Que estilo é esse?">NOIR TECHWEAR CINEMATOGRÁFICO ⓘ</button>
+<nav id="nav" aria-label="Andares"></nav>
+<button class="hbtn" id="soundBtn" onclick="toggleSound()">🔇 Som</button>
+<button class="hbtn" onclick="togglePanel()" title="Mostrar/esconder painel">📡 Painel</button>
+<button class="hbtn" onclick="toggleFull()" title="Tela cheia">⛶</button>
+<span id="clock" title="Hora de Brasília"></span>
+</header>
+<main>
+<section class="stage" id="stage" aria-label="Andar atual da agência">
+<img class="bg" id="bg" alt="Pintura do andar atual da agência">
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="sweep"></div>
+<canvas id="fx"></canvas>
+<div class="floorMeta"><b id="fmCount"></b><small id="fmSub"></small></div>
+<div class="floorTitle"><div class="styleLine">Noir Techwear Cinematográfico</div><h2 id="ft"></h2><p id="fs"></p></div>
+<div id="chips"></div>
+<div id="lift"><div class="door doorL"></div><div class="door doorR"></div><div id="liftNum"></div></div>
+</section>
+<aside class="panel" id="panel">
+<div class="panelHead">
+<h3>📡 O que tá acontecendo</h3>
+<div class="counts" id="counts"></div>
 <div class="links">
 <a target="_blank" rel="noopener" href="https://gachris298-cloud.github.io/jarvis-media/">📈 Dashboard VIP</a>
-<a target="_blank" rel="noopener" href="https://t.me/+Ew59fVKrQi84NmUx">✈️ Telegram Happy Nation</a>
+<a target="_blank" rel="noopener" href="https://t.me/+Ew59fVKrQi84NmUx">✈️ Telegram</a>
 <a target="_blank" rel="noopener" href="https://pay.cakto.com.br/js5fmbk_1515560">👑 VIP R$19,90</a>
 <a target="_blank" rel="noopener" href="https://pay.cakto.com.br/38et8bj_1515570">🎓 Curso R$47</a>
 <a target="_blank" rel="noopener" href="https://gachris298-cloud.github.io/jarvis-media/salinha.html">🏠 Salinha</a>
-<a target="_blank" rel="noopener" href="https://github.com/gachris298-cloud/jarvis-autopilot/actions">🤖 GitHub Actions</a>
+<a target="_blank" rel="noopener" href="https://github.com/gachris298-cloud/jarvis-autopilot/actions">🤖 Actions</a>
 <a target="_blank" rel="noopener" href="https://www.instagram.com/bombomchiquechique/">📸 Instagram</a>
 <a target="_blank" rel="noopener" href="https://www.youtube.com/@bombomT">▶️ YouTube</a>
-<a id="soundBtn" onclick="toggleSound(event)">🔇 Ligar som das notificações</a>
-</div><nav id="nav"></nav>
-<main><section class="stage" id="stage"><img class="bg" id="bg" alt="Andar da agência"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="sweep"></div><canvas id="fx"></canvas><div class="floorTitle"><h2 id="ft"></h2><p id="fs"></p></div><div id="chips"></div><div id="lift"><div class="door doorL"></div><div class="door doorR"></div><div id="liftNum"></div></div></section>
-<aside class="panel"><h3>📡 O que tá acontecendo</h3><div class="counts" id="counts"></div>
-<div class="crm">
+</div>
+<div class="crm" title="CRM — coleta de 20/12/2026">
 <div><b>10.539</b><small>seguidores Instagram</small></div>
 <div><b>2.149 views</b><small>semana 13–19/12 · +77,6%</small></div>
 <div><b>241 inscritos</b><small>YouTube @bombomT</small></div>
@@ -209,69 +255,81 @@ dialog[open]{animation:dlgIn .35s cubic-bezier(.2,1.5,.3,1)}
 <div><b>29 interações</b><small>semana · comentários 0</small></div>
 <div><b>5 cliques</b><small>link da bio / 30 dias</small></div>
 </div>
-<div class="tools"><input id="q" placeholder="🔎 Buscar agente ou tarefa..." oninput="render()">
-<select id="fst" onchange="render()"><option value="">Todos os status</option><option value="work">🟢 Trabalhando</option><option value="free">🔵 Disponível</option><option value="wait">🟡 Aguardando</option></select>
-<select id="ffl" onchange="render()"><option value="">Todos os andares</option></select></div>
-<div id="ticker"></div><div id="list"></div></aside></main>
-<p class="note">Status e tarefas reais conhecidos em 21/12/2026 (não é telemetria ao vivo). CRM da coleta de 20/12/2026. Análise e Automação reusam pintura com filtro de cor até ganharem arte própria.</p>
-<dialog id="dlg"><h2 id="dname"></h2><p id="dbody"></p><button onclick="dlg.close()">Fechar</button></dialog>
+<div class="tools">
+<input id="q" placeholder="🔎 Buscar agente ou tarefa..." oninput="render()" aria-label="Buscar agente">
+<select id="fst" onchange="render()" aria-label="Filtrar status"><option value="">Todos os status</option><option value="work">🟢 Trabalhando</option><option value="free">🔵 Disponível</option><option value="wait">🟡 Aguardando</option></select>
+<select id="ffl" onchange="render()" aria-label="Filtrar andar"></select>
+</div>
+<div id="ticker"></div>
+</div>
+<div id="list"></div>
+<div class="panelFoot">Status e tarefas reais conhecidos em 21/12/2026 — visualização do estado conhecido, não é telemetria ao vivo. CRM da coleta de 20/12/2026. Análise e Automação reusam pintura com filtro de cor até ganharem arte própria.</div>
+</aside>
+</main>
+<footer><span class="live">● AO VIVO</span><span id="footTick"></span><span class="keys">Teclas 1–6 andares · ↑↓ elevador · F tela cheia · P painel · S som</span></footer>
+<dialog id="dlg"><h2 id="dname"></h2><div id="dbody"></div><div class="dlgBtns" id="dbtns"></div></dialog>
 <script>
 const FLOORS=[
-{id:'diretoria',icon:'👑',name:'Diretoria',sub:'Chefia de terno caro, mesa de máfia',img:'andares/diretoria.webp',filter:'none'},
-{id:'marketing',icon:'⚡',name:'Marketing',sub:'Cyberpunk techwear azul',img:'andares/marketing.webp',filter:'none'},
-{id:'conteudo',icon:'🎬',name:'Conteúdo',sub:'Estúdio 2026, cargo laranja e ring light',img:'andares/conteudo.webp',filter:'none'},
-{id:'analise',icon:'📊',name:'Análise',sub:'Dados, conversão e QA',img:'andares/global.webp',filter:'hue-rotate(35deg) saturate(1.25) brightness(1.05)'},
-{id:'automacao',icon:'🤖',name:'Automação',sub:'Robôs, APIs e workflows',img:'andares/marketing.webp',filter:'hue-rotate(115deg) saturate(1.35) contrast(1.08)'},
-{id:'global',icon:'🌍',name:'Global',sub:'Olho do mundo: globo, bandeiras e relógios',img:'andares/global.webp',filter:'none'}];
-// [nome, persona, andar, status, tarefa, x%, y%]
+{id:'diretoria',icon:'👑',name:'Diretoria',sub:'Chefia de terno caro estilo máfia, mesa de decisão',img:'andares/diretoria.webp',filter:'none'},
+{id:'marketing',icon:'⚡',name:'Marketing',sub:'Cyberpunk techwear azul: colete, máscara e neon',img:'andares/marketing.webp',filter:'none'},
+{id:'conteudo',icon:'🎬',name:'Conteúdo',sub:'Estúdio 2026: cargo laranja, headphone e ring light',img:'andares/conteudo.webp',filter:'none'},
+{id:'analise',icon:'📊',name:'Análise',sub:'Dados, conversão, financeiro e QA Olho de Tandera',img:'andares/global.webp',filter:'hue-rotate(35deg) saturate(1.25) brightness(1.05)'},
+{id:'automacao',icon:'🤖',name:'Automação',sub:'Robôs, APIs e workflows rodando sozinhos',img:'andares/marketing.webp',filter:'hue-rotate(115deg) saturate(1.35) contrast(1.08)'},
+{id:'global',icon:'🌍',name:'Global',sub:'Olho do mundo: globo, bandeiras, relógios e macro em mandarim',img:'andares/global.webp',filter:'none'}];
+// [nome, persona, andar, status, tarefa real, x%, y%]
 const A=[
-['CEO','O chefão','diretoria','work','Distribuindo missões',42,38],['COO','O maestro','diretoria','work','Operação do dia',62,40],['Strategy','O enxadrista','diretoria','free','Disponível',78,42],['Research','O farejador','diretoria','free','Disponível',14,42],
-['CMO','O megafone','marketing','work','Campanha da semana',66,32],['Growth Hacker','O foguete','marketing','work','Testes de crescimento',30,46],['Performance','O alvo','marketing','wait','Aguardando mídia paga',88,48],['SEO','Caçador de busca','marketing','work','Palavras-chave YouTube',52,58],['Copywriter','Vendedor de papel','marketing','work','Ganchos e legendas',14,62],['Branding','O pintor','marketing','wait','Aguardando bio nova',80,66],['Funnel','O funil','marketing','free','Disponível',40,72],['CRO','O apertador','marketing','free','Disponível',58,78],
-['Content Manager','O maestro do conteúdo','conteudo','work','Grade até 18/01',32,44],['Social BR','Voz do Brasil','conteudo','work','Posts BR',76,52],['Social AO','Voz de Angola','conteudo','free','Disponível',86,60],['Social PT','Voz de Portugal','conteudo','free','Disponível',66,66],['Crypto Journalist','Repórter de plantão','conteudo','work','Notícia do dia',52,34],['Scriptwriter','O roteirista','conteudo','free','Disponível',20,76],['YouTube Specialist','O cara do YouTube','conteudo','work','SEO dos longos',92,78],['Creative Director','O diretor de arte','conteudo','free','Disponível',44,80],['Image Prompt','O promptista','conteudo','work','Artes dos andares',12,40],['Video Producer','O cara dos cortes','conteudo','work','Cortes 45–60s',56,58],['Community Manager','O anfitrião','conteudo','wait','Aguardando @CaktoBot',36,64],
-['Data Analyst','O CRM','analise','work','Métricas diárias',36,62],['Competitor','O espião','analise','free','Disponível',58,50],['Conversion','O contador','analise','free','Disponível',70,64],['Financial','O caixa','analise','work','Cakto e Shopee',84,58],['QA','Olho de Tandera','analise','work','Revisando tudo',18,54],
-['Automation Engineer','O robô-mor','automacao','work','Robô v4 no ar',66,32],['API Specialist','O plugue','automacao','wait','Aguardando vínculo Meta',88,48],['Workflow Engineer','O encanador','automacao','work','Actions vigia/montador',30,46],['Developer','O código','automacao','free','Disponível',52,58],
-['Global Macro','Olho do mundo 🌍','global','work','Macro Fed/China/Ásia em mandarim e todas as línguas',36,58]];
-
-// animação própria por agente: [ícone, classe, ação visível]
+['CEO','O chefão','diretoria','work','Distribuindo missões pra agência',24,52],['COO','O maestro','diretoria','work','Operação do dia',47,44],['Strategy','O enxadrista','diretoria','free','Disponível pra próxima jogada',70,52],['Research','O farejador','diretoria','free','Disponível pra pesquisar',88,42],
+['CMO','O megafone','marketing','work','Campanha da semana',14,40],['Growth Hacker','O foguete','marketing','work','Testes de crescimento',34,58],['Performance','O alvo','marketing','wait','Aguardando mídia paga (restrição Meta)',54,40],['SEO','Caçador de busca','marketing','work','Palavras-chave do YouTube',74,58],['Copywriter','Vendedor de papel','marketing','work','Ganchos e legendas',90,42],['Branding','O pintor','marketing','wait','Aguardando aprovação da bio nova',22,82],['Funnel','O funil','marketing','free','Disponível',50,84],['CRO','O apertador','marketing','free','Disponível',80,84],
+['Content Manager','Maestro do conteúdo','conteudo','work','Grade pronta até 18/01',11,38],['Social BR','Voz do Brasil','conteudo','work','Posts BR do dia',28,56],['Social AO','Voz de Angola','conteudo','free','Disponível',44,38],['Social PT','Voz de Portugal','conteudo','free','Disponível',60,56],['Crypto Journalist','Repórter de plantão','conteudo','work','Notícia atual do dia',76,38],['Scriptwriter','O roteirista','conteudo','free','Disponível',91,56],['YouTube Specialist','O cara do YouTube','conteudo','work','SEO dos vídeos longos',17,84],['Creative Director','Diretor de arte','conteudo','free','Disponível',35,82],['Image Prompt','O promptista','conteudo','work','Artes pintadas dos andares',52,84],['Video Producer','O cara dos cortes','conteudo','work','Cortes de 45–60s',69,82],['Community Manager','O anfitrião','conteudo','wait','Aguardando @CaktoBot no grupo',87,84],
+['Data Analyst','O CRM','analise','work','Métricas diárias automáticas',18,54],['Competitor','O espião','analise','free','Disponível',40,44],['Conversion','O contador','analise','free','Disponível',62,54],['Financial','O caixa','analise','work','Cakto VIP/curso e Shopee',82,44],['QA','Olho de Tandera','analise','work','Revisando tudo antes de sair',50,80],
+['Automation Engineer','O robô-mor','automacao','work','Robô v4 de notícias no ar',22,50],['API Specialist','O plugue','automacao','wait','Aguardando vínculo Instagram↔Página',46,42],['Workflow Engineer','O encanador','automacao','work','Vigia + montador no GitHub Actions',70,50],['Developer','O código','automacao','free','Disponível',89,42],
+['Global Macro','Olho do mundo 🌍','global','work','Macro Fed/China/Ásia/Europa — mandarim e todas as línguas',42,62]];
+// animação própria: [ícone, classe, ação visível, habilidade]
 const ACT={
-'CEO':['👑','a-crown','decidindo'],'COO':['🧭','a-compass','orquestrando'],'Strategy':['♞','a-chess','calculando jogada'],'Research':['🔎','a-search','farejando fonte'],
-'CMO':['📣','a-mega','anunciando'],'Growth Hacker':['🚀','a-rocket','decolando teste'],'Performance':['🎯','a-target','mirando'],'SEO':['📈','a-chart','subindo no Google'],'Copywriter':['✍️','a-pen','escrevendo gancho'],'Branding':['🎨','a-palette','pintando marca'],'Funnel':['🫗','a-funnel','filtrando leads'],'CRO':['🔧','a-wrench','apertando conversão'],
-'Content Manager':['🗓️','a-cal','montando grade'],'Social BR':['🇧🇷','a-flag','postando BR'],'Social AO':['🇦🇴','a-flag','postando AO'],'Social PT':['🇵🇹','a-flag','postando PT'],'Crypto Journalist':['🎙️','a-mic','AO VIVO notícia'],'Scriptwriter':['🎬','a-clap','roteirizando'],'YouTube Specialist':['▶️','a-play','otimizando vídeo'],'Creative Director':['💡','a-bulb','criando conceito'],'Image Prompt':['🖼️','a-image','gerando arte'],'Video Producer':['✂️','a-cut','cortando vídeo'],'Community Manager':['❤️','a-heart','cuidando da galera'],
-'Data Analyst':['📊','a-bars','lendo métricas'],'Competitor':['🕵️','a-spy','espionando rival'],'Conversion':['💱','a-money','contando conversão'],'Financial':['💰','a-money','contando caixa'],'QA':['🛡️','a-shield','protegendo qualidade'],
-'Automation Engineer':['⚙️','a-gear','robô girando'],'API Specialist':['🔌','a-plug','plugando API'],'Workflow Engineer':['🔀','a-flow','ligando fluxo'],'Developer':['</>','a-code','codando'],
-'Global Macro':['🌍','a-globe','globo girando · macro mundial']};
-const ST={work:['#2ee66b','trabalhando'],free:['#4da3ff','disponível'],wait:['#ffb020','aguardando']};
-let cur='diretoria';
-const $=id=>document.getElementById(id);
-function ficha(a){$('dname').textContent=a[0]+' — '+a[1];$('dbody').innerHTML='<b>Status:</b> '+ST[a[3]][1]+'<br><b>Agora:</b> '+a[4]+'<br><b>Ação:</b> '+(ACT[a[0]]||[])[2]+'<br><b>Andar:</b> '+FLOORS.find(f=>f.id===a[2]).name;$('dlg').showModal()}
-function render(){
- $('nav').innerHTML=FLOORS.map(f=>`<button class="${f.id===cur?'on':''}" onclick="go('${f.id}')">${f.icon} ${f.name}</button>`).join('');
- const f=FLOORS.find(x=>x.id===cur),bg=$('bg');bg.src=f.img;bg.style.filter=f.filter;
- $('ft').textContent=f.icon+' '+f.name;$('fs').textContent=f.sub;
- const q=($('q')?.value||'').toLowerCase(),fst=$('fst')?.value||'',ffl=$('ffl')?.value||'';
- const match=a=>(!q||(a[0]+a[1]+a[4]).toLowerCase().includes(q))&&(!fst||a[3]===fst)&&(!ffl||a[2]===ffl);
- $('chips').innerHTML=A.filter(a=>a[2]===cur&&match(a)).map(a=>{const t=ACT[a[0]]||['⌨️','a-type','trabalhando'];return `<button class="actor ${t[1]}" title="${a[0]} — ${a[4]}" style="left:${a[5]}%;top:${a[6]}%;--c:${ST[a[3]][0]}" onclick="ficha(A[${A.indexOf(a)}])"><span class="scene"><span class="ring"></span>${scene(a)}</span><span class="tag">${a[0]}<small>${t[2]}</small></span></button>`}).join('');
- const order={work:0,wait:1,free:2};
- $('list').innerHTML=[...A].filter(match).sort((x,y)=>order[x[3]]-order[y[3]]).map(a=>`<div class="row" onclick="const d=a=>0;go('${a[2]}');setTimeout(()=>ficha(A[${A.indexOf(a)}]),'${a[2]}'===cur?0:1350)"><span class="dot ${a[3]}" style="background:${ST[a[3]][0]}"></span><div><b>${(ACT[a[0]]||[''])[0]} ${a[0]}</b> <small>${a[1]} · ${ST[a[3]][1]}</small><small>${a[4]}</small></div></div>`).join('');
- const c=s=>A.filter(a=>a[3]===s).length;
- $('counts').textContent=`33 agentes · ${c('work')} trabalhando · ${c('free')} disponíveis · ${c('wait')} aguardando`;
-}
-function go(id){cur=id;render()}
-document.addEventListener('keydown',e=>{let i=FLOORS.findIndex(f=>f.id===cur);if(e.key==='ArrowDown'||e.key==='ArrowRight')go(FLOORS[(i+1)%FLOORS.length].id);if(e.key==='ArrowUp'||e.key==='ArrowLeft')go(FLOORS[(i-1+FLOORS.length)%FLOORS.length].id)});
-$('stage').addEventListener('mousemove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('bg').style.translate=`${x*-14}px ${y*-10}px`});
-setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}),1000);
-$('ffl').innerHTML='<option value="">Todos os andares</option>'+FLOORS.map(f=>`<option value="${f.id}">${f.icon} ${f.name}</option>`).join('');FLOORS.forEach(f=>new Image().src=f.img);render();
-
-
-// ===== CENA VIVA por agente =====
+'CEO':['👑','a-crown','decidindo','Distribui missão, revisa e consolida entrega verificável'],
+'COO':['🧭','a-compass','orquestrando','Mantém a operação do dia andando sem travar'],
+'Strategy':['♞','a-chess','calculando jogada','Xadrez de mercado: próximo movimento antes do rival'],
+'Research':['🔎','a-search','farejando fonte','Fonte primária com data, nunca boato'],
+'CMO':['📣','a-mega','anunciando','Campanha que faz parar o dedo'],
+'Growth Hacker':['🚀','a-rocket','decolando teste','Teste rápido, mata o que não performa'],
+'Performance':['🎯','a-target','mirando','Mídia paga com alvo e custo sob controle'],
+'SEO':['📈','a-chart','subindo na busca','Cauda longa: ser achado antes de ser recomendado'],
+'Copywriter':['✍️','a-pen','escrevendo gancho','Gancho nos 3 primeiros segundos, legenda que prende'],
+'Branding':['🎨','a-palette','pintando marca','Identidade reconhecível de longe'],
+'Funnel':['🫗','a-funnel','filtrando leads','Conteúdo → Telegram → checkout, sem vazamento'],
+'CRO':['🔧','a-wrench','apertando conversão','Cada clique a mais vira cadastro'],
+'Content Manager':['🗓️','a-cal','montando grade','Grade sem repetir tema no mesmo dia'],
+'Social BR':['🇧🇷','a-flag','postando BR','Português do Brasil, notícia de bolso'],
+'Social AO':['🇦🇴','a-flag','postando AO','Angola de verdade: kwanza, fuso e contexto local'],
+'Social PT':['🇵🇹','a-flag','postando PT','Portugal: euro, MiCA e contexto europeu'],
+'Crypto Journalist':['🎙️','a-mic','AO VIVO notícia','Notícia do dia com fonte, data e score'],
+'Scriptwriter':['🎬','a-clap','roteirizando','Roteiro 45–60s: gancho, virada, comentário'],
+'YouTube Specialist':['▶️','a-play','otimizando vídeo','Busca + retenção + thumbnail que clica'],
+'Creative Director':['💡','a-bulb','criando conceito','Design rico que faz seguir'],
+'Image Prompt':['🖼️','a-image','gerando arte','Arte pintada no estilo da casa'],
+'Video Producer':['✂️','a-cut','cortando vídeo','Corte que ninguém pula nos 2s, legenda gigante'],
+'Community Manager':['❤️','a-heart','cuidando da galera','Comunidade Happy Nation acolhida e ativa'],
+'Data Analyst':['📊','a-bars','lendo métricas','CRM diário: número real, sem chute'],
+'Competitor':['🕵️','a-spy','espionando rival','O que o concorrente faz que funciona'],
+'Conversion':['💱','a-money','contando conversão','Clique → cadastro → venda, etapa por etapa'],
+'Financial':['💰','a-money','contando caixa','Cakto e Shopee: quanto sobra de verdade'],
+'QA':['🛡️','a-shield','protegendo qualidade','Olho de Tandera: barra erro antes de publicar'],
+'Automation Engineer':['⚙️','a-gear','robô girando','Automação grátis rodando sozinha 24h'],
+'API Specialist':['🔌','a-plug','plugando API','API oficial, chave guardada, sem gambiarra'],
+'Workflow Engineer':['🔀','a-flow','ligando fluxo','GitHub Actions: vigia, montador e pipeline'],
+'Developer':['</>','a-code','codando','Código limpo que não quebra de madrugada'],
+'Global Macro':['🌍','a-globe','macro mundial','Lê a notícia onde ela nasce e traduz o impacto']};
 const TYPE={'CEO':'meeting','COO':'meeting','Strategy':'chart','Research':'type','CMO':'meeting','Growth Hacker':'chart','Performance':'chart','SEO':'chart','Copywriter':'write','Branding':'write','Funnel':'chart','CRO':'type','Content Manager':'type','Social BR':'phone','Social AO':'phone','Social PT':'phone','Crypto Journalist':'mic','Scriptwriter':'write','YouTube Specialist':'cut','Creative Director':'write','Image Prompt':'type','Video Producer':'cut','Community Manager':'phone','Data Analyst':'bars','Competitor':'type','Conversion':'bars','Financial':'bars','QA':'shield','Automation Engineer':'gear','API Specialist':'code','Workflow Engineer':'code','Developer':'code','Global Macro':'global'};
+const ST={work:['#2ee66b','trabalhando'],free:['#4da3ff','disponível'],wait:['#ffb020','aguardando']};
+let cur='diretoria',busy=false;
+const $=id=>document.getElementById(id);
 function scene(a){
- const t=ACT[a[0]]||['⌨️','a-type','trabalhando'];
+ const t=ACT[a[0]]||['⌨️','a-type','trabalhando',''];
  let kind=TYPE[a[0]]||'type';
  if(a[3]==='free')kind=(a[0].length%2?'coffee':'phone');
  if(a[3]==='wait')kind='phone';
  const person='<span class="person"><span class="head"></span><span class="body"></span></span>';
- const kb='<span class="kb">'+Array.from({length:14},(_,i)=>`<i class="${i%3?'':'on'}" style="animation-delay:${i*70}ms"></i>`).join('')+'</span><span class="hand h1"></span><span class="hand h2"></span>';
+ const kb='<span class="kb">'+Array.from({length:14},()=>'<i></i>').join('')+'</span><span class="hand h1"></span><span class="hand h2"></span>';
  const monChart='<span class="mon"><svg class="chart" viewBox="0 0 62 38"><polyline class="line" points="2,30 14,18 26,24 38,10 50,16 60,6"/><circle class="cdot" r="3.2" cx="2" cy="20"/></svg></span><span class="stand"></span>';
  let inner='';
  if(kind==='type')inner=monChart+kb;
@@ -283,69 +341,130 @@ function scene(a){
  else if(kind==='meeting')inner='<span class="bubble">💬 decisão!</span><span class="bigic '+t[1]+'"><span class="ic">'+t[0]+'</span></span>';
  else if(kind==='cut')inner='<span class="timeline"><i></i></span><span class="notif">✂️ corte</span>'+kb;
  else if(kind==='mic')inner='<span class="bubble">🔴 AO VIVO</span><span class="bigic a-mic"><span class="ic">🎙️</span></span>';
- else if(kind==='global')inner='<span class="map"><i style="left:18%;top:38%"></i><i style="left:62%;top:28%;animation-delay:.4s"></i><i style="left:76%;top:62%;animation-delay:.8s"></i></span>'+kb+'<span class="notif">🌍 macro</span>';
+ else if(kind==='global')inner='<span class="map"><i style="left:16%;top:36%"></i><i style="left:60%;top:26%;animation-delay:.4s"></i><i style="left:76%;top:60%;animation-delay:.8s"></i></span><span class="globeSpin">🌍</span>'+kb+'<span class="notif">🌍 macro</span>';
  else if(kind==='write')inner='<span class="mon"><span class="codeLines" style="color:#ffe9a8">gancho forte\npara de rolar!\ncomenta 👇</span></span><span class="stand"></span>'+kb;
+ else if(kind==='shield')inner='<span class="bigic a-shield"><span class="ic">🛡️</span></span>'+kb+'<span class="notif">✓ revisado</span>';
+ else if(kind==='gear')inner='<span class="bigic a-gear"><span class="ic">⚙️</span></span>'+kb+'<span class="notif">🤖 no ar</span>';
  else inner='<span class="bigic '+t[1]+'"><span class="ic">'+t[0]+'</span></span>'+kb;
- return '<span class="ws">'+person+inner+'<span class="desk"></span></span>';
+ return '<span class="ws">'+person+inner+'<span class="desk"></span>'+(a[3]==='work'?'<span class="prog"><i></i></span>':'')+'</span>';
 }
-// som opcional de notificação (WebAudio, só após clique)
-let soundOn=false,audioCtx=null;
-function toggleSound(e){e.preventDefault();soundOn=!soundOn;if(soundOn&&!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();$('soundBtn').textContent=soundOn?'🔊 Som ligado (clique pra desligar)':'🔇 Ligar som das notificações';if(soundOn)ding()}
-function ding(){if(!soundOn||!audioCtx)return;const t=audioCtx.currentTime;[880,1318].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.12,t+i*.13);g.gain.exponentialRampToValueAtTime(.001,t+i*.13+.32);o.connect(g).connect(audioCtx.destination);o.start(t+i*.13);o.stop(t+i*.13+.35)})}
-setInterval(()=>{if(soundOn&&!document.hidden)ding()},9000);
-// teclas acendendo de verdade
-setInterval(()=>{document.querySelectorAll('.ws .kb i').forEach(k=>k.classList.toggle('on',Math.random()<.32))},180);
-
-// ===== ANIMAÇÕES VIVAS =====
-let busy=false;
-const _go=go;
-go=function(id){
- if(id===cur||busy)return; busy=true;
- const from=FLOORS.findIndex(f=>f.id===cur),to=FLOORS.findIndex(f=>f.id===id),dir=to>from?'▲ SUBINDO':'▼ DESCENDO';
- const lift=$('lift');$('liftNum').innerHTML=(to+1)+'<small>'+dir+' · '+FLOORS[to].name.toUpperCase()+'</small>';
- lift.classList.add('closed');$('stage').classList.add('moving');
- setTimeout(()=>{_go(id)},620);
- setTimeout(()=>{lift.classList.remove('closed');$('stage').classList.remove('moving');busy=false},1250);
-};
-// parallax em camadas + hover zoom
+function ficha(i){
+ const a=A[i],t=ACT[a[0]]||[];
+ $('dname').textContent=t[0]+' '+a[0]+' — '+a[1];
+ $('dbody').innerHTML='<p><b>Status:</b> '+ST[a[3]][1]+'<br><b>Agora:</b> '+a[4]+'<br><b>Ação na cena:</b> '+t[2]+'<br><b>Habilidade:</b> '+t[3]+'<br><b>Andar:</b> '+FLOORS.find(f=>f.id===a[2]).icon+' '+FLOORS.find(f=>f.id===a[2]).name+'</p>';
+ $('dbtns').innerHTML='<button onclick="dlg.close();go(\''+a[2]+'\')">🛗 Ir pro andar</button><button class="ghost" onclick="dlg.close()">Fechar</button>';
+ $('dlg').showModal();
+}
+function styleInfo(){
+ $('dname').textContent='🎨 Noir Techwear Cinematográfico';
+ $('dbody').innerHTML='<p>Esse é o nome do estilo da casa, crânio:</p><div class="styleBox"><b>Noir</b> — máfia clássica: terno risca de giz, fedora, óculos escuros, corrente dourada, madeira escura e luz âmbar.<br><br><b>Techwear</b> — cyberpunk utilitário: colete com bolsos e fivelas, máscara tech, boné, calça cargo larga, headphone e neon azul/laranja.<br><br><b>Cinematográfico</b> — pintura digital com pincelada e volume, vinheta de cinema, feixe de luz atravessando a cena, poeira dourada no ar e profundidade entre pintura e atores vivos.</div><p style="margin-top:12px">Regra do estilo: nada de bonequinho redondinho nem desenho chapado. Personagem grande, textura de pele e roupa, e cada agente animado fazendo a ação real dele.</p>';
+ $('dbtns').innerHTML='<button onclick="dlg.close()">Entendi, ficou foda</button>';
+ $('dlg').showModal();
+}
+function render(){
+ $('nav').innerHTML=FLOORS.map((f,i)=>`<button class="${f.id===cur?'on':''}" onclick="go('${f.id}')" title="Tecla ${i+1}">${f.icon} ${f.name}</button>`).join('');
+ const f=FLOORS.find(x=>x.id===cur),bg=$('bg');
+ if(!bg.src.endsWith(f.img))bg.src=f.img;
+ bg.style.filter=f.filter;
+ $('ft').textContent=f.icon+' '+f.name;$('fs').textContent=f.sub;
+ const here=A.filter(a=>a[2]===cur);
+ $('fmCount').textContent=here.length+(here.length===1?' agente':' agentes');
+ $('fmSub').textContent=here.filter(a=>a[3]==='work').length+' trabalhando · '+here.filter(a=>a[3]==='wait').length+' aguardando';
+ const q=($('q').value||'').toLowerCase(),fst=$('fst').value,ffl=$('ffl').value;
+ const match=a=>(!q||(a[0]+' '+a[1]+' '+a[4]).toLowerCase().includes(q))&&(!fst||a[3]===fst)&&(!ffl||a[2]===ffl);
+ $('chips').innerHTML=A.map((a,i)=>({a,i})).filter(({a})=>a[2]===cur&&match(a)).map(({a,i})=>{
+  const t=ACT[a[0]];
+  return `<button class="actor ${t[1]}" title="${a[0]} — ${a[4]}" style="left:${a[5]}%;top:${a[6]}%;--c:${ST[a[3]][0]}" onclick="ficha(${i})"><span class="scene"><span class="ring"></span>${scene(a)}</span><span class="tag">${t[0]} ${a[0]}<small>${t[2]}</small></span></button>`;
+ }).join('');
+ const order={work:0,wait:1,free:2};
+ $('list').innerHTML=A.map((a,i)=>({a,i})).filter(({a})=>match(a)).sort((x,y)=>order[x.a[3]]-order[y.a[3]]).map(({a,i})=>
+  `<div class="row" data-name="${a[0]}" onclick="goThen('${a[2]}',${i})"><span class="dot ${a[3]}" style="background:${ST[a[3]][0]}"></span><div><b>${ACT[a[0]][0]} ${a[0]}</b> <small>${a[1]} · ${ST[a[3]][1]} · ${FLOORS.find(f=>f.id===a[2]).name}</small><small>${a[4]}</small></div></div>`).join('')
+  ||'<div class="row"><div><b>Ninguém achado</b><small>Limpa a busca ou o filtro.</small></div></div>';
+ const c=s=>A.filter(a=>a[3]===s).length;
+ $('counts').textContent=`33 agentes · ${c('work')} trabalhando · ${c('free')} disponíveis · ${c('wait')} aguardando`;
+}
+function go(id){
+ if(id===cur||busy)return;busy=true;
+ const from=FLOORS.findIndex(f=>f.id===cur),to=FLOORS.findIndex(f=>f.id===id);
+ $('liftNum').innerHTML=(to+1)+'<small>'+(to>from?'▲ SUBINDO':'▼ DESCENDO')+' · '+FLOORS[to].name.toUpperCase()+'</small>';
+ $('lift').classList.add('closed');$('stage').classList.add('moving');
+ if(soundOn)liftDing();
+ setTimeout(()=>{cur=id;render()},620);
+ setTimeout(()=>{$('lift').classList.remove('closed');$('stage').classList.remove('moving');busy=false},1280);
+}
+function goThen(floor,i){if(floor===cur){ficha(i)}else{go(floor);setTimeout(()=>ficha(i),1400)}}
+function togglePanel(){document.body.classList.toggle('panelOff');setTimeout(sizeFx,380)}
+function toggleFull(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+ const i=FLOORS.findIndex(f=>f.id===cur);
+ if(e.key>='1'&&e.key<='6')go(FLOORS[+e.key-1].id);
+ else if(e.key==='ArrowDown'||e.key==='ArrowRight')go(FLOORS[(i+1)%FLOORS.length].id);
+ else if(e.key==='ArrowUp'||e.key==='ArrowLeft')go(FLOORS[(i-1+FLOORS.length)%FLOORS.length].id);
+ else if(e.key.toLowerCase()==='f')toggleFull();
+ else if(e.key.toLowerCase()==='p')togglePanel();
+ else if(e.key.toLowerCase()==='s')toggleSound();
+});
 const stage=$('stage');
 stage.addEventListener('mousemove',e=>{
  const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
- $('bg').style.translate=`${x*-26}px ${y*-18}px`;
- $('chips').style.transform=`translate(${x*14}px,${y*10}px)`;
- document.querySelector('.floorTitle').style.transform=`translate(${x*8}px,${y*6}px)`;
+ $('bg').style.translate=`${x*-28}px ${y*-19}px`;
+ $('chips').style.transform=`translate(${x*15}px,${y*11}px)`;
+ document.querySelector('.floorTitle').style.transform=`translate(${x*9}px,${y*7}px)`;
  stage.dataset.mx=x;stage.dataset.my=y;
 });
 stage.addEventListener('mouseenter',()=>stage.classList.add('zoom'));
 stage.addEventListener('mouseleave',()=>{stage.classList.remove('zoom');$('bg').style.translate='0 0';$('chips').style.transform='';document.querySelector('.floorTitle').style.transform=''});
-// partículas / poeira dourada
-const cv=$('fx'),ctx=cv.getContext('2d');let W,H,parts=[];
+const cv=$('fx'),ctx=cv.getContext('2d');let W=0,H=0;const parts=[];
 function sizeFx(){W=cv.width=stage.clientWidth;H=cv.height=stage.clientHeight}
-sizeFx();addEventListener('resize',sizeFx);
-for(let i=0;i<90;i++)parts.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.4,s:.00012+Math.random()*.00045,ph:Math.random()*6.28,hue:Math.random()<.7?'245,197,66':'120,210,255'});
-let t0=performance.now();
+for(let i=0;i<110;i++)parts.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.5,s:.00012+Math.random()*.0005,ph:Math.random()*6.28,hue:Math.random()<.7?'245,197,66':'120,210,255'});
+const t0=performance.now();
 (function loop(now){
  requestAnimationFrame(loop);
- if(document.hidden)return;
+ if(document.hidden||!W)return;
  const t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
  const mx=+(stage.dataset.mx||0),my=+(stage.dataset.my||0);
  for(const p of parts){
-  p.y-=p.s; if(p.y<-.02){p.y=1.02;p.x=Math.random()}
-  const x=(p.x+Math.sin(t*.7+p.ph)*.008+mx*.02)*W, y=(p.y+my*.015)*H;
+  p.y-=p.s;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+  const x=(p.x+Math.sin(t*.7+p.ph)*.008+mx*.02)*W,y=(p.y+my*.015)*H;
   const a=.25+.55*Math.abs(Math.sin(t*1.6+p.ph));
   ctx.beginPath();ctx.arc(x,y,p.r,0,6.28);
   ctx.fillStyle=`rgba(${p.hue},${a})`;ctx.shadowColor=`rgba(${p.hue},.9)`;ctx.shadowBlur=9;ctx.fill();
  }
  ctx.shadowBlur=0;
 })(t0);
-// painel vivo: ticker rotativo + destaque
+setInterval(()=>{if(!document.hidden)document.querySelectorAll('.ws .kb i').forEach(k=>k.classList.toggle('on',Math.random()<.34))},175);
+function clock(){$('clock').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' BRT'}
+clock();setInterval(clock,1000);
 const work=A.filter(a=>a[3]==='work');let ti=0;
 function tick(){
  const a=work[ti%work.length];ti++;
  $('ticker').innerHTML='⚡ <b>'+a[0]+'</b> ('+a[1]+') — '+a[4]+' · andar '+FLOORS.find(f=>f.id===a[2]).name;
- document.querySelectorAll('.row').forEach(r=>r.classList.toggle('hot',r.textContent.startsWith(a[0])));
+ $('footTick').textContent='⚡ '+a[0]+' — '+a[4]+' · '+ACT[a[0]][2];
+ document.querySelectorAll('.row').forEach(r=>r.classList.toggle('hot',r.dataset.name===a[0]));
  const c=$('counts');c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick');
 }
+let soundOn=false,audioCtx=null;
+function tone(f,delay,dur,vol){
+ const t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.type='sine';o.frequency.value=f;
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur+.03);
+}
+function ding(){if(!soundOn||!audioCtx)return;tone(880,0,.34,.11);tone(1318,.13,.36,.11)}
+function liftDing(){if(!soundOn||!audioCtx)return;tone(659,0,.3,.09);tone(988,.16,.42,.1)}
+function toggleSound(){
+ soundOn=!soundOn;
+ if(soundOn&&!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
+ $('soundBtn').textContent=soundOn?'🔊 Som ligado':'🔇 Som';
+ if(soundOn)ding();
+}
+setInterval(()=>{if(soundOn&&!document.hidden)ding()},9000);
+$('ffl').innerHTML='<option value="">Todos os andares</option>'+FLOORS.map(f=>`<option value="${f.id}">${f.icon} ${f.name}</option>`).join('');
+FLOORS.forEach(f=>{const im=new Image();im.src=f.img});
+if(innerWidth<=900)document.body.classList.add('panelOff');
+render();sizeFx();addEventListener('resize',sizeFx);
 tick();setInterval(tick,4000);
-
-</script></body></html>
+</script>
+</body></html>
