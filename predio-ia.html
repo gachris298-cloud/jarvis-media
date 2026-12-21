@@ -75,12 +75,86 @@ dialog[open]{animation:dlgIn .35s cubic-bezier(.2,1.5,.3,1)}
 @keyframes dlgIn{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 
+
+/* ===== ATORES: animação própria por agente ===== */
+#chips{position:absolute;inset:0;z-index:6;pointer-events:none}
+.actor{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;background:none;border:none;color:#fff;cursor:pointer;text-align:center;width:118px;font-family:inherit}
+.actor .scene{position:relative;width:62px;height:62px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff33,#00000088 70%);border:2px solid var(--c,#f5c542);box-shadow:0 10px 28px #000c,0 0 22px color-mix(in srgb,var(--c) 55%,transparent);display:grid;place-items:center;backdrop-filter:blur(3px)}
+.actor .ic{font-size:31px;line-height:1;filter:drop-shadow(0 3px 5px #000);display:block}
+.actor .tag{margin-top:5px;display:inline-block;background:#000d;border:1px solid var(--c);border-radius:12px;padding:4px 8px;font-size:12px;font-weight:800;line-height:1.25;max-width:118px}
+.actor .tag small{display:block;font-weight:600;color:#ffe9a8;font-size:10.5px}
+.actor:hover{z-index:12}.actor:hover .scene{transform:scale(1.22)}
+.actor .scene{transition:transform .25s}
+.actor .ring{position:absolute;inset:-7px;border-radius:50%;border:2px dashed var(--c);opacity:.55;animation:spinSlow 9s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+/* animações por ação */
+.a-crown .ic{animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px) rotate(-4deg)}}
+.a-compass .ic{animation:swing 2.2s ease-in-out infinite}@keyframes swing{50%{transform:rotate(28deg)}}
+.a-chess .ic{animation:hop 1.6s ease-in-out infinite}@keyframes hop{50%{transform:translate(6px,-9px)}}
+.a-search .ic{animation:scan 1.7s ease-in-out infinite}@keyframes scan{0%,100%{transform:translate(-7px,3px) rotate(-12deg)}50%{transform:translate(7px,-5px) rotate(14deg)}}
+.a-mega .ic{animation:shout 1.1s ease-in-out infinite}@keyframes shout{50%{transform:scale(1.28) rotate(-8deg)}}
+.a-rocket .ic{animation:launch 1.8s ease-in-out infinite}@keyframes launch{50%{transform:translate(5px,-11px) rotate(10deg)}}
+.a-target .ic{animation:aim 1.5s ease-in-out infinite}@keyframes aim{50%{transform:scale(1.22)}}
+.a-chart .ic{animation:rise 1.6s ease-in-out infinite}@keyframes rise{50%{transform:translateY(-8px) scale(1.12)}}
+.a-pen .ic{animation:write 1.2s ease-in-out infinite}@keyframes write{0%,100%{transform:translate(-6px,2px) rotate(-14deg)}50%{transform:translate(7px,-2px) rotate(8deg)}}
+.a-palette .ic{animation:spinSlow 5s linear infinite}
+.a-funnel .ic{animation:drip 1.5s ease-in-out infinite}@keyframes drip{50%{transform:translateY(7px) scale(.92)}}
+.a-wrench .ic{animation:turn 1.4s ease-in-out infinite}@keyframes turn{50%{transform:rotate(38deg)}}
+.a-cal .ic{animation:flip 2s ease-in-out infinite}@keyframes flip{50%{transform:rotateX(38deg) translateY(-4px)}}
+.a-heart .ic{animation:beat 1s ease-in-out infinite}@keyframes beat{30%{transform:scale(1.3)}55%{transform:scale(1.05)}}
+.a-mic .ic{animation:live 1.2s ease-in-out infinite}@keyframes live{50%{transform:scale(1.18);filter:drop-shadow(0 0 12px #ff3355)}}
+.a-clap .ic{animation:clap 1.3s ease-in-out infinite}@keyframes clap{50%{transform:rotate(-16deg) translateY(-4px)}}
+.a-play .ic{animation:playPulse 1.4s ease-in-out infinite}@keyframes playPulse{50%{transform:scale(1.25);filter:drop-shadow(0 0 12px #ff0033)}}
+.a-bulb .ic{animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{transform:scale(1.16);filter:drop-shadow(0 0 16px #ffd76a)}}
+.a-image .ic{animation:zoomImg 2s ease-in-out infinite}@keyframes zoomImg{50%{transform:scale(1.2) rotate(4deg)}}
+.a-cut .ic{animation:snip .85s ease-in-out infinite}@keyframes snip{50%{transform:rotate(-24deg) scale(1.15)}}
+.a-bars .ic{animation:bars 1.4s ease-in-out infinite}@keyframes bars{50%{transform:translateY(-6px) scaleY(1.14)}}
+.a-spy .ic{animation:peek 2s ease-in-out infinite}@keyframes peek{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+.a-money .ic{animation:coin 1.6s ease-in-out infinite}@keyframes coin{50%{transform:rotateY(70deg) translateY(-6px)}}
+.a-shield .ic{animation:guard 1.7s ease-in-out infinite}@keyframes guard{50%{transform:scale(1.16);filter:drop-shadow(0 0 14px #2ee66b)}}
+.a-gear .ic{animation:spinSlow 2.6s linear infinite}
+.a-plug .ic{animation:spark 1.1s steps(2) infinite}@keyframes spark{50%{transform:translateY(-5px);filter:drop-shadow(0 0 13px #3fd0ff)}}
+.a-flow .ic{animation:flow 1.8s ease-in-out infinite}@keyframes flow{50%{transform:rotate(16deg) scale(1.12)}}
+.a-code .ic{animation:blinkCode 1.1s steps(2) infinite}@keyframes blinkCode{50%{opacity:.45;transform:scale(1.1)}}
+.a-globe .ic{animation:spinSlow 4s linear infinite;font-size:36px}
+.a-flag .ic{animation:wave 1.6s ease-in-out infinite}@keyframes wave{50%{transform:rotate(9deg) translateY(-4px)}}
+.a-type .ic{animation:typeKeys .55s ease-in-out infinite}@keyframes typeKeys{50%{transform:translateY(3px) scale(.96)}}
+/* funcional */
+.links{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;background:#0a0c14}
+.links a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;border:1.5px solid #f5c54266;background:#171a26}
+.links a:hover{background:#f5c542;color:#111}
+.crm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.crm div{background:#0d1020;border:1px solid #ffffff1c;border-radius:12px;padding:9px}
+.crm b{font-size:19px;color:#f5c542;display:block}.crm small{color:#b9c0d4;font-size:12px}
+.tools{display:grid;gap:8px;margin-bottom:12px}
+.tools input,.tools select{width:100%;padding:11px;border-radius:12px;border:1.5px solid #ffffff33;background:#0d1020;color:#fff;font-size:15px}
 </style></head><body>
 <header><h1>🏢 Prédio <span>IA</span> — Agência Bombom Trader</h1><div class="sub">33 agentes · pintura de verdade · <span id="clock"></span> BRT</div></header>
-<nav id="nav"></nav>
+<div class="links">
+<a target="_blank" rel="noopener" href="https://gachris298-cloud.github.io/jarvis-media/">📈 Dashboard VIP</a>
+<a target="_blank" rel="noopener" href="https://t.me/+Ew59fVKrQi84NmUx">✈️ Telegram Happy Nation</a>
+<a target="_blank" rel="noopener" href="https://pay.cakto.com.br/js5fmbk_1515560">👑 VIP R$19,90</a>
+<a target="_blank" rel="noopener" href="https://pay.cakto.com.br/38et8bj_1515570">🎓 Curso R$47</a>
+<a target="_blank" rel="noopener" href="https://gachris298-cloud.github.io/jarvis-media/salinha.html">🏠 Salinha</a>
+<a target="_blank" rel="noopener" href="https://github.com/gachris298-cloud/jarvis-autopilot/actions">🤖 GitHub Actions</a>
+<a target="_blank" rel="noopener" href="https://www.instagram.com/bombomchiquechique/">📸 Instagram</a>
+<a target="_blank" rel="noopener" href="https://www.youtube.com/@bombomT">▶️ YouTube</a>
+</div><nav id="nav"></nav>
 <main><section class="stage" id="stage"><img class="bg" id="bg" alt="Andar da agência"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="sweep"></div><canvas id="fx"></canvas><div class="floorTitle"><h2 id="ft"></h2><p id="fs"></p></div><div id="chips"></div><div id="lift"><div class="door doorL"></div><div class="door doorR"></div><div id="liftNum"></div></div></section>
-<aside class="panel"><h3>📡 O que tá acontecendo</h3><div class="counts" id="counts"></div><div id="ticker"></div><div id="list"></div></aside></main>
-<p class="note">Visualização do estado conhecido da agência (não é telemetria ao vivo). Análise e Automação reusam pintura com filtro de cor até ganharem arte própria.</p>
+<aside class="panel"><h3>📡 O que tá acontecendo</h3><div class="counts" id="counts"></div>
+<div class="crm">
+<div><b>10.539</b><small>seguidores Instagram</small></div>
+<div><b>2.149 views</b><small>semana 13–19/12 · +77,6%</small></div>
+<div><b>241 inscritos</b><small>YouTube @bombomT</small></div>
+<div><b>150.035 views</b><small>YouTube total</small></div>
+<div><b>29 interações</b><small>semana · comentários 0</small></div>
+<div><b>5 cliques</b><small>link da bio / 30 dias</small></div>
+</div>
+<div class="tools"><input id="q" placeholder="🔎 Buscar agente ou tarefa..." oninput="render()">
+<select id="fst" onchange="render()"><option value="">Todos os status</option><option value="work">🟢 Trabalhando</option><option value="free">🔵 Disponível</option><option value="wait">🟡 Aguardando</option></select>
+<select id="ffl" onchange="render()"><option value="">Todos os andares</option></select></div>
+<div id="ticker"></div><div id="list"></div></aside></main>
+<p class="note">Status e tarefas reais conhecidos em 21/12/2026 (não é telemetria ao vivo). CRM da coleta de 20/12/2026. Análise e Automação reusam pintura com filtro de cor até ganharem arte própria.</p>
 <dialog id="dlg"><h2 id="dname"></h2><p id="dbody"></p><button onclick="dlg.close()">Fechar</button></dialog>
 <script>
 const FLOORS=[
@@ -98,17 +172,28 @@ const A=[
 ['Data Analyst','O CRM','analise','work','Métricas diárias',36,62],['Competitor','O espião','analise','free','Disponível',58,50],['Conversion','O contador','analise','free','Disponível',70,64],['Financial','O caixa','analise','work','Cakto e Shopee',84,58],['QA','Olho de Tandera','analise','work','Revisando tudo',18,54],
 ['Automation Engineer','O robô-mor','automacao','work','Robô v4 no ar',66,32],['API Specialist','O plugue','automacao','wait','Aguardando vínculo Meta',88,48],['Workflow Engineer','O encanador','automacao','work','Actions vigia/montador',30,46],['Developer','O código','automacao','free','Disponível',52,58],
 ['Global Macro','Olho do mundo 🌍','global','work','Macro Fed/China/Ásia em mandarim e todas as línguas',36,58]];
+
+// animação própria por agente: [ícone, classe, ação visível]
+const ACT={
+'CEO':['👑','a-crown','decidindo'],'COO':['🧭','a-compass','orquestrando'],'Strategy':['♞','a-chess','calculando jogada'],'Research':['🔎','a-search','farejando fonte'],
+'CMO':['📣','a-mega','anunciando'],'Growth Hacker':['🚀','a-rocket','decolando teste'],'Performance':['🎯','a-target','mirando'],'SEO':['📈','a-chart','subindo no Google'],'Copywriter':['✍️','a-pen','escrevendo gancho'],'Branding':['🎨','a-palette','pintando marca'],'Funnel':['🫗','a-funnel','filtrando leads'],'CRO':['🔧','a-wrench','apertando conversão'],
+'Content Manager':['🗓️','a-cal','montando grade'],'Social BR':['🇧🇷','a-flag','postando BR'],'Social AO':['🇦🇴','a-flag','postando AO'],'Social PT':['🇵🇹','a-flag','postando PT'],'Crypto Journalist':['🎙️','a-mic','AO VIVO notícia'],'Scriptwriter':['🎬','a-clap','roteirizando'],'YouTube Specialist':['▶️','a-play','otimizando vídeo'],'Creative Director':['💡','a-bulb','criando conceito'],'Image Prompt':['🖼️','a-image','gerando arte'],'Video Producer':['✂️','a-cut','cortando vídeo'],'Community Manager':['❤️','a-heart','cuidando da galera'],
+'Data Analyst':['📊','a-bars','lendo métricas'],'Competitor':['🕵️','a-spy','espionando rival'],'Conversion':['💱','a-money','contando conversão'],'Financial':['💰','a-money','contando caixa'],'QA':['🛡️','a-shield','protegendo qualidade'],
+'Automation Engineer':['⚙️','a-gear','robô girando'],'API Specialist':['🔌','a-plug','plugando API'],'Workflow Engineer':['🔀','a-flow','ligando fluxo'],'Developer':['</>','a-code','codando'],
+'Global Macro':['🌍','a-globe','globo girando · macro mundial']};
 const ST={work:['#2ee66b','trabalhando'],free:['#4da3ff','disponível'],wait:['#ffb020','aguardando']};
 let cur='diretoria';
 const $=id=>document.getElementById(id);
-function ficha(a){$('dname').textContent=a[0]+' — '+a[1];$('dbody').innerHTML='<b>Status:</b> '+ST[a[3]][1]+'<br><b>Agora:</b> '+a[4]+'<br><b>Andar:</b> '+FLOORS.find(f=>f.id===a[2]).name;$('dlg').showModal()}
+function ficha(a){$('dname').textContent=a[0]+' — '+a[1];$('dbody').innerHTML='<b>Status:</b> '+ST[a[3]][1]+'<br><b>Agora:</b> '+a[4]+'<br><b>Ação:</b> '+(ACT[a[0]]||[])[2]+'<br><b>Andar:</b> '+FLOORS.find(f=>f.id===a[2]).name;$('dlg').showModal()}
 function render(){
  $('nav').innerHTML=FLOORS.map(f=>`<button class="${f.id===cur?'on':''}" onclick="go('${f.id}')">${f.icon} ${f.name}</button>`).join('');
  const f=FLOORS.find(x=>x.id===cur),bg=$('bg');bg.src=f.img;bg.style.filter=f.filter;
  $('ft').textContent=f.icon+' '+f.name;$('fs').textContent=f.sub;
- $('chips').innerHTML=A.filter(a=>a[2]===cur).map(a=>`<button class="chip ${a[3]}" style="left:${a[5]}%;top:${a[6]}%" onclick="ficha(A[${A.indexOf(a)}])"><i style="background:${ST[a[3]][0]}"></i>${a[0]}</button>`).join('');
+ const q=($('q')?.value||'').toLowerCase(),fst=$('fst')?.value||'',ffl=$('ffl')?.value||'';
+ const match=a=>(!q||(a[0]+a[1]+a[4]).toLowerCase().includes(q))&&(!fst||a[3]===fst)&&(!ffl||a[2]===ffl);
+ $('chips').innerHTML=A.filter(a=>a[2]===cur&&match(a)).map(a=>{const t=ACT[a[0]]||['⌨️','a-type','trabalhando'];return `<button class="actor ${t[1]}" title="${a[0]} — ${a[4]}" style="left:${a[5]}%;top:${a[6]}%;--c:${ST[a[3]][0]}" onclick="ficha(A[${A.indexOf(a)}])"><span class="scene"><span class="ring"></span><span class="ic">${t[0]}</span></span><span class="tag">${a[0]}<small>${t[2]}</small></span></button>`}).join('');
  const order={work:0,wait:1,free:2};
- $('list').innerHTML=[...A].sort((x,y)=>order[x[3]]-order[y[3]]).map(a=>`<div class="row" onclick="const d=a=>0;go('${a[2]}');setTimeout(()=>ficha(A[${A.indexOf(a)}]),'${a[2]}'===cur?0:1350)"><span class="dot ${a[3]}" style="background:${ST[a[3]][0]}"></span><div><b>${a[0]}</b> <small>${a[1]} · ${ST[a[3]][1]}</small><small>${a[4]}</small></div></div>`).join('');
+ $('list').innerHTML=[...A].filter(match).sort((x,y)=>order[x[3]]-order[y[3]]).map(a=>`<div class="row" onclick="const d=a=>0;go('${a[2]}');setTimeout(()=>ficha(A[${A.indexOf(a)}]),'${a[2]}'===cur?0:1350)"><span class="dot ${a[3]}" style="background:${ST[a[3]][0]}"></span><div><b>${(ACT[a[0]]||[''])[0]} ${a[0]}</b> <small>${a[1]} · ${ST[a[3]][1]}</small><small>${a[4]}</small></div></div>`).join('');
  const c=s=>A.filter(a=>a[3]===s).length;
  $('counts').textContent=`33 agentes · ${c('work')} trabalhando · ${c('free')} disponíveis · ${c('wait')} aguardando`;
 }
@@ -116,7 +201,7 @@ function go(id){cur=id;render()}
 document.addEventListener('keydown',e=>{let i=FLOORS.findIndex(f=>f.id===cur);if(e.key==='ArrowDown'||e.key==='ArrowRight')go(FLOORS[(i+1)%FLOORS.length].id);if(e.key==='ArrowUp'||e.key==='ArrowLeft')go(FLOORS[(i-1+FLOORS.length)%FLOORS.length].id)});
 $('stage').addEventListener('mousemove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('bg').style.translate=`${x*-14}px ${y*-10}px`});
 setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}),1000);
-FLOORS.forEach(f=>new Image().src=f.img);render();
+$('ffl').innerHTML='<option value="">Todos os andares</option>'+FLOORS.map(f=>`<option value="${f.id}">${f.icon} ${f.name}</option>`).join('');FLOORS.forEach(f=>new Image().src=f.img);render();
 
 // ===== ANIMAÇÕES VIVAS =====
 let busy=false;
