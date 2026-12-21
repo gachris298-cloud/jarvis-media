@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prédio IA — Agência Bombom Trader</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#07080d;color:#fff;font-family:system-ui,Segoe UI,Arial;overflow-x:hidden}
+header{padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(90deg,#14101f,#0b1220)}
+h1{font-size:26px;letter-spacing:.5px}h1 span{color:#f5c542}.sub{color:#aab;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;background:#0d0f17;position:sticky;top:0;z-index:20}
+nav button{font-size:17px;font-weight:700;padding:11px 18px;border-radius:999px;border:2px solid #333;background:#171a26;color:#fff;cursor:pointer;transition:.2s}
+nav button:hover{transform:translateY(-2px);border-color:#f5c542}nav button.on{background:#f5c542;color:#111;border-color:#f5c542}
+main{display:grid;grid-template-columns:1fr 360px;gap:16px;padding:16px 20px;max-width:1900px;margin:auto}
+@media(max-width:950px){main{grid-template-columns:1fr}}
+.stage{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px #000,0 0 0 1px #ffffff22;aspect-ratio:16/9;background:#000}
+.stage img.bg{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;animation:kb 28s ease-in-out infinite alternate;transition:filter .6s,opacity .5s}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.2%,-1%)}}
+.stage:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 45%,#000a 100%),linear-gradient(transparent 55%,#000d);pointer-events:none}
+.floorTitle{position:absolute;left:22px;bottom:18px;z-index:5;text-shadow:0 3px 18px #000}
+.floorTitle h2{font-size:clamp(28px,4vw,54px)}.floorTitle p{font-size:clamp(14px,1.5vw,20px);color:#ffe9a8}
+.chip{position:absolute;z-index:6;transform:translate(-50%,-100%);background:#000c;border:1.5px solid #f5c542;color:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);white-space:nowrap;animation:float 3s ease-in-out infinite}
+.chip:hover{background:#f5c542;color:#111}.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+@keyframes float{0%,100%{margin-top:0}50%{margin-top:-6px}}
+.panel{background:#12141f;border:1px solid #ffffff1f;border-radius:20px;padding:16px;max-height:82vh;overflow:auto}
+.panel h3{font-size:20px;margin-bottom:4px}.counts{color:#f5c542;font-weight:800;margin:6px 0 12px}
+.row{display:flex;gap:9px;align-items:flex-start;padding:9px;border-radius:12px;cursor:pointer}.row:hover{background:#ffffff14}
+.dot{width:11px;height:11px;border-radius:50%;margin-top:5px;flex:none}.row b{font-size:15px}.row small{display:block;color:#b9c0d4;font-size:13px;line-height:1.35}
+dialog{border:none;border-radius:22px;background:#161926;color:#fff;padding:26px;max-width:520px;width:92vw;box-shadow:0 40px 100px #000}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}dialog h2{font-size:28px;margin-bottom:6px}dialog p{font-size:17px;line-height:1.55;color:#dde}
+dialog button{margin-top:16px;font-size:16px;font-weight:800;padding:11px 20px;border-radius:999px;border:none;background:#f5c542;cursor:pointer}
+.note{padding:0 20px 18px;color:#889;font-size:13px}
+</style></head><body>
+<header><h1>🏢 Prédio <span>IA</span> — Agência Bombom Trader</h1><div class="sub">33 agentes · pintura de verdade · <span id="clock"></span> BRT</div></header>
+<nav id="nav"></nav>
+<main><section class="stage" id="stage"><img class="bg" id="bg" alt="Andar da agência"><div class="floorTitle"><h2 id="ft"></h2><p id="fs"></p></div><div id="chips"></div></section>
+<aside class="panel"><h3>📡 O que tá acontecendo</h3><div class="counts" id="counts"></div><div id="list"></div></aside></main>
+<p class="note">Visualização do estado conhecido da agência (não é telemetria ao vivo). Análise e Automação reusam pintura com filtro de cor até ganharem arte própria.</p>
+<dialog id="dlg"><h2 id="dname"></h2><p id="dbody"></p><button onclick="dlg.close()">Fechar</button></dialog>
+<script>
+const FLOORS=[
+{id:'diretoria',icon:'👑',name:'Diretoria',sub:'Chefia de terno caro, mesa de máfia',img:'andares/diretoria.webp',filter:'none'},
+{id:'marketing',icon:'⚡',name:'Marketing',sub:'Cyberpunk techwear azul',img:'andares/marketing.webp',filter:'none'},
+{id:'conteudo',icon:'🎬',name:'Conteúdo',sub:'Estúdio 2026, cargo laranja e ring light',img:'andares/conteudo.webp',filter:'none'},
+{id:'analise',icon:'📊',name:'Análise',sub:'Dados, conversão e QA',img:'andares/global.webp',filter:'hue-rotate(35deg) saturate(1.25) brightness(1.05)'},
+{id:'automacao',icon:'🤖',name:'Automação',sub:'Robôs, APIs e workflows',img:'andares/marketing.webp',filter:'hue-rotate(115deg) saturate(1.35) contrast(1.08)'},
+{id:'global',icon:'🌍',name:'Global',sub:'Olho do mundo: globo, bandeiras e relógios',img:'andares/global.webp',filter:'none'}];
+// [nome, persona, andar, status, tarefa, x%, y%]
+const A=[
+['CEO','O chefão','diretoria','work','Distribuindo missões',42,38],['COO','O maestro','diretoria','work','Operação do dia',62,40],['Strategy','O enxadrista','diretoria','free','Disponível',78,42],['Research','O farejador','diretoria','free','Disponível',14,42],
+['CMO','O megafone','marketing','work','Campanha da semana',66,32],['Growth Hacker','O foguete','marketing','work','Testes de crescimento',30,46],['Performance','O alvo','marketing','wait','Aguardando mídia paga',88,48],['SEO','Caçador de busca','marketing','work','Palavras-chave YouTube',52,58],['Copywriter','Vendedor de papel','marketing','work','Ganchos e legendas',14,62],['Branding','O pintor','marketing','wait','Aguardando bio nova',80,66],['Funnel','O funil','marketing','free','Disponível',40,72],['CRO','O apertador','marketing','free','Disponível',58,78],
+['Content Manager','O maestro do conteúdo','conteudo','work','Grade até 18/01',32,44],['Social BR','Voz do Brasil','conteudo','work','Posts BR',76,52],['Social AO','Voz de Angola','conteudo','free','Disponível',86,60],['Social PT','Voz de Portugal','conteudo','free','Disponível',66,66],['Crypto Journalist','Repórter de plantão','conteudo','work','Notícia do dia',52,34],['Scriptwriter','O roteirista','conteudo','free','Disponível',20,76],['YouTube Specialist','O cara do YouTube','conteudo','work','SEO dos longos',92,78],['Creative Director','O diretor de arte','conteudo','free','Disponível',44,80],['Image Prompt','O promptista','conteudo','work','Artes dos andares',12,40],['Video Producer','O cara dos cortes','conteudo','work','Cortes 45–60s',56,58],['Community Manager','O anfitrião','conteudo','wait','Aguardando @CaktoBot',36,64],
+['Data Analyst','O CRM','analise','work','Métricas diárias',36,62],['Competitor','O espião','analise','free','Disponível',58,50],['Conversion','O contador','analise','free','Disponível',70,64],['Financial','O caixa','analise','work','Cakto e Shopee',84,58],['QA','Olho de Tandera','analise','work','Revisando tudo',18,54],
+['Automation Engineer','O robô-mor','automacao','work','Robô v4 no ar',66,32],['API Specialist','O plugue','automacao','wait','Aguardando vínculo Meta',88,48],['Workflow Engineer','O encanador','automacao','work','Actions vigia/montador',30,46],['Developer','O código','automacao','free','Disponível',52,58],
+['Global Macro','Olho do mundo 🌍','global','work','Macro Fed/China/Ásia em mandarim e todas as línguas',36,58]];
+const ST={work:['#2ee66b','trabalhando'],free:['#4da3ff','disponível'],wait:['#ffb020','aguardando']};
+let cur='diretoria';
+const $=id=>document.getElementById(id);
+function ficha(a){$('dname').textContent=a[0]+' — '+a[1];$('dbody').innerHTML='<b>Status:</b> '+ST[a[3]][1]+'<br><b>Agora:</b> '+a[4]+'<br><b>Andar:</b> '+FLOORS.find(f=>f.id===a[2]).name;$('dlg').showModal()}
+function render(){
+ $('nav').innerHTML=FLOORS.map(f=>`<button class="${f.id===cur?'on':''}" onclick="go('${f.id}')">${f.icon} ${f.name}</button>`).join('');
+ const f=FLOORS.find(x=>x.id===cur),bg=$('bg');bg.src=f.img;bg.style.filter=f.filter;
+ $('ft').textContent=f.icon+' '+f.name;$('fs').textContent=f.sub;
+ $('chips').innerHTML=A.filter(a=>a[2]===cur).map(a=>`<button class="chip" style="left:${a[5]}%;top:${a[6]}%" onclick="ficha(A[${A.indexOf(a)}])"><i style="background:${ST[a[3]][0]}"></i>${a[0]}</button>`).join('');
+ const order={work:0,wait:1,free:2};
+ $('list').innerHTML=[...A].sort((x,y)=>order[x[3]]-order[y[3]]).map(a=>`<div class="row" onclick="go('${a[2]}');ficha(A[${A.indexOf(a)}])"><span class="dot" style="background:${ST[a[3]][0]}"></span><div><b>${a[0]}</b> <small>${a[1]} · ${ST[a[3]][1]}</small><small>${a[4]}</small></div></div>`).join('');
+ const c=s=>A.filter(a=>a[3]===s).length;
+ $('counts').textContent=`33 agentes · ${c('work')} trabalhando · ${c('free')} disponíveis · ${c('wait')} aguardando`;
+}
+function go(id){cur=id;render()}
+document.addEventListener('keydown',e=>{let i=FLOORS.findIndex(f=>f.id===cur);if(e.key==='ArrowDown'||e.key==='ArrowRight')go(FLOORS[(i+1)%FLOORS.length].id);if(e.key==='ArrowUp'||e.key==='ArrowLeft')go(FLOORS[(i-1+FLOORS.length)%FLOORS.length].id)});
+$('stage').addEventListener('mousemove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('bg').style.translate=`${x*-14}px ${y*-10}px`});
+setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}),1000);
+FLOORS.forEach(f=>new Image().src=f.img);render();
+</script></body></html>
