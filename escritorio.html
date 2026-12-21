@@ -41,7 +41,7 @@ header p{margin-top:6px;font-size:17px;color:#aebadd;max-width:430px;line-height
   <canvas id="cv"></canvas>
   <header><h1>Escritório Bombom</h1>
   <p>38 agentes, cada um na sua salinha. Toque em uma pessoa para aproximar.</p></header>
-  <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><button id="f-close">Fechar</button></div>
+  <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><p id="f-skills"></p><button id="f-close">Fechar</button></div>
   <div id="bar"></div>
   <div id="hint">arrastar = mover · roda do mouse = zoom</div>
  </div>
@@ -107,6 +107,10 @@ const SHORT={1:"CEO",2:"COO",3:"Estratégia",4:"Pesquisa",5:"CMO",6:"Growth",7:"
 30:"APIs",31:"Workflows",32:"Desenvolvedor",33:"Global Macro",34:"Montador · Editor",
 35:"Roteirista Pessoal",36:"Sazonal 2027",37:"Aprendiz · Demanda",38:"Métricas"};
 AGENTS.forEach(a=>a.short=SHORT[a.n]||a.name);
+/* skills novas 21/12/2026 (41) mapeadas por agente — fonte: SKILLS.md/estado.json */
+const AGENT_SKILLS={"1": ["account_security_2fa_anti_scam", "adhd_accessible_execution_ux", "claude_credit_token_budgeting", "fact_check_and_single_tap", "multiagent_orchestration_38"], "2": ["account_security_2fa_anti_scam", "anomaly_detection_ops", "backup_recovery_no_local_disk", "claude_credit_token_budgeting", "multiagent_orchestration_38", "operation_xray_audit", "scheduled_content_queue_recovery"], "3": ["offer_validation_presell", "partnerships_and_collabs_revenue"], "4": ["fact_check_and_single_tap", "signal_interpretation_causality"], "5": ["cakto_funnel_monetization", "founders_launch_campaign", "partnerships_and_collabs_revenue", "sazonalidade_conteudo_2027"], "6": ["offer_validation_presell", "partnerships_and_collabs_revenue"], "7": ["ob_affiliate_funnel_cadastro_ftd_ethics", "ob_crypto_compliance_br"], "8": ["thumbnail_ctr_youtube_instagram", "youtube_seo_growth"], "9": ["founders_launch_campaign", "hooks_copy_trilingue", "persona_voz_christian"], "10": ["adhd_accessible_execution_ux", "visual_agent_scene_building"], "11": ["cakto_funnel_monetization", "checkout_conversion_recovery", "digital_course_lessons_productization", "founders_launch_campaign", "funnel_math_unit_economics", "pricing_net_and_anchoring", "shopee_affiliate_video_sales"], "12": ["checkout_conversion_recovery", "subscription_retention_churn", "support_that_sells_and_saves"], "13": ["digital_course_lessons_productization", "reaproveitamento_multiplataforma", "sazonalidade_conteudo_2027", "scheduled_content_queue_recovery"], "14": ["hooks_copy_trilingue", "lives_engajamento_vendas", "noticias_urgentes_crypto_br"], "15": ["comunidade_telegram_engajamento", "hooks_copy_trilingue"], "16": ["comunidade_telegram_engajamento", "hooks_copy_trilingue"], "17": ["comunidade_telegram_engajamento", "free_automation_telegram_actions", "noticias_urgentes_crypto_br", "ob_crypto_compliance_br", "rss_news_ranking_pipeline"], "18": ["persona_voz_christian", "reels_roteiro_retencao"], "19": ["reaproveitamento_multiplataforma", "thumbnail_ctr_youtube_instagram", "youtube_seo_growth"], "20": ["adhd_accessible_execution_ux", "carrossel_design_dados", "thumbnail_ctr_youtube_instagram", "visual_agent_scene_building"], "21": ["carrossel_design_dados"], "22": ["reaproveitamento_multiplataforma", "reels_roteiro_retencao", "shopee_affiliate_video_sales", "tts_video_pipeline_ffmpeg"], "23": ["checkout_conversion_recovery", "comunidade_telegram_engajamento", "founders_launch_campaign", "free_automation_telegram_actions", "lives_engajamento_vendas", "subscription_retention_churn", "support_that_sells_and_saves"], "24": ["anomaly_detection_ops", "carrossel_design_dados", "data_accounting_reconciliation", "metrics_to_decision", "operation_xray_audit"], "25": ["metrics_to_decision", "signal_interpretation_causality"], "26": ["funnel_math_unit_economics", "ob_affiliate_funnel_cadastro_ftd_ethics", "signal_interpretation_causality"], "27": ["cakto_funnel_monetization", "data_accounting_reconciliation", "funnel_math_unit_economics", "operation_xray_audit", "pricing_net_and_anchoring"], "28": ["account_security_2fa_anti_scam", "fact_check_and_single_tap", "ob_affiliate_funnel_cadastro_ftd_ethics", "ob_crypto_compliance_br", "proof_before_done_testing", "secure_dashboard_data_publishing"], "29": ["anomaly_detection_ops", "free_automation_telegram_actions", "github_actions_debug_free", "rss_news_ranking_pipeline"], "30": ["rss_news_ranking_pipeline", "secure_dashboard_data_publishing"], "31": ["backup_recovery_no_local_disk", "github_actions_debug_free", "multiagent_orchestration_38", "scheduled_content_queue_recovery"], "32": ["backup_recovery_no_local_disk", "github_actions_debug_free", "proof_before_done_testing", "secure_dashboard_data_publishing", "tts_video_pipeline_ffmpeg", "visual_agent_scene_building"], "33": ["noticias_urgentes_crypto_br"], "34": ["proof_before_done_testing", "reels_roteiro_retencao", "tts_video_pipeline_ffmpeg"], "35": ["digital_course_lessons_productization", "lives_engajamento_vendas", "persona_voz_christian"], "36": ["sazonalidade_conteudo_2027"], "37": ["offer_validation_presell", "pricing_net_and_anchoring"], "38": ["data_accounting_reconciliation", "metrics_to_decision", "operation_xray_audit", "signal_interpretation_causality", "subscription_retention_churn"]};
+AGENTS.forEach(a=>a.skills=AGENT_SKILLS[a.n]||[]);
+
 /* setores: cor da parede baixa e do piso das salinhas do setor */
 const SECTORS=[
  {id:"Diretoria", x:0, y:0, w:13,h:11,wall:"#274b8f",floor:"#16294d",cols:2},
@@ -354,7 +358,8 @@ function showFicha(a){const f=document.getElementById("ficha");f.classList.add("
   document.getElementById("f-meta").textContent=a.room+" · "+(a.status==="trabalhando"?"trabalhando":"disponível");
   document.getElementById("f-name").textContent=a.name;
   document.getElementById("f-task").textContent=a.task;
-  document.getElementById("f-act").textContent="Agora: "+ACTION_LABEL[a.action]+".";}
+  document.getElementById("f-act").textContent="Agora: "+ACTION_LABEL[a.action]+".";
+  document.getElementById("f-skills").textContent="Skills ("+(a.skills?a.skills.length:0)+"): "+((a.skills||[]).join(" · ")||"—");}
 document.getElementById("f-close").onclick=()=>{selected=null;
   document.getElementById("ficha").classList.remove("show");markList();};
 const bar=document.getElementById("bar");
@@ -365,7 +370,7 @@ const nameBtn=document.createElement("button");nameBtn.textContent="🏷 Nomes";
 nameBtn.onclick=()=>{showNames=!showNames;nameBtn.className=showNames?"on":"";};bar.appendChild(nameBtn);
 const list=document.getElementById("list");let buttons={};
 function buildList(q){list.innerHTML="";buttons={};
-  SECTORS.forEach(s=>{const items=(byRoom[s.id]||[]).filter(a=>!q||a.name.toLowerCase().includes(q));
+  SECTORS.forEach(s=>{const items=(byRoom[s.id]||[]).filter(a=>!q||a.name.toLowerCase().includes(q)||(a.skills||[]).some(s=>s.includes(q)));
     if(!items.length)return;
     const h=document.createElement("div");h.className="room";h.textContent=s.id+" · "+items.length;list.appendChild(h);
     items.forEach(a=>{const b=document.createElement("button");b.className="agent";
