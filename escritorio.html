@@ -51,6 +51,30 @@ header p{margin-top:6px;font-size:17px;color:#aebadd;max-width:430px;line-height
 .star{background:none;border:0;color:#5b6f96;font-size:21px;cursor:pointer;padding:0 8px}
 .star.on{color:#ffc61a}
 #f-fav{background:#16233f!important;color:#ffc61a!important;border:1px solid #ffc61a!important;margin-left:8px}
+
+/* Chat com os agentes — letra grande (TDAH/acessibilidade) */
+#chatbox{position:absolute;z-index:20;right:18px;top:18px;width:min(500px,calc(100vw - 36px));height:min(760px,calc(100vh - 36px));background:#0a1120f7;border:2px solid #ffc61a;border-radius:10px;display:none;flex-direction:column;box-shadow:0 24px 70px #000c}
+#chatbox.show{display:flex}
+#chatbox header{position:static;padding:16px 18px 8px;text-shadow:none;pointer-events:auto}
+#chatbox h2{font-size:28px;color:#fff}
+#chat-status{font-size:17px;line-height:1.45;color:#ffc61a;margin-top:6px}
+#chat-msgs{flex:1;overflow-y:auto;padding:12px 18px;display:flex;flex-direction:column;gap:12px}
+.msg{font-size:19px;line-height:1.5;padding:13px 15px;border-radius:10px;white-space:pre-wrap;word-break:break-word;max-width:92%}
+.msg.eu{align-self:flex-end;background:#ffc61a;color:#111;font-weight:600}
+.msg.agentes{align-self:flex-start;background:#16233f;color:#eef2fb}
+.msg.sistema{align-self:center;background:none;color:#93a5c9;font-size:16px;text-align:center}
+#chat-quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 10px}
+#chat-quick button{background:#16233f;color:#dbe6ff;border:1px solid #2a3a5f;border-radius:20px;padding:9px 14px;font-size:16px;font-weight:700;cursor:pointer}
+#chat-form{display:flex;gap:10px;padding:12px 18px 8px}
+#chat-input{flex:1;min-height:64px;max-height:140px;resize:vertical;border-radius:8px;border:2px solid #2a3a5f;background:#0d1526;color:#fff;font-size:20px;padding:13px;font-family:inherit}
+#chat-send{background:#ffc61a;color:#111;border:0;border-radius:8px;padding:0 24px;font-size:20px;font-weight:900;cursor:pointer}
+#chat-send:disabled{opacity:.45;cursor:wait}
+#chat-config{padding:6px 18px 16px;color:#93a5c9;font-size:15px;line-height:1.45}
+#chat-config summary{cursor:pointer;font-size:16px;font-weight:700;color:#dbe6ff;padding:6px 0}
+#chat-config input{width:100%;margin:7px 0;padding:12px;border-radius:6px;border:1px solid #2a3a5f;background:#0d1526;color:#fff;font-size:17px}
+#chat-config button{background:#16233f;color:#ffc61a;border:1px solid #ffc61a;border-radius:6px;padding:10px 16px;font-size:16px;font-weight:800;cursor:pointer}
+#chat-close{position:absolute;top:12px;right:14px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1}
+@media(max-width:820px){#chatbox{right:8px;top:8px;width:calc(100vw - 16px);height:calc(100vh - 16px)}}
 @media(max-width:820px){#panel{display:none}header h1{font-size:32px}header p{font-size:15px}}
 </style></head><body>
 <div id="app">
@@ -59,6 +83,33 @@ header p{margin-top:6px;font-size:17px;color:#aebadd;max-width:430px;line-height
   <header><h1>Escritório Bombom</h1>
   <p>38 agentes, cada um no seu escritório. Clique num setor pra ver só ele, grande.</p></header>
   <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><p id="f-esp"></p><p id="f-skills"></p><button id="f-close">Fechar</button><button id="f-fav">☆ Favoritar</button></div>
+  
+  <section id="chatbox" aria-label="Chat com os agentes">
+   <button id="chat-close" aria-label="Fechar chat">×</button>
+   <header><h2>💬 Pedir pros agentes</h2>
+   <div id="chat-status">Conferindo se o chat já tá ligado…</div></header>
+   <div id="chat-msgs"></div>
+   <div id="chat-quick">
+     <button type="button">10 ganchos pra vender o VIP</button>
+     <button type="button">Roteiro de Reels de 60s</button>
+     <button type="button">Legenda trilíngue dessa ideia:</button>
+     <button type="button">Plano pra vender até 28/12</button>
+   </div>
+   <form id="chat-form">
+     <textarea id="chat-input" rows="2" maxlength="2000" placeholder="Pede em português normal, crânio…"></textarea>
+     <button id="chat-send" type="submit">Enviar</button>
+   </form>
+   <details id="chat-config">
+     <summary>⚙ Ligar o chat (só uma vez)</summary>
+     <p>O chat usa IA grátis (Gemini/Groq) por um servidor seguro da Cloudflare.
+     A chave da IA <b>nunca</b> fica nesta página. Cole aqui só o endereço do
+     servidor e o seu código de acesso. Não cole senha de conta nem dado de cliente.</p>
+     <input id="chat-api" type="url" placeholder="Endereço do servidor (https://…workers.dev)">
+     <input id="chat-code" type="password" placeholder="Seu código de acesso do chat">
+     <button id="chat-save" type="button">Salvar e testar</button>
+     <button id="chat-clear" type="button">Apagar conversa</button>
+   </details>
+  </section>
   <div id="bar"></div>
   <div id="hint">arrastar = mover · roda do mouse = zoom</div>
  </div>
@@ -495,6 +546,85 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+/* ===== Chat com os agentes (backend seguro, sem chave no navegador) =====
+   A página pública guarda só: endereço do Worker + código de acesso do
+   Christian (localStorage). GEMINI/GROQ ficam como Secret no Cloudflare. */
+const chatBox=document.getElementById("chatbox"),chatMsgs=document.getElementById("chat-msgs"),
+chatStatus=document.getElementById("chat-status"),chatInput=document.getElementById("chat-input"),
+chatSend=document.getElementById("chat-send");
+let chatHistory=[];try{chatHistory=JSON.parse(localStorage.getItem("bombom-chat-history")||"[]");}catch(e){}
+const chatApi=()=> (localStorage.getItem("bombom-chat-api")||"").replace(/\/+$/,"");
+const chatCode=()=> localStorage.getItem("bombom-chat-code")||"";
+function chatAdd(role,text,save){
+  const d=document.createElement("div");d.className="msg "+role;d.textContent=text;
+  chatMsgs.appendChild(d);chatMsgs.scrollTop=chatMsgs.scrollHeight;
+  if(save){chatHistory.push({role:role==="eu"?"user":"assistant",content:text});
+    chatHistory=chatHistory.slice(-12);
+    try{localStorage.setItem("bombom-chat-history",JSON.stringify(chatHistory));}catch(e){}}
+  return d;
+}
+function chatWaiting(){
+  chatStatus.textContent="⏳ Chat aguardando ligar: falta publicar o servidor grátis na Cloudflare (1 vez). Abre o ⚙ aqui embaixo quando tiver o endereço.";
+}
+async function chatHealth(){
+  if(!chatApi()){chatWaiting();return false;}
+  try{
+    const r=await fetch(chatApi()+"/health");const d=await r.json();
+    if(d.configurado){chatStatus.textContent="🟢 Agentes ligados (IA grátis). Pode pedir — funciona mesmo sem token do Jarvis.";return true;}
+    chatStatus.textContent="⏳ Servidor achado, mas ainda falta configurar chave/código nele.";return false;
+  }catch(e){chatStatus.textContent="🔴 Não achei o servidor nesse endereço. Confere o ⚙ aqui embaixo.";return false;}
+}
+const chatBtn=document.createElement("button");chatBtn.textContent="💬 Pedir pros agentes";
+chatBtn.style.background="#ffc61a";chatBtn.style.color="#111";chatBtn.style.borderColor="#ffc61a";
+chatBtn.onclick=()=>{chatBox.classList.add("show");chatHealth();chatInput.focus();};
+bar.appendChild(chatBtn);
+document.getElementById("chat-close").onclick=()=>chatBox.classList.remove("show");
+document.querySelectorAll("#chat-quick button").forEach(b=>b.onclick=()=>{
+  chatInput.value=b.textContent;chatInput.focus();});
+document.getElementById("chat-api").value=chatApi();
+document.getElementById("chat-code").value=chatCode();
+document.getElementById("chat-save").onclick=async()=>{
+  const api=document.getElementById("chat-api").value.trim().replace(/\/+$/,"");
+  const code=document.getElementById("chat-code").value.trim();
+  if(api && !/^https:\/\//.test(api) && !/^http:\/\/localhost(:\d+)?$/.test(api)){
+    chatAdd("sistema","Endereço precisa começar com https:// — não salvei.",false);return;}
+  try{localStorage.setItem("bombom-chat-api",api);localStorage.setItem("bombom-chat-code",code);}catch(e){}
+  chatAdd("sistema","Salvo neste navegador. Testando…",false);await chatHealth();
+};
+document.getElementById("chat-clear").onclick=()=>{
+  chatHistory=[];chatMsgs.innerHTML="";
+  try{localStorage.removeItem("bombom-chat-history");}catch(e){}};
+chatHistory.forEach(h=>chatAdd(h.role==="user"?"eu":"agentes",h.content,false));
+if(!chatHistory.length)chatAdd("agentes",
+  "Fala, crânio 👑 Pede aqui: ganchos, roteiro, legenda trilíngue, plano de venda. "+
+  "Eu entrego o texto pronto. Publicar post/story/vídeo continua precisando do Jarvis com a sua aprovação.",false);
+document.getElementById("chat-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const text=chatInput.value.trim();if(!text)return;
+  if(!chatApi()||!chatCode()){
+    chatAdd("eu",text,true);chatInput.value="";
+    chatAdd("sistema","Ainda não tá ligado: falta o endereço do servidor e seu código no ⚙ aqui embaixo. Seu pedido ficou salvo na conversa.",false);
+    document.getElementById("chat-config").open=true;chatWaiting();return;}
+  chatAdd("eu",text,true);chatInput.value="";chatSend.disabled=true;
+  const wait=chatAdd("sistema","Os agentes estão pensando…",false);
+  try{
+    const r=await fetch(chatApi()+"/chat",{method:"POST",
+      headers:{"Content-Type":"application/json","x-access-code":chatCode()},
+      body:JSON.stringify({message:text,history:chatHistory.slice(0,-1),
+        sector:mode!=="all"&&mode!=="favs"?mode:"",
+        agent:selected?selected.name:""})});
+    const d=await r.json().catch(()=>({}));
+    wait.remove();
+    if(r.ok&&d.reply)chatAdd("agentes",d.reply,true);
+    else chatAdd("sistema","⚠ "+(d.error||("servidor respondeu "+r.status)),false);
+  }catch(err){wait.remove();
+    chatAdd("sistema","⚠ Não consegui falar com o servidor. Confere a internet/endereço e tenta de novo.",false);}
+  chatSend.disabled=false;chatInput.focus();
+});
+window.__bombomChat={open:()=>chatBox.classList.add("show"),health:chatHealth,
+  configured:()=>Boolean(chatApi()&&chatCode())};
+
 window.__bombom={AGENTS,SECTORS,ESP_LABEL,espTexto,draw,focusAgent,focusSector,fit,setMode,toggleFav,showFicha,get favs(){return favs},
   stats:()=>({agents:AGENTS.length,salinhas:visibleAgents.length,visible:visibleAgents.length,mode,cell:[CELLW,CELLH],favs:[...favs],sectors:SECTORS.length,transitions,
     actions:[...new Set(AGENTS.map(a=>a.action))],comEspecializacao:AGENTS.filter(a=>a.especializacoes.length).length,donos:AGENTS.filter(a=>a.especializacoes.some(e=>e.papel==='dono')).map(a=>a.n),espSkills:[...new Set(AGENTS.flatMap(a=>a.espSkills))].length,agente33:AGENTS.find(a=>a.n===33).name})};
