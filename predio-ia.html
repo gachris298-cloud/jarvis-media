@@ -160,6 +160,29 @@ main{flex:1;display:flex;min-height:0}
 .a-flow .ic{animation:flowA 1.8s ease-in-out infinite}@keyframes flowA{50%{transform:rotate(16deg) scale(1.12)}}
 .a-code .ic{animation:blinkCode 1.1s steps(2) infinite}@keyframes blinkCode{50%{opacity:.45;transform:scale(1.1)}}
 .a-flag .ic{animation:wave 1.6s ease-in-out infinite}@keyframes wave{50%{transform:rotate(9deg) translateY(-4px)}}
+.a-editor .ic{animation:editorCut .8s ease-in-out infinite}@keyframes editorCut{50%{transform:rotate(-20deg) scale(1.22);filter:drop-shadow(0 0 14px #3fd0ff)}}
+.a-script .ic{animation:scriptFlip 1.6s ease-in-out infinite}@keyframes scriptFlip{50%{transform:rotateY(42deg) translateY(-6px);filter:drop-shadow(0 0 13px #ffe9a8)}}
+.a-season .ic{animation:seasonParty 1.3s ease-in-out infinite}@keyframes seasonParty{25%{transform:translateY(-9px) rotate(-10deg)}75%{transform:translateY(-4px) rotate(10deg)}}
+.a-demand .ic{animation:demandCart 1.4s ease-in-out infinite}@keyframes demandCart{50%{transform:translateX(8px) scale(1.14);filter:drop-shadow(0 0 14px #ff5a8a)}}
+.a-placar .ic{animation:placarPulse 1.5s ease-in-out infinite}@keyframes placarPulse{50%{transform:scale(1.2);filter:drop-shadow(0 0 15px #2ee66b)}}
+.ws .wave{position:absolute;right:8%;bottom:62%;width:50%;height:14%;display:flex;align-items:center;gap:2px;z-index:3}
+.ws .wave i{flex:1;background:#3fd0ff;border-radius:2px;animation:waveBar .7s ease-in-out infinite alternate}
+.ws .wave i:nth-child(2n){animation-delay:.18s}.ws .wave i:nth-child(3n){animation-delay:.32s}
+@keyframes waveBar{from{height:22%}to{height:100%}}
+.ws .pages{position:absolute;right:12%;bottom:38%;width:46%;height:44%;background:#fff8e6;border-radius:4px;box-shadow:4px 4px 0 #e8d9ae,8px 8px 0 #d9c68f;z-index:2;animation:pageBob 1.6s ease-in-out infinite}
+.ws .pages:before{content:"";position:absolute;inset:12% 10%;background:repeating-linear-gradient(180deg,#334155 0 3px,transparent 3px 9px);animation:notifBar 1.6s ease-in-out infinite}
+@keyframes pageBob{50%{transform:translateY(-5px) rotate(-2deg)}}
+.ws .confetti{position:absolute;right:10%;top:8%;font-size:15px;z-index:6;animation:confettiFall 1.5s ease-in infinite}
+@keyframes confettiFall{0%{transform:translateY(-8px) rotate(0);opacity:0}25%{opacity:1}100%{transform:translateY(26px) rotate(160deg);opacity:0}}
+.ws .calBig{position:absolute;right:14%;bottom:40%;width:42%;height:40%;background:#fff;border-radius:7px;border-top:10px solid #ff3355;z-index:2;display:grid;place-items:center;font-weight:900;color:#111;font-size:clamp(13px,1.5vw,19px);animation:flip 2s ease-in-out infinite}
+.ws .cartTag{position:absolute;right:8%;top:24%;background:#ff5a8a;color:#fff;font-weight:900;font-size:11px;border-radius:999px;padding:3px 8px;z-index:6;animation:bubblePop 1.6s ease-in-out infinite}
+.ws .sema{position:absolute;right:10%;bottom:40%;display:flex;flex-direction:column;gap:4px;z-index:3}
+.ws .sema i{width:13px;height:13px;border-radius:50%;opacity:.28}
+.ws .sema i:nth-child(1){background:#ff3355;animation:semaOn 2.4s steps(1) infinite}
+.ws .sema i:nth-child(2){background:#ffb020;animation:semaOn 2.4s steps(1) infinite;animation-delay:.8s}
+.ws .sema i:nth-child(3){background:#2ee66b;animation:semaOn 2.4s steps(1) infinite;animation-delay:1.6s}
+@keyframes semaOn{0%,30%{opacity:1;box-shadow:0 0 13px currentColor}34%,100%{opacity:.28}}
+
 </style></head>
 <style>
 /* ---------- painel lateral: altura total, rolagem interna ---------- */
@@ -279,9 +302,9 @@ const FLOORS=[
 // [nome, persona, andar, status, tarefa real, x%, y%]
 const A=[
 ['CEO','O chefão','diretoria','work','Distribuindo missões pra agência',24,52],['COO','O maestro','diretoria','work','Operação do dia',47,44],['Strategy','O enxadrista','diretoria','free','Disponível pra próxima jogada',70,52],['Research','O farejador','diretoria','free','Disponível pra pesquisar',88,42],
-['CMO','O megafone','marketing','work','Campanha da semana',14,40],['Growth Hacker','O foguete','marketing','work','Testes de crescimento',34,58],['Performance','O alvo','marketing','wait','Aguardando mídia paga (restrição Meta)',54,40],['SEO','Caçador de busca','marketing','work','Palavras-chave do YouTube',74,58],['Copywriter','Vendedor de papel','marketing','work','Ganchos e legendas',90,42],['Branding','O pintor','marketing','wait','Aguardando aprovação da bio nova',22,82],['Funnel','O funil','marketing','free','Disponível',50,84],['CRO','O apertador','marketing','free','Disponível',80,84],
-['Content Manager','Maestro do conteúdo','conteudo','work','Grade pronta até 18/01',11,38],['Social BR','Voz do Brasil','conteudo','work','Posts BR do dia',28,56],['Social AO','Voz de Angola','conteudo','free','Disponível',44,38],['Social PT','Voz de Portugal','conteudo','free','Disponível',60,56],['Crypto Journalist','Repórter de plantão','conteudo','work','Notícia atual do dia',76,38],['Scriptwriter','O roteirista','conteudo','free','Disponível',91,56],['YouTube Specialist','O cara do YouTube','conteudo','work','SEO dos vídeos longos',17,84],['Creative Director','Diretor de arte','conteudo','free','Disponível',35,82],['Image Prompt','O promptista','conteudo','work','Artes pintadas dos andares',52,84],['Video Producer','O cara dos cortes','conteudo','work','Cortes de 45–60s',69,82],['Community Manager','O anfitrião','conteudo','wait','Aguardando @CaktoBot no grupo',87,84],
-['Data Analyst','O CRM','analise','work','Métricas diárias automáticas',18,54],['Competitor','O espião','analise','free','Disponível',40,44],['Conversion','O contador','analise','free','Disponível',62,54],['Financial','O caixa','analise','work','Cakto VIP/curso e Shopee',82,44],['QA','Olho de Tandera','analise','work','Revisando tudo antes de sair',50,80],
+['CMO','O megafone','marketing','work','Campanha da semana',12,38],['Growth Hacker','O foguete','marketing','work','Testes de crescimento',30,56],['Performance','O alvo','marketing','wait','Aguardando mídia paga (restrição Meta)',48,38],['SEO','Caçador de busca','marketing','work','Palavras-chave do YouTube',66,56],['Copywriter','Vendedor de papel','marketing','work','Ganchos e legendas',84,38],['Branding','O pintor','marketing','wait','Aguardando aprovação da bio nova',16,82],['Funnel','O funil','marketing','free','Disponível',38,84],['CRO','O apertador','marketing','free','Disponível',60,84],['Gestor Sazonal','O dono do calendário 🎉','marketing','work','Campanhas de todas as datas de 2027 — 131 datas no radar',82,82],
+['Content Manager','Maestro do conteúdo','conteudo','work','Grade pronta até 18/01',9,36],['Social BR','Voz do Brasil','conteudo','work','Posts BR do dia',23,54],['Social AO','Voz de Angola','conteudo','free','Disponível',37,36],['Social PT','Voz de Portugal','conteudo','free','Disponível',51,54],['Crypto Journalist','Repórter de plantão','conteudo','work','Notícia atual do dia',65,36],['Scriptwriter','O roteirista','conteudo','free','Disponível',79,54],['Roteirista Pessoal','O ponto eletrônico 📜','conteudo','free','Disponível pra escrever o roteiro inteiro do próximo vídeo do Christian',92,36],['YouTube Specialist','O cara do YouTube','conteudo','work','SEO dos vídeos longos',11,82],['Creative Director','Diretor de arte','conteudo','free','Disponível',27,84],['Image Prompt','O promptista','conteudo','work','Artes pintadas dos andares',43,82],['Video Producer','O cara dos cortes','conteudo','work','Cortes de 45–60s',59,84],['Editor de Vídeo','O cirurgião da timeline 🎞️','conteudo','work','Finalizando vídeo: ritmo, legenda palavra por palavra e loop',75,82],['Community Manager','O anfitrião','conteudo','wait','Aguardando @CaktoBot no grupo',90,84],
+['Data Analyst','O CRM','analise','work','Métricas diárias automáticas',14,42],['Competitor','O espião','analise','free','Disponível',36,54],['Conversion','O contador','analise','free','Disponível',58,42],['Financial','O caixa','analise','work','Cakto VIP/curso e Shopee',80,54],['QA','Olho de Tandera','analise','work','Revisando tudo antes de sair',24,82],['Público Quer Comprar','O farejador de bolso 🛒','analise','work','Descobrindo o que o público quer comprar: VIP, curso e teste de oferta',52,82],['Métricas das Páginas','O juiz do placar 📟','analise','work','Placar de todas as páginas: o que tá certo e o que tá errado',80,82],
 ['Automation Engineer','O robô-mor','automacao','work','Robô v4 de notícias no ar',22,50],['API Specialist','O plugue','automacao','wait','Aguardando vínculo Instagram↔Página',46,42],['Workflow Engineer','O encanador','automacao','work','Vigia + montador no GitHub Actions',70,50],['Developer','O código','automacao','free','Disponível',89,42],
 ['Global Macro','Olho do mundo 🌍','global','work','Macro Fed/China/Ásia/Europa — mandarim e todas as línguas',42,62]];
 // animação própria: [ícone, classe, ação visível, habilidade]
@@ -318,8 +341,13 @@ const ACT={
 'API Specialist':['🔌','a-plug','plugando API','API oficial, chave guardada, sem gambiarra'],
 'Workflow Engineer':['🔀','a-flow','ligando fluxo','GitHub Actions: vigia, montador e pipeline'],
 'Developer':['</>','a-code','codando','Código limpo que não quebra de madrugada'],
+'Editor de Vídeo':['🎞️','a-editor','editando na timeline','Finaliza o vídeo: ritmo, legenda sincronizada, áudio limpo e loop'],
+'Roteirista Pessoal':['📜','a-script','escrevendo roteiro inteiro','História + roteiro completo na voz do Christian, gravável em 1 take'],
+'Gestor Sazonal':['🎉','a-season','campanha da data','Todas as campanhas e feriados de 2027 prontos antes da data'],
+'Público Quer Comprar':['🛒','a-demand','farejando demanda','Descobre com teste medido o que o público quer comprar'],
+'Métricas das Páginas':['📟','a-placar','julgando o placar','Todas as páginas: o que tá certo, o que tá errado, o que fazer'],
 'Global Macro':['🌍','a-globe','macro mundial','Lê a notícia onde ela nasce e traduz o impacto']};
-const TYPE={'CEO':'meeting','COO':'meeting','Strategy':'chart','Research':'type','CMO':'meeting','Growth Hacker':'chart','Performance':'chart','SEO':'chart','Copywriter':'write','Branding':'write','Funnel':'chart','CRO':'type','Content Manager':'type','Social BR':'phone','Social AO':'phone','Social PT':'phone','Crypto Journalist':'mic','Scriptwriter':'write','YouTube Specialist':'cut','Creative Director':'write','Image Prompt':'type','Video Producer':'cut','Community Manager':'phone','Data Analyst':'bars','Competitor':'type','Conversion':'bars','Financial':'bars','QA':'shield','Automation Engineer':'gear','API Specialist':'code','Workflow Engineer':'code','Developer':'code','Global Macro':'global'};
+const TYPE={'CEO':'meeting','COO':'meeting','Strategy':'chart','Research':'type','CMO':'meeting','Growth Hacker':'chart','Performance':'chart','SEO':'chart','Copywriter':'write','Branding':'write','Funnel':'chart','CRO':'type','Content Manager':'type','Social BR':'phone','Social AO':'phone','Social PT':'phone','Crypto Journalist':'mic','Scriptwriter':'write','YouTube Specialist':'cut','Creative Director':'write','Image Prompt':'type','Video Producer':'cut','Community Manager':'phone','Data Analyst':'bars','Competitor':'type','Conversion':'bars','Financial':'bars','QA':'shield','Automation Engineer':'gear','API Specialist':'code','Workflow Engineer':'code','Developer':'code','Editor de Vídeo':'editor','Roteirista Pessoal':'script','Gestor Sazonal':'season','Público Quer Comprar':'demand','Métricas das Páginas':'placar','Global Macro':'global'};
 const ST={work:['#2ee66b','trabalhando'],free:['#4da3ff','disponível'],wait:['#ffb020','aguardando']};
 let cur='diretoria',busy=false;
 const $=id=>document.getElementById(id);
@@ -344,6 +372,11 @@ function scene(a){
  else if(kind==='global')inner='<span class="map"><i style="left:16%;top:36%"></i><i style="left:60%;top:26%;animation-delay:.4s"></i><i style="left:76%;top:60%;animation-delay:.8s"></i></span><span class="globeSpin">🌍</span>'+kb+'<span class="notif">🌍 macro</span>';
  else if(kind==='write')inner='<span class="mon"><span class="codeLines" style="color:#ffe9a8">gancho forte\npara de rolar!\ncomenta 👇</span></span><span class="stand"></span>'+kb;
  else if(kind==='shield')inner='<span class="bigic a-shield"><span class="ic">🛡️</span></span>'+kb+'<span class="notif">✓ revisado</span>';
+ else if(kind==='editor')inner='<span class="wave">'+Array.from({length:16},()=>'<i></i>').join('')+'</span><span class="timeline"><i></i></span><span class="notif">🎞️ render</span>'+kb;
+ else if(kind==='script')inner='<span class="pages"></span><span class="bubble">🎤 grava assim</span>'+kb;
+ else if(kind==='season')inner='<span class="calBig">2027</span><span class="confetti">🎊🎉✨</span><span class="notif">🎉 campanha</span>';
+ else if(kind==='demand')inner=monChart+'<span class="cartTag">🛒 quer comprar?</span>'+kb;
+ else if(kind==='placar')inner='<span class="mon"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></span><span class="stand"></span><span class="sema"><i></i><i></i><i></i></span>'+kb;
  else if(kind==='gear')inner='<span class="bigic a-gear"><span class="ic">⚙️</span></span>'+kb+'<span class="notif">🤖 no ar</span>';
  else inner='<span class="bigic '+t[1]+'"><span class="ic">'+t[0]+'</span></span>'+kb;
  return '<span class="ws">'+person+inner+'<span class="desk"></span>'+(a[3]==='work'?'<span class="prog"><i></i></span>':'')+'</span>';
@@ -381,7 +414,7 @@ function render(){
   `<div class="row" data-name="${a[0]}" onclick="goThen('${a[2]}',${i})"><span class="dot ${a[3]}" style="background:${ST[a[3]][0]}"></span><div><b>${ACT[a[0]][0]} ${a[0]}</b> <small>${a[1]} · ${ST[a[3]][1]} · ${FLOORS.find(f=>f.id===a[2]).name}</small><small>${a[4]}</small></div></div>`).join('')
   ||'<div class="row"><div><b>Ninguém achado</b><small>Limpa a busca ou o filtro.</small></div></div>';
  const c=s=>A.filter(a=>a[3]===s).length;
- $('counts').textContent=`33 agentes · ${c('work')} trabalhando · ${c('free')} disponíveis · ${c('wait')} aguardando`;
+ $('counts').textContent=`${A.length} agentes · ${c('work')} trabalhando · ${c('free')} disponíveis · ${c('wait')} aguardando`;
 }
 function go(id){
  if(id===cur||busy)return;busy=true;
