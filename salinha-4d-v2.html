@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salinha 4D — Agência Autônoma do Christian</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#070d1f;--panel:#0e1730;--panel2:#13203f;--gold:#f5c542;--text:#f4f6ff;
+    --muted:#aebadd;--green:#37d67a;--blue:#4da3ff;--orange:#ffb020;--border:#26365f;
+  }
+  body{background:radial-gradient(1200px 600px at 50% -10%,#16265a 0%,var(--bg) 60%);
+       color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+       font-size:19px;line-height:1.45;padding:18px}
+  header{max-width:1500px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:14px;
+         align-items:center;justify-content:space-between}
+  h1{font-size:38px;line-height:1.1}
+  h1 .gold{color:var(--gold)}
+  .sub{color:var(--muted);font-size:19px;margin-top:4px}
+  .clock{background:var(--panel);border:2px solid var(--border);border-radius:16px;
+         padding:10px 20px;text-align:center;min-width:230px}
+  .clock .time{font-size:36px;font-weight:800;color:var(--gold);line-height:1}
+  .clock .date{color:var(--muted);font-size:17px;text-transform:capitalize}
+  main{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:16px}
+  @media(max-width:1050px){main{grid-template-columns:1fr}}
+  .stage{background:var(--panel);border:2px solid var(--border);border-radius:20px;
+         padding:12px;position:relative}
+  canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:pointer;
+         background:linear-gradient(180deg,#101c3d,#0a1228)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:12px 2px 2px;align-items:center}
+  button{background:var(--panel2);color:var(--text);border:2px solid var(--border);
+         border-radius:999px;padding:10px 20px;font-size:18px;font-weight:700;cursor:pointer}
+  button:hover{border-color:var(--gold)}
+  button.active{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;color:var(--muted);font-size:18px}
+  .dot{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:7px}
+  aside{display:flex;flex-direction:column;gap:16px}
+  .card{background:var(--panel);border:2px solid var(--border);border-radius:20px;padding:18px}
+  .card h2{font-size:26px;margin-bottom:12px}
+  .card h2 .gold{color:var(--gold)}
+  .counters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .counter{background:var(--panel2);border-radius:14px;padding:12px;text-align:center}
+  .counter .num{font-size:40px;font-weight:800;line-height:1}
+  .counter .lbl{color:var(--muted);font-size:17px;margin-top:4px}
+  .fronts{list-style:none;margin-top:6px}
+  .fronts li{padding:9px 0;border-bottom:1px solid var(--border);font-size:18px}
+  .fronts li:last-child{border-bottom:none}
+  .fronts b{color:var(--gold)}
+  #selName{font-size:28px;font-weight:800;line-height:1.15}
+  #selRole{color:var(--muted);font-size:19px;margin:2px 0 10px}
+  .badge{display:inline-block;border-radius:999px;padding:5px 16px;font-weight:800;font-size:17px;margin-bottom:12px}
+  .badge.w{background:#0d3a22;color:var(--green);border:2px solid var(--green)}
+  .badge.a{background:#0d2a4a;color:var(--blue);border:2px solid var(--blue)}
+  .badge.wait{background:#3d2c05;color:var(--orange);border:2px solid var(--orange)}
+  #selTask{font-size:20px}
+  #selPersona{color:var(--muted);margin-top:10px;font-size:18px}
+  .warn{max-width:1500px;margin:16px auto 0;background:#2a2105;border:2px solid var(--orange);
+        border-radius:16px;padding:14px 20px;font-size:18px}
+  .warn b{color:var(--orange)}
+  #tooltip{position:fixed;pointer-events:none;background:#0a1228f2;border:2px solid var(--gold);
+           border-radius:12px;padding:8px 14px;font-size:18px;font-weight:700;display:none;z-index:10;
+           max-width:320px}
+  #tooltip small{display:block;color:var(--muted);font-weight:400}
+  footer{max-width:1500px;margin:14px auto 0;color:var(--muted);font-size:17px;text-align:center}
+
+  /* ===== CRM views & engajamento ===== */
+  .crm{max-width:1500px;margin:16px auto 0;background:var(--panel);border:2px solid var(--gold);
+       border-radius:20px;padding:20px}
+  .crm h2{font-size:32px;margin-bottom:4px}
+  .crm h2 .gold{color:var(--gold)}
+  .crm .crm-sub{color:var(--muted);font-size:18px;margin-bottom:16px}
+  .crm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+  .plat{background:var(--panel2);border:2px solid var(--border);border-radius:16px;padding:16px}
+  .plat h3{font-size:24px;margin-bottom:2px}
+  .plat .acct{color:var(--muted);font-size:17px;margin-bottom:12px}
+  .big{font-size:44px;font-weight:800;line-height:1;color:var(--gold)}
+  .big-lbl{color:var(--muted);font-size:17px;margin:3px 0 12px}
+  .stat{display:flex;justify-content:space-between;gap:10px;padding:7px 0;
+        border-bottom:1px solid var(--border);font-size:19px}
+  .stat:last-child{border-bottom:none}
+  .stat b{font-size:21px}
+  .bar-row{margin:10px 0}
+  .bar-row .bar-lbl{display:flex;justify-content:space-between;font-size:18px;margin-bottom:4px}
+  .bar{height:22px;background:#0a1228;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+  .bar>i{display:block;height:100%;border-radius:999px}
+  .unavail{font-size:22px;font-weight:800;color:var(--orange);margin:8px 0}
+  .why{color:var(--muted);font-size:17px}
+  .crm-note{color:var(--muted);font-size:17px;margin-top:14px}
+  .topvid{list-style:none}
+  .topvid li{padding:7px 0;border-bottom:1px solid var(--border);font-size:18px}
+  .topvid li:last-child{border-bottom:none}
+  .topvid b{color:var(--gold);font-size:20px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🏢 Salinha <span class="gold">4D</span> da Agência</h1>
+    <div class="sub">32 agentes se movendo pelo escritório — clique em qualquer funcionário pra ver o que ele faz.</div>
+  </div>
+  <div class="clock">
+    <div class="time" id="clockTime">--:--:--</div>
+    <div class="date" id="clockDate">horário de Brasília</div>
+  </div>
+</header>
+
+<main>
+  <section class="stage">
+    <canvas id="office" width="1120" height="650" aria-label="Escritório isométrico animado com os 32 agentes da agência"></canvas>
+    <div class="toolbar">
+      <button data-filter="all" class="active">Todos (32)</button>
+      <button data-filter="w">💻 Trabalhando</button>
+      <button data-filter="a">🚶 Disponíveis</button>
+      <button data-filter="wait">❗ Aguardando</button>
+      <button id="pauseBtn">⏸️ Pausar movimento</button>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--green)"></span>Trabalhando: na estação, digitando, balão com a tarefa</span>
+      <span><span class="dot" style="background:var(--blue)"></span>Disponível: andando, café, sala de reuniões</span>
+      <span><span class="dot" style="background:var(--orange)"></span>Aguardando Christian/decisão: parado com ❗</span>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2>👑 Painel do <span class="gold">CEO</span></h2>
+      <div class="counters">
+        <div class="counter"><div class="num" id="cTotal">32</div><div class="lbl">agentes na equipe</div></div>
+        <div class="counter"><div class="num" style="color:var(--green)" id="cWork">14</div><div class="lbl">trabalhando agora</div></div>
+        <div class="counter"><div class="num" style="color:var(--blue)" id="cFree">15</div><div class="lbl">disponíveis andando</div></div>
+        <div class="counter"><div class="num" style="color:var(--orange)" id="cWait">3</div><div class="lbl">aguardando ❗</div></div>
+      </div>
+      <ul class="fronts">
+        <li>🤖 <b>Robô de notícias v4</b> rodando sozinho no Telegram</li>
+        <li>📱 <b>Grade Instagram</b> produzida até 18/01/2027</li>
+        <li>🎬 <b>56 vídeos longos</b> programados no YouTube</li>
+        <li>💰 <b>VIP R$ 19,90 + curso R$ 47</b> ativos na Cakto</li>
+        <li>📊 <b>CRM de métricas</b> coletando todo dia de manhã</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🪪 Funcionário</h2>
+      <div id="selName">CEO Agent</div>
+      <div id="selRole">Diretoria · Jarvis, o maestro</div>
+      <span class="badge w" id="selBadge">💻 Trabalhando</span>
+      <div id="selTask">Coordenando a agência e as frentes de hoje</div>
+      <div id="selPersona">Clique em outro funcionário na salinha pra trocar.</div>
+    </div>
+  </aside>
+</main>
+
+
+<section class="crm" aria-label="CRM de views e engajamento de todas as plataformas">
+  <h2>📊 CRM — Views &amp; <span class="gold">Engajamento</span></h2>
+  <div class="crm-sub">Coleta real de <b>20/12/2026 às 22h06 (Brasília)</b> · fonte: CRM da agência (crm.db) · onde não deu pra medir, está escrito <b>indisponível</b> — nenhum número inventado.</div>
+
+  <div class="crm-grid">
+    <div class="plat">
+      <h3>📸 Instagram</h3>
+      <div class="acct">@bombomchiquechique · 45 posts · seguindo 721</div>
+      <div class="big">10.539</div>
+      <div class="big-lbl">seguidores (+1 líquido em 30 dias: 29 novos, 28 saíram)</div>
+      <div class="stat"><span>👀 Views (30 dias, IG+FB)</span><b>7.779</b></div>
+      <div class="stat"><span>👥 Pessoas alcançadas</span><b>374</b></div>
+      <div class="stat"><span>💬 Interações (30 dias)</span><b>101</b></div>
+      <div class="stat"><span>🏠 Visitas ao perfil</span><b>253</b></div>
+      <div class="stat"><span>🔗 Cliques no link da bio</span><b>5</b></div>
+      <div class="stat"><span>📤 Publicados no período</span><b>7 posts · 10 Reels · 34 Stories</b></div>
+      <div class="bar-row"><div class="bar-lbl"><span>❤️ Curtidas</span><b>46</b></div><div class="bar"><i style="width:100%;background:#ff5c8a"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>↗️ Compartilhamentos</span><b>30</b></div><div class="bar"><i style="width:65%;background:var(--blue)"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>💬 Respostas</span><b>11</b></div><div class="bar"><i style="width:24%;background:var(--green)"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>🗨️ Comentários</span><b>0</b></div><div class="bar"><i style="width:0%;background:var(--gold)"></i></div></div>
+    </div>
+
+    <div class="plat">
+      <h3>▶️ YouTube</h3>
+      <div class="acct">@bombomT · 1.167 vídeos no canal</div>
+      <div class="big">241</div>
+      <div class="big-lbl">inscritos</div>
+      <div class="stat"><span>👀 Views (soma pública dos vídeos listados)</span><b>20.506</b></div>
+      <div class="stat"><span>💬 Interações</span><b>indisponível</b></div>
+      <div class="why" style="margin:8px 0">Top vídeos por views públicas:</div>
+      <ul class="topvid">
+        <li><b>2.100</b> — LTA E LTB AULA DIRETA E PRATICA</li>
+        <li><b>766</b> — BONUS AVALON VALE A PENA?</li>
+        <li><b>634</b> — WHY IS YOUR MONDAY SUCK?</li>
+        <li><b>501</b> — INVESTIMENTO SEM IMPOSTO 2026 🎯 QUOTEX</li>
+        <li><b>114</b> — Guia Bandas de Bollinger explicação completa</li>
+      </ul>
+    </div>
+
+    <div class="plat">
+      <h3>👍 Facebook</h3>
+      <div class="acct">Christian Ds / Página Bombom Trader</div>
+      <div class="unavail">⚠️ Insights indisponíveis</div>
+      <div class="why">A Meta bloqueia as métricas da conta (restrição de publicidade). O que dá pra ver vem cruzado pelo Instagram:</div>
+      <div class="stat" style="margin-top:10px"><span>👀 Views cruzadas no FB (30 dias)</span><b>3.043</b></div>
+      <div class="stat"><span>👥 Seguidores / interações</span><b>indisponível</b></div>
+    </div>
+
+    <div class="plat">
+      <h3>🎵 TikTok</h3>
+      <div class="acct">@christianmercado156 · só FUTNEX</div>
+      <div class="unavail">⚠️ Métricas indisponíveis</div>
+      <div class="why">Coleta parcial: o perfil é acessível, mas as métricas da conta não são públicas. Seguidores, views e interações: <b>indisponível</b> nesta coleta.</div>
+    </div>
+
+    <div class="plat">
+      <h3>✈️ Telegram</h3>
+      <div class="acct">Happy Nation BR (grupo privado) + robô de notícias</div>
+      <div class="unavail">⚠️ Métricas indisponíveis</div>
+      <div class="why">Sem sessão do Telegram Web e o token do bot fica só nos GitHub Secrets — membros e views não são coletáveis daqui. O robô segue postando sozinho; a saúde dele é conferida no healthcheck das 08h45.</div>
+    </div>
+
+    <div class="plat">
+      <h3>🏆 Comparativo de views</h3>
+      <div class="acct">Períodos diferentes — leia o rótulo de cada barra</div>
+      <div class="bar-row"><div class="bar-lbl"><span>▶️ YouTube (soma pública)</span><b>20.506</b></div><div class="bar"><i style="width:100%;background:#ff4040"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>📸 Instagram+FB (30 dias)</span><b>7.779</b></div><div class="bar"><i style="width:38%;background:#ff5c8a"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>👍 Facebook cruzado (30 dias)</span><b>3.043</b></div><div class="bar"><i style="width:15%;background:var(--blue)"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>🎵 TikTok</span><b>indisponível</b></div><div class="bar"><i style="width:0%;background:#888"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>✈️ Telegram</span><b>indisponível</b></div><div class="bar"><i style="width:0%;background:#888"></i></div></div>
+      <div class="bar-row" style="margin-top:16px"><div class="bar-lbl"><span>👥 Seguidores Instagram</span><b>10.539</b></div><div class="bar"><i style="width:100%;background:var(--gold)"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>👥 Inscritos YouTube</span><b>241</b></div><div class="bar"><i style="width:3%;background:#ff4040"></i></div></div>
+    </div>
+  </div>
+
+  <div class="crm-note">📌 Janela do Instagram: 20/11 a 19/12/2026. Views do YouTube são a soma pública dos vídeos listados (o total do Studio pode ser maior). Próxima coleta automática: toda manhã pelo CRM da agência.</div>
+</section>
+
+<div class="warn">
+  ⚠️ <b>Visualização do estado conhecido, não telemetria ao vivo:</b>
+  o movimento é uma representação animada do status real registrado em
+  <b>21/12/2026 às 02:37 (BRT)</b> — quem está “trabalhando” tem frente real ativa,
+  quem está “disponível” está sem missão no momento e quem tem ❗ está travado
+  aguardando o Christian ou uma decisão externa. Ninguém finge trabalho aqui.
+  <span id="srcNote"></span>
+</div>
+
+<footer>Agência Autônoma do Christian · Diretoria · Marketing · Conteúdo · Análise · Automação · sala de reuniões e café liberados pros disponíveis ☕</footer>
+<div id="tooltip"></div>
+
+<script>
+"use strict";
+/* ===== Dados reais conhecidos (memoria/estado.json, 21/12/2026 02:37 BRT) =====
+   status: w = trabalhando | a = disponível | wait = aguardando Christian/decisão
+   Os 3 "wait" são agentes registrados como disponíveis cuja tarefa está travada
+   aguardando o Christian/decisão externa (bio, @CaktoBot, vínculo Meta).        */
+const DEPT = {
+  "Diretoria":  {color:"#f5c542", zone:[0,0,7,5]},
+  "Marketing":  {color:"#ff7ab6", zone:[7,0,10,5]},
+  "Conteúdo":   {color:"#4da3ff", zone:[0,5,15,8]},
+  "Análise":    {color:"#37d67a", zone:[15,5,7,6]},
+  "Automação":  {color:"#b78bff", zone:[22,5,6,6]}
+};
+const AGENTS = [
+ [1,"CEO Agent","Diretoria","w","Coordenando a agência e as frentes de hoje","Jarvis, o maestro"],
+ [2,"COO Agent","Diretoria","w","Supervisionando robô, grade e agendamentos","Vigia, o olho que não dorme"],
+ [3,"Strategy Agent","Diretoria","a","Aguardando dados dos primeiros assinantes","Xadrez, o que vê 5 jogadas"],
+ [4,"Research Agent","Diretoria","a","Aguardando próxima pauta de pesquisa","Garimpeiro, o farejador de pauta"],
+ [5,"CMO Agent","Marketing","w","Funil de fundadores do VIP (21-28/12)","General de campanha"],
+ [6,"Growth Hacker","Marketing","a","Aguardando tráfego para testar alavancas","Alquimista de alavanca"],
+ [7,"Performance Agent","Marketing","a","Sem campanha paga ativa (restrição Meta)","Piloto de tráfego"],
+ [8,"SEO Agent","Marketing","w","SEO de busca aplicado nos vídeos longos","Caçador de busca"],
+ [9,"Copywriter","Marketing","a","Estoque de legendas pronto; aguardando pauta nova","Vendedor de papel"],
+ [10,"Branding Agent","Marketing","wait","Aguardando decisão sobre bio do Instagram","Guardião da cara"],
+ [11,"Funnel Agent","Marketing","w","Funil conteúdo → Telegram → checkout Cakto","Engenheiro de caminho"],
+ [12,"CRO Agent","Marketing","a","Aguardando cliques reais no checkout","Aperta-parafuso da conversão"],
+ [13,"Content Manager","Conteúdo","w","Grade do Instagram até 18/01/2027","Regente da grade"],
+ [14,"Social Media BR","Conteúdo","w","Instagram @bombomchiquechique + notícia do dia","Voz da quebrada ao escritório"],
+ [15,"Social Media Angola","Conteúdo","a","Sem canal angolano ativo ainda","Ponte Luanda"],
+ [16,"Social Media Portugal","Conteúdo","a","Sem canal português ativo ainda","Ponte Lisboa"],
+ [17,"Crypto Journalist","Conteúdo","w","Robô de notícias v4 no Telegram","Repórter de plantão"],
+ [18,"Scriptwriter","Conteúdo","a","Estoque de roteiros pronto","Roteirista de retenção"],
+ [19,"YouTube Specialist","Conteúdo","w","Canal @bombomT rumo à monetização","Dono do canal"],
+ [20,"Creative Director","Conteúdo","a","Aguardando próxima campanha visual","Olho de capa de revista"],
+ [21,"Image Prompt Engineer","Conteúdo","a","Aguardando demanda de arte nova","Tradutor de imagem"],
+ [22,"Video Producer","Conteúdo","a","Estoque de vídeos curtos pronto","O cara dos cortes ⭐"],
+ [23,"Community Manager","Conteúdo","wait","Aguardando @CaktoBot e primeiros membros VIP","Anfitrião da casa"],
+ [24,"Data Analyst","Análise","w","CRM de métricas coletando todo dia","CRM, o contador da verdade"],
+ [25,"Competitor Analyst","Análise","a","Aguardando próxima rodada de benchmark","Espião ético"],
+ [26,"Conversion Analyst","Análise","a","Aguardando cadastros/cliques para medir","Detetive do funil"],
+ [27,"Financial Analyst","Análise","a","Aguardando primeiras vendas","Guardião do caixa"],
+ [28,"Quality Assurance","Análise","w","Olho de Tandera: scanner de pontos cegos","Olho de Tandera 👁️"],
+ [29,"Automation Engineer","Automação","w","GitHub Actions: robô + rotinas diárias","Robô que trabalha dormindo"],
+ [30,"API Specialist","Automação","wait","Vínculo Instagram↔Página pausado (restrição Meta)","Diplomata das máquinas"],
+ [31,"Workflow Engineer","Automação","w","Filas, agendamento e anti-duplicação","Arquiteto de processo"],
+ [32,"Developer Agent","Automação","w","Dashboard VIP + bot de suporte","Ferreiro de ferramenta"]
+];
+const SKINS = ["#f2c79b","#d99e6a","#a96b3f","#7a4a2b","#f7d7b5","#c68642"];
+const HAIRS = ["#1c1c1c","#3a2a18","#111","#5a3a1a","#222","#000"];
+
+/* ===== Mundo isométrico ===== */
+const W = 28, H = 18;                 // grade do escritório (unidades)
+const TILE_W = 44, TILE_H = 22;       // losango isométrico
+const canvas = document.getElementById("office");
+const ctx = canvas.getContext("2d");
+let OX = 452, OY = 58;                // origem (topo do losango)
+
+function iso(x, y){ return [OX + (x - y) * TILE_W / 2, OY + (x + y) * TILE_H / 2]; }
+function diamond(x, y, w, h){
+  const p1 = iso(x, y), p2 = iso(x + w, y), p3 = iso(x + w, y + h), p4 = iso(x, y + h);
+  ctx.beginPath(); ctx.moveTo(...p1); ctx.lineTo(...p2); ctx.lineTo(...p3); ctx.lineTo(...p4);
+  ctx.closePath(); return [p1,p2,p3,p4];
+}
+function box(x, y, w, h, height, top, left, right){
+  const [p1,p2,p3,p4] = diamond(x, y, w, h);
+  ctx.fillStyle = left;
+  ctx.beginPath(); ctx.moveTo(...p4); ctx.lineTo(...p3);
+  ctx.lineTo(p3[0], p3[1] - height); ctx.lineTo(p4[0], p4[1] - height); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = right;
+  ctx.beginPath(); ctx.moveTo(...p2); ctx.lineTo(...p3);
+  ctx.lineTo(p3[0], p3[1] - height); ctx.lineTo(p2[0], p2[1] - height); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = top;
+  ctx.beginPath();
+  ctx.moveTo(p1[0], p1[1] - height); ctx.lineTo(p2[0], p2[1] - height);
+  ctx.lineTo(p3[0], p3[1] - height); ctx.lineTo(p4[0], p4[1] - height);
+  ctx.closePath(); ctx.fill();
+}
+
+/* Estações: grade de mesas dentro da zona de cada departamento */
+function deskPositions(dept, count){
+  const [zx, zy, zw, zh] = DEPT[dept].zone;
+  const cols = Math.max(2, Math.round(Math.sqrt(count * zw / zh)));
+  const rows = Math.ceil(count / cols);
+  const pos = [];
+  for (let i = 0; i < count; i++){
+    const c = i % cols, r = Math.floor(i / cols);
+    pos.push([zx + 0.9 + c * (zw - 1.8) / Math.max(1, cols - 1 || 1),
+              zy + 1.15 + r * (zh - 2.0) / Math.max(1, rows - 1 || 1)]);
+  }
+  return pos;
+}
+const byDept = {};
+AGENTS.forEach(a => { (byDept[a[2]] = byDept[a[2]] || []).push(a); });
+const deskOf = {};
+Object.keys(byDept).forEach(d => {
+  const ps = deskPositions(d, byDept[d].length);
+  byDept[d].forEach((a, i) => deskOf[a[0]] = ps[i]);
+});
+
+/* Pontos de passeio dos disponíveis: café, reuniões, corredores, sofá */
+const SPOTS = [
+  {x:24.6,y:13.6,label:"☕"},{x:21.5,y:15.2,label:"☕"},{x:18.6,y:13.4,label:"🛋️"},
+  {x:22.5,y:2.6,label:"🤝"},{x:20.2,y:3.4,label:"🤝"},{x:25.2,y:3.2,label:"🤝"},
+  {x:7.2,y:5.4,label:""},{x:14.6,y:5.4,label:""},{x:14.6,y:11.4,label:""},
+  {x:3.6,y:13.6,label:""},{x:11.5,y:12.8,label:""},{x:17.5,y:8.6,label:""}
+];
+
+const agents = AGENTS.map((a, i) => {
+  const [dx, dy] = deskOf[a[0]];
+  return {
+    n:a[0], name:a[1], dept:a[2], status:a[3], task:a[4], persona:a[5],
+    color:DEPT[a[2]].color, skin:SKINS[i % SKINS.length], hair:HAIRS[i % HAIRS.length],
+    deskX:dx, deskY:dy,
+    x:dx, y:dy - 0.55, tx:dx, ty:dy - 0.55,
+    speed:0.55 + (i % 5) * 0.09, phase:Math.random() * Math.PI * 2,
+    pause:Math.random() * 3, spotLabel:"", walking:false, sx:0, sy:0
+  };
+});
+let selected = agents[0], hovered = null, filter = "all", paused = false;
+let bubbleTick = 0;
+
+/* ===== Relógio BRT ao vivo ===== */
+function tickClock(){
+  const now = new Date();
+  document.getElementById("clockTime").textContent =
+    new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now);
+  document.getElementById("clockDate").textContent =
+    new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",weekday:"long",day:"2-digit",month:"long"}).format(now) + " · Brasília";
+}
+tickClock(); setInterval(tickClock, 1000);
+
+/* ===== Painel do funcionário ===== */
+const BADGE = {w:["w","💻 Trabalhando"], a:["a","🚶 Disponível"], wait:["wait","❗ Aguardando Christian/decisão"]};
+function selectAgent(a){
+  selected = a;
+  document.getElementById("selName").textContent = a.name;
+  document.getElementById("selRole").textContent = a.dept + " · " + a.persona;
+  const b = document.getElementById("selBadge");
+  b.className = "badge " + BADGE[a.status][0]; b.textContent = BADGE[a.status][1];
+  document.getElementById("selTask").textContent = a.task;
+  document.getElementById("selPersona").textContent =
+    a.status === "w" ? "Na estação, digitando. Balão na salinha mostra a tarefa."
+    : a.status === "a" ? "Sem missão agora: andando, café ou sala de reuniões. Pronto pra próxima ordem."
+    : "Parado com ❗: travado aguardando o Christian ou uma decisão externa.";
+}
+selectAgent(agents[0]);
+
+document.querySelectorAll("[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); filter = btn.dataset.filter;
+  });
+});
+document.getElementById("pauseBtn").addEventListener("click", e => {
+  paused = !paused;
+  e.target.textContent = paused ? "▶️ Retomar movimento" : "⏸️ Pausar movimento";
+});
+
+/* ===== Interação: passar o mouse e clicar ===== */
+const tooltip = document.getElementById("tooltip");
+function pickAgent(ev){
+  const r = canvas.getBoundingClientRect();
+  const mx = (ev.clientX - r.left) * canvas.width / r.width;
+  const my = (ev.clientY - r.top) * canvas.height / r.height;
+  let best = null, bd = 34;
+  agents.forEach(a => {
+    const d = Math.hypot(a.sx - mx, (a.sy - 26) - my);
+    if (d < bd){ bd = d; best = a; }
+  });
+  return best;
+}
+canvas.addEventListener("mousemove", ev => {
+  hovered = pickAgent(ev);
+  if (hovered){
+    tooltip.style.display = "block";
+    tooltip.style.left = (ev.clientX + 16) + "px";
+    tooltip.style.top = (ev.clientY + 14) + "px";
+    tooltip.innerHTML = hovered.name + "<small>" + hovered.dept + " · " + BADGE[hovered.status][1] + "<br>" + hovered.task + "</small>";
+    canvas.style.cursor = "pointer";
+  } else { tooltip.style.display = "none"; canvas.style.cursor = "default"; }
+});
+canvas.addEventListener("mouseleave", () => { hovered = null; tooltip.style.display = "none"; });
+canvas.addEventListener("click", ev => { const a = pickAgent(ev); if (a) selectAgent(a); });
+
+/* ===== Movimento ===== */
+function update(dt, t){
+  bubbleTick = Math.floor(t / 4);
+  agents.forEach(a => {
+    a.phase += dt * (a.walking ? 9 : 2.2);
+    if (a.status !== "a"){ a.walking = false; return; }       // trabalhando/aguardando: fica na estação
+    if (a.pause > 0){ a.pause -= dt; a.walking = false; return; }
+    const dx = a.tx - a.x, dy = a.ty - a.y, dist = Math.hypot(dx, dy);
+    if (dist < 0.08){
+      a.pause = 1.6 + Math.random() * 3.4;
+      const s = SPOTS[Math.floor(Math.random() * SPOTS.length)];
+      a.tx = s.x + (Math.random() - 0.5) * 1.2;
+      a.ty = s.y + (Math.random() - 0.5) * 1.2;
+      a.spotLabel = s.label;
+      a.walking = false;
+    } else {
+      a.walking = true;
+      a.x += dx / dist * a.speed * dt;
+      a.y += dy / dist * a.speed * dt;
+    }
+  });
+}
+
+/* ===== Desenho ===== */
+function drawFloor(){
+  for (let x = 0; x < W; x++) for (let y = 0; y < H; y++){
+    diamond(x, y, 1, 1);
+    ctx.fillStyle = (x + y) % 2 ? "#16224a" : "#141f42";
+    ctx.fill();
+  }
+  Object.entries(DEPT).forEach(([name, d]) => {
+    const [zx, zy, zw, zh] = d.zone;
+    diamond(zx, zy, zw, zh);
+    ctx.fillStyle = d.color + "22"; ctx.fill();
+    ctx.strokeStyle = d.color; ctx.lineWidth = 2; ctx.stroke();
+    const [lx, ly] = iso(zx + 0.35, zy + 0.35);
+    ctx.font = "800 19px 'Segoe UI',sans-serif";
+    ctx.fillStyle = d.color; ctx.textAlign = "left";
+    ctx.fillText(name.toUpperCase(), lx - 8, ly + 4);
+  });
+  /* Sala de reuniões */
+  diamond(17, 0, 11, 5);
+  ctx.fillStyle = "#f5c5421c"; ctx.fill();
+  ctx.strokeStyle = "#f5c542"; ctx.lineWidth = 2; ctx.stroke();
+  let [lx, ly] = iso(17.35, 0.35);
+  ctx.font = "800 19px 'Segoe UI',sans-serif"; ctx.fillStyle = "#f5c542";
+  ctx.fillText("🤝 SALA DE REUNIÕES", lx - 8, ly + 4);
+  box(20.6, 1.7, 3.6, 1.5, 16, "#8a5a2b", "#5f3d1c", "#74491f");   // mesa de reunião
+  /* Café / lounge */
+  diamond(15, 11, 13, 7);
+  ctx.fillStyle = "#37d67a1a"; ctx.fill();
+  ctx.strokeStyle = "#37d67a"; ctx.lineWidth = 2; ctx.stroke();
+  [lx, ly] = iso(15.35, 11.35);
+  ctx.fillStyle = "#37d67a"; ctx.fillText("☕ CAFÉ / LOUNGE", lx - 8, ly + 4);
+  box(24.9, 12.4, 1.1, 1.1, 34, "#2b3a66", "#1a2547", "#22305a"); // máquina de café
+  box(17.2, 14.6, 3.2, 1.1, 14, "#7a3b5e", "#552740", "#66304d"); // sofá
+  /* Plantas nos cantos */
+  [[0.4,17.2],[27.2,0.4],[13.9,0.4],[0.4,4.4]].forEach(([px,py]) => {
+    const [sx, sy] = iso(px, py);
+    ctx.fillStyle = "#8a5a2b"; ctx.fillRect(sx - 6, sy - 10, 12, 10);
+    ctx.fillStyle = "#2fae5f";
+    [[0,-24],[ -9,-17],[9,-17]].forEach(([ox,oy]) => {
+      ctx.beginPath(); ctx.arc(sx + ox, sy + oy, 9, 0, Math.PI * 2); ctx.fill();
+    });
+  });
+}
+function drawDesk(a, t){
+  box(a.deskX - 0.55, a.deskY - 0.28, 1.1, 0.56, 13, "#3d4f85", "#27345c", "#314270");
+  const [mx, my] = iso(a.deskX, a.deskY - 0.12);
+  const on = a.status === "w";
+  ctx.fillStyle = "#0a0f22"; ctx.fillRect(mx - 13, my - 34, 26, 19);
+  ctx.fillStyle = on ? "#123a5e" : "#141c36"; ctx.fillRect(mx - 11, my - 32, 22, 15);
+  if (on){
+    ctx.fillStyle = a.color;
+    for (let i = 0; i < 3; i++){
+      const wdt = 6 + ((Math.floor(t * 6) + i * 3 + a.n) % 12);
+      ctx.fillRect(mx - 9, my - 29 + i * 5, wdt, 2.4);
+    }
+  }
+}
+function drawAgent(a, t){
+  const [sx, sy] = iso(a.x, a.y);
+  a.sx = sx; a.sy = sy;
+  const dim = filter !== "all" && filter !== a.status;
+  ctx.save();
+  if (dim) ctx.globalAlpha = 0.22;
+  /* sombra + anel de seleção */
+  ctx.fillStyle = "rgba(0,0,0,.35)";
+  ctx.beginPath(); ctx.ellipse(sx, sy + 3, 13, 5, 0, 0, Math.PI * 2); ctx.fill();
+  if (a === selected || a === hovered){
+    ctx.strokeStyle = "#f5c542"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(sx, sy + 3, 19, 8, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+  const bob = a.walking ? Math.abs(Math.sin(a.phase)) * 3
+            : a.status === "w" ? Math.sin(a.phase) * 1.2 : Math.sin(a.phase) * 0.8;
+  const legSwing = a.walking ? Math.sin(a.phase) * 7 : 3;
+  /* pernas */
+  ctx.strokeStyle = "#232c4d"; ctx.lineWidth = 6; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(sx - 4, sy - 16 - bob); ctx.lineTo(sx - 4 - legSwing * 0.5, sy - 1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(sx + 4, sy - 16 - bob); ctx.lineTo(sx + 4 + legSwing * 0.5, sy - 1); ctx.stroke();
+  /* corpo (cor do departamento) */
+  ctx.fillStyle = a.color;
+  ctx.beginPath();
+  const bw = 22, bh = 24, bx = sx - bw / 2, by = sy - 40 - bob;
+  ctx.roundRect(bx, by, bw, bh, 7); ctx.fill();
+  /* braços: digitando / balançando / parados */
+  ctx.strokeStyle = a.skin; ctx.lineWidth = 5;
+  const armY = a.status === "w" ? Math.sin(a.phase * 3.2) * 3 : 0;
+  const armSwing = a.walking ? Math.sin(a.phase) * 6 : 0;
+  ctx.beginPath(); ctx.moveTo(bx + 2, by + 7); ctx.lineTo(bx - 3 + armSwing * 0.4, by + 19 + armY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bx + bw - 2, by + 7); ctx.lineTo(bx + bw + 3 - armSwing * 0.4, by + 19 - armY); ctx.stroke();
+  /* cabeça + cabelo */
+  ctx.fillStyle = a.skin;
+  ctx.beginPath(); ctx.arc(sx, sy - 50 - bob, 10.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = a.hair;
+  ctx.beginPath(); ctx.arc(sx, sy - 53 - bob, 10.5, Math.PI, Math.PI * 2); ctx.fill();
+  /* ponto de status */
+  ctx.fillStyle = a.status === "w" ? "#37d67a" : a.status === "a" ? "#4da3ff" : "#ffb020";
+  ctx.beginPath(); ctx.arc(sx + 13, sy - 58 - bob, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#0a1228"; ctx.lineWidth = 1.6; ctx.stroke();
+  /* número do agente */
+  ctx.font = "800 12px 'Segoe UI',sans-serif"; ctx.textAlign = "center";
+  ctx.fillStyle = "#0a1228"; ctx.fillText(a.n, sx, sy - 24 - bob);
+  /* ❗ aguardando */
+  if (a.status === "wait"){
+    const jump = Math.abs(Math.sin(t * 3.4 + a.phase)) * 6;
+    ctx.font = "26px 'Segoe UI',sans-serif";
+    ctx.fillText("❗", sx, sy - 66 - jump);
+  }
+  /* xícara no café */
+  if (a.status === "a" && !a.walking && a.spotLabel === "☕"){
+    ctx.font = "17px 'Segoe UI',sans-serif";
+    ctx.fillText("☕", sx + 17, sy - 34 - bob);
+  }
+  ctx.restore();
+}
+function drawBubble(a){
+  const [sx, sy] = [a.sx, a.sy];
+  const text = a.task.length > 42 ? a.task.slice(0, 41) + "…" : a.task;
+  ctx.font = "700 14.5px 'Segoe UI',sans-serif";
+  const wdt = Math.min(300, ctx.measureText(text).width + 22);
+  const bx = Math.max(8, Math.min(canvas.width - wdt - 8, sx - wdt / 2));
+  const by = Math.max(8, sy - 108);
+  ctx.fillStyle = "rgba(244,246,255,.96)";
+  ctx.beginPath(); ctx.roundRect(bx, by, wdt, 34, 10); ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(sx - 7, by + 34); ctx.lineTo(sx + 7, by + 34); ctx.lineTo(sx, by + 44);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#101c3d"; ctx.textAlign = "center";
+  ctx.fillText(text, bx + wdt / 2, by + 22);
+}
+
+let last = performance.now();
+function frame(now){
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const t = now / 1000;
+  if (!paused) update(dt, t);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawFloor();
+  /* mesas e agentes ordenados por profundidade (x+y) */
+  const items = [];
+  agents.forEach(a => items.push({d:a.deskX + a.deskY, fn:() => drawDesk(a, t)}));
+  agents.forEach(a => items.push({d:a.x + a.y + 0.01, fn:() => drawAgent(a, t)}));
+  items.sort((p, q) => p.d - q.d).forEach(i => i.fn());
+  /* balões: 1/3 dos trabalhando por vez, girando a cada 4s + selecionado/hover */
+  const working = agents.filter(a => a.status === "w");
+  working.forEach((a, i) => { if (i % 3 === bubbleTick % 3) drawBubble(a); });
+  if (hovered && hovered.status !== "w") drawBubble(hovered);
+  if (selected.status === "w" && working.indexOf(selected) % 3 !== bubbleTick % 3) drawBubble(selected);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* Se o estado.json estiver publicado junto da página, atualiza status/tarefa.
+   Sem ele, vale o retrato embutido acima. Nunca inventa estado. */
+(function tryLiveState(){
+  const paths = ["memoria/estado.json", "estado.json"];
+  (async () => {
+    for (const p of paths){
+      try {
+        const r = await fetch(p, {cache:"no-store"});
+        if (!r.ok) continue;
+        const data = await r.json();
+        if (!data || !Array.isArray(data.agentes)) continue;
+        const WAIT_IDS = [10, 23, 30];
+        data.agentes.forEach(s => {
+          const a = agents.find(x => x.n === s.n); if (!a) return;
+          a.task = s.tarefa || a.task;
+          a.status = s.status === "trabalhando" ? "w"
+                   : s.status === "aguardando_christian" ? "wait"
+                   : WAIT_IDS.includes(a.n) ? "wait" : "a";
+          if (a.status !== "a"){ a.x = a.deskX; a.y = a.deskY - 0.55; }
+        });
+        const c = {w:0,a:0,wait:0}; agents.forEach(a => c[a.status]++);
+        document.getElementById("cWork").textContent = c.w;
+        document.getElementById("cFree").textContent = c.a;
+        document.getElementById("cWait").textContent = c.wait;
+        document.getElementById("srcNote").textContent =
+          " Estado lido de " + p + (data.atualizado_em ? " (atualizado em " + data.atualizado_em + ")." : ".");
+        selectAgent(selected);
+        return;
+      } catch (e) { /* arquivo único: segue com o retrato embutido */ }
+    }
+  })();
+})();
+</script>
+</body>
+</html>
