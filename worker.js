@@ -12,7 +12,7 @@
 //   conhecida de especialistas (allowlist) — texto livre do cliente nunca
 //   vira instrução de sistema. Histórico idem: só user/assistant, limitado.
 // - /cotacao e /medo buscam API pública em URL FIXA, moeda só da allowlist,
-//   com timeout. Cotação: CoinGecko -> fallback Binance pública
+//   com timeout. Cotação: CoinGecko 403/429 -> Kraken -> Coinbase -> Binance (exchanges públicas sem chave, aceitam Worker)
 //   (data-api.binance.vision, pares USDT) + AwesomeAPI (USD-BRL p/ converter).
 //   Todas falharam = avisa honesto com o erro de cada fonte, sem inventar.
 // - Porteiro de preço na SAÍDA da IA: valor em contexto de produto (VIP,
@@ -259,13 +259,15 @@ function instrucaoComando(nome, arg) {
 
 // --- APIs públicas (URL fixa, allowlist, timeout, fallback honesto) ---
 // [id CoinGecko, nome, símbolo Binance (par <SIMBOLO>USDT; null = sem par)]
+// 4º campo: [par Kraken, chave no result]; Kraken/Coinbase/Bitstamp testadas
+// sem chave 21/12/2026 (200). CoinGecko+Binance deram 403 do IP do Worker.
 const MOEDAS = {
-  btc: ["bitcoin", "Bitcoin (BTC)", "BTC"], bitcoin: ["bitcoin", "Bitcoin (BTC)", "BTC"],
-  eth: ["ethereum", "Ethereum (ETH)", "ETH"], ethereum: ["ethereum", "Ethereum (ETH)", "ETH"],
-  sol: ["solana", "Solana (SOL)", "SOL"], solana: ["solana", "Solana (SOL)", "SOL"],
-  bnb: ["binancecoin", "BNB", "BNB"], xrp: ["ripple", "XRP", "XRP"],
-  doge: ["dogecoin", "Dogecoin (DOGE)", "DOGE"], ada: ["cardano", "Cardano (ADA)", "ADA"],
-  usdt: ["tether", "Tether (USDT)", null],
+  btc: ["bitcoin", "Bitcoin (BTC)", "BTC", ["XBTUSD", "XXBTZUSD"]], bitcoin: ["bitcoin", "Bitcoin (BTC)", "BTC", ["XBTUSD", "XXBTZUSD"]],
+  eth: ["ethereum", "Ethereum (ETH)", "ETH", ["ETHUSD", "XETHZUSD"]], ethereum: ["ethereum", "Ethereum (ETH)", "ETH", ["ETHUSD", "XETHZUSD"]],
+  sol: ["solana", "Solana (SOL)", "SOL", ["SOLUSD", "SOLUSD"]], solana: ["solana", "Solana (SOL)", "SOL", ["SOLUSD", "SOLUSD"]],
+  bnb: ["binancecoin", "BNB", "BNB", ["BNBUSD", "BNBUSD"]], xrp: ["ripple", "XRP", "XRP", ["XRPUSD", "XXRPZUSD"]],
+  doge: ["dogecoin", "Dogecoin (DOGE)", "DOGE", ["DOGEUSD", "XDGUSD"]], ada: ["cardano", "Cardano (ADA)", "ADA", ["ADAUSD", "ADAUSD"]],
+  usdt: ["tether", "Tether (USDT)", "USDT", ["USDTUSD", "USDTZUSD"]],
 };
 
 async function fetchJson(url, fetchImpl, timeoutMs) {
@@ -308,12 +310,75 @@ function erroCurto(e) {
   return String((e && e.message) || e || "erro").slice(0, 60);
 }
 
-// Fallback: Binance pública (data-api.binance.vision, pares USDT, sem chave)
+
+async function cambioAwesome(querUsdt, fetchImpl, timeoutMs) {
+  try {
+    const aw = await fetchJson("https://economia.awesomeapi.com.br/json/last/" +
+      (querUsdt ? "USD-BRL,USDT-BRL" : "USD-BRL"), fetchImpl, timeoutMs);
+    const usdBrl = Number(aw && aw.USDBRL && aw.USDBRL.bid);
+    return { aw, cambio: Number.isFinite(usdBrl) && usdBrl > 0 ? usdBrl : null };
+  } catch { return { aw: null, cambio: null }; }
+}
+
+function montarCotacao(escolhidas, precos, fonteBase, provider, cambio) {
+  const linhas = [], semDado = [];
+  for (const [id, nome] of escolhidas) {
+    const p = precos.get(id);
+    if (!p || !(p.usd > 0)) { semDado.push(nome); continue; }
+    const usdFmt = fmtMoeda(p.usd, "USD");
+    const brlFmt = cambio ? fmtMoeda(p.usd * cambio, "BRL") : null;
+    linhas.push("• " + nome + ": " + (brlFmt ? brlFmt + " · " + usdFmt : usdFmt + " (real indisponível agora)") + fmtVar24(p.var24));
+  }
+  if (!linhas.length) throw new Error("resposta sem preço");
+  if (semDado.length) linhas.push("Sem dado agora: " + semDado.join(", ") + ".");
+  const fonte = fonteBase + (cambio ? " + AwesomeAPI (dólar pra converter)" : " (AwesomeAPI não respondeu pra converter)");
+  return { reply: ["Cotação agora (fonte: " + fonte + ", atualizado agora):", ...linhas,
+    "Isso é preço de mercado, não recomendação nem sinal.", "",
+    "Próximo passo: quer que eu transforme isso num post? Manda /legenda com o tema."].join("\n"),
+    provider, fonte };
+}
+
+// Kraken pública sem chave: 1 pedido com todos os pares; c=último, o=abertura.
+async function cotacaoKraken(escolhidas, fetchImpl, timeoutMs) {
+  const pares = escolhidas.map(([, , , k]) => k[0]).join(",");
+  const [data, { cambio }] = await Promise.all([
+    fetchJson("https://api.kraken.com/0/public/Ticker?pair=" + pares, fetchImpl, timeoutMs),
+    cambioAwesome(false, fetchImpl, timeoutMs),
+  ]);
+  if (data && Array.isArray(data.error) && data.error.length) throw new Error(String(data.error[0]).slice(0, 60));
+  const precos = new Map();
+  for (const [id, , , k] of escolhidas) {
+    const t = data && data.result && data.result[k[1]];
+    const usd = Number(t && t.c && t.c[0]), open = Number(t && t.o);
+    if (usd > 0) precos.set(id, { usd, var24: open > 0 ? (usd / open - 1) * 100 : null });
+  }
+  return montarCotacao(escolhidas, precos, "Kraken pública (preço em USD)", "kraken+awesomeapi", cambio);
+}
+
+// Coinbase Exchange pública sem chave: /stats por produto (last/open).
+async function cotacaoCoinbase(escolhidas, fetchImpl, timeoutMs) {
+  const [resultados, { cambio }] = await Promise.all([
+    Promise.allSettled(escolhidas.map(([, , simb]) =>
+      fetchJson("https://api.exchange.coinbase.com/products/" + simb + "-USD/stats", fetchImpl, timeoutMs))),
+    cambioAwesome(false, fetchImpl, timeoutMs),
+  ]);
+  const precos = new Map(), erros = [];
+  resultados.forEach((r, i) => {
+    if (r.status === "fulfilled") {
+      const usd = Number(r.value && r.value.last), open = Number(r.value && r.value.open);
+      if (usd > 0) precos.set(escolhidas[i][0], { usd, var24: open > 0 ? (usd / open - 1) * 100 : null });
+    } else erros.push("Coinbase " + escolhidas[i][2] + ": " + erroCurto(r.reason));
+  });
+  if (!precos.size) throw new Error(erros.join("; ") || "resposta sem preço");
+  return montarCotacao(escolhidas, precos, "Coinbase pública (preço em USD)", "coinbase+awesomeapi", cambio);
+}
+
+// Fallback final: Binance pública (data-api.binance.vision, pares USDT, sem chave)
 // + AwesomeAPI USD-BRL pra converter pra real. USDT não tem par USDT: sai da
 // razão USDT-BRL / USD-BRL da própria AwesomeAPI. AwesomeAPI fora do ar não
 // mata a cotação: mostra só US$ e declara que o real ficou indisponível.
-async function cotacaoFallback(escolhidas, fetchImpl, timeoutMs) {
-  const comPar = escolhidas.filter(([, , simb]) => simb);
+async function cotacaoBinance(escolhidas, fetchImpl, timeoutMs) {
+  const comPar = escolhidas.filter(([id, , simb]) => simb && id !== "usdt");
   const querUsdt = escolhidas.some(([id]) => id === "usdt");
   const pares = querUsdt ? "USD-BRL,USDT-BRL" : "USD-BRL";
   // Um pedido por par (symbol=BTCUSDT): o espelho data-api.binance.vision
@@ -348,7 +413,7 @@ async function cotacaoFallback(escolhidas, fetchImpl, timeoutMs) {
   let atualizadoMs = null;
   for (const [id, nome, simb] of escolhidas) {
     let usd = null, var24 = null;
-    if (simb) {
+    if (simb && id !== "usdt") {
       const t = tickers.get(simb + "USDT");
       const preco = t && Number(t.lastPrice);
       if (Number.isFinite(preco) && preco > 0) {
@@ -425,14 +490,17 @@ async function comandoCotacao(arg, fetchImpl, timeoutMs) {
   } catch (e) {
     erroCoinGecko = erroCurto(e); // CoinGecko grátis dá 429 fácil: cai pro plano B
   }
-  try {
-    return await cotacaoFallback(escolhidas, fetchImpl, timeoutMs);
-  } catch (e) {
+  const errosFallback = [];
+  for (const [nomeFonte, fn] of [["Kraken", cotacaoKraken], ["Coinbase", cotacaoCoinbase], ["Binance", cotacaoBinance]]) {
+    try { return await fn(escolhidas, fetchImpl, timeoutMs); }
+    catch (e) { errosFallback.push(nomeFonte + ": " + String((e && e.message) || e).slice(0, 120)); }
+  }
+  try { throw new Error(errosFallback.join("; ")); } catch (e) {
     return {
       reply: "Não consegui buscar a cotação agora (CoinGecko: " + erroCoinGecko +
         "; plano B " + String((e && e.message) || e).slice(0, 200) + "). Não vou inventar número, Christian.\n\n" +
-        "Próximo passo: tenta /cotacao de novo em instantes; se repetir, confere direto no CoinGecko/Binance antes de postar qualquer preço.",
-      provider: "indisponivel", fonte: "CoinGecko/Binance/AwesomeAPI", indisponivel: true,
+        "Próximo passo: tenta /cotacao de novo em instantes; se repetir, confere direto na Kraken/Coinbase antes de postar qualquer preço.",
+      provider: "indisponivel", fonte: "CoinGecko/Kraken/Coinbase/Binance/AwesomeAPI", indisponivel: true,
     };
   }
 }
