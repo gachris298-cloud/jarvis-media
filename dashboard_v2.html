@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Nation VIP — Sala de Inteligência Cripto</title>
+<meta name="description" content="Preços, medo e ganância e notícias verificadas de cripto em tempo real. Comunidade Happy Nation BR.">
+<style>
+  :root{
+    --bg:#050b1d; --bg2:#0a1430; --card:#0d1a3d; --card2:#122354;
+    --gold:#f5c542; --gold2:#ffd970; --text:#f4f6ff; --muted:#a9b6dd;
+    --green:#2ee59d; --red:#ff5d73; --border:rgba(245,197,66,.28);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,#1b2f6e 0%,transparent 60%),
+               radial-gradient(900px 500px at -10% 20%,#3a2a08 0%,transparent 55%),
+               linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    color:var(--text); min-height:100vh; font-size:19px; line-height:1.5;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px;font-weight:900;
+    background:linear-gradient(145deg,var(--gold),#b8860b);color:#101a3a;box-shadow:0 8px 28px rgba(245,197,66,.35)}
+  h1{font-size:clamp(28px,4.5vw,42px);letter-spacing:.3px;line-height:1.1}
+  h1 .gold{color:var(--gold)}
+  .sub{color:var(--muted);font-size:18px;margin-top:4px}
+  .clock{text-align:right}
+  .clock .time{font-size:34px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums}
+  .clock .date{color:var(--muted);font-size:16px;text-transform:capitalize}
+  .badge{display:inline-block;margin-top:6px;padding:4px 12px;border:1px solid var(--border);border-radius:999px;
+    color:var(--gold2);font-size:14px;font-weight:700;letter-spacing:.6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:26px}
+  .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+    border-radius:var(--radius);padding:24px;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+  .card h2{font-size:17px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .price{font-size:clamp(30px,4vw,40px);font-weight:900;font-variant-numeric:tabular-nums}
+  .price small{font-size:18px;color:var(--muted);font-weight:600}
+  .chg{font-size:21px;font-weight:800;margin-top:6px}
+  .up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
+  .meta{color:var(--muted);font-size:15px;margin-top:8px}
+  .coin-ic{font-size:26px;margin-right:8px}
+  /* Medo & Ganância */
+  .fg-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .fg-num{font-size:72px;font-weight:900;line-height:1;color:var(--gold2)}
+  .fg-label{font-size:26px;font-weight:800}
+  .gauge{flex:1;min-width:220px}
+  .gauge-bar{height:22px;border-radius:999px;position:relative;
+    background:linear-gradient(90deg,#ff3b30 0%,#ff9500 28%,#ffd60a 50%,#a6e22e 74%,#2ee59d 100%)}
+  .gauge-dot{position:absolute;top:50%;width:30px;height:30px;border-radius:50%;background:#fff;
+    border:5px solid #101a3a;transform:translate(-50%,-50%);transition:left .8s ease;left:50%}
+  .gauge-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-top:8px}
+  /* Notícias */
+  .news-card{margin-top:18px}
+  .news-list{list-style:none;display:grid;gap:0}
+  .news-list li{padding:18px 4px;border-bottom:1px solid rgba(169,182,221,.16)}
+  .news-list li:last-child{border-bottom:none}
+  .news-list a{color:var(--text);text-decoration:none;font-size:21px;font-weight:700;line-height:1.35}
+  .news-list a:hover{color:var(--gold2)}
+  .news-src{color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.4px;margin-bottom:4px;text-transform:uppercase}
+  .news-when{color:var(--muted);font-size:15px;margin-top:4px}
+  /* CTA */
+  .cta{margin-top:26px;text-align:center;padding:36px 24px;border-radius:var(--radius);
+    background:linear-gradient(150deg,#1a2c66,#0d1a3d 60%);border:1px solid var(--border);
+    box-shadow:0 18px 44px rgba(0,0,0,.5)}
+  .cta h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}
+  .cta p{color:var(--muted);max-width:720px;margin:0 auto 22px;font-size:19px}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:17px 32px;border-radius:999px;font-size:20px;font-weight:900;text-decoration:none;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:linear-gradient(145deg,var(--gold2),var(--gold));color:#101a3a;box-shadow:0 10px 30px rgba(245,197,66,.4)}
+  .btn-ghost{border:2px solid var(--gold);color:var(--gold2)}
+  footer{margin-top:34px;color:var(--muted);font-size:15px;text-align:center;line-height:1.7}
+  .status{font-size:15px;color:var(--muted);margin-top:14px}
+  .status b{color:var(--gold2)}
+  .skeleton{color:var(--muted);animation:pulse 1.4s infinite}
+  @keyframes pulse{50%{opacity:.45}}
+  /* Gráfico Lightweight Charts */
+  .chart-card{margin-top:18px}
+  .chart-head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .chart-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .cbtn{padding:12px 26px;border-radius:999px;border:2px solid var(--border);background:transparent;
+    color:var(--muted);font-size:19px;font-weight:900;cursor:pointer;font-family:inherit}
+  .cbtn:hover{color:var(--gold2)}
+  .cbtn.active{background:linear-gradient(145deg,var(--gold2),var(--gold));color:#101a3a;border-color:var(--gold)}
+  .cbtn.tf{padding:12px 20px;font-size:17px}
+  .chart-legend{font-size:20px;font-weight:700;margin:14px 0 6px;font-variant-numeric:tabular-nums;min-height:30px}
+  .chart-legend .lbl{color:var(--muted);font-weight:600}
+  #chart{width:100%;height:440px}
+  .chart-attrib{margin-top:10px;font-size:15px;color:var(--muted)}
+  .chart-attrib a{color:var(--gold2)}
+  @media (max-width:640px){ .clock{text-align:left} .fg-num{font-size:56px} #chart{height:340px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo">₿</div>
+      <div>
+        <h1>Happy Nation <span class="gold">VIP</span></h1>
+        <div class="sub">Sala de Inteligência Cripto — dados e notícias, sem frescura</div>
+      </div>
+    </div>
+    <div class="clock">
+      <div class="time" id="clock">--:--:--</div>
+      <div class="date" id="date">carregando…</div>
+      <span class="badge">HORÁRIO DE BRASÍLIA (BRT)</span>
+    </div>
+  </header>
+
+  <!-- PREÇOS -->
+  <section class="grid" aria-label="Preços">
+    <div class="card">
+      <h2><span class="coin-ic">₿</span>Bitcoin · BTC</h2>
+      <div class="price" id="btc-price"><span class="skeleton">carregando…</span></div>
+      <div class="chg flat" id="btc-chg">—</div>
+      <div class="meta" id="btc-meta">Fonte: CoinGecko</div>
+    </div>
+    <div class="card">
+      <h2><span class="coin-ic">Ξ</span>Ethereum · ETH</h2>
+      <div class="price" id="eth-price"><span class="skeleton">carregando…</span></div>
+      <div class="chg flat" id="eth-chg">—</div>
+      <div class="meta" id="eth-meta">Fonte: CoinGecko</div>
+    </div>
+    <div class="card">
+      <h2><span class="coin-ic">◎</span>Solana · SOL</h2>
+      <div class="price" id="sol-price"><span class="skeleton">carregando…</span></div>
+      <div class="chg flat" id="sol-chg">—</div>
+      <div class="meta" id="sol-meta">Fonte: CoinGecko</div>
+    </div>
+  </section>
+
+  <!-- GRÁFICO PROFISSIONAL -->
+  <section class="card chart-card" aria-label="Gráfico de preço">
+    <div class="chart-head">
+      <h2 style="margin:0">📈 Gráfico ao vivo</h2>
+      <div class="chart-btns" role="group" aria-label="Moeda">
+        <button class="cbtn active" id="btn-btc" type="button">₿ Bitcoin</button>
+        <button class="cbtn" id="btn-eth" type="button">Ξ Ethereum</button>
+      </div>
+      <div class="chart-btns" role="group" aria-label="Período de cada vela">
+        <button class="cbtn tf active" id="tf-1h" type="button">1 hora</button>
+        <button class="cbtn tf" id="tf-4h" type="button">4 horas</button>
+        <button class="cbtn tf" id="tf-1d" type="button">1 dia</button>
+      </div>
+    </div>
+    <div class="chart-legend" id="chart-legend"><span class="skeleton">Carregando gráfico…</span></div>
+    <div id="chart"></div>
+    <div class="chart-attrib">
+      <span id="chart-source">Candles: Binance (API pública, sem chave)</span> ·
+      Gráfico: <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">Lightweight Charts™ by TradingView</a>
+    </div>
+  </section>
+
+  <!-- MEDO & GANÂNCIA -->
+  <section class="card" style="margin-top:18px" aria-label="Índice Medo e Ganância">
+    <h2>Índice Medo &amp; Ganância</h2>
+    <div class="fg-wrap">
+      <div>
+        <div class="fg-num" id="fg-num">—</div>
+        <div class="fg-label" id="fg-label"><span class="skeleton">carregando…</span></div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-bar"><div class="gauge-dot" id="fg-dot"></div></div>
+        <div class="gauge-scale"><span>0 · Medo extremo</span><span>50 · Neutro</span><span>100 · Ganância extrema</span></div>
+        <div class="meta" id="fg-meta">Fonte: alternative.me</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTÍCIAS -->
+  <section class="card news-card" aria-label="Notícias">
+    <h2>📰 Top notícias cripto</h2>
+    <ul class="news-list" id="news">
+      <li><span class="skeleton">Buscando as últimas notícias…</span></li>
+    </ul>
+    <div class="status" id="news-status"></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Quer isso todo dia, explicado sem enrolação?</h2>
+    <p>Na <b>Happy Nation VIP</b> você recebe notícias verificadas, aulas de gráfico e acompanhamento na comunidade — por <b>R$ 19,90/mês</b> para fundadores. Conteúdo educativo, sem promessa de lucro.</p>
+    <div class="btns">
+      <a class="btn btn-gold" href="https://pay.cakto.com.br/js5fmbk_1515560" target="_blank" rel="noopener">Entrar no VIP · R$ 19,90/mês</a>
+      <a class="btn btn-ghost" href="https://t.me/+Ew59fVKrQi84NmUx" target="_blank" rel="noopener">Grupo gratuito no Telegram</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="status" id="updated">Atualizando dados…</div>
+    <p>Conteúdo educativo, não é recomendação de investimento. Cripto e trading envolvem risco de perda.<br>
+    Preços: CoinGecko · Candles: Binance API pública (fallback CoinGecko) · Medo &amp; Ganância: alternative.me · Notícias: fontes públicas via RSS, com link para a matéria original.<br>
+    Charts by <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener" style="color:var(--gold2)">Lightweight Charts™ by TradingView</a> (Apache-2.0).</p>
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const fmtUSD = v => "US$ " + v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtBRL = v => "R$ " + v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/* ---------- Relógio BRT ---------- */
+function tickClock(){
+  const now = new Date();
+  $("clock").textContent = new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
+  $("date").textContent = new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+}
+tickClock(); setInterval(tickClock,1000);
+
+/* ---------- Preços CoinGecko ---------- */
+const COINS = [
+  {id:"bitcoin",  price:"btc-price", chg:"btc-chg", meta:"btc-meta"},
+  {id:"ethereum", price:"eth-price", chg:"eth-chg", meta:"eth-meta"},
+  {id:"solana",   price:"sol-price", chg:"sol-chg", meta:"sol-meta"}
+];
+async function loadPrices(){
+  try{
+    const url = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd,brl&include_24hr_change=true";
+    const r = await fetch(url);
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const d = await r.json();
+    for(const c of COINS){
+      const v = d[c.id];
+      if(!v) continue;
+      $(c.price).innerHTML = fmtUSD(v.usd) + " <small>· " + fmtBRL(v.brl) + "</small>";
+      const ch = v.usd_24h_change;
+      const el = $(c.chg);
+      el.textContent = (ch>=0?"▲ +":"▼ ") + ch.toFixed(2).replace(".",",") + "% em 24h";
+      el.className = "chg " + (ch>0.05?"up":ch<-0.05?"down":"flat");
+      $(c.meta).textContent = "Fonte: CoinGecko · atualizado agora";
+    }
+    markUpdated();
+  }catch(e){
+    for(const c of COINS){
+      if($(c.price).textContent.includes("carregando"))
+        $(c.price).innerHTML = '<span class="skeleton">indisponível no momento</span>';
+      $(c.meta).textContent = "Fonte: CoinGecko · tentando de novo em 1 min";
+    }
+  }
+}
+
+/* ---------- Medo & Ganância alternative.me ---------- */
+const FG_PT = {"Extreme Fear":"Medo extremo","Fear":"Medo","Neutral":"Neutro","Greed":"Ganância","Extreme Greed":"Ganância extrema"};
+async function loadFearGreed(){
+  try{
+    const r = await fetch("https://api.alternative.me/fng/?limit=1");
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const d = await r.json();
+    const item = d && d.data && d.data[0];
+    if(!item) throw new Error("sem dados");
+    const val = parseInt(item.value,10);
+    $("fg-num").textContent = val;
+    $("fg-label").textContent = FG_PT[item.value_classification] || item.value_classification;
+    $("fg-dot").style.left = val + "%";
+    const when = new Date(parseInt(item.timestamp,10)*1000);
+    $("fg-meta").textContent = "Fonte: alternative.me · leitura de " +
+      new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).format(when) + " BRT";
+  }catch(e){
+    $("fg-label").innerHTML = '<span class="skeleton">indisponível no momento</span>';
+    $("fg-meta").textContent = "Fonte: alternative.me · tentando de novo em 5 min";
+  }
+}
+
+/* ---------- Notícias RSS (com proxies CORS e fallback) ---------- */
+const FEEDS = [
+  {name:"Cointelegraph Brasil", url:"https://br.cointelegraph.com/rss"},
+  {name:"CoinDesk",             url:"https://www.coindesk.com/arc/outboundfeeds/rss/"},
+  {name:"Decrypt",              url:"https://decrypt.co/feed"}
+];
+const PROXIES = [
+  u => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+  u => "https://corsproxy.io/?url=" + encodeURIComponent(u),
+  u => u
+];
+async function fetchFeed(feed){
+  for(const p of PROXIES){
+    try{
+      const r = await fetch(p(feed.url));
+      if(!r.ok) continue;
+      const text = await r.text();
+      const xml = new DOMParser().parseFromString(text,"text/xml");
+      const items = [...xml.querySelectorAll("item")].slice(0,6).map(it => ({
+        title:(it.querySelector("title")?.textContent||"").trim(),
+        link:(it.querySelector("link")?.textContent||"").trim(),
+        date:new Date(it.querySelector("pubDate")?.textContent||""),
+        source:feed.name
+      })).filter(i=>i.title && i.link);
+      if(items.length) return items;
+    }catch(e){/* tenta o próximo proxy */}
+  }
+  return [];
+}
+function timeAgo(date){
+  if(isNaN(date)) return "";
+  const min = Math.max(1,Math.round((Date.now()-date)/60000));
+  if(min<60) return "há "+min+" min";
+  const h = Math.round(min/60);
+  if(h<24) return "há "+h+" h";
+  return new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).format(date)+" BRT";
+}
+async function loadNews(){
+  const results = await Promise.all(FEEDS.map(fetchFeed));
+  let items = results.flat();
+  // deduplica por título e ordena por data (mais novas primeiro)
+  const seen = new Set();
+  items = items.filter(i=>{const k=i.title.toLowerCase(); if(seen.has(k))return false; seen.add(k); return true;});
+  items.sort((a,b)=>(b.date||0)-(a.date||0));
+  items = items.slice(0,8);
+  const ul = $("news");
+  if(!items.length){
+    ul.innerHTML = "<li>Notícias indisponíveis no momento. " +
+      '<a href="https://t.me/+Ew59fVKrQi84NmUx" target="_blank" rel="noopener" style="color:var(--gold2)">Veja as últimas no Telegram →</a></li>';
+    $("news-status").textContent = "Tentando de novo em 5 minutos.";
+    return;
+  }
+  ul.innerHTML = items.map(i =>
+    '<li><div class="news-src">'+escapeHtml(i.source)+'</div>' +
+    '<a href="'+escapeHtml(i.link)+'" target="_blank" rel="noopener">'+escapeHtml(i.title)+'</a>' +
+    '<div class="news-when">'+timeAgo(i.date)+'</div></li>'
+  ).join("");
+  $("news-status").innerHTML = "Fontes públicas via RSS · manchete no idioma original · clique para ler na fonte.";
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function markUpdated(){
+  $("updated").innerHTML = "Última atualização: <b>" +
+    new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date()) +
+    " BRT</b> · preços a cada 60s";
+}
+
+/* ---------- Gráfico Lightweight Charts (TradingView) ---------- */
+/* Candles: Binance API pública sem chave (data-api.binance.vision é o espelho
+   oficial de dados públicos; api.binance.com como segunda tentativa).
+   Se a Binance não responder, fallback CoinGecko OHLC. Nunca inventa preço. */
+const CHART_COINS = {
+  btc:{binance:"BTCUSDT", gecko:"bitcoin",  nome:"Bitcoin · BTC/USDT"},
+  eth:{binance:"ETHUSDT", gecko:"ethereum", nome:"Ethereum · ETH/USDT"}
+};
+const GECKO_DAYS = {"1h":1, "4h":7, "1d":90}; /* valores aceitos pela API; duração aprox. da vela no fallback */
+let chartState = {coin:"btc", tf:"1h", chart:null, candles:null, volume:null, last:null};
+
+async function fetchCandlesBinance(symbol, interval, limit){
+  const hosts = ["https://data-api.binance.vision", "https://api.binance.com"];
+  for(const h of hosts){
+    try{
+      const r = await fetch(h + "/api/v3/klines?symbol=" + symbol + "&interval=" + interval + "&limit=" + limit);
+      if(!r.ok) continue;
+      const d = await r.json();
+      if(!Array.isArray(d) || !d.length) continue;
+      return d.map(k => ({
+        time: Math.floor(k[0]/1000),
+        open: parseFloat(k[1]), high: parseFloat(k[2]),
+        low: parseFloat(k[3]),  close: parseFloat(k[4]),
+        volume: parseFloat(k[5])
+      }));
+    }catch(e){/* tenta o próximo host */}
+  }
+  return null;
+}
+async function fetchCandlesGecko(geckoId, tf){
+  try{
+    const r = await fetch("https://api.coingecko.com/api/v3/coins/" + geckoId +
+      "/ohlc?vs_currency=usd&days=" + GECKO_DAYS[tf]);
+    if(!r.ok) return null;
+    const d = await r.json();
+    if(!Array.isArray(d) || !d.length) return null;
+    return d.map(k => ({time:Math.floor(k[0]/1000), open:k[1], high:k[2], low:k[3], close:k[4], volume:null}));
+  }catch(e){ return null; }
+}
+function chartLegend(c){
+  if(!c){ $("chart-legend").innerHTML = '<span class="skeleton">Gráfico indisponível no momento — tentando de novo em 1 min.</span>'; return; }
+  const up = c.close >= c.open;
+  $("chart-legend").innerHTML =
+    CHART_COINS[chartState.coin].nome + " · vela de " + chartState.tf.replace("h"," hora(s)").replace("d"," dia") +
+    ' &nbsp;<span class="lbl">Abriu</span> ' + fmtUSD(c.open) +
+    ' <span class="lbl">Máx</span> ' + fmtUSD(c.high) +
+    ' <span class="lbl">Mín</span> ' + fmtUSD(c.low) +
+    ' <span class="lbl">Agora</span> <span class="' + (up?"up":"down") + '">' + fmtUSD(c.close) + "</span>";
+}
+function initChart(){
+  if(typeof LightweightCharts === "undefined"){
+    $("chart-legend").innerHTML = '<span class="skeleton">Biblioteca do gráfico não carregou — recarregue a página.</span>';
+    return false;
+  }
+  const el = $("chart");
+  chartState.chart = LightweightCharts.createChart(el, {
+    width: el.clientWidth, height: el.clientHeight,
+    layout:{background:{type:"solid",color:"transparent"}, textColor:"#a9b6dd", fontSize:15,
+            attributionLogo:true},
+    grid:{vertLines:{color:"rgba(169,182,221,.10)"}, horzLines:{color:"rgba(169,182,221,.10)"}},
+    rightPriceScale:{borderColor:"rgba(245,197,66,.35)"},
+    timeScale:{borderColor:"rgba(245,197,66,.35)", timeVisible:true, secondsVisible:false},
+    localization:{locale:"pt-BR"}
+  });
+  chartState.candles = chartState.chart.addCandlestickSeries({
+    upColor:"#2ee59d", downColor:"#ff5d73",
+    borderUpColor:"#2ee59d", borderDownColor:"#ff5d73",
+    wickUpColor:"#2ee59d", wickDownColor:"#ff5d73",
+    priceFormat:{type:"price", precision:2, minMove:0.01}
+  });
+  chartState.volume = chartState.chart.addHistogramSeries({
+    priceFormat:{type:"volume"}, priceScaleId:"vol"
+  });
+  chartState.chart.priceScale("vol").applyOptions({scaleMargins:{top:0.82, bottom:0}});
+  chartState.chart.subscribeCrosshairMove(p => {
+    const c = p && p.seriesData ? p.seriesData.get(chartState.candles) : null;
+    chartLegend(c || chartState.last);
+  });
+  new ResizeObserver(() => {
+    chartState.chart.applyOptions({width: el.clientWidth, height: el.clientHeight});
+  }).observe(el);
+  return true;
+}
+async function loadChart(){
+  if(!chartState.chart && !initChart()) return;
+  const coin = CHART_COINS[chartState.coin];
+  let data = await fetchCandlesBinance(coin.binance, chartState.tf, 120);
+  let source = "Candles: Binance (API pública, sem chave) · atualiza a cada 60s";
+  if(!data){
+    data = await fetchCandlesGecko(coin.gecko, chartState.tf);
+    source = "Candles: CoinGecko (fallback — Binance indisponível agora)";
+  }
+  if(!data){ chartLegend(null); return; }
+  chartState.candles.setData(data);
+  chartState.volume.setData(data.filter(c=>c.volume!=null).map(c => ({
+    time:c.time, value:c.volume,
+    color: c.close>=c.open ? "rgba(46,229,157,.45)" : "rgba(255,93,115,.45)"
+  })));
+  chartState.last = data[data.length-1];
+  chartLegend(chartState.last);
+  $("chart-source").textContent = source;
+  chartState.chart.timeScale().fitContent();
+}
+async function refreshChartTail(){
+  /* Atualiza só as últimas velas, sem resetar o zoom de quem está olhando. */
+  if(!chartState.chart || !chartState.last) return;
+  const coin = CHART_COINS[chartState.coin];
+  const data = await fetchCandlesBinance(coin.binance, chartState.tf, 3);
+  if(!data) return; /* mantém o que está na tela; nunca apaga nem inventa */
+  for(const c of data){
+    chartState.candles.update(c);
+    if(c.volume!=null) chartState.volume.update({
+      time:c.time, value:c.volume,
+      color: c.close>=c.open ? "rgba(46,229,157,.45)" : "rgba(255,93,115,.45)"
+    });
+  }
+  chartState.last = data[data.length-1];
+  chartLegend(chartState.last);
+}
+function setChartCoin(coin){
+  chartState.coin = coin;
+  $("btn-btc").classList.toggle("active", coin==="btc");
+  $("btn-eth").classList.toggle("active", coin==="eth");
+  loadChart();
+}
+function setChartTf(tf){
+  chartState.tf = tf;
+  for(const t of ["1h","4h","1d"]) $("tf-"+t).classList.toggle("active", t===tf);
+  loadChart();
+}
+$("btn-btc").addEventListener("click", () => setChartCoin("btc"));
+$("btn-eth").addEventListener("click", () => setChartCoin("eth"));
+for(const t of ["1h","4h","1d"]) $("tf-"+t).addEventListener("click", () => setChartTf(t));
+
+/* ---------- Carga inicial + refresh ---------- */
+loadPrices(); loadFearGreed(); loadNews(); loadChart();
+setInterval(loadPrices, 60000);
+setInterval(refreshChartTail, 60000);
+setInterval(loadFearGreed, 300000);
+setInterval(loadNews, 300000);
+</script>
+</body>
+</html>
