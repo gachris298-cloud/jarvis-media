@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Escritório animado da Agência Autônoma do Christian: 32 agentes, status real e CRM de views e engajamento.">
+<meta name="theme-color" content="#070d1f">
+<title>Salinha 4D v6 leve — Agência Autônoma do Christian</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#070d1f;--panel:#0e1730;--panel2:#13203f;--gold:#f5c542;--text:#f4f6ff;
+    --muted:#aebadd;--green:#37d67a;--blue:#4da3ff;--orange:#ffb020;--border:#26365f;
+  }
+  body{background:radial-gradient(1200px 600px at 50% -10%,#16265a 0%,var(--bg) 60%);
+       color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+       font-size:19px;line-height:1.45;padding:18px}
+  header{max-width:1500px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:14px;
+         align-items:center;justify-content:space-between}
+  h1{font-size:38px;line-height:1.1}
+  h1 .gold{color:var(--gold)}
+  .sub{color:var(--muted);font-size:19px;margin-top:4px}
+  .clock{background:var(--panel);border:2px solid var(--border);border-radius:16px;
+         padding:10px 20px;text-align:center;min-width:230px}
+  .clock .time{font-size:36px;font-weight:800;color:var(--gold);line-height:1}
+  .clock .date{color:var(--muted);font-size:17px;text-transform:capitalize}
+  main{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:16px}
+  @media(max-width:1050px){main{grid-template-columns:1fr}}
+  .stage{background:var(--panel);border:2px solid var(--border);border-radius:20px;
+         padding:12px;position:relative}
+  canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:pointer;
+         background:linear-gradient(180deg,#101c3d,#0a1228)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:12px 2px 2px;align-items:center}
+  button{background:var(--panel2);color:var(--text);border:2px solid var(--border);
+         border-radius:999px;padding:10px 20px;font-size:18px;font-weight:700;cursor:pointer}
+  button:hover{border-color:var(--gold)}
+  button.active{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;color:var(--muted);font-size:18px}
+  .dot{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:7px}
+  aside{display:flex;flex-direction:column;gap:16px}
+  .card{background:var(--panel);border:2px solid var(--border);border-radius:20px;padding:18px}
+  .card h2{font-size:26px;margin-bottom:12px}
+  .card h2 .gold{color:var(--gold)}
+  .counters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .counter{background:var(--panel2);border-radius:14px;padding:12px;text-align:center}
+  .counter .num{font-size:40px;font-weight:800;line-height:1}
+  .counter .lbl{color:var(--muted);font-size:17px;margin-top:4px}
+  .fronts{list-style:none;margin-top:6px}
+  .fronts li{padding:9px 0;border-bottom:1px solid var(--border);font-size:18px}
+  .fronts li:last-child{border-bottom:none}
+  .fronts b{color:var(--gold)}
+  #selName{font-size:28px;font-weight:800;line-height:1.15}
+  #selRole{color:var(--muted);font-size:19px;margin:2px 0 10px}
+  .badge{display:inline-block;border-radius:999px;padding:5px 16px;font-weight:800;font-size:17px;margin-bottom:12px}
+  .badge.w{background:#0d3a22;color:var(--green);border:2px solid var(--green)}
+  .badge.a{background:#0d2a4a;color:var(--blue);border:2px solid var(--blue)}
+  .badge.wait{background:#3d2c05;color:var(--orange);border:2px solid var(--orange)}
+  #selTask{font-size:20px}
+  #selPersona{color:var(--muted);margin-top:10px;font-size:18px}
+  .warn{max-width:1500px;margin:16px auto 0;background:#2a2105;border:2px solid var(--orange);
+        border-radius:16px;padding:14px 20px;font-size:18px}
+  .warn b{color:var(--orange)}
+  #tooltip{position:fixed;pointer-events:none;background:#0a1228f2;border:2px solid var(--gold);
+           border-radius:12px;padding:8px 14px;font-size:18px;font-weight:700;display:none;z-index:10;
+           max-width:320px}
+  #tooltip small{display:block;color:var(--muted);font-weight:400}
+  footer{max-width:1500px;margin:14px auto 0;color:var(--muted);font-size:17px;text-align:center}
+
+  /* ===== CRM views & engajamento ===== */
+  .crm{max-width:1500px;margin:16px auto 0;background:var(--panel);border:2px solid var(--gold);
+       border-radius:20px;padding:20px}
+  .crm h2{font-size:32px;margin-bottom:4px}
+  .crm h2 .gold{color:var(--gold)}
+  .crm .crm-sub{color:var(--muted);font-size:18px;margin-bottom:16px}
+  .crm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+  .plat{background:var(--panel2);border:2px solid var(--border);border-radius:16px;padding:16px}
+  .plat h3{font-size:24px;margin-bottom:2px}
+  .plat .acct{color:var(--muted);font-size:17px;margin-bottom:12px}
+  .big{font-size:44px;font-weight:800;line-height:1;color:var(--gold)}
+  .big-lbl{color:var(--muted);font-size:17px;margin:3px 0 12px}
+  .stat{display:flex;justify-content:space-between;gap:10px;padding:7px 0;
+        border-bottom:1px solid var(--border);font-size:19px}
+  .stat:last-child{border-bottom:none}
+  .stat b{font-size:21px}
+  .bar-row{margin:10px 0}
+  .bar-row .bar-lbl{display:flex;justify-content:space-between;font-size:18px;margin-bottom:4px}
+  .bar{height:22px;background:#0a1228;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+  .bar>i{display:block;height:100%;border-radius:999px}
+  .unavail{font-size:22px;font-weight:800;color:var(--orange);margin:8px 0}
+  .why{color:var(--muted);font-size:17px}
+  .crm-note{color:var(--muted);font-size:17px;margin-top:14px}
+  .topvid{list-style:none}
+  .topvid li{padding:7px 0;border-bottom:1px solid var(--border);font-size:18px}
+  .topvid li:last-child{border-bottom:none}
+  .topvid b{color:var(--gold);font-size:20px}
+
+  .rooms{display:flex;flex-wrap:wrap;gap:10px;margin:12px 2px 0}
+  .rooms button{font-size:19px;padding:12px 22px}
+  .zoomctl{display:inline-flex;gap:8px;align-items:center;margin-left:auto}
+  .zoomctl button{font-size:26px;padding:6px 22px}
+  #zoomLbl{font-size:19px;font-weight:800;color:var(--gold);min-width:70px;text-align:center}
+  canvas{touch-action:none;cursor:grab}
+  canvas.dragging{cursor:grabbing}
+  #ficha{position:fixed;inset:0;background:rgba(3,6,18,.78);display:none;z-index:50;
+         align-items:center;justify-content:center;padding:18px}
+  #ficha.open{display:flex}
+  .ficha-box{background:var(--panel);border:3px solid var(--gold);border-radius:24px;
+             max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:28px}
+  .ficha-box h2{font-size:40px;line-height:1.1}
+  .ficha-box .persona{color:var(--gold);font-size:24px;font-weight:800;margin:4px 0 12px}
+  .ficha-box h3{font-size:24px;margin:20px 0 8px;color:var(--gold)}
+  .ficha-box p,.ficha-box li{font-size:21px}
+  .ficha-box ol{margin-left:28px}
+  .ficha-close{float:right;font-size:22px}
+
+  /* ===== v4 premium: vidro, luz, profundidade ===== */
+  body{background:radial-gradient(900px 500px at 15% -5%,#1d3370 0%,transparent 55%),radial-gradient(900px 600px at 90% 0%,#3a2a10 0%,transparent 50%),radial-gradient(1200px 700px at 50% 110%,#10204d 0%,var(--bg) 65%)}
+  .stage,.card,.crm,.clock{background:linear-gradient(160deg,rgba(28,42,82,.92),rgba(13,22,48,.96));border:1px solid rgba(245,197,66,.28);box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+  canvas{box-shadow:inset 0 0 80px rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.45)}
+  button{transition:transform .15s ease,border-color .15s ease,background .15s ease;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  button:hover{transform:translateY(-2px)}
+  button:active{transform:translateY(0) scale(.98)}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .counter,.plat{background:linear-gradient(165deg,#182a58,#101d40);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 20px rgba(0,0,0,.35)}
+  .bar>i{transition:width 1s ease;box-shadow:0 0 12px rgba(245,197,66,.35)}
+  h1{text-shadow:0 4px 24px rgba(245,197,66,.25)}
+  .ficha-box{box-shadow:0 40px 100px rgba(0,0,0,.7);animation:pop .22s ease}
+  @keyframes pop{from{transform:scale(.94) translateY(14px);opacity:0}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* ===== v6 MODO LEVE (padrao): PC fraco nao trava ===== */
+  body.lite{background:#070d1f}
+  body.lite .stage,body.lite .card,body.lite .crm,body.lite .clock{
+    background:#0e1730;backdrop-filter:none;box-shadow:none}
+  body.lite canvas{box-shadow:none}
+  body.lite button{transition:none;box-shadow:none}
+  body.lite button:hover{transform:none}
+  body.lite .counter,body.lite .plat{background:#13203f;box-shadow:none}
+  body.lite .bar>i{transition:none;box-shadow:none}
+  body.lite h1{text-shadow:none}
+  body.lite .ficha-box{animation:none;box-shadow:none}
+  @media(max-width:640px){body{padding:10px;font-size:18px}h1{font-size:30px}.clock{min-width:0;width:100%}.zoomctl{margin-left:0}}
+</style>
+</head>
+<body class="lite">
+<header>
+  <div>
+    <h1>🏢 Salinha <span class="gold">4D</span> da Agência</h1>
+    <div class="sub">Arraste pra mover a câmera · roda do mouse ou botões +/− pra zoom · botões de sala levam você até lá · clique num bonequinho pra abrir a ficha grande.</div>
+  </div>
+  <div class="clock">
+    <div class="time" id="clockTime">--:--:--</div>
+    <div class="date" id="clockDate">horário de Brasília</div>
+  </div>
+</header>
+
+<main>
+  <section class="stage">
+    <canvas id="office" width="1120" height="720" aria-label="Escritório isométrico animado com os 32 agentes da agência" tabindex="0">Seu navegador não suporta canvas. Resumo: 32 agentes, 14 trabalhando, 15 disponíveis, 3 aguardando o Christian.</canvas>
+    <div class="rooms" id="roomBtns">
+      <button data-room="all" class="active">🏢 Tudo</button>
+      <button data-room="Diretoria">👑 Diretoria</button>
+      <button data-room="Marketing">📣 Marketing</button>
+      <button data-room="Conteúdo">🎬 Conteúdo</button>
+      <button data-room="Análise">📊 Análise</button>
+      <button data-room="Automação">🤖 Automação</button>
+      <button data-room="reunioes">🤝 Reuniões</button>
+      <button data-room="cafe">☕ Café</button>
+      <span class="zoomctl"><button id="zoomOut" aria-label="Diminuir zoom">−</button><span id="zoomLbl">100%</span><button id="zoomIn" aria-label="Aumentar zoom">+</button></span>
+    </div>
+    <div class="toolbar">
+      <button data-filter="all" class="active">Todos (32)</button>
+      <button data-filter="w">💻 Trabalhando</button>
+      <button data-filter="a">🚶 Disponíveis</button>
+      <button data-filter="wait">❗ Aguardando</button>
+      <button id="pauseBtn">⏸️ Pausar movimento</button>
+      <button id="liteBtn" class="active" aria-pressed="true">🪶 Modo leve: ligado</button>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--green)"></span>Trabalhando: na estação, digitando, balão com a tarefa</span>
+      <span><span class="dot" style="background:var(--blue)"></span>Disponível: andando, café, sala de reuniões</span>
+      <span><span class="dot" style="background:var(--orange)"></span>Aguardando Christian/decisão: parado com ❗</span>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2>👑 Painel do <span class="gold">CEO</span></h2>
+      <div class="counters">
+        <div class="counter"><div class="num" id="cTotal">32</div><div class="lbl">agentes na equipe</div></div>
+        <div class="counter"><div class="num" style="color:var(--green)" id="cWork">14</div><div class="lbl">trabalhando agora</div></div>
+        <div class="counter"><div class="num" style="color:var(--blue)" id="cFree">15</div><div class="lbl">disponíveis andando</div></div>
+        <div class="counter"><div class="num" style="color:var(--orange)" id="cWait">3</div><div class="lbl">aguardando ❗</div></div>
+      </div>
+      <ul class="fronts">
+        <li>🤖 <b>Robô de notícias v4</b> rodando sozinho no Telegram</li>
+        <li>📱 <b>Grade Instagram</b> produzida até 18/01/2027</li>
+        <li>🎬 <b>56 vídeos longos</b> programados no YouTube</li>
+        <li>💰 <b>VIP R$ 19,90 + curso R$ 47</b> ativos na Cakto</li>
+        <li>📊 <b>CRM de métricas</b> coletando todo dia de manhã</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🪪 Funcionário</h2>
+      <div id="selName">CEO Agent</div>
+      <div id="selRole">Diretoria · Jarvis, o maestro</div>
+      <span class="badge w" id="selBadge">💻 Trabalhando</span>
+      <div id="selTask">Coordenando a agência e as frentes de hoje</div>
+      <div id="selPersona">Clique em outro funcionário na salinha pra trocar.</div>
+    </div>
+  </aside>
+</main>
+
+
+<section class="crm" aria-label="CRM de views e engajamento de todas as plataformas">
+  <h2>📊 CRM — Views &amp; <span class="gold">Engajamento</span></h2>
+  <div class="crm-sub">Coleta real de <b>20/12/2026 às 22h06 (Brasília)</b> · fonte: CRM da agência (crm.db) · onde não deu pra medir, está escrito <b>indisponível</b> — nenhum número inventado.</div>
+
+  <div class="crm-grid">
+    <div class="plat">
+      <h3>📸 Instagram</h3>
+      <div class="acct">@bombomchiquechique · 45 posts · seguindo 721</div>
+      <div class="big">10.539</div>
+      <div class="big-lbl">seguidores (+1 líquido em 30 dias: 29 novos, 28 saíram)</div>
+      <div class="stat"><span>👀 Views (30 dias, IG+FB)</span><b>7.779</b></div>
+      <div class="stat"><span>👥 Pessoas alcançadas</span><b>374</b></div>
+      <div class="stat"><span>💬 Interações (30 dias)</span><b>101</b></div>
+      <div class="stat"><span>🏠 Visitas ao perfil</span><b>253</b></div>
+      <div class="stat"><span>🔗 Cliques no link da bio</span><b>5</b></div>
+      <div class="stat"><span>📤 Publicados no período</span><b>7 posts · 10 Reels · 34 Stories</b></div>
+      <div class="bar-row"><div class="bar-lbl"><span>❤️ Curtidas</span><b>46</b></div><div class="bar"><i style="width:100%;background:#ff5c8a"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>↗️ Compartilhamentos</span><b>30</b></div><div class="bar"><i style="width:65%;background:var(--blue)"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>💬 Respostas</span><b>11</b></div><div class="bar"><i style="width:24%;background:var(--green)"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>🗨️ Comentários</span><b>0</b></div><div class="bar"><i style="width:0%;background:var(--gold)"></i></div></div>
+    </div>
+
+    <div class="plat">
+      <h3>▶️ YouTube</h3>
+      <div class="acct">@bombomT · 1.167 vídeos no canal</div>
+      <div class="big">241</div>
+      <div class="big-lbl">inscritos</div>
+      <div class="stat"><span>👀 Views (soma pública dos vídeos listados)</span><b>20.506</b></div>
+      <div class="stat"><span>💬 Interações</span><b>indisponível</b></div>
+      <div class="why" style="margin:8px 0">Top vídeos por views públicas:</div>
+      <ul class="topvid">
+        <li><b>2.100</b> — LTA E LTB AULA DIRETA E PRATICA</li>
+        <li><b>766</b> — BONUS AVALON VALE A PENA?</li>
+        <li><b>634</b> — WHY IS YOUR MONDAY SUCK?</li>
+        <li><b>501</b> — INVESTIMENTO SEM IMPOSTO 2026 🎯 QUOTEX</li>
+        <li><b>114</b> — Guia Bandas de Bollinger explicação completa</li>
+      </ul>
+    </div>
+
+    <div class="plat">
+      <h3>👍 Facebook</h3>
+      <div class="acct">Christian Ds / Página Bombom Trader</div>
+      <div class="unavail">⚠️ Insights indisponíveis</div>
+      <div class="why">A Meta bloqueia as métricas da conta (restrição de publicidade). O que dá pra ver vem cruzado pelo Instagram:</div>
+      <div class="stat" style="margin-top:10px"><span>👀 Views cruzadas no FB (30 dias)</span><b>3.043</b></div>
+      <div class="stat"><span>👥 Seguidores / interações</span><b>indisponível</b></div>
+    </div>
+
+    <div class="plat">
+      <h3>🎵 TikTok</h3>
+      <div class="acct">@christianmercado156 · só FUTNEX</div>
+      <div class="unavail">⚠️ Métricas indisponíveis</div>
+      <div class="why">Coleta parcial: o perfil é acessível, mas as métricas da conta não são públicas. Seguidores, views e interações: <b>indisponível</b> nesta coleta.</div>
+    </div>
+
+    <div class="plat">
+      <h3>✈️ Telegram</h3>
+      <div class="acct">Happy Nation BR (grupo privado) + robô de notícias</div>
+      <div class="unavail">⚠️ Métricas indisponíveis</div>
+      <div class="why">Sem sessão do Telegram Web e o token do bot fica só nos GitHub Secrets — membros e views não são coletáveis daqui. O robô segue postando sozinho; a saúde dele é conferida no healthcheck das 08h45.</div>
+    </div>
+
+    <div class="plat">
+      <h3>🏆 Comparativo de views</h3>
+      <div class="acct">Períodos diferentes — leia o rótulo de cada barra</div>
+      <div class="bar-row"><div class="bar-lbl"><span>▶️ YouTube (soma pública)</span><b>20.506</b></div><div class="bar"><i style="width:100%;background:#ff4040"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>📸 Instagram+FB (30 dias)</span><b>7.779</b></div><div class="bar"><i style="width:38%;background:#ff5c8a"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>👍 Facebook cruzado (30 dias)</span><b>3.043</b></div><div class="bar"><i style="width:15%;background:var(--blue)"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>🎵 TikTok</span><b>indisponível</b></div><div class="bar"><i style="width:0%;background:#888"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>✈️ Telegram</span><b>indisponível</b></div><div class="bar"><i style="width:0%;background:#888"></i></div></div>
+      <div class="bar-row" style="margin-top:16px"><div class="bar-lbl"><span>👥 Seguidores Instagram</span><b>10.539</b></div><div class="bar"><i style="width:100%;background:var(--gold)"></i></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>👥 Inscritos YouTube</span><b>241</b></div><div class="bar"><i style="width:3%;background:#ff4040"></i></div></div>
+    </div>
+  </div>
+
+  <div class="crm-note">📌 Janela do Instagram: 20/11 a 19/12/2026. Views do YouTube são a soma pública dos vídeos listados (o total do Studio pode ser maior). Próxima coleta automática: toda manhã pelo CRM da agência.</div>
+</section>
+
+<div class="warn">
+  ⚠️ <b>Visualização do estado conhecido, não telemetria ao vivo:</b>
+  o movimento é uma representação animada do status real registrado em
+  <b>21/12/2026 às 02:37 (BRT)</b> — quem está “trabalhando” tem frente real ativa,
+  quem está “disponível” está sem missão no momento e quem tem ❗ está travado
+  aguardando o Christian ou uma decisão externa. Ninguém finge trabalho aqui.
+  <span id="srcNote"></span>
+</div>
+
+<footer>Agência Autônoma do Christian · Diretoria · Marketing · Conteúdo · Análise · Automação · sala de reuniões e café liberados pros disponíveis ☕</footer>
+<div id="ficha" role="dialog" aria-modal="true"><div class="ficha-box">
+  <button class="ficha-close" id="fichaClose">✖ Fechar</button>
+  <h2 id="fName"></h2><div class="persona" id="fPersona"></div>
+  <span class="badge w" id="fBadge"></span>
+  <h3>🎯 O que tá fazendo agora</h3><p id="fTask"></p>
+  <h3>⚔️ Habilidade especial</h3><p id="fSkill"></p>
+  <h3>🌍 Top 5 global que inspira</h3><ol id="fTop5"></ol>
+</div></div>
+<div id="tooltip"></div>
+
+<script>
+"use strict";
+/* v5: animações, ambiente rico, setup/roupa próprios, escritório maior, balões limpos. v4: DPR nítido, piso em cache, sem innerHTML com dado externo, pinch, pan limitado */
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r){
+    r=Math.min(r,w/2,h/2); this.moveTo(x+r,y); this.arcTo(x+w,y,x+w,y+h,r);
+    this.arcTo(x+w,y+h,x,y+h,r); this.arcTo(x,y+h,x,y,r); this.arcTo(x,y,x+w,y,r); this.closePath(); return this;
+  };
+}
+/* ===== Dados reais conhecidos (memoria/estado.json, 21/12/2026 02:37 BRT) =====
+   status: w = trabalhando | a = disponível | wait = aguardando Christian/decisão
+   Os 3 "wait" são agentes registrados como disponíveis cuja tarefa está travada
+   aguardando o Christian/decisão externa (bio, @CaktoBot, vínculo Meta).        */
+const DEPT = {
+  "Diretoria":  {color:"#f5c542", zone:[0,0,8,6]},
+  "Marketing":  {color:"#ff7ab6", zone:[9,0,11,6]},
+  "Conteúdo":   {color:"#4da3ff", zone:[0,7,17,9]},
+  "Análise":    {color:"#37d67a", zone:[18,7,8,7]},
+  "Automação":  {color:"#b78bff", zone:[27,7,7,7]}
+};
+const AGENTS = [
+ [1,"CEO Agent","Diretoria","w","Coordenando a agência e as frentes de hoje","Jarvis, o maestro"],
+ [2,"COO Agent","Diretoria","w","Supervisionando robô, grade e agendamentos","Vigia, o olho que não dorme"],
+ [3,"Strategy Agent","Diretoria","a","Aguardando dados dos primeiros assinantes","Xadrez, o que vê 5 jogadas"],
+ [4,"Research Agent","Diretoria","a","Aguardando próxima pauta de pesquisa","Garimpeiro, o farejador de pauta"],
+ [5,"CMO Agent","Marketing","w","Funil de fundadores do VIP (21-28/12)","General de campanha"],
+ [6,"Growth Hacker","Marketing","a","Aguardando tráfego para testar alavancas","Alquimista de alavanca"],
+ [7,"Performance Agent","Marketing","a","Sem campanha paga ativa (restrição Meta)","Piloto de tráfego"],
+ [8,"SEO Agent","Marketing","w","SEO de busca aplicado nos vídeos longos","Caçador de busca"],
+ [9,"Copywriter","Marketing","a","Estoque de legendas pronto; aguardando pauta nova","Vendedor de papel"],
+ [10,"Branding Agent","Marketing","wait","Aguardando decisão sobre bio do Instagram","Guardião da cara"],
+ [11,"Funnel Agent","Marketing","w","Funil conteúdo → Telegram → checkout Cakto","Engenheiro de caminho"],
+ [12,"CRO Agent","Marketing","a","Aguardando cliques reais no checkout","Aperta-parafuso da conversão"],
+ [13,"Content Manager","Conteúdo","w","Grade do Instagram até 18/01/2027","Regente da grade"],
+ [14,"Social Media BR","Conteúdo","w","Instagram @bombomchiquechique + notícia do dia","Voz da quebrada ao escritório"],
+ [15,"Social Media Angola","Conteúdo","a","Sem canal angolano ativo ainda","Ponte Luanda"],
+ [16,"Social Media Portugal","Conteúdo","a","Sem canal português ativo ainda","Ponte Lisboa"],
+ [17,"Crypto Journalist","Conteúdo","w","Robô de notícias v4 no Telegram","Repórter de plantão"],
+ [18,"Scriptwriter","Conteúdo","a","Estoque de roteiros pronto","Roteirista de retenção"],
+ [19,"YouTube Specialist","Conteúdo","w","Canal @bombomT rumo à monetização","Dono do canal"],
+ [20,"Creative Director","Conteúdo","a","Aguardando próxima campanha visual","Olho de capa de revista"],
+ [21,"Image Prompt Engineer","Conteúdo","a","Aguardando demanda de arte nova","Tradutor de imagem"],
+ [22,"Video Producer","Conteúdo","a","Estoque de vídeos curtos pronto","O cara dos cortes ⭐"],
+ [23,"Community Manager","Conteúdo","wait","Aguardando @CaktoBot e primeiros membros VIP","Anfitrião da casa"],
+ [24,"Data Analyst","Análise","w","CRM de métricas coletando todo dia","CRM, o contador da verdade"],
+ [25,"Competitor Analyst","Análise","a","Aguardando próxima rodada de benchmark","Espião ético"],
+ [26,"Conversion Analyst","Análise","a","Aguardando cadastros/cliques para medir","Detetive do funil"],
+ [27,"Financial Analyst","Análise","a","Aguardando primeiras vendas","Guardião do caixa"],
+ [28,"Quality Assurance","Análise","w","Olho de Tandera: scanner de pontos cegos","Olho de Tandera 👁️"],
+ [29,"Automation Engineer","Automação","w","GitHub Actions: robô + rotinas diárias","Robô que trabalha dormindo"],
+ [30,"API Specialist","Automação","wait","Vínculo Instagram↔Página pausado (restrição Meta)","Diplomata das máquinas"],
+ [31,"Workflow Engineer","Automação","w","Filas, agendamento e anti-duplicação","Arquiteto de processo"],
+ [32,"Developer Agent","Automação","w","Dashboard VIP + bot de suporte","Ferreiro de ferramenta"]
+];
+const SKILLS = {"1": {"top5": ["Jeff Bezos", "Andy Grove", "Satya Nadella", "Tim Cook", "Reed Hastings"], "skill": "transformar ordem vaga (\"mete ficha\") em missão com dono, prazo e prova — e consolidar tudo numa mensagem só pro Christian."}, "2": {"top5": ["Taiichi Ohno", "Eliyahu Goldratt", "Ben Treynor Sloss", "Tim Cook", "Atul Gawande"], "skill": "farejar falha silenciosa — grade que escorregou, robô que atrasou, limite 429 chegando — antes do Christian perceber."}, "3": {"top5": ["Michael Porter", "Sun Tzu", "Clayton Christensen", "Peter Drucker", "Jeff Bezos"], "skill": "achar onde está o comprador de verdade (não o seguidor de enfeite) e dizer a recomendação nº 1 sem lista de talvez."}, "4": {"top5": ["Nate Silver", "Daniel Kahneman", "Charlie Munger", "Ben Thompson", "Bob Woodward"], "skill": "separar fato de boato em minutos e achar cauda longa que ninguém tá disputando."}, "5": {"top5": ["Seth Godin", "Philip Kotler", "Fernando Machado", "Marc Pritchard", "Gary Vaynerchuk"], "skill": "amarrar conteúdo, funil e produto numa campanha só, com uma promessa honesta repetida em todo canal."}, "6": {"top5": ["Sean Ellis", "Andrew Chen", "Brian Balfour", "Elena Verna", "Casey Winters"], "skill": "achar a alavanca barata: brinde, enquete, corte que vira longo, membro que convida membro."}, "7": {"top5": ["Perry Marshall", "Molly Pittman", "Dennis Yu", "Ezra Firestone", "Depesh Mandalia"], "skill": "transformar real em cadastro medido (UTM, pixel, custo por FTD) — quando a conta Meta destravar."}, "8": {"top5": ["Brian Dean", "Rand Fishkin", "Aleyda Solis", "Lily Ray", "Paddy Galloway"], "skill": "título que a pessoa digita no YouTube às 23h (\"como fazer X\") com palavra-chave nos primeiros 40 caracteres."}, "9": {"top5": ["David Ogilvy", "Eugene Schwartz", "Gary Halbert", "John Caples", "Robert Collier"], "skill": "legenda detalhada que faz a pessoa parar pra ler — e fechar com pergunta que puxa comentário (zero comentário é o inimigo)."}, "10": {"top5": ["Marty Neumeier", "Paul Rand", "David Aaker", "Paula Scher", "Seth Godin"], "skill": "fazer qualquer peça ser reconhecida como Bombom Trader em 1 segundo, mesmo sem logo."}, "11": {"top5": ["Alex Hormozi", "Russell Brunson", "Ryan Deiss", "Jeff Walker", "Frank Kern"], "skill": "desenhar o caminho mais curto entre \"vi um vídeo\" e \"assinei o VIP\": conteúdo → dashboard → Telegram → Cakto → bot de suporte."}, "12": {"top5": ["Peep Laja", "Bryan Eisenberg", "Flint McGlaughlin", "Talia Wolf", "Craig Sullivan"], "skill": "achar onde a pessoa desiste (bio sem clique, Pix expirado, \"paguei e não entrei\") e remover o atrito."}, "13": {"top5": ["Joe Pulizzi", "Ann Handley", "Robert Rose", "Jay Baer", "Marcus Sheridan"], "skill": "grade de semanas pronta sem repetir tema no mesmo dia: feed aprofunda, Reels outro ângulo, Story conversa."}, "14": {"top5": ["Thiago Nigro", "Codie Sanchez", "Alex Hormozi", "MrBeast", "Gary Vaynerchuk"], "skill": "traduzir macroeconomia pra vida real do brasileiro de até 3 salários mínimos."}, "15": {"top5": ["Tony Elumelu", "Strive Masiyiwa", "Aliko Dangote", "Trevor Noah", "MrBeast"], "skill": "adaptar pauta e exemplo pra realidade angolana — não é trocar palavra, é trocar contexto, moeda e horário."}, "16": {"top5": ["Martin Lewis", "Ali Abdaal", "Graham Stephan", "Codie Sanchez", "Alex Hormozi"], "skill": "pauta em euro e regulação europeia (MiCA) com linguagem de Portugal."}, "17": {"top5": ["Laura Shin", "Camila Russo", "Nic Carter", "Michael Casey", "Pete Rizzo"], "skill": "notícia verificada com score de inteligência (fonte, impacto, relevância, atualidade, confirmação) em minutos."}, "18": {"top5": ["MrBeast", "Dan Harmon", "Aaron Sorkin", "Paddy Galloway", "Alex Hormozi"], "skill": "Reels de 45–60s que segura: gancho em 3s, desenvolvimento com exemplo, virada no meio, fecho que pede comentário."}, "19": {"top5": ["MrBeast", "Paddy Galloway", "Derral Eves", "Sean Cannell", "Rob Wilson"], "skill": "programar meses de canal sem duplicar, com thumbnail de rosto + letra gigante e descrição que vende o próximo passo."}, "20": {"top5": ["Saul Bass", "Paula Scher", "David Carson", "Stefan Sagmeister", "MrBeast"], "skill": "conceito visual que para o dedo: rosto do Christian, 1 elemento, 3–5 palavras, contraste brutal."}, "21": {"top5": ["Roger Deakins", "Annie Leibovitz", "Steve McCurry", "Peter Lindbergh", "David Holz"], "skill": "prompt que sai certo na primeira: sujeito, luz, enquadramento, espaço pra texto, o que NÃO pode aparecer."}, "22": {"top5": ["Ruyter", "Andrew Tate", "MrBeast", "Alex Hormozi", "Gary Vaynerchuk"], "skill": "transformar aula longa em corte de 30–54s que não é pulado nos 2 primeiros segundos: começa no meio da frase forte, legenda queimada gigante, corte seco a cada respiro, final que volta pro início."}, "23": {"top5": ["David Spinks", "Richard Millington", "Gina Bianchini", "Jono Bacon", "Carrie Melissa Jones"], "skill": "transformar membro quieto em membro que pergunta — pergunta de engajamento, enquete, boas-vindas com brinde."}, "24": {"top5": ["Hans Rosling", "Edward Tufte", "Nate Silver", "Cassie Kozyrkov", "DJ Patil"], "skill": "coleta diária automática de todas as redes e relatório que diz o que mudou e por que importa."}, "25": {"top5": ["Michael Porter", "Ben Thompson", "Benedict Evans", "Mary Meeker", "Clayton Christensen"], "skill": "mapear onde Backes/Criptomaníacos/Area Bitcoin estagnaram e onde a cauda longa está livre."}, "26": {"top5": ["Avinash Kaushik", "Peep Laja", "Sean Ellis", "Bryan Eisenberg", "Talia Wolf"], "skill": "mostrar que o problema não era o produto: 5 cliques na bio em 30 dias = ninguém chegava na oferta."}, "27": {"top5": ["Warren Buffett", "Charlie Munger", "Aswath Damodaran", "Ray Dalio", "Nassim Nicholas Taleb"], "skill": "conta honesta na ponta do lápis: VIP R$ 19,90 → sobram R$ 17,41 no Pix; cenário 10/50/100 assinantes sem fantasia."}, "28": {"top5": ["W. Edwards Deming", "Taiichi Ohno", "Shigeo Shingo", "James Reason", "Atul Gawande"], "skill": "barrar a peça antes do erro virar print: fato sem fonte, promessa escondida, tema repetido, canal errado, duplicado."}, "29": {"top5": ["Jan Oberhauser", "Wade Foster", "Mitchell Hashimoto", "Kelsey Hightower", "Solomon Hykes"], "skill": "automação que roda sem crédito da Muse: notícia, Top 5, cotação, score, sentimento, anomalia — sozinha, todo dia."}, "30": {"top5": ["Jeff Bezos", "Patrick Collison", "Jeff Lawson", "Abhinav Asthana", "Kin Lane"], "skill": "CoinGecko, Binance pública, alternative.me, RSS, Telegram, Cakto — cada um com plano B e custo conhecido."}, "31": {"top5": ["Eliyahu Goldratt", "Taiichi Ohno", "Andy Grove", "David Allen", "Cal Newport"], "skill": "processo que sobrevive a falha: fila com estado, backup, retomada de onde parou, um ID por peça."}, "32": {"top5": ["Linus Torvalds", "John Carmack", "Margaret Hamilton", "Guido van Rossum", "David Heinemeier Hansson"], "skill": "construir a ferramenta que falta em horas: dashboard, CRM, bot de suporte, gerador de vídeo/arte — grátis e hospedável."}};
+
+/* ===== v5: roupa + setup próprios por agente =====
+   acessório: tie cap glasses phones headset hood bow scarf visor bun none
+   setup: ultrawide dual triple notebook rgb studio tablet classic */
+const STYLE = {
+ 1:["#1f2a4d","#141c33","tie","ultrawide","#f5c542"], 2:["#334155","#1e293b","glasses","triple","#94a3b8"],
+ 3:["#14532d","#1c2b1c","none","dual","#f5c542"],       4:["#7c4a21","#3f2d1d","cap","notebook","#fbbf24"],
+ 5:["#7e22ce","#2e1065","headset","ultrawide","#f5c542"],6:["#ea580c","#431407","cap","dual","#fde68a"],
+ 7:["#0e7490","#164e63","phones","triple","#67e8f9"],  8:["#166534","#14532d","glasses","dual","#86efac"],
+ 9:["#9d174d","#500724","scarf","notebook","#fbcfe8"], 10:["#111827","#030712","bow","tablet","#f5c542"],
+ 11:["#b45309","#451a03","tie","dual","#fde68a"],      12:["#0369a1","#082f49","glasses","dual","#7dd3fc"],
+ 13:["#1d4ed8","#172554","headset","triple","#93c5fd"],14:["#16a34a","#052e16","cap","studio","#fde68a"],
+ 15:["#dc2626","#450a0a","bun","studio","#fbbf24"],    16:["#065f46","#022c22","scarf","studio","#a7f3d0"],
+ 17:["#374151","#111827","headset","triple","#f87171"],18:["#6d28d9","#2e1065","hood","dual","#c4b5fd"],
+ 19:["#991b1b","#450a0a","phones","studio","#fca5a5"], 20:["#000000","#1f2937","glasses","ultrawide","#ffffff"],
+ 21:["#155e75","#083344","visor","dual","#67e8f9"],    22:["#f59e0b","#111827","cap","studio","#111827"],
+ 23:["#db2777","#500724","headset","dual","#fbcfe8"],  24:["#065f46","#022c22","glasses","triple","#6ee7b7"],
+ 25:["#3f3f46","#18181b","cap","dual","#a1a1aa"],      26:["#155e75","#082f49","glasses","triple","#67e8f9"],
+ 27:["#713f12","#422006","tie","dual","#fde68a"],      28:["#7f1d1d","#450a0a","glasses","triple","#fca5a5"],
+ 29:["#4c1d95","#2e1065","hood","rgb","#a78bfa"],      30:["#0f766e","#042f2e","phones","dual","#5eead4"],
+ 31:["#1e3a8a","#172554","glasses","ultrawide","#93c5fd"],32:["#18181b","#09090b","hood","rgb","#22d3ee"]
+};
+const TALKERS = new Set([1,5,14,17,23]);
+function agentAction(a, t){
+  if (a.status === "wait") return "wait";
+  if (a.status === "a"){
+    if (a.walking) return "walk";
+    if (a.spotLabel === "☕") return "coffee";
+    if (a.spotLabel === "🤝") return "meeting";
+    if (a.spotLabel === "🛋️") return "relax";
+    return "phone";
+  }
+  const cycle = (t + a.n * 2.7) % 16;
+  if (cycle < 1.3 && a.n % 3 === 0) return "celebrate";       // comemora entrega
+  if (TALKERS.has(a.n) && cycle > 6 && cycle < 9.5) return "talk";
+  return "type";
+}
+
+const SKINS = ["#f2c79b","#d99e6a","#a96b3f","#7a4a2b","#f7d7b5","#c68642"];
+const HAIRS = ["#1c1c1c","#3a2a18","#111","#5a3a1a","#222","#000"];
+
+/* ===== Mundo isométrico ===== */
+const W = 34, H = 22;                 // grade do escritório (unidades)
+const TILE_W = 38, TILE_H = 19;       // losango isométrico
+const canvas = document.getElementById("office");
+let ctx = canvas.getContext("2d");
+let LITE = true;                       /* v6: modo leve LIGADO por padrao */
+let DPR = 1;                           /* v6: DPR 1 (era ate 2 = 4x pixels) */
+canvas.width = 1120 * DPR; canvas.height = 720 * DPR;
+canvas.style.aspectRatio = "1120/720";
+let OX = 446, OY = 92;                // origem (topo do losango)
+
+function iso(x, y){ return [OX + (x - y) * TILE_W / 2, OY + (x + y) * TILE_H / 2]; }
+function diamond(x, y, w, h){
+  const p1 = iso(x, y), p2 = iso(x + w, y), p3 = iso(x + w, y + h), p4 = iso(x, y + h);
+  ctx.beginPath(); ctx.moveTo(...p1); ctx.lineTo(...p2); ctx.lineTo(...p3); ctx.lineTo(...p4);
+  ctx.closePath(); return [p1,p2,p3,p4];
+}
+function box(x, y, w, h, height, top, left, right){
+  const [p1,p2,p3,p4] = diamond(x, y, w, h);
+  ctx.fillStyle = left;
+  ctx.beginPath(); ctx.moveTo(...p4); ctx.lineTo(...p3);
+  ctx.lineTo(p3[0], p3[1] - height); ctx.lineTo(p4[0], p4[1] - height); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = right;
+  ctx.beginPath(); ctx.moveTo(...p2); ctx.lineTo(...p3);
+  ctx.lineTo(p3[0], p3[1] - height); ctx.lineTo(p2[0], p2[1] - height); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = top;
+  ctx.beginPath();
+  ctx.moveTo(p1[0], p1[1] - height); ctx.lineTo(p2[0], p2[1] - height);
+  ctx.lineTo(p3[0], p3[1] - height); ctx.lineTo(p4[0], p4[1] - height);
+  ctx.closePath(); ctx.fill();
+}
+
+/* Estações: grade de mesas dentro da zona de cada departamento */
+function deskPositions(dept, count){
+  const [zx, zy, zw, zh] = DEPT[dept].zone;
+  const cols = Math.max(2, Math.round(Math.sqrt(count * zw / zh)));
+  const rows = Math.ceil(count / cols);
+  const pos = [];
+  for (let i = 0; i < count; i++){
+    const c = i % cols, r = Math.floor(i / cols);
+    pos.push([zx + 1.3 + c * (zw - 2.6) / Math.max(1, cols - 1 || 1),
+              zy + 1.5 + r * (zh - 2.6) / Math.max(1, rows - 1 || 1)]);
+  }
+  return pos;
+}
+const byDept = {};
+AGENTS.forEach(a => { (byDept[a[2]] = byDept[a[2]] || []).push(a); });
+const deskOf = {};
+Object.keys(byDept).forEach(d => {
+  const ps = deskPositions(d, byDept[d].length);
+  byDept[d].forEach((a, i) => deskOf[a[0]] = ps[i]);
+});
+
+/* Pontos de passeio dos disponíveis: café, reuniões, corredores, sofá */
+const SPOTS = [
+  {x:30.6,y:17.6,label:"☕"},{x:27.5,y:19.2,label:"☕"},{x:23.6,y:17.4,label:"🛋️"},
+  {x:27.5,y:3.0,label:"🤝"},{x:24.6,y:3.8,label:"🤝"},{x:30.6,y:3.6,label:"🤝"},
+  {x:8.5,y:6.5,label:""},{x:17.5,y:6.5,label:""},{x:17.5,y:12.5,label:""},
+  {x:4.6,y:17.6,label:""},{x:13.5,y:16.8,label:""},{x:20.5,y:10.6,label:""}
+];
+
+const agents = AGENTS.map((a, i) => {
+  const [dx, dy] = deskOf[a[0]];
+  return {
+    n:a[0], name:a[1], dept:a[2], status:a[3], task:a[4], persona:a[5],
+    color:DEPT[a[2]].color, skin:SKINS[i % SKINS.length], hair:HAIRS[i % HAIRS.length], style:STYLE[a[0]],
+    deskX:dx, deskY:dy,
+    x:dx, y:dy - 0.55, tx:dx, ty:dy - 0.55,
+    speed:0.55 + (i % 5) * 0.09, phase:Math.random() * Math.PI * 2,
+    pause:Math.random() * 3, spotLabel:"", walking:false, sx:0, sy:0
+  };
+});
+let selected = agents[0], hovered = null, filter = "all", paused = REDUCED;
+let bubbleTick = 0;
+/* ===== Câmera: zoom + arrastar (pan) ===== */
+const cam = {x:0, y:0, z:1, tx:0, ty:0, tz:1};
+function applyCam(){ ctx.setTransform(cam.z*DPR,0,0,cam.z*DPR,cam.x*DPR,cam.y*DPR); }
+function screenToWorld(mx,my){ return [(mx-cam.x)/cam.z,(my-cam.y)/cam.z]; }
+function setZoom(nz, cx, cy){
+  nz = Math.max(0.55, Math.min(3.2, nz));
+  cx = cx==null ? 560 : cx; cy = cy==null ? 360 : cy;
+  const [wx,wy] = screenToWorld(cx,cy);
+  cam.tz = nz; cam.tx = cx - wx*nz; cam.ty = cy - wy*nz;
+  document.getElementById("zoomLbl").textContent = Math.round(nz*100)+"%";
+}
+const ROOMS = {all:[17,11,1],Diretoria:[4,3,1.9],Marketing:[14.5,3,1.7],Conteúdo:[8.5,11.5,1.45],
+  Análise:[22,10.5,1.8],Automação:[30.5,10.5,1.8],reunioes:[27.5,3,1.8],cafe:[26,18.5,1.6]};
+function goRoom(key){
+  const [gx,gy,z] = ROOMS[key]; const [wx,wy] = iso(gx,gy);
+  cam.tz=z; cam.tx = 560 - wx*z; cam.ty = 360 - wy*z;
+  document.getElementById("zoomLbl").textContent = Math.round(z*100)+"%";
+  document.querySelectorAll("#roomBtns [data-room]").forEach(b=>b.classList.toggle("active",b.dataset.room===key));
+}
+document.querySelectorAll("#roomBtns [data-room]").forEach(b=>b.addEventListener("click",()=>goRoom(b.dataset.room)));
+document.getElementById("zoomIn").addEventListener("click",()=>setZoom(cam.tz*1.3));
+document.getElementById("zoomOut").addEventListener("click",()=>setZoom(cam.tz/1.3));
+canvas.addEventListener("wheel",ev=>{
+  ev.preventDefault();
+  const r=canvas.getBoundingClientRect();
+  const mx=(ev.clientX-r.left)*1120/r.width, my=(ev.clientY-r.top)*720/r.height;
+  setZoom(cam.tz*(ev.deltaY<0?1.15:1/1.15),mx,my);
+},{passive:false});
+let drag=null, dragMoved=false;
+canvas.addEventListener("pointerdown",ev=>{drag={x:ev.clientX,y:ev.clientY,cx:cam.tx,cy:cam.ty};dragMoved=false;canvas.classList.add("dragging");canvas.setPointerCapture(ev.pointerId);});
+canvas.addEventListener("pointermove",ev=>{
+  if(!drag) return;
+  const r=canvas.getBoundingClientRect(), k=1120/r.width;
+  const dx=(ev.clientX-drag.x)*k, dy=(ev.clientY-drag.y)*k;
+  if(Math.hypot(dx,dy)>6) dragMoved=true;
+  cam.tx=drag.cx+dx; cam.ty=drag.cy+dy;
+});
+canvas.addEventListener("pointerup",()=>{drag=null;canvas.classList.remove("dragging");});
+function clampCam(){ /* nunca perder o escritório de vista */
+  const m=420; cam.tx=Math.max(-1120*cam.tz+m,Math.min(1120-m,cam.tx));
+  cam.ty=Math.max(-720*cam.tz+m*0.7,Math.min(720-m*0.7,cam.ty));
+}
+const pointers=new Map(); let pinchD=0;
+canvas.addEventListener("pointerdown",ev=>{pointers.set(ev.pointerId,[ev.clientX,ev.clientY]);
+  if(pointers.size===2){const v=[...pointers.values()];pinchD=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);drag=null;}});
+canvas.addEventListener("pointermove",ev=>{ if(!pointers.has(ev.pointerId))return;
+  pointers.set(ev.pointerId,[ev.clientX,ev.clientY]);
+  if(pointers.size===2){const v=[...pointers.values()];const d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);
+    if(pinchD) setZoom(cam.tz*d/pinchD); pinchD=d; dragMoved=true;}});
+["pointerup","pointercancel"].forEach(e=>canvas.addEventListener(e,ev=>pointers.delete(ev.pointerId)));
+
+
+/* ===== Relógio BRT ao vivo ===== */
+function tickClock(){
+  const now = new Date();
+  document.getElementById("clockTime").textContent =
+    new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now);
+  document.getElementById("clockDate").textContent =
+    new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",weekday:"long",day:"2-digit",month:"long"}).format(now) + " · Brasília";
+}
+tickClock(); setInterval(()=>{ if(!document.hidden) tickClock(); }, 1000);
+
+/* ===== Painel do funcionário ===== */
+const BADGE = {w:["w","💻 Trabalhando"], a:["a","🚶 Disponível"], wait:["wait","❗ Aguardando Christian/decisão"]};
+function selectAgent(a){
+  selected = a;
+  document.getElementById("selName").textContent = a.name;
+  document.getElementById("selRole").textContent = a.dept + " · " + a.persona;
+  const b = document.getElementById("selBadge");
+  b.className = "badge " + BADGE[a.status][0]; b.textContent = BADGE[a.status][1];
+  document.getElementById("selTask").textContent = a.task;
+  document.getElementById("selPersona").textContent =
+    a.status === "w" ? "Na estação, digitando. Balão na salinha mostra a tarefa."
+    : a.status === "a" ? "Sem missão agora: andando, café ou sala de reuniões. Pronto pra próxima ordem."
+    : "Parado com ❗: travado aguardando o Christian ou uma decisão externa.";
+}
+selectAgent(agents[0]);
+
+document.querySelectorAll("[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); filter = btn.dataset.filter;
+  });
+});
+if(paused) document.getElementById("pauseBtn").textContent="▶️ Retomar movimento";
+document.getElementById("pauseBtn").addEventListener("click", e => {
+  paused = !paused;
+  e.target.textContent = paused ? "▶️ Retomar movimento" : "⏸️ Pausar movimento";
+});
+
+/* ===== Interação: passar o mouse e clicar ===== */
+const tooltip = document.getElementById("tooltip");
+function pickAgent(ev){
+  const r = canvas.getBoundingClientRect();
+  const [mx, my] = screenToWorld((ev.clientX - r.left) * 1120 / r.width,
+                                 (ev.clientY - r.top) * 720 / r.height);
+  let best = null, bd = 46;
+  agents.forEach(a => {
+    const d = Math.hypot(a.sx - mx, (a.sy - 42) - my);
+    if (d < bd){ bd = d; best = a; }
+  });
+  return best;
+}
+canvas.addEventListener("mousemove", ev => {
+  hovered = pickAgent(ev);
+  if (hovered){
+    tooltip.style.display = "block";
+    tooltip.style.left = Math.min(innerWidth-336, ev.clientX + 16) + "px";
+    tooltip.style.top = (ev.clientY + 14) + "px";
+    tooltip.textContent = "";
+    const tt=document.createElement("span"); tt.textContent=hovered.name;
+    const ts=document.createElement("small"); ts.textContent=hovered.dept+" · "+BADGE[hovered.status][1];
+    const ts2=document.createElement("small"); ts2.textContent=hovered.task;
+    tooltip.append(tt,ts,ts2);
+    canvas.style.cursor = "pointer";
+  } else { tooltip.style.display = "none"; canvas.style.cursor = "default"; }
+});
+canvas.addEventListener("mouseleave", () => { hovered = null; tooltip.style.display = "none"; });
+canvas.addEventListener("click", ev => { if (dragMoved) return; const a = pickAgent(ev); if (a){ selectAgent(a); openFicha(a); } });
+function openFicha(a){
+  const sk = SKILLS[a.n] || {top5:[],skill:""};
+  document.getElementById("fName").textContent = a.n + ". " + a.name;
+  document.getElementById("fPersona").textContent = a.dept + " · " + a.persona;
+  const b=document.getElementById("fBadge"); b.className="badge "+BADGE[a.status][0]; b.textContent=BADGE[a.status][1];
+  document.getElementById("fTask").textContent = a.task;
+  document.getElementById("fSkill").textContent = sk.skill;
+  const ol=document.getElementById("fTop5"); ol.textContent="";
+  sk.top5.forEach(n=>{const li=document.createElement("li");li.textContent=n;ol.appendChild(li);});
+  document.getElementById("fichaClose").focus();
+  document.getElementById("ficha").classList.add("open");
+}
+document.getElementById("fichaClose").addEventListener("click",()=>document.getElementById("ficha").classList.remove("open"));
+document.getElementById("ficha").addEventListener("click",ev=>{if(ev.target.id==="ficha")ev.target.classList.remove("open");});
+document.addEventListener("keydown",ev=>{
+  if(ev.key==="Escape")document.getElementById("ficha").classList.remove("open");
+  if(document.activeElement===canvas && (ev.key==="ArrowRight"||ev.key==="ArrowLeft")){
+    ev.preventDefault();
+    const i=(agents.indexOf(selected)+(ev.key==="ArrowRight"?1:-1)+agents.length)%agents.length;
+    selectAgent(agents[i]);
+  }
+  if(document.activeElement===canvas && ev.key==="Enter") openFicha(selected);
+});
+
+/* ===== Movimento ===== */
+function update(dt, t){
+  bubbleTick = Math.floor(t / 5);
+  agents.forEach(a => {
+    a.phase += dt * (a.walking ? 9 : 2.2);
+    if (a.status !== "a"){ a.walking = false; return; }       // trabalhando/aguardando: fica na estação
+    if (a.pause > 0){ a.pause -= dt; a.walking = false; return; }
+    const dx = a.tx - a.x, dy = a.ty - a.y, dist = Math.hypot(dx, dy);
+    if (dist < 0.08){
+      a.pause = 1.6 + Math.random() * 3.4;
+      const s = SPOTS[Math.floor(Math.random() * SPOTS.length)];
+      a.tx = s.x + (Math.random() - 0.5) * 1.2;
+      a.ty = s.y + (Math.random() - 0.5) * 1.2;
+      a.spotLabel = s.label;
+      a.walking = false;
+    } else {
+      a.walking = true;
+      a.x += dx / dist * a.speed * dt;
+      a.y += dy / dist * a.speed * dt;
+    }
+  });
+}
+
+/* ===== Desenho ===== */
+
+/* ===== v5: ambiente rico ===== */
+function plantAt(px,py,scale){
+  const [sx,sy]=iso(px,py); scale=scale||1;
+  ctx.fillStyle="#9a5b2e"; ctx.beginPath();
+  ctx.moveTo(sx-8*scale,sy); ctx.lineTo(sx+8*scale,sy); ctx.lineTo(sx+5*scale,sy-13*scale); ctx.lineTo(sx-5*scale,sy-13*scale); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="#1f7a45"; ctx.lineWidth=3*scale; ctx.lineCap="round";
+  [[-13,-30],[0,-40],[13,-30],[-7,-36],[7,-36]].forEach(([ox,oy])=>{
+    ctx.beginPath(); ctx.moveTo(sx,sy-12*scale);
+    ctx.quadraticCurveTo(sx+ox*0.5*scale,sy+oy*0.6*scale,sx+ox*scale,sy+oy*scale); ctx.stroke();
+    ctx.fillStyle="#2fae5f"; ctx.beginPath(); ctx.arc(sx+ox*scale,sy+oy*scale,6.5*scale,0,Math.PI*2); ctx.fill();
+  });
+}
+function shelfAt(px,py){
+  const [sx,sy]=iso(px,py);
+  ctx.fillStyle="#4a2f18"; ctx.fillRect(sx-30,sy-64,60,64);
+  ctx.fillStyle="#6b4423"; ctx.fillRect(sx-26,sy-60,52,56);
+  const cols=["#ef4444","#f59e0b","#22c55e","#3b82f6","#a855f7","#ec4899","#eab308"];
+  for(let r=0;r<3;r++){ for(let i=0;i<7;i++){
+    ctx.fillStyle=cols[(r*7+i)%7];
+    const bh=12+((r+i)%3)*2;
+    ctx.fillRect(sx-24+i*7,sy-58+r*19+(16-bh),5,bh);
+  } ctx.fillStyle="#4a2f18"; ctx.fillRect(sx-26,sy-42+r*19,52,3); }
+}
+function lampAt(px,py){
+  const [sx,sy]=iso(px,py);
+  ctx.strokeStyle="#2b3350"; ctx.lineWidth=4; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(sx,sy-58); ctx.stroke();
+  ctx.fillStyle="#f5c542";
+  ctx.beginPath(); ctx.moveTo(sx-13,sy-58); ctx.lineTo(sx+13,sy-58); ctx.lineTo(sx+8,sy-76); ctx.lineTo(sx-8,sy-76); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#fff3c4"; ctx.beginPath(); ctx.arc(sx,sy-56,5,0,Math.PI*2); ctx.fill();
+}
+function frameAt(px,py,emoji,color){
+  const [sx,sy]=iso(px,py);
+  ctx.fillStyle="#0d1730"; ctx.strokeStyle=color; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.roundRect(sx-24,sy-78,48,38,5); ctx.fill(); ctx.stroke();
+  ctx.font="24px 'Segoe UI',sans-serif"; ctx.textAlign="center"; ctx.fillText(emoji,sx,sy-50);
+}
+function drawDecorStatic(){
+  /* tapetes por departamento */
+  Object.values(DEPT).forEach(d=>{
+    const [zx,zy,zw,zh]=d.zone;
+    diamond(zx+0.7,zy+0.9,zw-1.4,zh-1.6);
+    ctx.fillStyle=d.color+"14"; ctx.fill();
+    ctx.strokeStyle=d.color+"55"; ctx.lineWidth=2; ctx.stroke();
+    diamond(zx+1.3,zy+1.4,zw-2.6,zh-2.5);
+    ctx.strokeStyle=d.color+"33"; ctx.stroke();
+  });
+  /* janelas no fundo (topo esquerdo e direito) */
+  [[1.2,0],[4.6,0],[24,0],[28.4,0]].forEach(([wx,wy])=>{
+    const [sx,sy]=iso(wx,wy);
+    ctx.fillStyle="#8fd3ff33"; ctx.strokeStyle="#8fd3ff"; ctx.lineWidth=2.5;
+    ctx.beginPath();
+    ctx.moveTo(sx,sy-6); ctx.lineTo(sx+58,sy-35); ctx.lineTo(sx+58,sy-105); ctx.lineTo(sx,sy-76);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx+29,sy-20); ctx.lineTo(sx+29,sy-90); ctx.stroke();
+    ctx.fillStyle="#fff7ae"; ctx.beginPath(); ctx.arc(sx+42,sy-82,7,0,Math.PI*2); ctx.fill();
+  });
+  /* quadros, estantes, luminárias, plantas */
+  frameAt(2.2,0.6,"₿","#f5c542"); frameAt(11.5,0.6,"📈","#ff7ab6");
+  frameAt(2.2,7.6,"🎬","#4da3ff"); frameAt(19.5,7.6,"📊","#37d67a"); frameAt(28.5,7.6,"🤖","#b78bff");
+  shelfAt(7.4,0.7); shelfAt(19.6,0.7); shelfAt(16.2,7.7); shelfAt(25.6,7.7);
+  [[8.5,1.2],[20.5,1.2],[17.5,8],[26.5,8],[8.5,15.5],[33,15.5]].forEach(([x,y])=>lampAt(x,y));
+  [[0.6,5.4],[8.4,5.4],[20.4,5.4],[0.6,15.4],[16.4,15.4],[33.4,13.4],[18.6,21.4],[33.4,21.4]]
+    .forEach(([x,y],i)=>plantAt(x,y,0.85+(i%3)*0.22));
+  /* quadro branco + relógio na sala de reuniões */
+  const [bx,by]=iso(22.2,0.7);
+  ctx.fillStyle="#eef2ff"; ctx.strokeStyle="#94a3b8"; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.roundRect(bx-46,by-92,92,52,6); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle="#2563eb"; ctx.lineWidth=3; ctx.beginPath();
+  ctx.moveTo(bx-36,by-56); ctx.lineTo(bx-14,by-70); ctx.lineTo(bx+4,by-62); ctx.lineTo(bx+34,by-82); ctx.stroke();
+  ctx.fillStyle="#dc2626"; ctx.beginPath(); ctx.arc(bx+34,by-82,4,0,Math.PI*2); ctx.fill();
+  const [cx2,cy2]=iso(32.8,0.7);
+  ctx.fillStyle="#eef2ff"; ctx.beginPath(); ctx.arc(cx2,cy2-78,17,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="#334155"; ctx.lineWidth=3; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx2,cy2-78); ctx.lineTo(cx2,cy2-90);
+  ctx.moveTo(cx2,cy2-78); ctx.lineTo(cx2+9,cy2-74); ctx.stroke();
+  /* cadeiras da mesa de reunião + mesinha do café */
+  [[25.8,1.6],[27.4,1.6],[29,1.6],[25.8,4.2],[27.4,4.2],[29,4.2]].forEach(([x,y])=>{
+    const [sx,sy]=iso(x,y);
+    ctx.fillStyle="#334155"; ctx.beginPath(); ctx.roundRect(sx-11,sy-26,22,26,6); ctx.fill();
+    ctx.fillStyle="#475569"; ctx.beginPath(); ctx.roundRect(sx-11,sy-8,22,9,4); ctx.fill();
+  });
+  box(24.6,18.6,1.6,1.1,10,"#8a5a2b","#5f3d1c","#74491f");
+  box(28.8,19.4,1.4,1.4,12,"#5b3a8a","#3c2660","#4a2f73");   // pufe
+  box(20.2,16.2,1.4,1.4,12,"#0e7490","#0a5266","#0c637c");   // pufe
+}
+function drawDecorDynamic(t){
+  if (LITE) return;      /* v6: sem gradientes radiais por frame */
+  /* TV com gráfico ao vivo na sala de reuniões */
+  const [sx,sy]=iso(27.5,0.55);
+  ctx.fillStyle="#05080f"; ctx.strokeStyle="#334155"; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.roundRect(sx-58,sy-118,116,66,7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle="#0b1e3a"; ctx.fillRect(sx-52,sy-112,104,54);
+  ctx.strokeStyle="#22c55e"; ctx.lineWidth=3; ctx.beginPath();
+  for(let i=0;i<=20;i++){
+    const px=sx-48+i*4.8;
+    const py=sy-78 - Math.sin(i*0.7+t*1.6)*10 - i*0.9;
+    i?ctx.lineTo(px,py):ctx.moveTo(px,py);
+  }
+  ctx.stroke();
+  ctx.font="800 13px 'Segoe UI',sans-serif"; ctx.textAlign="left"; ctx.fillStyle="#f5c542";
+  ctx.fillText("₿ BTC AO VIVO",sx-48,sy-98);
+  /* brilho das luminárias */
+  [[8.5,1.2],[20.5,1.2],[17.5,8],[26.5,8],[8.5,15.5],[33,15.5]].forEach(([x,y],i)=>{
+    const [lx,ly]=iso(x,y);
+    const g=ctx.createRadialGradient(lx,ly-62,2,lx,ly-62,52);
+    g.addColorStop(0,"rgba(255,220,120,"+(0.20+Math.sin(t*2+i)*0.04)+")");
+    g.addColorStop(1,"rgba(255,220,120,0)");
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(lx,ly-62,52,0,Math.PI*2); ctx.fill();
+  });
+}
+
+let floorCache=null;
+function drawFloor(){ /* piso/salas/móveis fixos: desenhados 1x e colados (performance) */
+  if(!floorCache){
+    floorCache=document.createElement("canvas");
+    floorCache.width=1120*DPR; floorCache.height=720*DPR;
+    const main=ctx; ctx=floorCache.getContext("2d");
+    ctx.setTransform(DPR,0,0,DPR,0,0); drawFloorRaw(); ctx=main;
+  }
+  ctx.drawImage(floorCache,0,0,1120,720);
+}
+function drawFloorRaw(){
+  for (let x = 0; x < W; x++) for (let y = 0; y < H; y++){
+    diamond(x, y, 1, 1);
+    ctx.fillStyle = (x + y) % 2 ? "#16224a" : "#141f42";
+    ctx.fill();
+  }
+  Object.entries(DEPT).forEach(([name, d]) => {
+    const [zx, zy, zw, zh] = d.zone;
+    diamond(zx, zy, zw, zh);
+    ctx.fillStyle = d.color + "22"; ctx.fill();
+    ctx.strokeStyle = d.color; ctx.lineWidth = 2; ctx.stroke();
+    const [lx, ly] = iso(zx + 0.35, zy + 0.35);
+    ctx.font = "800 19px 'Segoe UI',sans-serif";
+    ctx.fillStyle = d.color; ctx.textAlign = "left";
+    ctx.fillText(name.toUpperCase(), lx - 8, ly + 4);
+  });
+  /* Sala de reuniões */
+  diamond(21, 0, 13, 6);
+  ctx.fillStyle = "#f5c5421c"; ctx.fill();
+  ctx.strokeStyle = "#f5c542"; ctx.lineWidth = 2; ctx.stroke();
+  let [lx, ly] = iso(21.35, 0.35);
+  ctx.font = "800 19px 'Segoe UI',sans-serif"; ctx.fillStyle = "#f5c542";
+  ctx.fillText("🤝 SALA DE REUNIÕES", lx - 8, ly + 4);
+  box(25.4, 2.1, 4.2, 1.7, 16, "#8a5a2b", "#5f3d1c", "#74491f");   // mesa de reunião
+  /* Café / lounge */
+  diamond(18, 15, 16, 7);
+  ctx.fillStyle = "#37d67a1a"; ctx.fill();
+  ctx.strokeStyle = "#37d67a"; ctx.lineWidth = 2; ctx.stroke();
+  [lx, ly] = iso(18.35, 15.35);
+  ctx.fillStyle = "#37d67a"; ctx.fillText("☕ CAFÉ / LOUNGE", lx - 8, ly + 4);
+  box(31.4, 16.4, 1.2, 1.2, 36, "#2b3a66", "#1a2547", "#22305a"); // máquina de café
+  box(21.2, 18.8, 3.6, 1.2, 15, "#7a3b5e", "#552740", "#66304d"); // sofá
+  /* Plantas nos cantos */
+  [[0.5,21.2],[33.2,0.5],[20.4,0.5],[0.5,6.4],[17.4,14.4],[26.4,6.4]].forEach(([px,py]) => {
+    const [sx, sy] = iso(px, py);
+    ctx.fillStyle = "#8a5a2b"; ctx.fillRect(sx - 6, sy - 10, 12, 10);
+    ctx.fillStyle = "#2fae5f";
+    [[0,-24],[ -9,-17],[9,-17]].forEach(([ox,oy]) => {
+      ctx.beginPath(); ctx.arc(sx + ox, sy + oy, 9, 0, Math.PI * 2); ctx.fill();
+    });
+  });
+  drawDecorStatic();
+  drawDecorDynamic(0);   /* v6: TV + brilho assados no cache (1x) */
+}
+function screenContent(a,t,x,y,w,h){
+  const on=a.status==="w";
+  ctx.fillStyle=on?"#0d2b4d":"#131c33"; ctx.fillRect(x,y,w,h);
+  if(!on) return;
+  const kind=a.dept;
+  if(kind==="Análise"||kind==="Marketing"){
+    ctx.strokeStyle=a.color; ctx.lineWidth=1.8; ctx.beginPath();
+    for(let i=0;i<=8;i++){const px=x+2+i*(w-4)/8, py=y+h-3-Math.abs(Math.sin(i*1.3+t*2+a.n))*(h-7);
+      i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+    ctx.stroke();
+    ctx.fillStyle=a.color;
+    for(let i=0;i<4;i++) ctx.fillRect(x+3+i*(w/4),y+h-3-((i*5+a.n)%7),3,(i*5+a.n)%7+2);
+  } else if(kind==="Automação"){
+    for(let i=0;i<4;i++){ctx.fillStyle=["#22d3ee","#a78bfa","#34d399","#fbbf24"][(i+a.n)%4];
+      ctx.fillRect(x+2+(i%2)*4,y+2+i*(h/4),4+((Math.floor(t*7)+i*4+a.n)%Math.max(5,w-12)),2);}
+  } else if(kind==="Conteúdo"){
+    ctx.fillStyle="#f43f5e"; ctx.beginPath(); ctx.arc(x+w/2,y+h/2-2,Math.min(6,h/3),0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="#fff"; ctx.beginPath();
+    ctx.moveTo(x+w/2-2,y+h/2-5); ctx.lineTo(x+w/2+4,y+h/2-2); ctx.lineTo(x+w/2-2,y+h/2+1); ctx.closePath(); ctx.fill();
+    ctx.fillStyle=a.color; ctx.fillRect(x+2,y+h-4,((t*14+a.n*7)%(w-4)),2.4);
+  } else {
+    ctx.fillStyle=a.color;
+    for(let i=0;i<3;i++) ctx.fillRect(x+3,y+3+i*(h/3),w-8-((i*7+a.n)%10),2.4);
+  }
+}
+function monitor(a,t,cx,cy,w,h,tilt){
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(tilt||0);
+  ctx.fillStyle="#05080f"; ctx.beginPath(); ctx.roundRect(-w/2,-h,w,h,3); ctx.fill();
+  screenContent(a,t,-w/2+2,-h+2,w-4,h-4);
+  ctx.fillStyle="#1f2937"; ctx.fillRect(-2,0,4,6); ctx.fillRect(-8,6,16,3);
+  ctx.restore();
+}
+function drawDesk(a, t){
+  const setup=a.style[3], accent=a.style[4];
+  /* cadeira gamer/escritório atrás da estação */
+  const [chx,chy]=iso(a.deskX,a.deskY-0.62);
+  ctx.fillStyle="#1e293b"; ctx.beginPath(); ctx.roundRect(chx-15,chy-44,30,40,9); ctx.fill();
+  ctx.fillStyle=accent; ctx.beginPath(); ctx.roundRect(chx-15,chy-44,30,8,4); ctx.fill();
+  ctx.fillStyle="#0f172a"; ctx.fillRect(chx-3,chy-4,6,10);
+  /* mesa com tampo na cor do dono */
+  box(a.deskX - 0.62, a.deskY - 0.30, 1.24, 0.60, 13, "#46598f", "#27345c", "#314270");
+  const [mx, my] = iso(a.deskX, a.deskY - 0.10);
+  if(setup==="ultrawide"){ monitor(a,t,mx,my-8,52,24,0); }
+  else if(setup==="dual"){ monitor(a,t,mx-15,my-6,27,20,-0.10); monitor(a,t,mx+15,my-6,27,20,0.10); }
+  else if(setup==="triple"){ monitor(a,t,mx-24,my-4,22,18,-0.16); monitor(a,t,mx,my-8,26,20,0); monitor(a,t,mx+24,my-4,22,18,0.16); }
+  else if(setup==="notebook"){
+    ctx.fillStyle="#111827"; ctx.beginPath(); ctx.roundRect(mx-15,my-30,30,21,3); ctx.fill();
+    screenContent(a,t,mx-13,my-28,26,17);
+    ctx.fillStyle="#374151"; ctx.beginPath();
+    ctx.moveTo(mx-17,my-8); ctx.lineTo(mx+17,my-8); ctx.lineTo(mx+21,my-1); ctx.lineTo(mx-21,my-1); ctx.closePath(); ctx.fill();
+  }
+  else if(setup==="tablet"){
+    monitor(a,t,mx-12,my-6,28,20,-0.06);
+    ctx.save(); ctx.translate(mx+18,my-12); ctx.rotate(0.35);
+    ctx.fillStyle="#05080f"; ctx.beginPath(); ctx.roundRect(-8,-13,16,24,3); ctx.fill();
+    screenContent(a,t,-6,-11,12,20); ctx.restore();
+  }
+  else if(setup==="studio"){
+    monitor(a,t,mx-8,my-7,34,22,0);
+    /* ring light */
+    ctx.strokeStyle="#f8fafc"; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.arc(mx+26,my-30,11,0,Math.PI*2); ctx.stroke();
+    ctx.strokeStyle="#334155"; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(mx+26,my-19); ctx.lineTo(mx+26,my-2); ctx.stroke();
+    /* microfone no braço */
+    ctx.strokeStyle="#111827"; ctx.lineWidth=3.4; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(mx-30,my-4); ctx.lineTo(mx-22,my-24); ctx.lineTo(mx-12,my-28); ctx.stroke();
+    ctx.fillStyle="#1f2937"; ctx.beginPath(); ctx.roundRect(mx-16,my-36,9,15,4); ctx.fill();
+    ctx.fillStyle="#ef4444"; ctx.beginPath(); ctx.arc(mx-11.5,my-33,2,0,Math.PI*2); ctx.fill();
+  }
+  else if(setup==="rgb"){
+    monitor(a,t,mx-10,my-7,38,23,0);
+    /* torre RGB */
+    ctx.fillStyle="#0b0f1c"; ctx.beginPath(); ctx.roundRect(mx+18,my-34,17,34,3); ctx.fill();
+    const hue=(t*90+a.n*40)%360;
+    ctx.fillStyle="hsl("+hue+",95%,62%)"; ctx.fillRect(mx+21,my-31,3,28);
+    ctx.strokeStyle="hsl("+((hue+120)%360)+",95%,62%)"; ctx.lineWidth=2.4;
+    ctx.beginPath(); ctx.arc(mx+28,my-22,4.6,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(mx+28,my-10,4.6,0,Math.PI*2); ctx.stroke();
+    /* fita LED na borda da mesa */
+    ctx.strokeStyle="hsl("+hue+",95%,62%)"; ctx.lineWidth=2.6;
+    const e1=iso(a.deskX-0.62,a.deskY+0.30), e2=iso(a.deskX+0.62,a.deskY+0.30);
+    ctx.beginPath(); ctx.moveTo(e1[0],e1[1]-13); ctx.lineTo(e2[0],e2[1]-13); ctx.stroke();
+  }
+  else { monitor(a,t,mx,my-7,32,22,0); }
+  /* teclado + props pessoais */
+  ctx.fillStyle="#111827"; ctx.beginPath(); ctx.roundRect(mx-15,my+1,30,6,2); ctx.fill();
+  if(a.status==="w"){ ctx.fillStyle=accent;
+    ctx.fillRect(mx-12+((Math.floor(t*10)+a.n)%20),my+2.6,3,2.6); }
+  ctx.font="13px 'Segoe UI',sans-serif"; ctx.textAlign="center";
+  const prop=["☕","🌱","📱","🏆","📓","🎧","🧋","📷"][a.n%8];
+  ctx.fillText(prop,mx+30,my+6);
+  if(a.n===1) ctx.fillText("👑",mx-32,my+6);
+}
+
+/* v6: sprite por mesa (setup inteiro desenhado 1x) */
+const deskSprites = new Map();
+function drawDeskCached(a, t){
+  const [mx, my] = iso(a.deskX, a.deskY);
+  if (mx < VIEW.x0 - 120 || mx > VIEW.x1 + 120 || my < VIEW.y0 - 140 || my > VIEW.y1 + 80) return; /* culling */
+  if (!LITE){ drawDesk(a, t); return; }
+  let spr = deskSprites.get(a.n);
+  if (!spr){
+    spr = document.createElement("canvas"); spr.width = 210; spr.height = 160;
+    const main = ctx; ctx = spr.getContext("2d");
+    ctx.setTransform(1,0,0,1, 105 - mx, 112 - my);
+    drawDesk(a, 0);
+    ctx = main; deskSprites.set(a.n, spr);
+  }
+  ctx.drawImage(spr, mx - 105, my - 112);
+}
+function drawAgent(a, t){
+  const [sx, sy] = iso(a.x, a.y);
+  a.sx = sx; a.sy = sy;
+  if (sx < VIEW.x0 - 90 || sx > VIEW.x1 + 90 || sy < VIEW.y0 - 160 || sy > VIEW.y1 + 60) return; /* culling */
+  const dim = filter !== "all" && filter !== a.status;
+  const act = agentAction(a,t);
+  const [outfit,pants,acc,,accent] = a.style;
+  ctx.save();
+  ctx.translate(sx, sy); ctx.scale(1.65, 1.65); ctx.translate(-sx, -sy);
+  if (dim) ctx.globalAlpha = 0.22;
+  ctx.fillStyle = "rgba(0,0,0,.35)";
+  ctx.beginPath(); ctx.ellipse(sx, sy + 3, 13, 5, 0, 0, Math.PI * 2); ctx.fill();
+  if (a === selected || a === hovered){
+    ctx.strokeStyle = "#f5c542"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(sx, sy + 3, 19, 8, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+  let bob = a.walking ? Math.abs(Math.sin(a.phase)) * 3
+            : Math.sin(a.phase) * 0.9;
+  if(act==="celebrate") bob += Math.abs(Math.sin(t*9+a.phase))*7;
+  const legSwing = a.walking ? Math.sin(a.phase) * 7 : 3;
+  const footTap = act==="wait" ? Math.abs(Math.sin(t*7+a.phase))*3 : 0;
+  /* pernas com calça e tênis próprios */
+  ctx.strokeStyle = pants; ctx.lineWidth = 6.5; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(sx - 4, sy - 16 - bob); ctx.lineTo(sx - 4 - legSwing * 0.5, sy - 2 - footTap); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(sx + 4, sy - 16 - bob); ctx.lineTo(sx + 4 + legSwing * 0.5, sy - 1); ctx.stroke();
+  ctx.fillStyle = accent;
+  ctx.beginPath(); ctx.ellipse(sx-4-legSwing*0.5,sy-1-footTap,5,2.6,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(sx+4+legSwing*0.5,sy,5,2.6,0,0,Math.PI*2); ctx.fill();
+  /* torso: roupa própria */
+  const bw = 23, bh = 25, bx = sx - bw / 2, by = sy - 41 - bob;
+  if (LITE){ ctx.fillStyle = outfit; }   /* v6: sem gradiente por agente/frame */
+  else { const grad = ctx.createLinearGradient(bx, by, bx, by + bh);
+    grad.addColorStop(0, outfit); grad.addColorStop(1, "#0d1526"); ctx.fillStyle = grad; }
+  ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 7); ctx.fill();
+  ctx.strokeStyle = a.color; ctx.lineWidth = 2; ctx.stroke();   // faixa do departamento
+  if(acc==="tie"){ ctx.fillStyle="#f8fafc"; ctx.beginPath();
+    ctx.moveTo(sx-5,by+1); ctx.lineTo(sx+5,by+1); ctx.lineTo(sx,by+11); ctx.closePath(); ctx.fill();
+    ctx.fillStyle=accent; ctx.beginPath();
+    ctx.moveTo(sx-2.4,by+3); ctx.lineTo(sx+2.4,by+3); ctx.lineTo(sx+1.6,by+17); ctx.lineTo(sx,by+20); ctx.lineTo(sx-1.6,by+17); ctx.closePath(); ctx.fill(); }
+  if(acc==="hood"){ ctx.strokeStyle=accent; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(sx,by+5,7,0.15*Math.PI,0.85*Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx-3,by+10); ctx.lineTo(sx-3,by+16);
+    ctx.moveTo(sx+3,by+10); ctx.lineTo(sx+3,by+16); ctx.stroke();
+    ctx.strokeRect(bx+5,by+17,bw-10,6); }
+  if(acc==="bow"){ ctx.fillStyle=accent;
+    ctx.beginPath(); ctx.moveTo(sx,by+5); ctx.lineTo(sx-8,by+1); ctx.lineTo(sx-8,by+10); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(sx,by+5); ctx.lineTo(sx+8,by+1); ctx.lineTo(sx+8,by+10); ctx.closePath(); ctx.fill(); }
+  if(acc==="scarf"){ ctx.fillStyle=accent; ctx.beginPath(); ctx.roundRect(bx+2,by-1,bw-4,7,3); ctx.fill();
+    ctx.fillRect(sx+3,by+5,6,12); }
+  /* braços por ação */
+  ctx.lineCap="round";
+  const sleeve=(x1,y1,x2,y2)=>{ ctx.strokeStyle=outfit; ctx.lineWidth=6;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo((x1+x2)/2,(y1+y2)/2); ctx.stroke();
+    ctx.strokeStyle=a.skin; ctx.lineWidth=5;
+    ctx.beginPath(); ctx.moveTo((x1+x2)/2,(y1+y2)/2); ctx.lineTo(x2,y2); ctx.stroke(); };
+  const L=[bx+2,by+7], R=[bx+bw-2,by+7];
+  if(act==="type"){
+    sleeve(...L,bx-1,by+20+Math.sin(t*16+a.phase)*2.6);
+    sleeve(...R,bx+bw+1,by+20-Math.sin(t*16+a.phase)*2.6);
+  } else if(act==="talk"||act==="meeting"){
+    const g=Math.sin(t*6+a.phase)*5;
+    sleeve(...L,bx-9,by+12+g); sleeve(...R,bx+bw+9,by+12-g);
+  } else if(act==="celebrate"){
+    const g=Math.sin(t*10+a.phase)*4;
+    sleeve(...L,bx-11,by-9+g); sleeve(...R,bx+bw+11,by-9-g);
+    /* confete */
+    const nConf = LITE ? 3 : 10;         /* v6: menos particulas */
+    for(let i=0;i<nConf;i++){
+      const px=sx+Math.sin(i*2.4+a.n)*24, py=by-26+((t*46+i*13)%34);
+      ctx.fillStyle=["#f5c542","#ff7ab6","#4da3ff","#37d67a"][i%4];
+      if (LITE) ctx.fillRect(px-2.4,py-1.4,4.8,2.8);
+      else { ctx.save(); ctx.translate(px,py); ctx.rotate(t*5+i); ctx.fillRect(-2.4,-1.4,4.8,2.8); ctx.restore(); }
+    }
+  } else if(act==="coffee"){
+    const sip=(Math.sin(t*1.8+a.phase)+1)/2;              // leva a xícara à boca
+    sleeve(...L,bx-4,by+19);
+    sleeve(...R,sx+9-sip*5,by+15-sip*13);
+    ctx.font="15px 'Segoe UI',sans-serif"; ctx.textAlign="center";
+    ctx.fillText("☕",sx+11-sip*6,by+18-sip*13);
+  } else if(act==="phone"){
+    sleeve(...L,sx-3,by+17); sleeve(...R,sx+3,by+17);
+    ctx.fillStyle="#0f172a"; ctx.beginPath(); ctx.roundRect(sx-5,by+11,10,15,2); ctx.fill();
+    ctx.fillStyle="#7dd3fc"; ctx.fillRect(sx-3.6,by+13,7.2,10);
+  } else if(act==="wait"){
+    const shrug=Math.sin(t*2.6+a.phase)*2;
+    sleeve(...L,bx-8,by+14+shrug); sleeve(...R,bx+bw+8,by+14-shrug);
+  } else if(act==="relax"){
+    sleeve(...L,bx-5,by+20); sleeve(...R,bx+bw+5,by+20);
+  } else { /* walk */
+    const sw=Math.sin(a.phase)*6;
+    sleeve(...L,bx-3+sw*0.4,by+19); sleeve(...R,bx+bw+3-sw*0.4,by+19);
+  }
+  /* cabeça, rosto, cabelo próprio */
+  const hy=sy-51-bob;
+  ctx.fillStyle = a.skin;
+  ctx.beginPath(); ctx.arc(sx, hy, 10.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle="#1f2937";
+  ctx.beginPath(); ctx.arc(sx-3.6,hy+0.5,1.5,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(sx+3.6,hy+0.5,1.5,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="#7c3f21"; ctx.lineWidth=1.7;
+  if(act==="talk"||act==="meeting"||act==="celebrate"){
+    ctx.fillStyle="#7c2d12"; ctx.beginPath();
+    ctx.ellipse(sx,hy+5.4,2.6,1.8+Math.abs(Math.sin(t*9+a.phase))*1.8,0,0,Math.PI*2); ctx.fill();
+  } else {
+    ctx.beginPath(); ctx.arc(sx,hy+3.4,3.6,0.15*Math.PI,0.85*Math.PI); ctx.stroke();
+  }
+  ctx.fillStyle = a.hair;
+  const hairStyle=a.n%6;
+  if(hairStyle===0){ ctx.beginPath(); ctx.arc(sx,hy-3,10.5,Math.PI,Math.PI*2); ctx.fill(); }
+  else if(hairStyle===1){ ctx.beginPath(); ctx.arc(sx,hy-12,5,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(sx,hy-3,10.5,Math.PI,Math.PI*2); ctx.fill(); }        // coque
+  else if(hairStyle===2){ ctx.beginPath(); ctx.roundRect(sx-3.4,hy-19,6.8,13,3); ctx.fill(); } // moicano
+  else if(hairStyle===3){ ctx.fillRect(sx-12,hy-8,5,22); ctx.fillRect(sx+7,hy-8,5,22);
+    ctx.beginPath(); ctx.arc(sx,hy-3,10.5,Math.PI,Math.PI*2); ctx.fill(); }        // longo
+  else if(hairStyle===4){ for(let i=-2;i<=2;i++){ctx.beginPath();
+    ctx.arc(sx+i*4.4,hy-8-Math.abs(i)*-1.4,4.6,0,Math.PI*2); ctx.fill();} }          // cacheado
+  else { ctx.beginPath(); ctx.arc(sx+11,hy-4,4,0,Math.PI*2); ctx.fill();
+    ctx.fillRect(sx+9,hy-4,4.6,17);
+    ctx.beginPath(); ctx.arc(sx,hy-3,10.5,Math.PI,Math.PI*2); ctx.fill(); }        // rabo de cavalo
+  /* acessórios de cabeça */
+  if(acc==="cap"||acc==="visor"){
+    ctx.fillStyle=accent; ctx.beginPath(); ctx.arc(sx,hy-3,11,Math.PI,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(sx+11,hy-4,8,3,0,0,Math.PI*2); ctx.fill();
+  }
+  if(acc==="glasses"){
+    ctx.strokeStyle="#111827"; ctx.lineWidth=1.9;
+    ctx.beginPath(); ctx.arc(sx-4,hy+0.5,4.2,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(sx+4,hy+0.5,4.2,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx-0.5,hy); ctx.lineTo(sx+0.5,hy); ctx.stroke();
+  }
+  if(acc==="phones"||acc==="headset"){
+    ctx.strokeStyle="#111827"; ctx.lineWidth=3.4;
+    ctx.beginPath(); ctx.arc(sx,hy-1,12,Math.PI*1.05,Math.PI*1.95); ctx.stroke();
+    ctx.fillStyle=accent;
+    ctx.beginPath(); ctx.roundRect(sx-14.5,hy-3,5.5,10,2.4); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(sx+9,hy-3,5.5,10,2.4); ctx.fill();
+    if(acc==="headset"){ ctx.strokeStyle="#111827"; ctx.lineWidth=2.4;
+      ctx.beginPath(); ctx.moveTo(sx+11,hy+7); ctx.quadraticCurveTo(sx+10,hy+12,sx+4,hy+11); ctx.stroke();
+      ctx.fillStyle="#ef4444"; ctx.beginPath(); ctx.arc(sx+3.4,hy+11,2.2,0,Math.PI*2); ctx.fill(); }
+  }
+  /* ponto de status + número */
+  ctx.fillStyle = a.status === "w" ? "#37d67a" : a.status === "a" ? "#4da3ff" : "#ffb020";
+  ctx.beginPath(); ctx.arc(sx + 14, hy - 8, 4.6, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#0a1228"; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.font = "800 11px 'Segoe UI',sans-serif"; ctx.textAlign = "center";
+  ctx.fillStyle = "#ffffff"; ctx.fillText(a.n, sx, by + bh - 4);
+  if (a.status === "wait"){
+    const jump = Math.abs(Math.sin(t * 3.4 + a.phase)) * 6;
+    ctx.font = "24px 'Segoe UI',sans-serif";
+    ctx.fillText("❗", sx, hy - 22 - jump);
+  }
+  ctx.restore();
+  /* nome SÓ no selecionado/hover ou zoom alto (sem poluição) */
+  if (!dim && (a===selected || a===hovered || cam.z>1.6)){
+    const label = a.name, sub = a.persona.replace(/ ⭐| 👁️/g,"");
+    ctx.font = "800 14px 'Segoe UI',sans-serif";
+    const wdt = Math.max(ctx.measureText(label).width, ctx.measureText(sub).width*0.8) + 16;
+    const lx = sx - wdt/2, ly = Math.max(6, sy - 132);
+    ctx.fillStyle = "rgba(7,13,31,.9)";
+    ctx.beginPath(); ctx.roundRect(lx, ly, wdt, 38, 9); ctx.fill();
+    ctx.strokeStyle = a.color; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.textAlign = "center"; ctx.fillStyle = "#f4f6ff";
+    ctx.fillText(label, sx, ly + 16);
+    ctx.font = "700 12px 'Segoe UI',sans-serif"; ctx.fillStyle = a.color;
+    ctx.fillText(sub, sx, ly + 32);
+  }
+}
+
+function drawBubble(a){
+  const [sx, sy] = [a.sx, a.sy];
+  const text = a.task.length > 34 ? a.task.slice(0, 33) + "…" : a.task;
+  ctx.font = "700 13px 'Segoe UI',sans-serif";
+  const wdt = Math.min(230, ctx.measureText(text).width + 18);
+  const bx = sx - wdt / 2, by = Math.max(6, sy - 176);
+  ctx.fillStyle = "rgba(244,246,255,.95)";
+  ctx.beginPath(); ctx.roundRect(bx, by, wdt, 27, 9); ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(sx - 6, by + 27); ctx.lineTo(sx + 6, by + 27); ctx.lineTo(sx, by + 36);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#101c3d"; ctx.textAlign = "center";
+  ctx.fillText(text, bx + wdt / 2, by + 18);
+}
+
+/* v6: loop leve — 30fps, pausa fora da tela, culling, sem alocar por frame */
+const VIEW = {x0:0, y0:0, x1:1120, y1:720};
+const ITEMS = [];
+agents.forEach(a => ITEMS.push({d:a.deskX + a.deskY, a:a, desk:true}));
+agents.forEach(a => ITEMS.push({d:0, a:a, desk:false}));
+let bubbleAgent = null, lastBubbleTick = -1;
+let last = performance.now(), lastDraw = 0, frameMs = 1000/30, emaMs = 16, rafId = null, onScreen = true;
+function frame(now){
+  rafId = null;
+  if (document.hidden || !onScreen) return;            /* pausa total: zero CPU */
+  rafId = requestAnimationFrame(frame);
+  if (now - lastDraw < frameMs - 1) return;            /* teto de FPS */
+  const rawDt = now - lastDraw; lastDraw = now;
+  emaMs = emaMs * 0.92 + Math.min(rawDt, 100) * 0.08;
+  if (LITE && emaMs > 48 && frameMs < 50){             /* PC sofrendo: cai pra 20fps sozinho */
+    frameMs = 50;
+    document.getElementById("liteBtn").textContent = "🪶 Modo leve: ligado (20fps)";
+  }
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const t = now / 1000;
+  if (!paused) update(dt, t);
+  cam.x += (cam.tx-cam.x)*0.16; cam.y += (cam.ty-cam.y)*0.16; cam.z += (cam.tz-cam.z)*0.16;
+  if (Math.abs(cam.tx-cam.x) < 0.1) cam.x = cam.tx;
+  if (Math.abs(cam.ty-cam.y) < 0.1) cam.y = cam.ty;
+  if (Math.abs(cam.tz-cam.z) < 0.001) cam.z = cam.tz;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  clampCam();
+  VIEW.x0 = -cam.x / cam.z; VIEW.y0 = -cam.y / cam.z;
+  VIEW.x1 = VIEW.x0 + 1120 / cam.z; VIEW.y1 = VIEW.y0 + 720 / cam.z;
+  applyCam();
+  drawFloor();
+  drawDecorDynamic(t);
+  for (const it of ITEMS) if (!it.desk) it.d = it.a.x + it.a.y + 0.01;
+  ITEMS.sort((p, q) => p.d - q.d);
+  for (const it of ITEMS) it.desk ? drawDeskCached(it.a, t) : drawAgent(it.a, t);
+  if (hovered) drawBubble(hovered);
+  else {  /* BUG v5 corrigido: "working" nao existia e congelava o loop */
+    if (bubbleTick !== lastBubbleTick){
+      lastBubbleTick = bubbleTick;
+      const wk = agents.filter(a => a.status === "w");
+      bubbleAgent = wk.length ? wk[bubbleTick % wk.length] : null;
+    }
+    if (bubbleAgent) drawBubble(bubbleAgent);
+  }
+}
+function startLoop(){ if (rafId === null && !document.hidden && onScreen){ last = performance.now(); rafId = requestAnimationFrame(frame); } }
+document.addEventListener("visibilitychange", startLoop);
+if ("IntersectionObserver" in window){
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; startLoop(); }, {threshold:0.03}).observe(canvas);
+}
+startLoop();
+/* v6: botao modo leve (ligado por padrao) */
+document.getElementById("liteBtn").addEventListener("click", e => {
+  LITE = !LITE;
+  document.body.classList.toggle("lite", LITE);
+  DPR = LITE ? 1 : Math.min(1.5, window.devicePixelRatio || 1);
+  canvas.width = 1120 * DPR; canvas.height = 720 * DPR;
+  floorCache = null; deskSprites.clear();
+  frameMs = LITE ? 1000/30 : 0; emaMs = 16;
+  e.target.classList.toggle("active", LITE);
+  e.target.setAttribute("aria-pressed", String(LITE));
+  e.target.textContent = LITE ? "🪶 Modo leve: ligado" : "✨ Modo completo";
+  startLoop();
+});
+
+/* Se o estado.json estiver publicado junto da página, atualiza status/tarefa.
+   Sem ele, vale o retrato embutido acima. Nunca inventa estado. */
+(function tryLiveState(){
+  const paths = ["memoria/estado.json", "estado.json"];
+  (async () => {
+    for (const p of paths){
+      try {
+        const r = await fetch(p, {cache:"no-store"});
+        if (!r.ok) continue;
+        const data = await r.json();
+        if (!data || !Array.isArray(data.agentes)) continue;
+        const WAIT_IDS = [10, 23, 30];
+        data.agentes.forEach(s => {
+          const a = agents.find(x => x.n === s.n); if (!a) return;
+          a.task = s.tarefa || a.task;
+          a.status = s.status === "trabalhando" ? "w"
+                   : s.status === "aguardando_christian" ? "wait"
+                   : WAIT_IDS.includes(a.n) ? "wait" : "a";
+          if (a.status !== "a"){ a.x = a.deskX; a.y = a.deskY - 0.55; }
+        });
+        const c = {w:0,a:0,wait:0}; agents.forEach(a => c[a.status]++);
+        document.getElementById("cWork").textContent = c.w;
+        document.getElementById("cFree").textContent = c.a;
+        document.getElementById("cWait").textContent = c.wait;
+        document.getElementById("srcNote").textContent =
+          " Estado lido de " + p + (data.atualizado_em ? " (atualizado em " + data.atualizado_em + ")." : ".");
+        selectAgent(selected);
+        return;
+      } catch (e) { /* arquivo único: segue com o retrato embutido */ }
+    }
+  })();
+})();
+</script>
+</body>
+</html>
