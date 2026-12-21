@@ -301,6 +301,14 @@ dialog button.ghost{background:#232842;color:#fff}
 .living.wait .zone{animation:bodyPhone 2.2s ease-in-out infinite}
 .living.talk .zone{animation:bodyTalk 1.5s ease-in-out infinite}
 .living.deep .zone{animation:bodyWork 1.9s ease-in-out infinite}
+/* ===== MOTOR DE ANIMAÇÃO (correção Claude): 1 rAF, delta time =====
+   Movimento dirigido pelo JS: sem relógios CSS concorrentes por agente. */
+#staticLayer{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.stage img.bg{opacity:0;animation:none!important}
+.glow,.sweep{animation:none!important;will-change:opacity,transform}
+.living .zone,.living .dotlive{animation:none!important}
+.living .tag{will-change:transform}
+#fx{will-change:transform}
 </style>
 <body>
 <header>
@@ -315,6 +323,7 @@ dialog button.ghost{background:#232842;color:#fff}
 <main>
 <section class="stage" id="stage" aria-label="Sala atual da agência em 4D">
 <img class="bg" id="bg" alt="Pintura da sala atual da agência">
+<canvas id="staticLayer" aria-hidden="true"></canvas>
 <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="sweep"></div>
 <canvas id="fx"></canvas>
 <div class="floorMeta"><b id="fmCount"></b><small id="fmSub"></small></div>
@@ -473,7 +482,7 @@ global:[[36,64,28,84]]};
 const TALK=['CEO','CMO','Crypto Journalist','Community Manager','Roteirista Pessoal'];
 function alignZones(){
  const st=$('stage'),f=FLOORS.find(x=>x.id===cur),W=st.clientWidth,H=st.clientHeight;if(!W)return;
- const iw=W*1.07,ih=H*1.07,ar=2288/1088;let rw,rh;if(iw/ih>ar){rw=iw;rh=iw/ar}else{rh=ih;rw=ih*ar}
+ const iw=W*1.07,ih=H*1.07,im=(typeof IMAGES!=='undefined'&&IMAGES[f.img]),ar=im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:2288/1088;let rw,rh;if(iw/ih>ar){rw=iw;rh=iw/ar}else{rh=ih;rw=ih*ar}
  const ox=(iw-rw)/2-W*.035,oy=(ih-rh)/2-H*.035;
  document.querySelectorAll('.living .zone').forEach(z=>{
   const b=z.parentElement,x=parseFloat(b.style.left)/100*W,y=parseFloat(b.style.top)/100*H;
@@ -482,7 +491,7 @@ function alignZones(){
   z.style.backgroundPosition=(ox-(x-zw/2))+'px '+(oy-(y-zh/2))+'px';z.style.filter=f.filter;
  });
 }
-window.addEventListener('resize',alignZones);
+window.addEventListener('resize',()=>{sizeFx();alignZones();drawStaticLayer()});
 function render(){
  $('nav').innerHTML=FLOORS.map((f,i)=>`<button class="${f.id===cur?'on':''}" onclick="go('${f.id}')" title="Tecla ${i+1}">${f.icon} ${f.name}</button>`).join('');
  const f=FLOORS.find(x=>x.id===cur),bg=$('bg');
@@ -495,12 +504,18 @@ function render(){
  const q=($('q').value||'').toLowerCase(),fst=$('fst').value,ffl=$('ffl').value;
  const match=a=>(!q||(a[0]+' '+a[1]+' '+a[4]).toLowerCase().includes(q))&&(!fst||a[3]===fst)&&(!ffl||a[2]===ffl);
  const floorAgents=A.map((a,i)=>({a,i})).filter(({a})=>a[2]===cur);
- $('chips').innerHTML=floorAgents.filter(({a})=>match(a)).map(({a,i})=>{
-  const t=ACT[a[0]],zi=floorAgents.findIndex(x=>x.i===i),z=(ZONES[cur]||[])[zi]||[a[5],a[6],20,60];
-  const cls=a[3]+(TALK.includes(a[0])?' talk':'')+(a[3]==='work'&&zi%3===0?' deep':'');
-  return `<button class="living ${cls}" title="${a[0]} — ${a[4]}" style="left:${z[0]}%;top:${z[1]}%;width:${z[2]}%;height:${z[3]}%;--c:${ST[a[3]][0]}" onclick="ficha(${i})"><span class="zone" style="animation-delay:${(i%7)*-.31}s;animation-duration:${a[3]==='work'?.52+(i%4)*.09:2.6+(i%4)*.45}s"></span><span class="dotlive"></span><span class="tag">${a[0]}<small>${t[2]}</small></span></button>`;
+ // Y-SORT: quem está mais embaixo na sala (maior y) fica na frente.
+ const placed=floorAgents.filter(({a})=>match(a)).map(({a,i})=>{
+  const zi=floorAgents.findIndex(x=>x.i===i),z=(ZONES[cur]||[])[zi]||[a[5],a[6],20,60];
+  return {a,i,z,baseY:z[1]+z[3]/2};
+ }).sort((x,y)=>x.baseY-y.baseY);
+ $('chips').innerHTML=placed.map(({a,i,z,baseY})=>{
+  const t=ACT[a[0]];
+  const cls=a[3]+(TALK.includes(a[0])?' talk':'');
+  return `<button class="living ${cls}" data-agent="${i}" title="${a[0]} — ${a[4]}" style="left:${z[0]}%;top:${z[1]}%;width:${z[2]}%;height:${z[3]}%;z-index:${10+Math.round(baseY)};--c:${ST[a[3]][0]}" onclick="ficha(${i})"><span class="zone"></span><span class="dotlive"></span><span class="tag">${a[0]}<small>${t[2]}</small></span></button>`;
  }).join('');
- requestAnimationFrame(alignZones);
+ cacheLiving();alignZones();drawStaticLayer();
+ if(window.syncMinimap)window.syncMinimap();
  const order={work:0,wait:1,free:2};
  $('list').innerHTML=A.map((a,i)=>({a,i})).filter(({a})=>match(a)).sort((x,y)=>order[x.a[3]]-order[y.a[3]]).map(({a,i})=>
   `<div class="row" data-name="${a[0]}" onclick="goThen('${a[2]}',${i})"><span class="dot ${a[3]}" style="background:${ST[a[3]][0]}"></span><div><b>${ACT[a[0]][0]} ${a[0]}</b> <small>${a[1]} · ${ST[a[3]][1]} · ${FLOORS.find(f=>f.id===a[2]).name}</small><small>${a[4]}</small></div></div>`).join('')
@@ -514,11 +529,11 @@ function go(id){
  $('liftNum').innerHTML=(to+1)+'<small>'+(to>from?'▲ SUBINDO':'▼ DESCENDO')+' · '+FLOORS[to].name.toUpperCase()+'</small>';
  $('lift').classList.add('closed');$('stage').classList.add('moving');
  if(soundOn)liftDing();
- setTimeout(()=>{cur=id;render()},620);
- setTimeout(()=>{$('lift').classList.remove('closed');$('stage').classList.remove('moving');busy=false},1280);
+ schedule(620,()=>{cur=id;render()});
+ schedule(1280,()=>{$('lift').classList.remove('closed');$('stage').classList.remove('moving');busy=false});
 }
-function goThen(floor,i){if(floor===cur){ficha(i)}else{go(floor);setTimeout(()=>ficha(i),1400)}}
-function togglePanel(){document.body.classList.toggle('panelOff');setTimeout(sizeFx,380)}
+function goThen(floor,i){if(floor===cur){ficha(i)}else{go(floor);schedule(1400,()=>ficha(i))}}
+function togglePanel(){document.body.classList.toggle('panelOff');schedule(380,()=>{sizeFx();alignZones();drawStaticLayer()})}
 function toggleFull(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
 document.addEventListener('keydown',e=>{
  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
@@ -532,35 +547,159 @@ document.addEventListener('keydown',e=>{
 });
 const stage=$('stage');
 stage.addEventListener('mousemove',e=>{
- const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
- $('bg').style.translate=`${x*-28}px ${y*-19}px`;
- $('chips').style.transform=`translate(${x*15}px,${y*11}px)`;
- document.querySelector('.floorTitle').style.transform=`translate(${x*9}px,${y*7}px)`;
- stage.dataset.mx=x;stage.dataset.my=y;
+ const r=stage.getBoundingClientRect();
+ mouse.tx=(e.clientX-r.left)/r.width-.5;mouse.ty=(e.clientY-r.top)/r.height-.5;
 });
 stage.addEventListener('mouseenter',()=>stage.classList.add('zoom'));
-stage.addEventListener('mouseleave',()=>{stage.classList.remove('zoom');$('bg').style.translate='0 0';$('chips').style.transform='';document.querySelector('.floorTitle').style.transform=''});
-const cv=$('fx'),ctx=cv.getContext('2d');let W=0,H=0;const parts=[];
-function sizeFx(){W=cv.width=stage.clientWidth;H=cv.height=stage.clientHeight}
-for(let i=0;i<110;i++)parts.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.5,s:.00012+Math.random()*.0005,ph:Math.random()*6.28,hue:Math.random()<.7?'245,197,66':'120,210,255'});
-const t0=performance.now();
-(function loop(now){
- requestAnimationFrame(loop);
- if(document.hidden||!W)return;
- const t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
- const mx=+(stage.dataset.mx||0),my=+(stage.dataset.my||0);
- for(const p of parts){
-  p.y-=p.s;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
-  const x=(p.x+Math.sin(t*.7+p.ph)*.008+mx*.02)*W,y=(p.y+my*.015)*H;
-  const a=.25+.55*Math.abs(Math.sin(t*1.6+p.ph));
-  ctx.beginPath();ctx.arc(x,y,p.r,0,6.28);
-  ctx.fillStyle=`rgba(${p.hue},${a})`;ctx.shadowColor=`rgba(${p.hue},.9)`;ctx.shadowBlur=9;ctx.fill();
+stage.addEventListener('mouseleave',()=>{stage.classList.remove('zoom');mouse.tx=0;mouse.ty=0});
+/* ================================================================
+   MOTOR ÚNICO DE ANIMAÇÃO — correção do Claude aplicada:
+   1) UM requestAnimationFrame pra tudo (agentes, partículas,
+      parallax, Ken Burns, relógio, ticker, som, elevador).
+   2) Delta time com clamp: velocidade igual em 60Hz/120Hz e sem
+      salto ao voltar de aba oculta.
+   3) Relógio próprio por agente + máquina de estados por status.
+   4) Camada estática pré-renderizada (pintura+vinheta+brilhos)
+      redesenhada só em troca de sala/resize.
+   5) Y-sort na renderização (quem está embaixo fica na frente).
+   6) Preload com decode() das pinturas antes de usar.
+   7) DPR (teto 2) nos canvas estático e de partículas.
+   ================================================================ */
+const cv=$('fx'),ctx=cv.getContext('2d');
+const staticCv=$('staticLayer'),sctx=staticCv.getContext('2d');
+const DPR=Math.min(2,window.devicePixelRatio||1);
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0;
+const mouse={x:0,y:0,tx:0,ty:0};
+const parts=[];
+for(let i=0;i<110;i++)parts.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.5,s:.007+Math.random()*.03,ph:Math.random()*6.28,hue:Math.random()<.7?'245,197,66':'120,210,255'});
+
+/* --- preload + decode das pinturas (uma vez) --- */
+const IMAGES={};
+const preloadDone=Promise.all(FLOORS.map(async f=>{
+ if(IMAGES[f.img])return;
+ const im=new Image();im.decoding='async';im.src=f.img;
+ try{await im.decode()}catch(e){/* decode falhou: usa onload natural */}
+ IMAGES[f.img]=im;
+})).then(()=>{drawStaticLayer();alignZones()});
+
+/* --- camada estática pré-renderizada --- */
+function sizeCanvas(c){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ c.width=Math.round(w*DPR);c.height=Math.round(h*DPR);
+ return [w,h];
+}
+function sizeFx(){[W,H]=sizeCanvas(cv);ctx.setTransform(DPR,0,0,DPR,0,0)}
+function drawStaticLayer(){
+ if(!stage.clientWidth)return;
+ const [w,h]=sizeCanvas(staticCv);
+ sctx.setTransform(DPR,0,0,DPR,0,0);
+ sctx.clearRect(0,0,w,h);
+ const f=FLOORS.find(x=>x.id===cur),im=IMAGES[f.img];
+ if(im&&im.naturalWidth){
+  // mesmo enquadramento do img.bg antigo: inset -3.5%, cover
+  const iw=w*1.07,ih=h*1.07,ar=im.naturalWidth/im.naturalHeight;
+  let rw,rh;if(iw/ih>ar){rw=iw;rh=iw/ar}else{rh=ih;rw=ih*ar}
+  sctx.save();
+  try{sctx.filter=f.filter}catch(e){}
+  sctx.drawImage(im,(iw-rw)/2-w*.035,(ih-rh)/2-h*.035,rw,rh);
+  sctx.restore();
  }
- ctx.shadowBlur=0;
-})(t0);
-setInterval(()=>{if(!document.hidden)document.querySelectorAll('.ws .kb i').forEach(k=>k.classList.toggle('on',Math.random()<.34))},175);
+ // brilhos fixos (antes: .glow com CSS animation)
+ const glow=(x,y,r,color)=>{const g=sctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');sctx.fillStyle=g;sctx.fillRect(x-r,y-r,r*2,r*2)};
+ sctx.globalCompositeOperation='screen';
+ glow(w*.25,h*.29,w*.34,'rgba(255,215,106,.30)');
+ glow(w*.81,h*.33,w*.30,'rgba(63,208,255,.24)');
+ glow(w*.50,h*1.02,w*.48,'rgba(255,90,138,.18)');
+ sctx.globalCompositeOperation='source-over';
+ // vinheta de cinema (antes: .stage:after)
+ let v=sctx.createRadialGradient(w/2,h*.38,Math.min(w,h)*.28,w/2,h*.38,Math.max(w,h)*.72);
+ v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.68)');
+ sctx.fillStyle=v;sctx.fillRect(0,0,w,h);
+ v=sctx.createLinearGradient(0,h*.52,0,h);
+ v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.92)');
+ sctx.fillStyle=v;sctx.fillRect(0,0,w,h);
+}
+
+/* --- máquina de estados + relógio próprio por agente --- */
+/* Fase 1 das 42 variações do Claude: 3 essenciais por status.
+   Trabalhando: digitar / foco lendo a tela / falar gesticulando.
+   Disponível: café / celular / alongar olhando a janela.
+   Aguardando: celular / olhar o relógio / impaciente de braços cruzados.
+   Anti-sincronia: fase própria, jitter de velocidade e duração a cada
+   troca, e micro-pausas aleatórias (amplitude cai quase a zero). */
+const VARIATIONS={
+ work:['typing','deep','talk'],
+ free:['coffee','phone','stretch'],
+ wait:['phone','clock','impatient']};
+function baseState(a,i){
+ const v=VARIATIONS[a[3]]||VARIATIONS.work;
+ if(a[3]==='work'&&TALK.includes(a[0]))return 'talk';
+ return v[i%v.length];
+}
+const NEXT={
+ typing:['typing','deep','talk'],deep:['deep','typing','talk'],talk:['talk','typing','deep'],
+ coffee:['coffee','phone','stretch'],phone:['phone','coffee','stretch','clock','impatient'],
+ stretch:['stretch','coffee','phone'],
+ clock:['clock','phone','impatient'],impatient:['impatient','phone','clock']};
+const DUR={typing:[2.2,4.8],deep:[3,6.5],talk:[1.8,4],coffee:[3,6],phone:[2.4,5],
+ stretch:[2.2,4.2],clock:[1.4,2.8],impatient:[2,4]};
+function seedRand(seed){let x=seed*2654435761%4294967296;return()=>{x=(x*1664525+1013904223)%4294967296;return x/4294967296}}
+const RUNTIME=A.map((a,i)=>{
+ const rnd=seedRand(i+1);
+ return {i,a,state:baseState(a,i),t:rnd()*10,left:.6+rnd()*3.4,
+         speed:.78+rnd()*.5,phase:rnd()*6.28,rnd,amp:1,
+         pauseLeft:0,nextPause:2.5+rnd()*6,el:null,zone:null,dot:null,tag:null};
+});
+function cacheLiving(){
+ for(const r of RUNTIME){r.el=r.zone=r.dot=r.tag=null}
+ document.querySelectorAll('.living').forEach(el=>{
+  const r=RUNTIME[+el.dataset.agent];if(!r)return;
+  r.el=el;r.zone=el.querySelector('.zone');r.dot=el.querySelector('.dotlive');r.tag=el.querySelector('.tag');
+ });
+}
+function stepAgent(r,dt){
+ r.t+=dt*r.speed;r.left-=dt;
+ // micro-pausa: de vez em quando o agente quase para (respira/pensa)
+ if(r.pauseLeft>0)r.pauseLeft-=dt;
+ else{r.nextPause-=dt;if(r.nextPause<=0){r.pauseLeft=.35+r.rnd()*.85;r.nextPause=3+r.rnd()*7}}
+ const ampTarget=r.pauseLeft>0?.07:1;
+ r.amp+=(ampTarget-r.amp)*(1-Math.pow(.002,dt));
+ if(r.left<=0){
+  // troca só dentro das 3 variações do status dele
+  const opts=(VARIATIONS[r.a[3]]||VARIATIONS.work).filter(v=>v!==r.state);
+  const next=opts[Math.floor(r.rnd()*opts.length)];
+  r.state=next;
+  const d=DUR[next]||[2,4];
+  r.left=(d[0]+r.rnd()*(d[1]-d[0]))*(0.8+r.rnd()*.45); // jitter de duração
+  r.speed=.78+r.rnd()*.5;                              // jitter de velocidade
+  r.phase+=(r.rnd()-.5)*1.6;                           // jitter de fase
+ }
+ if(!r.zone)return;
+ const t=r.t,p=r.phase;let x=0,y=0,rot=0,sc=1;
+ switch(r.state){
+  case 'typing':{const k=Math.sin(t*9.5+p);y=k*.55;rot=Math.sin(t*4.7+p)*.5;x=Math.sin(t*3.1+p)*.35;break}
+  case 'deep':y=Math.sin(t*2.6+p)*1.15;sc=1+Math.sin(t*2.6+p)*.008;break;
+  case 'talk':rot=Math.sin(t*3.4+p)*1.15;y=-Math.abs(Math.sin(t*3.4+p))*1.2;break;
+  case 'glance':x=Math.sin(t*1.8+p)*1.6;rot=Math.sin(t*1.8+p)*1.4;break;
+  case 'coffee':rot=Math.sin(t*1.5+p)*.85;y=Math.sin(t*1.5+p)*.9;break;
+  case 'phone':rot=-1.3+Math.sin(t*2.2+p)*.7;y=Math.abs(Math.sin(t*2.2+p))*.7;break;
+  case 'stretch':{const k=Math.sin(t*1.1+p);y=-Math.abs(k)*2.1;rot=k*1.7;sc=1+Math.abs(k)*.014;break}
+  case 'clock':{const k=Math.sin(t*2.8+p);x=k*1.5;rot=k*2.1;y=Math.abs(k)*.5;break}
+  case 'impatient':{const tap=Math.max(0,Math.sin(t*7+p));y=tap*.85;rot=Math.sin(t*1.9+p)*1.2;x=Math.sin(t*.9+p)*.8;break}
+  default:rot=Math.sin(t*1.3+p)*.8;y=Math.sin(t*1.3+p)*1.0;
+ }
+ x*=r.amp;y*=r.amp;rot*=r.amp;sc=1+(sc-1)*r.amp;
+ r.zone.style.transform=`translate(${x}%,${y}%) rotate(${rot}deg) scale(${sc})`;
+ if(r.dot){const pulse=.5+.5*Math.sin(t*3.6+p);r.dot.style.transform=`scale(${1+pulse*.45})`;r.dot.style.opacity=.65+pulse*.35}
+ if(r.tag)r.tag.style.transform=`translateX(-50%) translateY(${Math.sin(t*2+p)*1.6}px)`;
+}
+
+/* --- agendador único (substitui setTimeout/setInterval) --- */
+const jobs=[];
+function schedule(ms,fn){jobs.push({at:performance.now()+ms,fn})}
+let accClock=1,accTick=4,accSound=9,elapsed=0;
 function clock(){$('clock').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' BRT'}
-clock();setInterval(clock,1000);
 const work=A.filter(a=>a[3]==='work');let ti=0;
 function tick(){
  const a=work[ti%work.length];ti++;
@@ -585,12 +724,56 @@ function toggleSound(){
  $('soundBtn').textContent=soundOn?'🔊 Som ligado':'🔇 Som';
  if(soundOn)ding();
 }
-setInterval(()=>{if(soundOn&&!document.hidden)ding()},9000);
+
+/* --- O loop: único requestAnimationFrame da página --- */
+const sweepEl=document.querySelector('.sweep');
+const glowEls=[...document.querySelectorAll('.glow')];
+const titleEl=document.querySelector('.floorTitle');
+let lastNow=performance.now(),frames=0;
+function loop(now){
+ requestAnimationFrame(loop);
+ let dt=(now-lastNow)/1000;lastNow=now;
+ if(document.hidden)return;
+ dt=Math.min(dt,.05);              // clamp: sem salto pós-aba oculta
+ if(REDUCED)dt=0;
+ elapsed+=dt;frames++;
+ // trabalhos agendados (elevador, ficha, painel)
+ for(let i=jobs.length-1;i>=0;i--)if(now>=jobs[i].at){const j=jobs.splice(i,1)[0];j.fn()}
+ // relógios de UI pelo mesmo delta
+ accClock+=dt;if(accClock>=1){accClock=0;clock()}
+ accTick+=dt;if(accTick>=4){accTick=0;tick()}
+ accSound+=dt;if(accSound>=9){accSound=0;if(soundOn)ding()}
+ // parallax suavizado (lerp independente de fps)
+ const k=1-Math.pow(.0018,dt);
+ mouse.x+=(mouse.tx-mouse.x)*k;mouse.y+=(mouse.ty-mouse.y)*k;
+ const zooming=stage.classList.contains('zoom');
+ const kbT=elapsed/(zooming?10:30),kb=.5-.5*Math.cos(kbT*Math.PI*2);
+ staticCv.style.transform=`translate(${mouse.x*-16-kb*10}px,${mouse.y*-11-kb*7}px) scale(${1.015+kb*.075})`;
+ $('chips').style.transform=`translate(${mouse.x*15}px,${mouse.y*11}px)`;
+ titleEl.style.transform=`translate(${mouse.x*9}px,${mouse.y*7}px)`;
+ glowEls.forEach((g,i)=>{g.style.opacity=.55+.4*Math.abs(Math.sin(elapsed*(.7+i*.23)+i*2.1))});
+ if(sweepEl){const sp=(elapsed%9)/9;sweepEl.style.transform=`translateX(${-55+Math.min(1,Math.max(0,(sp-.55)/.3))*110}%)`}
+ // agentes: cada um no seu relógio/estado
+ for(const r of RUNTIME)stepAgent(r,dt);
+ // partículas (poeira dourada) com delta time
+ if(W&&H){
+  ctx.clearRect(0,0,W,H);
+  for(const p of parts){
+   p.y-=p.s*dt;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+   const x=(p.x+Math.sin(elapsed*.7+p.ph)*.008+mouse.x*.02)*W;
+   const y=(p.y+mouse.y*.015)*H;
+   const a=.25+.55*Math.abs(Math.sin(elapsed*1.6+p.ph));
+   ctx.beginPath();ctx.arc(x,y,p.r,0,6.28);
+   ctx.fillStyle=`rgba(${p.hue},${a})`;ctx.shadowColor=`rgba(${p.hue},.9)`;ctx.shadowBlur=9;ctx.fill();
+  }
+  ctx.shadowBlur=0;
+ }
+}
+requestAnimationFrame(loop);
+window.__salinhaEngine={RUNTIME,IMAGES,VARIATIONS,get frames(){return frames},get elapsed(){return elapsed},DPR};
 $('ffl').innerHTML='<option value="">Todos os andares</option>'+FLOORS.map(f=>`<option value="${f.id}">${f.icon} ${f.name}</option>`).join('');
-FLOORS.forEach(f=>{const im=new Image();im.src=f.img});
 if(innerWidth<=900)document.body.classList.add('panelOff');
-render();sizeFx();addEventListener('resize',sizeFx);
-tick();setInterval(tick,4000);
+sizeFx();render();clock();tick();
 </script>
 
 <script>
@@ -598,7 +781,7 @@ tick();setInterval(tick,4000);
 (function(){
  const stage=document.getElementById('stage');
  const world=document.createElement('div');world.id='world';
- ['bg','fx','chips'].forEach(id=>world.appendChild(document.getElementById(id)));
+ ['bg','staticLayer','fx','chips'].forEach(id=>world.appendChild(document.getElementById(id)));
  stage.querySelectorAll('.glow,.sweep').forEach(el=>world.appendChild(el));
  stage.insertBefore(world,stage.firstChild);
  let scale=1,tx=0,ty=0,drag=null;
@@ -614,7 +797,8 @@ tick();setInterval(tick,4000);
  mm.innerHTML=[...FLOORS].reverse().map(f=>{
   const n=A.filter(a=>a[2]===f.id).length;
   return `<button data-f="${f.id}" onclick="go('${f.id}')">${f.icon} ${f.name}<small>${n}</small></button>`}).join('');
- setInterval(()=>{mm.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===cur))},250);
+ window.syncMinimap=()=>mm.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===cur));
+ window.syncMinimap();
 })();
 </script>
 </body></html>
