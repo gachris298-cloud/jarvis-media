@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Executivo — Indústria Bombom Trader</title>
+<style>
+  :root{--bg:#050914;--card:#0b1530;--card2:#101d42;--gold:#f5c542;--purple:#8b5cf6;--text:#ffffff;--muted:#c7d2fe;--ok:#34d399;--warn:#fbbf24;--line:#26356e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.45}
+  header{padding:28px 20px 8px;max-width:1180px;margin:0 auto}
+  h1{font-size:42px;margin:0 0 6px;color:var(--gold)}
+  h2{font-size:30px;margin:34px 0 14px;color:#fff;border-bottom:3px solid var(--purple);padding-bottom:8px}
+  .sub{color:var(--muted);font-size:20px}
+  main{max-width:1180px;margin:0 auto;padding:0 20px 48px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .card{background:linear-gradient(160deg,var(--card2),var(--card));border:2px solid var(--line);border-radius:16px;padding:20px}
+  .label{font-size:19px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .big{font-size:52px;font-weight:800;margin:6px 0;color:#fff}
+  .big.gold{color:var(--gold)}
+  .src{font-size:17px;color:var(--muted)}
+  .unknown{font-size:34px;font-weight:800;color:var(--warn);margin:10px 0 6px}
+  .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:16px;font-weight:700}
+  .badge.ok{background:#064e3b;color:var(--ok)}
+  .badge.warn{background:#451a03;color:var(--warn)}
+  ul{margin:8px 0;padding-left:26px}
+  li{margin:8px 0}
+  .note{background:#111827;border-left:6px solid var(--gold);padding:16px 20px;border-radius:10px;margin-top:18px}
+  a{color:var(--gold)}
+  footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:17px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏭 Dashboard Executivo</h1>
+  <p class="sub">Indústria de agentes do Christian — foto dos dados conhecidos em <strong>21/12/2026</strong>.<br>
+  Regra da casa: número sem fonte aparece como <strong>indisponível</strong> — nunca zero inventado.</p>
+</header>
+<main>
+
+  <h2>💰 Dinheiro e funil</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Receita (Cakto + afiliados)</div>
+      <div class="unknown">Indisponível</div>
+      <div class="src">Painel da Cakto e dos afiliados ainda não foi lido. Sem fonte confirmada, não mostramos valor — nem zero. <span class="badge warn">aguardando leitura do painel</span></div>
+    </div>
+    <div class="card">
+      <div class="label">Leads / lista de fundadores</div>
+      <div class="unknown">Indisponível</div>
+      <div class="src">Lista de fundadores ainda sem link de cadastro medido (experimento EXP-03 bloqueado por isso). Fonte: indústria, 21/12/2026.</div>
+    </div>
+    <div class="card">
+      <div class="label">Assinantes VIP</div>
+      <div class="unknown">Indisponível</div>
+      <div class="src">Produto ativo na Cakto, mas o painel de assinantes não foi lido. Entrega automática depende do @CaktoBot como admin do grupo Telegram.</div>
+    </div>
+    <div class="card">
+      <div class="label">Cliques no link da bio (30 dias)</div>
+      <div class="big gold">5</div>
+      <div class="src">250 visitas ao perfil no mesmo período → taxa visita→clique de <strong>2%</strong> (5 ÷ 250). Fonte: snapshot Instagram, 21/12/2026. É o gargalo número 1.</div>
+    </div>
+    <div class="card">
+      <div class="label">CTR de post / anúncio</div>
+      <div class="unknown">Indisponível</div>
+      <div class="src">Sem impressões por post coletadas, CTR não dá pra calcular sem inventar. A taxa de 2% acima é visita ao perfil → clique na bio, não CTR.</div>
+    </div>
+    <div class="card">
+      <div class="label">Produtos na Cakto</div>
+      <ul>
+        <li><strong>Happy Nation VIP</strong> — R$ 19,90/mês fundadores até 28/12; depois R$ 29,90</li>
+        <li><strong>VIP internacional</strong> — US$ 4,99 / 30 dias</li>
+        <li><strong>Curso Fundamentos do Gráfico</strong> — R$ 47, <em>segurado</em> por decisão de 21/12</li>
+      </ul>
+      <div class="src">Fonte: resumo da indústria, 21/12/2026. Sem promessa de lucro — é ensino/comunidade.</div>
+    </div>
+  </div>
+
+  <h2>📱 Audiência (medido)</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Instagram @bombomchiquechique</div>
+      <div class="big">10.539</div>
+      <div class="src">seguidores · 8.874 views (30 dias, IG+FB) · 102 interações · 250 visitas ao perfil. Fonte: CRM, 21/12/2026. Audiência majoritariamente fora do Brasil — construir público BR que compra é a missão.</div>
+    </div>
+    <div class="card">
+      <div class="label">YouTube @bombomT</div>
+      <div class="big">241</div>
+      <div class="src">inscritos · 1.167 vídeos · 20.506 views (soma pública dos vídeos listados). Fonte: CRM, 21/12/2026.</div>
+    </div>
+    <div class="card">
+      <div class="label">Horas qualificadas YouTube</div>
+      <div class="unknown">Indisponível</div>
+      <div class="src">Pegar no YouTube Studio → Monetização. Meta de monetização dobra em 01/02/2027 — esse número manda na urgência.</div>
+    </div>
+    <div class="card">
+      <div class="label">Telegram · Facebook · TikTok</div>
+      <div class="unknown">Indisponível</div>
+      <div class="src">Telegram: sem sessão web e token só nos GitHub Secrets. Facebook: insights bloqueados pela restrição Meta. TikTok: métricas não expostas (e lá é só FUTNEX). Fonte: CRM, 21/12/2026.</div>
+    </div>
+  </div>
+
+  <h2>🤖 A indústria trabalhando</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Agentes</div>
+      <div class="big gold">38</div>
+      <div class="src">6 setores: Diretoria 4 · Marketing 9 · Conteúdo 13 · Análise 7 · Automação 4 · Global 1. Foto de 21/12/2026: 19 com frente ativa, 19 disponíveis. <a href="https://gachris298-cloud.github.io/jarvis-media/escritorio.html">Ver o escritório</a></div>
+    </div>
+    <div class="card">
+      <div class="label">Robô Telegram</div>
+      <div class="big" style="font-size:38px">Rodando sozinho <span class="badge ok">sem crédito Muse</span></div>
+      <div class="src">Notícias 08h/13h/19h · Top 5 08h30 · cotação 09h/18h (BRT), no GitHub Actions. Atraso de 30–45 min é o normal da plataforma.</div>
+    </div>
+    <div class="card">
+      <div class="label">Grade de conteúdo</div>
+      <div class="big" style="font-size:38px">Produzida até 18/01/2027</div>
+      <div class="src">Feed + Reels + Stories trilíngues, notícia do dia às 10h30. Publicação no Instagram ainda pode pedir o toque de aprovação no app — não é 100% sozinha.</div>
+    </div>
+    <div class="card">
+      <div class="label">Experimentos fundadores</div>
+      <div class="big" style="font-size:38px">21–28/12 · revisão 29/12</div>
+      <div class="src">3 testes propostos (CTA único, enquete de preço, lista de fundadores), critério escrito antes. Nada roda sem o OK do Christian.</div>
+    </div>
+  </div>
+
+  <h2>🖥️ Máquina e créditos</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Tokens / créditos Muse</div>
+      <div class="unknown">Indisponível nesta página</div>
+      <div class="src">Página estática não lê a conta. O percentual semanal vale o que a tela do app mostra — é ele que vai no fim de cada resposta do Jarvis.</div>
+    </div>
+    <div class="card">
+      <div class="label">GPU · RAM · armazenamento local</div>
+      <div class="unknown">Indisponível sem backend</div>
+      <div class="src">Sem programa rodando na máquina do Christian (e o SSD queimou), não há como medir — e não vamos expor o PC dele na internet pra isso. Plano do SSD novo: <em>05-plano-ssd.md</em>.</div>
+    </div>
+    <div class="card">
+      <div class="label">Custo de infraestrutura</div>
+      <div class="big" style="font-size:38px">Só o grátis</div>
+      <div class="src">GitHub Actions + GitHub Pages + SQLite local. Cakto cobra por venda. Nada pago sem aprovação explícita do Christian.</div>
+    </div>
+  </div>
+
+  <h2>👆 Pendências que dependem do Christian</h2>
+  <div class="card">
+    <ul>
+      <li>Colocar o <strong>@CaktoBot como admin</strong> do grupo Telegram (com o código de ligação da Cakto) — sem isso, quem assina paga e não entra.</li>
+      <li>Conferir no checkout: Pix disponível, taxa somada ao preço e regra de reembolso.</li>
+      <li>Aprovar os experimentos de fundadores (21–28/12) e os toques de aprovação do Instagram, consolidados.</li>
+      <li>Ler 1x o painel da Cakto (vendas/assinantes) pra receita sair de “indisponível”.</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <strong>Como ler esta página:</strong> ela é uma foto datada (21/12/2026), não um painel ao vivo.
+    Página estática no GitHub Pages não lê banco, não recebe webhook e não guarda segredo —
+    por isso receita, leads, CTR, tokens e máquina aparecem como indisponíveis até a fonte ser lida.
+    Detalhe técnico: <em>00-analise-arquitetura.md</em>.
+  </div>
+</main>
+<footer>Indústria interna do Christian — não é produto pra vender. A caixa é a Cakto. · Atualizar os números = regenerar esta página a partir do CRM (crm/RELATORIO.md) e do estado dos agentes (agencia/memoria/estado.json), sempre com fonte e data.</footer>
+</body>
+</html>
