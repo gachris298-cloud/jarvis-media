@@ -11,8 +11,13 @@
 // - Setor/agente vindos da tela só entram no prompt se casarem com a lista
 //   conhecida de especialistas (allowlist) — texto livre do cliente nunca
 //   vira instrução de sistema. Histórico idem: só user/assistant, limitado.
-// - /cotacao e /medo buscam API pública em URL FIXA (CoinGecko/alternative.me),
-//   moeda só da allowlist, com timeout. Falhou = avisa honesto, sem inventar.
+// - /cotacao e /medo buscam API pública em URL FIXA, moeda só da allowlist,
+//   com timeout. Cotação: CoinGecko -> fallback Binance pública
+//   (data-api.binance.vision, pares USDT) + AwesomeAPI (USD-BRL p/ converter).
+//   Todas falharam = avisa honesto com o erro de cada fonte, sem inventar.
+// - Porteiro de preço na SAÍDA da IA: valor em contexto de produto (VIP,
+//   curso, mensalidade...) fora da tabela oficial é barrado e tenta o outro
+//   provedor; se os dois inventarem, responde só a tabela oficial.
 // - Nada de dado pessoal/senha/cliente no pedido: tier grátis pode usar o
 //   conteúdo pra melhorar o produto (avisado na interface).
 //
@@ -253,13 +258,14 @@ function instrucaoComando(nome, arg) {
 }
 
 // --- APIs públicas (URL fixa, allowlist, timeout, fallback honesto) ---
+// [id CoinGecko, nome, símbolo Binance (par <SIMBOLO>USDT; null = sem par)]
 const MOEDAS = {
-  btc: ["bitcoin", "Bitcoin (BTC)"], bitcoin: ["bitcoin", "Bitcoin (BTC)"],
-  eth: ["ethereum", "Ethereum (ETH)"], ethereum: ["ethereum", "Ethereum (ETH)"],
-  sol: ["solana", "Solana (SOL)"], solana: ["solana", "Solana (SOL)"],
-  bnb: ["binancecoin", "BNB"], xrp: ["ripple", "XRP"],
-  doge: ["dogecoin", "Dogecoin (DOGE)"], ada: ["cardano", "Cardano (ADA)"],
-  usdt: ["tether", "Tether (USDT)"],
+  btc: ["bitcoin", "Bitcoin (BTC)", "BTC"], bitcoin: ["bitcoin", "Bitcoin (BTC)", "BTC"],
+  eth: ["ethereum", "Ethereum (ETH)", "ETH"], ethereum: ["ethereum", "Ethereum (ETH)", "ETH"],
+  sol: ["solana", "Solana (SOL)", "SOL"], solana: ["solana", "Solana (SOL)", "SOL"],
+  bnb: ["binancecoin", "BNB", "BNB"], xrp: ["ripple", "XRP", "XRP"],
+  doge: ["dogecoin", "Dogecoin (DOGE)", "DOGE"], ada: ["cardano", "Cardano (ADA)", "ADA"],
+  usdt: ["tether", "Tether (USDT)", null],
 };
 
 async function fetchJson(url, fetchImpl, timeoutMs) {
@@ -284,6 +290,103 @@ function fmtMoeda(v, currency) {
   }).format(v);
 }
 
+function fmtVar24(v) {
+  return typeof v === "number" && Number.isFinite(v)
+    ? " (" + (v >= 0 ? "+" : "") + v.toFixed(2).replace(".", ",") + "% em 24h)"
+    : "";
+}
+
+function fmtQuando(epochMs) {
+  return new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit",
+    hour: "2-digit", minute: "2-digit",
+  }).format(new Date(epochMs)) + " (Brasília)";
+}
+
+function erroCurto(e) {
+  // Só o motivo técnico (HTTP xxx/abort/rede), sem corpo de resposta nem chave.
+  return String((e && e.message) || e || "erro").slice(0, 60);
+}
+
+// Fallback: Binance pública (data-api.binance.vision, pares USDT, sem chave)
+// + AwesomeAPI USD-BRL pra converter pra real. USDT não tem par USDT: sai da
+// razão USDT-BRL / USD-BRL da própria AwesomeAPI. AwesomeAPI fora do ar não
+// mata a cotação: mostra só US$ e declara que o real ficou indisponível.
+async function cotacaoFallback(escolhidas, fetchImpl, timeoutMs) {
+  const comPar = escolhidas.filter(([, , simb]) => simb);
+  const querUsdt = escolhidas.some(([id]) => id === "usdt");
+  const pares = querUsdt ? "USD-BRL,USDT-BRL" : "USD-BRL";
+  // Um pedido por par (symbol=BTCUSDT): o espelho data-api.binance.vision
+  // responde 400 pro parâmetro symbols=[...] (conferido ao vivo 21/12/2026);
+  // symbol único é o formato que o mercado.py já usa. Máx. 4 pares, paralelo.
+  const pedidosBinance = comPar.map(([, , simb]) =>
+    fetchJson("https://data-api.binance.vision/api/v3/ticker/24hr?symbol=" + simb + "USDT",
+      fetchImpl, timeoutMs));
+  const [resultadosBinance, awesome] = await Promise.all([
+    Promise.allSettled(pedidosBinance),
+    fetchJson("https://economia.awesomeapi.com.br/json/last/" + pares, fetchImpl, timeoutMs)
+      .then((v) => ({ status: "fulfilled", value: v }),
+            (e) => ({ status: "rejected", reason: e })),
+  ]);
+  const erros = [];
+  const tickers = new Map();
+  resultadosBinance.forEach((r, i) => {
+    if (r.status === "fulfilled" && r.value && typeof r.value.symbol === "string") {
+      tickers.set(r.value.symbol, r.value);
+    } else if (r.status === "rejected") {
+      erros.push("Binance " + comPar[i][2] + ": " + erroCurto(r.reason));
+    }
+  });
+  if (awesome.status === "rejected") erros.push("AwesomeAPI: " + erroCurto(awesome.reason));
+
+  const aw = awesome.status === "fulfilled" ? awesome.value : null;
+  const usdBrl = aw && Number(aw.USDBRL && aw.USDBRL.bid);
+  const cambio = Number.isFinite(usdBrl) && usdBrl > 0 ? usdBrl : null;
+
+  const linhas = [];
+  const semDado = [];
+  let atualizadoMs = null;
+  for (const [id, nome, simb] of escolhidas) {
+    let usd = null, var24 = null;
+    if (simb) {
+      const t = tickers.get(simb + "USDT");
+      const preco = t && Number(t.lastPrice);
+      if (Number.isFinite(preco) && preco > 0) {
+        usd = preco;
+        const pct = Number(t.priceChangePercent);
+        if (Number.isFinite(pct)) var24 = pct;
+        const fechou = Number(t.closeTime);
+        if (Number.isFinite(fechou) && fechou > 0) atualizadoMs = fechou;
+      }
+    } else if (id === "usdt" && cambio) {
+      const usdtBrl = Number(aw.USDTBRL && aw.USDTBRL.bid);
+      if (Number.isFinite(usdtBrl) && usdtBrl > 0) usd = usdtBrl / cambio;
+    }
+    if (usd === null) { semDado.push(nome); continue; } // sem dado != número inventado
+    const usdFmt = fmtMoeda(usd, "USD");
+    const brlFmt = cambio ? fmtMoeda(usd * cambio, "BRL") : null;
+    linhas.push("• " + nome + ": " +
+      (brlFmt ? brlFmt + " · " + usdFmt : usdFmt + " (real indisponível agora)") +
+      fmtVar24(var24));
+  }
+  if (!linhas.length) {
+    throw new Error(erros.length ? erros.join("; ") : "resposta sem preço");
+  }
+  if (semDado.length) linhas.push("Sem dado agora: " + semDado.join(", ") + ".");
+  const fonte = cambio
+    ? "Binance pública (preço em USDT) + AwesomeAPI (dólar pra converter)"
+    : "Binance pública (preço em USDT; AwesomeAPI não respondeu pra converter)";
+  return {
+    reply: ["Cotação agora (fonte: " + fonte + ", atualizado " +
+      (atualizadoMs ? fmtQuando(atualizadoMs) : "agora") + "):",
+      ...linhas,
+      "Isso é preço de mercado, não recomendação nem sinal.",
+      "",
+      "Próximo passo: quer que eu transforme isso num post? Manda /legenda com o tema."].join("\n"),
+    provider: "binance+awesomeapi", fonte,
+  };
+}
+
 async function comandoCotacao(arg, fetchImpl, timeoutMs) {
   const pedidos = norm(arg).split(/[\s,]+/).filter(Boolean);
   const escolhidas = [];
@@ -296,6 +399,7 @@ async function comandoCotacao(arg, fetchImpl, timeoutMs) {
   const ids = escolhidas.map(([id]) => id).join(",");
   const url = "https://api.coingecko.com/api/v3/simple/price?ids=" + ids +
     "&vs_currencies=brl,usd&include_24hr_change=true&include_last_updated_at=true";
+  let erroCoinGecko = "";
   try {
     const data = await fetchJson(url, fetchImpl, timeoutMs);
     const linhas = [];
@@ -305,33 +409,30 @@ async function comandoCotacao(arg, fetchImpl, timeoutMs) {
       const brl = d && fmtMoeda(d.brl, "BRL");
       const usd = d && fmtMoeda(d.usd, "USD");
       if (!brl || !usd) continue; // moeda sem dado não vira número inventado
-      const var24 = typeof d.brl_24h_change === "number"
-        ? " (" + (d.brl_24h_change >= 0 ? "+" : "") + d.brl_24h_change.toFixed(2).replace(".", ",") + "% em 24h)"
-        : "";
-      linhas.push("• " + nome + ": " + brl + " · " + usd + var24);
+      linhas.push("• " + nome + ": " + brl + " · " + usd + fmtVar24(d.brl_24h_change));
       if (typeof d.last_updated_at === "number") atualizado = d.last_updated_at;
     }
     if (!linhas.length) throw new Error("resposta sem preço");
-    const quando = atualizado
-      ? new Intl.DateTimeFormat("pt-BR", {
-          timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit",
-          hour: "2-digit", minute: "2-digit",
-        }).format(new Date(atualizado * 1000)) + " (Brasília)"
-      : "agora";
     return {
-      reply: ["Cotação agora (fonte: CoinGecko, atualizado " + quando + "):",
+      reply: ["Cotação agora (fonte: CoinGecko, atualizado " +
+        (atualizado ? fmtQuando(atualizado * 1000) : "agora") + "):",
         ...linhas,
         "Isso é preço de mercado, não recomendação nem sinal.",
         "",
         "Próximo passo: quer que eu transforme isso num post? Manda /legenda com o tema."].join("\n"),
       provider: "coingecko", fonte: "CoinGecko",
     };
-  } catch {
+  } catch (e) {
+    erroCoinGecko = erroCurto(e); // CoinGecko grátis dá 429 fácil: cai pro plano B
+  }
+  try {
+    return await cotacaoFallback(escolhidas, fetchImpl, timeoutMs);
+  } catch (e) {
     return {
-      reply: "Não consegui buscar a cotação agora (CoinGecko não respondeu). " +
-        "Não vou inventar número, Christian.\n\n" +
-        "Próximo passo: tenta /cotacao de novo em instantes; se repetir, confere direto no CoinGecko antes de postar qualquer preço.",
-      provider: "coingecko", fonte: "CoinGecko", indisponivel: true,
+      reply: "Não consegui buscar a cotação agora (CoinGecko: " + erroCoinGecko +
+        "; plano B " + String((e && e.message) || e).slice(0, 200) + "). Não vou inventar número, Christian.\n\n" +
+        "Próximo passo: tenta /cotacao de novo em instantes; se repetir, confere direto no CoinGecko/Binance antes de postar qualquer preço.",
+      provider: "indisponivel", fonte: "CoinGecko/Binance/AwesomeAPI", indisponivel: true,
     };
   }
 }
@@ -491,6 +592,36 @@ async function callProvider(p, messages, fetchImpl) {
   }
 }
 
+
+// --- Porteiro de preço (saída da IA) ---
+// Tabela oficial fechada: qualquer valor em contexto de produto fora dela é
+// invenção (ex.: VIP Portugal €7,99, Angola Kz, curso R$208,80, R$19,90 sem
+// taxa) e a resposta é barrada. Valor fora de contexto de produto (CPA,
+// orçamento de teste, cotação citada) passa — porteiro não é censura de número.
+const PRECOS_OFICIAIS = [20.89, 30.89, 5.98, 47.99];
+const CONTEXTO_PRODUTO =
+  /\b(vip|curso|fundador|mensalidade|assinatura|cakto|happy nation|aulas?)\b|\/m[êe]s|por m[êe]s/i;
+
+export function porteiroPreco(reply) {
+  const violacoes = [];
+  for (const linha of String(reply || "").split("\n")) {
+    const produto = CONTEXTO_PRODUTO.test(linha);
+    // Moeda antes (R$20,89 / €7,99) ou depois do valor (7.500 Kz).
+    for (const m of linha.matchAll(/(R\$|US\$|€|Kz)\s?(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?)|(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?)\s?(Kz|€)\b/g)) {
+      const moeda = m[1] || m[4];
+      const valor = Number((m[2] || m[3]).replace(/\./g, "").replace(",", "."));
+      if (!Number.isFinite(valor)) continue;
+      // Não existe produto oficial em euro/kwanza: qualquer valor é invenção.
+      if (moeda === "€" || moeda === "Kz") { violacoes.push(m[0]); continue; }
+      if (!produto) continue;
+      if (!PRECOS_OFICIAIS.some((oficial) => Math.abs(oficial - valor) < 0.005)) {
+        violacoes.push(m[0]);
+      }
+    }
+  }
+  return { ok: violacoes.length === 0, violacoes };
+}
+
 // Garante o fechamento acionável mesmo se o modelo esquecer.
 function comProximoPasso(reply) {
   if (/pr[óo]ximo passo\s*:/i.test(reply)) return reply;
@@ -607,13 +738,31 @@ export async function handle(request, env, fetchImpl = fetch, now = new Date()) 
     return json({ error: "chat aguardando ligar: nenhuma chave de IA no Worker" }, 503, cors);
   }
   let lastError = "";
+  let barradoPeloPorteiro = false;
   for (const p of providers) {
     try {
-      const reply = comProximoPasso(await callProvider(p, messages, fetchImpl));
+      const bruto = await callProvider(p, messages, fetchImpl);
+      const porteiro = porteiroPreco(bruto);
+      if (!porteiro.ok) {
+        // Preço inventado não sai: tenta a outra cabeça antes de desistir.
+        barradoPeloPorteiro = true;
+        lastError = "porteiro de preço barrou valor fora da tabela oficial (" +
+          porteiro.violacoes.join(", ") + ")";
+        continue;
+      }
+      const reply = comProximoPasso(bruto);
       return json({ reply, provider: p.name, model: p.model, comando: cmd ? cmd.nome : null }, 200, cors);
     } catch (e) {
       lastError = String(e && e.message || e); // sem chave, sem corpo da resposta
     }
+  }
+  if (barradoPeloPorteiro) {
+    // As duas cabeças inventaram preço: sai só a tabela oficial, sem o chute.
+    return json({
+      reply: "Segurei a resposta dos agentes porque ela citava preço fora da tabela oficial, Christian.\n\n" +
+        textoPreco(now),
+      provider: "porteiro", comando: cmd ? cmd.nome : null, bloqueado: true,
+    }, 200, cors);
   }
   return json({
     error: "os agentes grátis não responderam agora (" + lastError + "). Tenta de novo em instantes.",
