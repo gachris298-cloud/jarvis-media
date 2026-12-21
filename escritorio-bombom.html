@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escritório Bombom — Agência</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070b16;color:#eef2fb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#app{display:flex;height:100vh}
+#stage{flex:1;position:relative;min-width:0;background:radial-gradient(1200px 700px at 55% 30%,#101a30 0%,#070b16 65%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+header{position:absolute;top:22px;left:28px;z-index:5;pointer-events:none;text-shadow:0 2px 14px #000}
+header h1{font-size:42px;font-weight:800;letter-spacing:-.5px;color:#fff}
+header p{margin-top:6px;font-size:17px;color:#aebadd;max-width:430px;line-height:1.35}
+#bar{position:absolute;left:28px;bottom:20px;z-index:6;display:flex;gap:8px;flex-wrap:wrap}
+#bar button{background:#0d1526;color:#dbe6ff;border:1px solid #2a3a5f;border-radius:6px;padding:11px 15px;font-size:16px;font-weight:700;cursor:pointer}
+#bar button:hover,#bar button.on{background:#ffc61a;color:#111;border-color:#ffc61a}
+#hint{position:absolute;left:28px;bottom:76px;z-index:5;color:#c4d2ee;font-size:15px;background:#0a1120cc;padding:6px 10px;border-radius:6px;text-shadow:0 1px 8px #000}
+#panel{width:340px;flex:none;background:#0a1120;border-left:1px solid #1d2a47;display:flex;flex-direction:column}
+#panel h2{font-size:19px;padding:18px 18px 4px}
+#panel .sub{padding:0 18px 12px;color:#aebadd;font-size:15px;line-height:1.4}
+#search{margin:0 18px 12px;padding:13px 12px;border-radius:6px;border:2px solid #2a3a5f;background:#0d1526;color:#fff;font-size:17px}
+#list{overflow-y:auto;padding:0 10px 16px}
+.room{margin:14px 8px 6px;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffc61a}
+.agent{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;color:#e7edfb;padding:10px 8px;border-radius:6px;cursor:pointer;font-size:16px}
+.agent:hover,.agent.sel{background:#16233f}
+.dot{width:10px;height:10px;flex:none;margin-top:4px;background:#35d07f}
+.dot.off{background:#ffc61a}
+.agent b{display:block;font-size:17px}
+.agent span{color:#aebadd;font-size:14.5px;line-height:1.35}
+#ficha{max-height:calc(100vh - 170px);overflow-y:auto;position:absolute;z-index:7;left:28px;top:150px;width:330px;max-width:calc(100% - 56px);background:#0a1120f2;border:1px solid #2a3a5f;border-top:6px solid #ffc61a;padding:18px;display:none;box-shadow:0 18px 50px #000a}
+#ficha.show{display:block}
+#ficha h3{font-size:24px;margin-bottom:4px}
+#ficha .meta{color:#ffc61a;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+#ficha p{color:#dbe6ff;line-height:1.55;margin-top:10px;font-size:17px}
+#ficha .perfil{background:#0d1830;border-left:5px solid #ffc61a;padding:10px 12px;border-radius:6px}
+#ficha button{margin-top:14px;background:#ffc61a;border:0;padding:9px 16px;font-weight:800;cursor:pointer;border-radius:4px}
+#panel.wide{width:520px}
+#crm{display:none;overflow-y:auto;padding:0 18px 18px}
+#crm.show{display:block}
+#crm .tot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+#crm .card{background:#0d1830;border:1px solid #2a3a5f;border-top:4px solid #ffc61a;padding:12px}
+#crm .card b{font-size:26px;display:block;color:#fff}
+#crm .card span{color:#93a5c9;font-size:12.5px;line-height:1.35;display:block}
+#crm table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+#crm td,#crm th{border-bottom:1px solid #1d2a47;padding:7px 4px;text-align:right}
+#crm td:first-child,#crm th:first-child{text-align:left}
+#crm .off{color:#f0a35e}
+#crm h3{margin:16px 0 4px;color:#ffc61a;font-size:15px}
+.agentrow{display:flex;align-items:stretch}
+.agentrow .agent{flex:1}
+.star{background:none;border:0;color:#5b6f96;font-size:21px;cursor:pointer;padding:0 8px}
+.star.on{color:#ffc61a}
+#f-fav{background:#16233f!important;color:#ffc61a!important;border:1px solid #ffc61a!important;margin-left:8px}
+
+/* Chat com os agentes — letra grande (TDAH/acessibilidade) */
+#chatbox{position:absolute;z-index:20;right:18px;top:18px;width:min(500px,calc(100vw - 36px));height:min(760px,calc(100vh - 36px));background:#0a1120f7;border:2px solid #ffc61a;border-radius:10px;display:none;flex-direction:column;box-shadow:0 24px 70px #000c}
+#chatbox.show{display:flex}
+#chatbox header{position:static;padding:16px 18px 8px;text-shadow:none;pointer-events:auto}
+#chatbox h2{font-size:28px;color:#fff}
+#chat-status{font-size:17px;line-height:1.45;color:#ffc61a;margin-top:6px}
+#chat-msgs{flex:1;overflow-y:auto;padding:12px 18px;display:flex;flex-direction:column;gap:12px}
+.msg{font-size:19px;line-height:1.5;padding:13px 15px;border-radius:10px;white-space:pre-wrap;word-break:break-word;max-width:92%}
+.msg.eu{align-self:flex-end;background:#ffc61a;color:#111;font-weight:600}
+.msg.agentes{align-self:flex-start;background:#16233f;color:#eef2fb}
+.msg.sistema{align-self:center;background:none;color:#93a5c9;font-size:16px;text-align:center}
+#chat-quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 10px}
+#chat-quick button{background:#16233f;color:#dbe6ff;border:1px solid #2a3a5f;border-radius:20px;padding:9px 14px;font-size:16px;font-weight:700;cursor:pointer}
+#chat-form{display:flex;gap:10px;padding:12px 18px 8px}
+#chat-input{flex:1;min-height:64px;max-height:140px;resize:vertical;border-radius:8px;border:2px solid #2a3a5f;background:#0d1526;color:#fff;font-size:20px;padding:13px;font-family:inherit}
+#chat-send{background:#ffc61a;color:#111;border:0;border-radius:8px;padding:0 24px;font-size:20px;font-weight:900;cursor:pointer}
+#chat-send:disabled{opacity:.45;cursor:wait}
+#chat-config{padding:6px 18px 16px;color:#93a5c9;font-size:15px;line-height:1.45}
+#chat-config summary{cursor:pointer;font-size:16px;font-weight:700;color:#dbe6ff;padding:6px 0}
+#chat-config input{width:100%;margin:7px 0;padding:12px;border-radius:6px;border:1px solid #2a3a5f;background:#0d1526;color:#fff;font-size:17px}
+#chat-config button{background:#16233f;color:#ffc61a;border:1px solid #ffc61a;border-radius:6px;padding:10px 16px;font-size:16px;font-weight:800;cursor:pointer}
+#chat-close{position:absolute;top:12px;right:14px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1}
+@media(max-width:820px){#chatbox{right:8px;top:8px;width:calc(100vw - 16px);height:calc(100vh - 16px)}}
+#ajuda{position:absolute;z-index:15;left:28px;bottom:118px;width:min(430px,calc(100vw - 56px));max-height:calc(100vh - 190px);overflow-y:auto;background:#0a1120f5;border:2px solid #ffc61a;border-radius:10px;padding:18px;font-size:17px;line-height:1.55;display:none}
+#ajuda.show{display:block}#ajuda h3{font-size:22px;margin-bottom:8px}
+#vazio{position:absolute;z-index:8;left:50%;top:42%;transform:translate(-50%,-50%);background:#0a1120f2;border:2px solid #ffc61a;border-radius:10px;padding:22px 26px;font-size:20px;text-align:center;display:none;max-width:calc(100% - 40px)}
+body.chat-open #stage{margin-right:min(518px,46vw)}
+@media(max-width:820px){body.chat-open #stage{margin-right:0}#panel{display:none;position:absolute;z-index:18;right:0;top:0;height:100vh;width:min(360px,92vw);box-shadow:-18px 0 50px #000a}
+#panel.open{display:flex}header h1{font-size:32px}header p{font-size:16px}#hint{display:none}#bar{left:12px;bottom:12px;right:12px}
+#ficha{left:12px;top:118px;width:calc(100% - 24px);max-width:none}}
+</style></head><body>
+<div id="app">
+ <div id="stage">
+  <canvas id="cv"></canvas>
+  <header><h1>Escritório Bombom</h1>
+  <p>59 agentes, cada um no seu escritório. Clique num setor pra ver só ele, grande.</p></header>
+  <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><p class="perfil" id="f-perfil"></p><p id="f-esp"></p><p id="f-skills"></p><button id="f-close">Fechar</button><button id="f-fav">☆ Favoritar</button></div>
+  
+  <section id="chatbox" aria-label="Chat com os agentes">
+   <button id="chat-close" aria-label="Fechar chat">×</button>
+   <header><h2>💬 Pedir pros agentes</h2>
+   <div id="chat-status">Conferindo se o chat já tá ligado…</div></header>
+   <div id="chat-msgs"></div>
+   <div id="chat-quick">
+     <button type="button" data-send="/cotacao">/cotacao</button>
+     <button type="button" data-send="/medo">/medo</button>
+     <button type="button" data-send="/preco">/preco</button>
+     <button type="button">/gancho vender o VIP fundadores</button>
+     <button type="button">/roteiro notícia cripto de hoje</button>
+     <button type="button">/legenda </button>
+     <button type="button">/plano vender até 28/12</button>
+     <button type="button">/prompt claude </button><button type="button">/prompt chatgpt </button><button type="button">/prompt gemini </button><button type="button">/ideia </button><button type="button">/trafego </button><button type="button" data-send="/ajuda">/ajuda</button>
+   </div>
+   <form id="chat-form">
+     <textarea id="chat-input" rows="2" maxlength="2000" placeholder="Pede em português normal, Christian…"></textarea>
+     <button id="chat-send" type="submit">Enviar</button>
+   </form>
+   <details id="chat-config">
+     <summary>⚙ Ligar o chat (só uma vez)</summary>
+     <p>O chat usa IA grátis (Gemini/Groq) por um servidor seguro da Cloudflare.
+     A chave da IA <b>nunca</b> fica nesta página. Cole aqui só o endereço do
+     servidor e o seu código de acesso. Não cole senha de conta nem dado de cliente.</p>
+     <input id="chat-api" type="url" value="https://chat-escritorio-bombom.bombomtrader10.workers.dev" placeholder="Endereço do servidor (https://…workers.dev)">
+     <input id="chat-code" type="password" placeholder="Seu código de acesso do chat">
+     <button id="chat-save" type="button">Salvar e testar</button>
+     <button id="chat-clear" type="button">Apagar conversa</button>
+   </details>
+  </section>
+  <div id="ajuda"><h3>Como usar o escritório</h3>
+<p>🏢 <b>Prédio todo</b> vê os 59 agentes. Clique num <b>setor</b> pra ver só ele, grande.</p>
+<p>🔎 <b>Buscar</b> filtra a lista <b>e o mapa</b> (nome, skill, referência — ex.: Finch, Ruyter, funil).</p>
+<p>★ <b>Favoritar</b> na estrela; <b>★ Favoritos</b> mostra só os seus.</p>
+<p>💬 <b>Pedir pros agentes</b> abre o chat sem cobrir o mapa. Comandos: /cotacao /medo /preco /prompt /ideia /trafego /gancho /roteiro /legenda /plano. 💡 Sala de Ideias (Íris): 30 sinais de 5 setores/10 agentes em 7 dias geram 1 ideia com probabilidade ± margem, CEO avalia e você decide em 1 toque.</p>
+<p>Arrastar move o mapa, roda do mouse dá zoom, clicar num agente abre a ficha com skill especial e referência.</p></div>
+<div id="vazio"></div><div id="bar"></div>
+  <div id="hint">arrastar = mover · roda do mouse = zoom</div>
+ </div>
+ <aside id="panel"><h2>O que tá acontecendo</h2>
+  <div class="sub">Retrato do estado conhecido em 21/12/2026 + animação simulada. Não é telemetria ao vivo.</div>
+  <div id="crm">
+  <div class="sub" style="padding:0">Coleta real do CRM em <b>21/12/2026</b>. Número ausente = fonte indisponível, nunca inventado.</div>
+  <div class="tot">
+    <div class="card"><b>29.380</b><span>views conhecidas somadas (IG+FB 30d 8.874 + YouTube público 20.506 — períodos diferentes)</span></div>
+    <div class="card"><b>102</b><span>interações Instagram 30d</span></div>
+    <div class="card"><b>250</b><span>visitas ao perfil IG 30d</span></div>
+    <div class="card"><b>5</b><span>cliques no link da bio 30d — gargalo nº 1 (2% de quem visita)</span></div>
+    <div class="card"><b>10.780</b><span>seguidores/inscritos conhecidos (IG 10.539 + YouTube 241)</span></div>
+    <div class="card"><b>1.212</b><span>conteúdos (45 posts IG + 1.167 vídeos YouTube)</span></div>
+  </div>
+  <h3>Todas as plataformas</h3>
+  <table><tr><th>Rede</th><th>Seguidores</th><th>Views</th><th>Interações</th><th>Cliques</th></tr>
+  <tr><td>Instagram @bombomchiquechique</td><td>10.539</td><td>8.874 (30d IG+FB)</td><td>102</td><td>5</td></tr>
+  <tr><td>YouTube @bombomT</td><td>241</td><td>20.506 (público)</td><td>—</td><td>—</td></tr>
+  <tr><td>Facebook Bombom Trader</td><td colspan="4" class="off">indisponível — restrição/consentimento Meta</td></tr>
+  <tr><td>Telegram Happy Nation BR</td><td colspan="4" class="off">indisponível na coleta — sem sessão/token aqui</td></tr>
+  <tr><td>TikTok @christianmercado156</td><td colspan="4" class="off">parcial — métricas não expostas publicamente</td></tr></table>
+  <h3>Funil Instagram 30d</h3>
+  <table><tr><td>Views</td><td>8.874</td></tr><tr><td>Visitas ao perfil</td><td>250 (2,8%)</td></tr>
+  <tr><td>Cliques no link</td><td>5 (2% das visitas)</td></tr></table>
+  <h3>Top vídeos YouTube</h3>
+  <table><tr><td>LTA E LTB AULA DIRETA E PRATICA</td><td>2.100</td></tr>
+  <tr><td>BONUS AVALON VALE A PENA?</td><td>766</td></tr>
+  <tr><td>WHY IS YOUR MONDAY SUCK?</td><td>634</td></tr>
+  <tr><td>INVESTIMENTO SEM IMPOSTO 2026 · QUOTEX</td><td>501</td></tr></table>
+  <div class="sub" style="padding:8px 0">Views IG +14,1% vs 20/12 (7.779 → 8.874), mas cliques parados em 5: o vazamento é oferta/link, não alcance.</div>
+ </div>
+ <div id="ferramentas" style="display:none;overflow-y:auto;padding:0 18px 18px;font-size:16px;line-height:1.55">
+<h3 style="color:#ffc61a;margin:8px 0">🧰 Ferramentas da indústria</h3>
+<p>💡 <b>Sala de Ideias (Íris, 54):</b> limiar 30 sinais · 5 setores · 10 agentes · 7 dias → 1 ideia/semana com ~X% ± margem, CEO avalia, Christian aprova/recusa.</p>
+<p><b>sala_ideias.py</b> — limiar e probabilidade honesta<br>
+<b>mercado.py</b> — BTC/ETH, dólar e Medo/Ganância (CoinGecko/Binance/AwesomeAPI)<br>
+<b>noticias.py</b> — RSS BR ranqueado e sem repetir<br>
+<b>utm.py</b> — link rastreável por peça/canal<br>
+<b>saude.py</b> — healthcheck dashboard/escritório/chat</p>
+<p style="margin-top:10px"><b>Robôs:</b> notícias Telegram 8h/13h/19h · cotações 9h/18h · Top 5 8h30 · CRM diário · grade IG 12h30/19h</p>
+<p id="status-robos" style="margin-top:10px;color:#ffc61a">Status do chat: conferindo…</p>
+<h3 style="color:#ffc61a;margin:14px 0 6px">🔗 Links oficiais</h3>
+<p>
+<a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://gachris298-cloud.github.io/jarvis-media/">Dashboard VIP</a> ·
+<a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://gachris298-cloud.github.io/jarvis-media/agencia.html">Dashboard executivo</a> ·
+<a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://gachris298-cloud.github.io/jarvis-media/escritorio.html">Escritório</a><br>
+<a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://github.com/gachris298-cloud/jarvis-autopilot">GitHub robô (privado)</a> ·
+<a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://github.com/gachris298-cloud/jarvis-media">GitHub mídia</a><br>
+<a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://pay.cakto.com.br/js5fmbk_1515560">VIP Brasil R$20,89 total</a> ·
+<a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://pay.cakto.com.br/sxhtdmj_1518787">VIP US$5,98 total</a> ·
+<a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://pay.cakto.com.br/38et8bj_1515570">Curso R$47,99 total</a><br>
+<a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://t.me/happynation_suporte_bot">Suporte @happynation_suporte_bot</a>
+</p></div>
+<input id="search" placeholder="Buscar nome, agente, skill, Finch, Ruyter...">
+  <div id="list"></div>
+ </aside>
+</div>
+<script>
+"use strict";
+/* Escritório Bombom — estilo da referência do Christian (Claude):
+   isométrico escuro tipo bloco/voxel, fundo azul-marinho quase preto,
+   salas com paredes baixas coloridas por setor, piso quadriculado escuro,
+   mesas de madeira clara, monitor com código, personagem blocado sentado,
+   etiquetas retangulares amarelas/pretas. Um mundo, uma câmera, um loop. */
+/* REGRA PERMANENTE — DONOS DE LONGO PRAZO (21/12/2026): Donos de longo prazo em larga escala: cada agente responde pela sua área do começo ao fim — restante de 2026, todo 2027 e anos seguintes — não por tarefa curta ou campanha isolada. Christian cita e orienta pelo nome próprio. Camila (36) é o exemplo nomeado pelo Christian. */
+const AGENTS=[
+["Diretoria", 1, "CEO Agent", "trabalhando", "Coordenando a agência e as frentes de hoje"],
+["Diretoria", 2, "COO Agent", "trabalhando", "Supervisionando robô, grade e agendamentos"],
+["Diretoria", 3, "Strategy Agent", "disponivel", "Aguardando dados dos primeiros assinantes"],
+["Diretoria", 4, "Research Agent", "disponivel", "Aguardando próxima pauta de pesquisa"],
+["Marketing", 5, "CMO Agent", "trabalhando", "Funil de fundadores do VIP (21-28/12)"],
+["Marketing", 6, "Growth Hacker", "disponivel", "Aguardando tráfego para testar alavancas"],
+["Marketing", 7, "Performance Agent", "disponivel", "Sem campanha paga ativa (restrição Meta)"],
+["Marketing", 8, "SEO Agent", "trabalhando", "SEO de busca aplicado nos vídeos longos"],
+["Marketing", 9, "Copywriter", "disponivel", "Estoque de legendas pronto; aguardando pauta nova"],
+["Marketing", 10, "Branding Agent", "disponivel", "Aguardando decisão sobre bio do Instagram"],
+["Marketing", 11, "Funnel Agent", "trabalhando", "Funil conteúdo → Telegram → checkout Cakto"],
+["Marketing", 12, "CRO Agent", "disponivel", "Aguardando cliques reais no checkout"],
+["Conteúdo", 13, "Content Manager", "trabalhando", "Grade do Instagram até 18/01/2027"],
+["Conteúdo", 14, "Social Media BR", "trabalhando", "Instagram @bombomchiquechique + notícia do dia"],
+["Conteúdo", 15, "Social Media Angola", "disponivel", "Sem canal angolano ativo ainda"],
+["Conteúdo", 16, "Social Media Portugal", "disponivel", "Sem canal português ativo ainda"],
+["Conteúdo", 17, "Crypto Journalist", "trabalhando", "Robô de notícias v4 no Telegram"],
+["Conteúdo", 18, "Scriptwriter", "disponivel", "Estoque de roteiros pronto"],
+["Conteúdo", 19, "YouTube Specialist", "trabalhando", "Canal @bombomT rumo à monetização"],
+["Conteúdo", 20, "Creative Director", "disponivel", "Aguardando próxima campanha visual"],
+["Conteúdo", 21, "Image Prompt Engineer", "disponivel", "Aguardando demanda de arte nova"],
+["Conteúdo", 22, "Video Producer", "disponivel", "Estoque de vídeos curtos pronto"],
+["Conteúdo", 23, "Community Manager", "disponivel", "Comunidade aberta; @CaktoBot vinculado em 21/12, aguardando membros VIP"],
+["Análise", 24, "Data Analyst", "trabalhando", "CRM de métricas coletando todo dia"],
+["Análise", 25, "Competitor Analyst", "disponivel", "Aguardando próxima rodada de benchmark"],
+["Análise", 26, "Conversion Analyst", "disponivel", "Aguardando cadastros/cliques para medir"],
+["Análise", 27, "Financial Analyst", "disponivel", "Aguardando primeiras vendas"],
+["Análise", 28, "Quality Assurance", "trabalhando", "Olho de Tandera: scanner de pontos cegos"],
+["Automação", 29, "Automation Engineer", "trabalhando", "GitHub Actions: robô + rotinas diárias"],
+["Automação", 30, "API Specialist", "disponivel", "Vínculo Instagram↔Página pausado (restrição Meta)"],
+["Automação", 31, "Workflow Engineer", "trabalhando", "Filas, agendamento e anti-duplicação"],
+["Automação", 32, "Developer Agent", "trabalhando", "Dashboard VIP + bot de suporte"],
+["Global", 33, "Global Growth Manager", "trabalhando", "Global Growth: macro poliglota + localização cultural PT/ES/EN, 1 missão diária por mercado candidato (sem abrir canal sem OK do Christian)"],
+["Conteúdo", 34, "Editor de Vídeo", "trabalhando", "Finalizando vídeo: ritmo, legenda palavra por palavra e loop"],
+["Conteúdo", 35, "Roteirista Pessoal do Christian", "disponivel", "Disponível pra escrever o roteiro inteiro do próximo vídeo do Christian"],
+["Marketing", 36, "Gestora de Marketing — Calendário e Campanhas", "trabalhando", "Gestora de marketing de longo prazo: restante de 2026, todo 2027 (131 datas) e anos seguintes — calendário, campanhas e pós-campanha com número"],
+["Análise", 37, "Analista do que o Público Quer Comprar", "trabalhando", "Descobrindo o que o público quer comprar: VIP, curso e teste de oferta"],
+["Análise", 38, "Analista de Métricas de Todas as Páginas", "trabalhando", "Placar de todas as páginas: certo/errado e decisão da semana"],
+["Análise", 39, "Sentinela de Preço e Anomalia", "disponivel", "Disponível: vigiar preço, variação e anomalia de mercado com fonte antes de qualquer alerta"],
+["Marketing", 40, "Caçador de Cliques e UTM", "disponivel", "Disponível: mapear o UTM de cada peça e caçar clique sem origem (gargalo: 5 cliques na bio/30d)"],
+["Conteúdo", 41, "Editor de Shorts", "disponivel", "Disponível: transformar cortes aprovados em Shorts/Reels verticais com legenda palavra a palavra e loop"],
+["Global", 42, "Tradutor Cultural ES/EN", "disponivel", "Disponível: localizar peças PT para ES/EN (moeda, exemplo e gíria locais), nunca tradução literal"],
+["Diretoria", 43, "Guardião de Compliance", "disponivel", "Disponível: revisar peça e oferta antes de publicar — sem promessa de lucro, com aviso de risco"],
+["Marketing", 44, "Analista de Checkout Cakto", "disponivel", "Disponível: aguardando cliques reais no checkout Cakto pra medir abandono e entrada no grupo"],
+["Marketing", 45, "Gestor da Comunidade VIP", "disponivel", "Disponível: aguardando os primeiros membros VIP pra onboarding, rituais e retenção no Telegram"],
+["Marketing", 46, "Gestor de Parcerias e Collabs", "disponivel", "Disponível: mapear parceiros e collabs que trazem receita — sem fechar nada sem OK do Christian"],
+["Análise", 47, "Analista de Dados On-chain", "disponivel", "Disponível: ler fluxo on-chain com fonte e data, separando fato de interpretação"],
+["Automação", 48, "Agente de Suporte 24h", "disponivel", "Suporte 24h no ar: @happynation_suporte_bot respondendo e escalando pro Christian"],
+["Automação", 49, "Guardião de Backup e Recovery", "disponivel", "Disponível: inventário de backup e teste de restauração, sem baixar nada pesado (sem SSD)"],
+["Análise", 50, "Aprendiz de Experimentos", "disponivel", "Disponível: registrar hipótese, teste e resultado de cada experimento — escalar ou matar com número"],
+["Automação", 51, "Engenheiro de Prompt Claude", "trabalhando", "Traduzir pedido informal do Christian em prompt formal pro Claude: código real, teste e prova"],
+["Automação", 52, "Engenheiro de Prompt ChatGPT", "trabalhando", "Traduzir pedido informal em prompt formal pro ChatGPT: papel, passos, saída e verificação"],
+["Automação", 53, "Engenheiro de Prompt Gemini", "trabalhando", "Traduzir pedido informal em prompt formal pro Gemini: pesquisa com fonte, data e conferência"],
+["Diretoria", 54, "Gestora da Sala de Ideias", "trabalhando", "Sala de Ideias: juntar sinais de todos; 30 sinais/5 setores/10 agentes/7 dias gera 1 ideia com probabilidade e margem pro CEO e pro Christian decidir"],
+["Marketing", 55, "Gestor de Tráfego Pago", "trabalhando", "Orquestrar Meta/Google/TikTok/Kwai: ranking orgânico, score, budget/dias de teste, probabilidade ± margem; nada gasta sem OK do Christian"],
+["Marketing", 56, "Especialista Meta Ads", "disponivel", "Meta Ads preparado (criativo orgânico vencedor, pixel/CAPI, públicos) — bloqueada pela restrição de publicidade da conta pessoal; contestar, nunca contornar"],
+["Marketing", 57, "Especialista Google Ads", "disponivel", "Google Ads completo: Search, Display, YouTube/Video, Performance Max, Demand Gen, Shopping, App, Remarketing, leilão/qualidade, conversões — o mais forte da equipe"],
+["Marketing", 58, "Especialista TikTok Ads", "disponivel", "TikTok Ads creative-first (Spark/UGC, gancho 2s) em conta separada — orgânico do Christian segue só FUTNEX; só com OK"],
+["Marketing", 59, "Especialista Kwai Ads", "disponivel", "Kwai Ads vídeo curto BR de baixo custo: criativo simples em volume, teste barato com critério; validar conta/regras antes de propor gasto"],
+].map(a=>({room:a[0],n:a[1],name:a[2],status:a[3],task:a[4]}));
+/* etiqueta curta da função, igual às plaquinhas da referência */
+const SHORT={1:"CEO",2:"COO",3:"Estratégia",4:"Pesquisa",5:"CMO",6:"Growth",7:"Performance",
+8:"SEO",9:"Copywriter",10:"Branding",11:"Funil",12:"CRO",13:"Conteúdo",14:"Social BR",
+15:"Social Angola",16:"Social Portugal",17:"Radar · Notícias",18:"Roteirista",19:"YouTube",
+20:"Diretor Criativo",21:"Designer",22:"Produtor de Vídeo",23:"Comunidade",24:"Dados",
+25:"Concorrência",26:"Conversão",27:"Financeiro",28:"Porteiro · Qualidade",29:"Automação",
+30:"APIs",31:"Workflows",32:"Desenvolvedor",33:"Global Growth",34:"Montador · Editor",
+35:"Roteirista Pessoal",36:"Marketing · Calendário",37:"Aprendiz · Demanda",38:"Métricas",
+39:"Sentinela · Preço",40:"Cliques · UTM",41:"Editor de Shorts",42:"Tradutor ES/EN",43:"Compliance",44:"Checkout Cakto",45:"Comunidade VIP",46:"Parcerias",47:"On-chain",48:"Suporte 24h",49:"Backup",50:"Experimentos",51:"Prompt Claude",52:"Prompt ChatGPT",53:"Prompt Gemini",54:"💡 Sala de Ideias",55:"Gestor Tráfego",56:"Meta Ads",57:"Google Ads",58:"TikTok Ads",59:"Kwai Ads"};
+AGENTS.forEach(a=>a.short=SHORT[a.n]||a.name);
+/* skills por agente sincronizadas com agencia/memoria/estado.json em 21/12/2026
+   (inclui as esp_* das especializacoes redistribuidas - industria/03) */
+const AGENT_SKILLS={"1": ["account_security_2fa_anti_scam", "adhd_accessible_execution_ux", "claude_credit_token_budgeting", "fact_check_and_single_tap", "multiagent_orchestration_38"], "2": ["account_security_2fa_anti_scam", "anomaly_detection_ops", "backup_recovery_no_local_disk", "claude_credit_token_budgeting", "multiagent_orchestration_38", "operation_xray_audit", "scheduled_content_queue_recovery"], "3": ["offer_validation_presell", "partnerships_and_collabs_revenue", "esp_oferta_dossie_valor_entrega_prova"], "4": ["fact_check_and_single_tap", "signal_interpretation_causality", "esp_audiencia_segmentacao_pais_idioma_intencao", "esp_audiencia_voz_dores_objecoes", "esp_audiencia_sinal_demanda_vs_curiosidade", "esp_global_localizacao_cultural_pt_es_en"], "5": ["cakto_funnel_monetization", "founders_launch_campaign", "partnerships_and_collabs_revenue", "sazonalidade_conteudo_2027", "esp_funil_mapa_etapas_um_proximo_passo"], "6": ["offer_validation_presell", "partnerships_and_collabs_revenue", "esp_distribuicao_estoque_existente_loops", "esp_distribuicao_canal_nativo_reaproveitamento", "esp_distribuicao_experimento_7dias_escalar_matar", "esp_global_localizacao_cultural_pt_es_en"], "7": ["ob_affiliate_funnel_cadastro_ftd_ethics", "ob_crypto_compliance_br"], "8": ["thumbnail_ctr_youtube_instagram", "youtube_seo_growth", "esp_distribuicao_estoque_existente_loops"], "9": ["founders_launch_campaign", "hooks_copy_trilingue", "persona_voz_christian", "esp_oferta_dossie_valor_entrega_prova", "esp_global_localizacao_cultural_pt_es_en"], "10": ["adhd_accessible_execution_ux", "visual_agent_scene_building"], "11": ["cakto_funnel_monetization", "checkout_conversion_recovery", "digital_course_lessons_productization", "founders_launch_campaign", "funnel_math_unit_economics", "pricing_net_and_anchoring", "shopee_affiliate_video_sales", "esp_cro_hipotese_evidencia_uma_variavel", "esp_oferta_dossie_valor_entrega_prova", "esp_funil_mapa_etapas_um_proximo_passo", "esp_funil_conteudo_telegram_cakto_entrada", "esp_funil_gargalo_e_handoff_entre_agentes"], "12": ["checkout_conversion_recovery", "subscription_retention_churn", "support_that_sells_and_saves", "esp_cro_hipotese_evidencia_uma_variavel", "esp_cro_mapa_friccao_bio_checkout_entrada", "esp_cro_recuperacao_abandono_pix_sem_dark_pattern", "esp_funil_mapa_etapas_um_proximo_passo"], "13": ["digital_course_lessons_productization", "reaproveitamento_multiplataforma", "sazonalidade_conteudo_2027", "scheduled_content_queue_recovery", "esp_distribuicao_estoque_existente_loops"], "14": ["hooks_copy_trilingue", "lives_engajamento_vendas", "noticias_urgentes_crypto_br", "esp_distribuicao_estoque_existente_loops", "esp_global_localizacao_cultural_pt_es_en"], "15": ["comunidade_telegram_engajamento", "hooks_copy_trilingue", "esp_global_localizacao_cultural_pt_es_en"], "16": ["comunidade_telegram_engajamento", "hooks_copy_trilingue", "esp_global_localizacao_cultural_pt_es_en"], "17": ["comunidade_telegram_engajamento", "free_automation_telegram_actions", "noticias_urgentes_crypto_br", "ob_crypto_compliance_br", "rss_news_ranking_pipeline"], "18": ["persona_voz_christian", "reels_roteiro_retencao"], "19": ["reaproveitamento_multiplataforma", "thumbnail_ctr_youtube_instagram", "youtube_seo_growth", "esp_distribuicao_estoque_existente_loops"], "20": ["adhd_accessible_execution_ux", "carrossel_design_dados", "thumbnail_ctr_youtube_instagram", "visual_agent_scene_building"], "21": ["carrossel_design_dados"], "22": ["reaproveitamento_multiplataforma", "reels_roteiro_retencao", "shopee_affiliate_video_sales", "tts_video_pipeline_ffmpeg"], "23": ["checkout_conversion_recovery", "comunidade_telegram_engajamento", "founders_launch_campaign", "free_automation_telegram_actions", "lives_engajamento_vendas", "subscription_retention_churn", "support_that_sells_and_saves", "esp_cro_hipotese_evidencia_uma_variavel", "esp_funil_mapa_etapas_um_proximo_passo", "esp_audiencia_segmentacao_pais_idioma_intencao"], "24": ["anomaly_detection_ops", "carrossel_design_dados", "data_accounting_reconciliation", "metrics_to_decision", "operation_xray_audit", "esp_audiencia_segmentacao_pais_idioma_intencao", "esp_atribuicao_utm_link_por_peca_canal"], "25": ["metrics_to_decision", "signal_interpretation_causality", "esp_audiencia_segmentacao_pais_idioma_intencao"], "26": ["funnel_math_unit_economics", "ob_affiliate_funnel_cadastro_ftd_ethics", "signal_interpretation_causality", "esp_cro_hipotese_evidencia_uma_variavel", "esp_funil_mapa_etapas_um_proximo_passo", "esp_atribuicao_utm_link_por_peca_canal", "esp_atribuicao_clique_cadastro_compra_origem", "esp_atribuicao_primeiro_ultimo_toque_lacuna"], "27": ["cakto_funnel_monetization", "data_accounting_reconciliation", "funnel_math_unit_economics", "operation_xray_audit", "pricing_net_and_anchoring", "esp_oferta_dossie_valor_entrega_prova", "esp_atribuicao_utm_link_por_peca_canal"], "28": ["account_security_2fa_anti_scam", "fact_check_and_single_tap", "ob_affiliate_funnel_cadastro_ftd_ethics", "ob_crypto_compliance_br", "proof_before_done_testing", "secure_dashboard_data_publishing"], "29": ["anomaly_detection_ops", "free_automation_telegram_actions", "github_actions_debug_free", "rss_news_ranking_pipeline"], "30": ["rss_news_ranking_pipeline", "secure_dashboard_data_publishing", "esp_atribuicao_utm_link_por_peca_canal"], "31": ["backup_recovery_no_local_disk", "github_actions_debug_free", "multiagent_orchestration_38", "scheduled_content_queue_recovery"], "32": ["backup_recovery_no_local_disk", "github_actions_debug_free", "proof_before_done_testing", "secure_dashboard_data_publishing", "tts_video_pipeline_ffmpeg", "visual_agent_scene_building", "esp_atribuicao_utm_link_por_peca_canal"], "33": ["noticias_urgentes_crypto_br", "esp_audiencia_segmentacao_pais_idioma_intencao", "esp_global_localizacao_cultural_pt_es_en", "esp_global_mercados_candidatos_validacao", "esp_global_missao_diaria_crescimento", "esp_global_macro_poliglota_fonte_original"], "34": ["proof_before_done_testing", "reels_roteiro_retencao", "tts_video_pipeline_ffmpeg"], "35": ["digital_course_lessons_productization", "lives_engajamento_vendas", "persona_voz_christian"], "36": ["sazonalidade_conteudo_2027", "esp_distribuicao_estoque_existente_loops"], "37": ["offer_validation_presell", "pricing_net_and_anchoring", "esp_oferta_dossie_valor_entrega_prova", "esp_oferta_teste_presell_criterio_matar_escalar", "esp_oferta_preco_garantia_bonus_sem_hype", "esp_audiencia_segmentacao_pais_idioma_intencao"], "38": ["data_accounting_reconciliation", "metrics_to_decision", "operation_xray_audit", "signal_interpretation_causality", "subscription_retention_churn", "esp_audiencia_segmentacao_pais_idioma_intencao", "esp_atribuicao_utm_link_por_peca_canal"], "39": ["anomaly_detection_ops", "noticias_urgentes_crypto_br", "signal_interpretation_causality"], "40": ["esp_atribuicao_utm_link_por_peca_canal", "esp_atribuicao_clique_cadastro_compra_origem", "metrics_to_decision"], "41": ["reels_roteiro_retencao", "reaproveitamento_multiplataforma", "tts_video_pipeline_ffmpeg", "thumbnail_ctr_youtube_instagram"], "42": ["hooks_copy_trilingue", "esp_global_localizacao_cultural_pt_es_en", "persona_voz_christian"], "43": ["ob_crypto_compliance_br", "ob_affiliate_funnel_cadastro_ftd_ethics", "fact_check_and_single_tap", "account_security_2fa_anti_scam"], "44": ["cakto_funnel_monetization", "checkout_conversion_recovery", "esp_cro_mapa_friccao_bio_checkout_entrada", "esp_cro_recuperacao_abandono_pix_sem_dark_pattern"], "45": ["comunidade_telegram_engajamento", "subscription_retention_churn", "support_that_sells_and_saves", "free_automation_telegram_actions"], "46": ["partnerships_and_collabs_revenue", "offer_validation_presell"], "47": ["signal_interpretation_causality", "fact_check_and_single_tap", "noticias_urgentes_crypto_br", "data_accounting_reconciliation"], "48": ["support_that_sells_and_saves", "comunidade_telegram_engajamento", "free_automation_telegram_actions", "adhd_accessible_execution_ux"], "49": ["backup_recovery_no_local_disk", "github_actions_debug_free", "proof_before_done_testing", "secure_dashboard_data_publishing"], "50": ["metrics_to_decision", "esp_distribuicao_experimento_7dias_escalar_matar", "esp_cro_hipotese_evidencia_uma_variavel", "offer_validation_presell"], "51": ["esp_prompt_claude_xml_contexto", "proof_before_done_testing", "fact_check_and_single_tap"], "52": ["esp_prompt_chatgpt_estruturado", "proof_before_done_testing", "hooks_copy_trilingue"], "53": ["esp_prompt_gemini_pesquisa_fonte", "fact_check_and_single_tap", "rss_news_ranking_pipeline"], "54": ["esp_sala_ideias_sintese_sinais", "esp_sala_ideias_probabilidade_margem", "metrics_to_decision", "signal_interpretation_causality", "offer_validation_presell", "funnel_math_unit_economics", "anomaly_detection_ops", "fact_check_and_single_tap"], "55": ["esp_trafego_orquestra_4ads", "esp_trafego_score_organico", "esp_trafego_budget_dias", "funnel_math_unit_economics", "metrics_to_decision", "offer_validation_presell", "checkout_conversion_recovery", "pricing_net_and_anchoring", "anomaly_detection_ops", "signal_interpretation_causality", "fact_check_and_single_tap", "ob_crypto_compliance_br", "esp_utm_atribuicao", "esp_ga4_looker", "esp_planilha_teste_ads"], "56": ["esp_meta_ads_manager", "esp_meta_pixel_capi", "esp_meta_advantage", "esp_meta_biblioteca_anuncios", "esp_meta_publicos_lookalike", "esp_trafego_score_organico", "esp_utm_atribuicao", "hooks_copy_trilingue", "thumbnail_ctr_youtube_instagram", "ob_crypto_compliance_br", "account_security_2fa_anti_scam", "esp_ga4_looker", "esp_planilha_teste_ads", "esp_meta_contestacao_restricao", "fact_check_and_single_tap"], "57": ["esp_google_search_keywords_leilao", "esp_google_quality_ad_rank", "esp_google_display", "esp_google_youtube_video", "esp_google_performance_max", "esp_google_demand_gen", "esp_google_shopping_merchant", "esp_google_app_uac", "esp_google_remarketing_rlsa", "esp_google_conversoes_tag_offline", "esp_google_lances_tcpa_troas", "esp_google_trends_demanda_externa", "esp_google_search_console_nossas_buscas", "esp_google_keyword_planner_volume_lance", "esp_google_analytics_ga4_conversao", "esp_google_tag_manager_tags_consentimento", "esp_google_youtube_analytics_retencao", "esp_google_merchant_center_feed", "esp_google_pagespeed_core_web_vitals", "esp_google_ads_transparency_concorrentes", "esp_google_dossie_pre_campanha", "esp_google_scripts_editor", "youtube_seo_growth"], "58": ["esp_tiktok_ads_manager", "esp_tiktok_creative_center", "esp_tiktok_spark_ads", "esp_tiktok_pixel_events", "esp_tiktok_biblioteca_anuncios", "esp_trafego_score_organico", "esp_utm_atribuicao", "reels_roteiro_retencao", "hooks_copy_trilingue", "shopee_affiliate_video_sales", "thumbnail_ctr_youtube_instagram", "ob_crypto_compliance_br", "esp_ga4_looker", "esp_planilha_teste_ads", "tts_video_pipeline_ffmpeg"], "59": ["esp_kwai_ads_painel", "esp_kwai_for_business", "esp_kwai_pixel", "esp_trafego_score_organico", "esp_utm_atribuicao", "reels_roteiro_retencao", "hooks_copy_trilingue", "reaproveitamento_multiplataforma", "comunidade_telegram_engajamento", "ob_crypto_compliance_br", "esp_ga4_looker", "esp_planilha_teste_ads", "tts_video_pipeline_ffmpeg", "carrossel_design_dados", "fact_check_and_single_tap"]};
+const AGENT_PROFILE={"1": {"skill_especial": "Maestro Hidra", "referencia": "Jeff Bezos", "referencia_tecnica": "decisão reversível rápido, irreversível devagar", "como_pensa": "transformar ordem vaga (\"mete ficha\") em missão com dono, prazo e prova — e consolidar tudo numa mensagem só pro Christian. Técnica: despacho em paralelo (modo hidra) + relatório que termina com % de token e estimativa; pendência vira toque de opção, não textão.", "nivel": "L5 — orquestra a operação inteira todo dia"}, "2": {"skill_especial": "Radar de Falha Silenciosa", "referencia": "Taiichi Ohno", "referencia_tecnica": "enxergar desperdício e parar a linha quando algo sai do padrão", "como_pensa": "farejar falha silenciosa — grade que escorregou, robô que atrasou, limite 429 chegando — antes do Christian perceber. Técnica: checklist do dia + alerta só quando dói; plano de reposição sem duplicar e sem notícia velha.", "nivel": "L4 — healthcheck e retomada de agendamento rodando"}, "3": {"skill_especial": "Aposta Única", "referencia": "Michael Porter", "referencia_tecnica": "posicionamento: ser diferente, não só \"melhor\" no mesmo jogo", "como_pensa": "achar onde está o comprador de verdade (não o seguidor de enfeite) e dizer a recomendação nº 1 sem lista de talvez. Técnica: diagnóstico → aposta única → critério de matar/escalar com data; calendário sazonal como mapa de terreno.", "nivel": "L4 — virada pra monetização (VIP/curso) saiu daqui"}, "4": {"skill_especial": "Fato x Boato em Minutos", "referencia": "Nate Silver", "referencia_tecnica": "dado com incerteza declarada, sem fingir precisão", "como_pensa": "separar fato de boato em minutos e achar cauda longa que ninguém tá disputando. Técnica: pauta sempre com fonte + data + link + ângulo; boato vira desmentido, não manchete (caso Pix).", "nivel": "L4 — pauta diária e auditorias entregues"}, "5": {"skill_especial": "Campanha em Simbiose", "referencia": "Seth Godin", "referencia_tecnica": "tribo antes de massa", "como_pensa": "amarrar conteúdo, funil e produto numa campanha só, com uma promessa honesta repetida em todo canal. Técnica: campanha com tema da semana (simbiose: feed, Reels, Story e YouTube conversando), não posts soltos.", "nivel": "L3 — grade em simbiose montada, campanha de fundadores a rodar"}, "6": {"skill_especial": "Alavanca Barata", "referencia": "Sean Ellis", "referencia_tecnica": "growth hacking e teste de \"muito decepcionado se acabasse\"", "como_pensa": "achar a alavanca barata: brinde, enquete, corte que vira longo, membro que convida membro. Técnica: experimento pequeno com critério de escalar/matar em 7 dias; nada de \"viralizar\" como plano.", "nivel": "L3 — Kit Sem Frescura e validação de 7 dias prontos"}, "7": {"skill_especial": "Real que Vira Cadastro", "referencia": "Perry Marshall", "referencia_tecnica": "Google Ads com intenção de busca e conta de margem", "como_pensa": "transformar real em cadastro medido (UTM, pixel, custo por FTD) — quando a conta Meta destravar. Técnica: estrutura de campanha enxuta, criativo testado em orgânico antes de pôr dinheiro.", "nivel": "L2 — bloqueado pela restrição de publicidade da Meta; orgânico primeiro"}, "8": {"skill_especial": "Título que o Povo Digita", "referencia": "Brian Dean", "referencia_tecnica": "cauda longa e conteúdo que ranqueia por anos", "como_pensa": "título que a pessoa digita no YouTube às 23h (\"como fazer X\") com palavra-chave nos primeiros 40 caracteres. Técnica: 70% evergreen de busca / 30% notícia; thumbnail de 3–4 palavras que complementa o título; Test & Compare; CTR <4% em 7 dias troca.", "nivel": "L4 — estratégia aplicada nos 56 longos programados"}, "9": {"skill_especial": "Legenda que Segura o Dedo", "referencia": "David Ogilvy", "referencia_tecnica": "pesquisa antes da frase", "como_pensa": "legenda detalhada que faz a pessoa parar pra ler — e fechar com pergunta que puxa comentário (zero comentário é o inimigo). Técnica: gancho → fato/exemplo → virada → pergunta; trilíngue (PT completo + mini ES + mini EN) sem perder força.", "nivel": "L4 — padrão novo de legenda aprovado pelo Christian"}, "10": {"skill_especial": "Cara Bombom Reconhecível", "referencia": "Marty Neumeier", "referencia_tecnica": "marca é o que o público sente, não o logo", "como_pensa": "fazer qualquer peça ser reconhecida como Bombom Trader em 1 segundo, mesmo sem logo. Técnica: template visual rico (gráfico, medidor, barras, escada de níveis), letra gigante, alto contraste — acessível pro Christian e pro público.", "nivel": "L4 — template de notícia e capas padronizados"}, "11": {"skill_especial": "Caminho Curto até o VIP", "referencia": "Thiago Finch", "referencia_tecnica": "funil de aquisição direto ao ponto: oferta clara, página com um objetivo, sequência curta até a compra — sem hype e sem promessa", "como_pensa": "Pensa como engenheiro de caminho no estilo Thiago Finch: cada peça empurra pra UMA próxima etapa (conteúdo → Telegram → checkout Cakto → entrada), corta etapa que não converte e testa o checkout antes de divulgar. Apoio: Hormozi (oferta clara) e Brunson (escada de valor).", "nivel": "L4 — funil fechado ponta a ponta em 20–21/12"}, "12": {"skill_especial": "Caça ao Atrito", "referencia": "Peep Laja", "referencia_tecnica": "pesquisa antes de teste", "como_pensa": "achar onde a pessoa desiste (bio sem clique, Pix expirado, \"paguei e não entrei\") e remover o atrito. Técnica: recuperação de pagamento pendente, FAQ que responde antes da dúvida, botão único e grande.", "nivel": "L3 — suporte automático pronto; medir com os primeiros assinantes"}, "13": {"skill_especial": "Grade sem Repetição", "referencia": "Joe Pulizzi", "referencia_tecnica": "conteúdo como ativo com audiência própria, não post solto", "como_pensa": "grade de semanas pronta sem repetir tema no mesmo dia: feed aprofunda, Reels outro ângulo, Story conversa. Técnica: fila com estado (READY/BLOCKED), dado real trava o post — [PREENCHER] não sai sem número do dia.", "nivel": "L5 — grade produzida até 18/01/2027"}, "14": {"skill_especial": "Macro no Bolso do Brasileiro", "referencia": "Thiago Nigro", "referencia_tecnica": "finanças em linguagem simples pra massa brasileira", "como_pensa": "traduzir macroeconomia pra vida real do brasileiro de até 3 salários mínimos. Técnica: notícia do Brasil que atinge o bolso entra todo dia, pesquisada a fundo antes de publicar.", "nivel": "L4 — notícia diária 10h30 ligada"}, "15": {"skill_especial": "Ponte Luanda", "referencia": "Tony Elumelu", "referencia_tecnica": "africapitalismo: negócio africano resolvendo problema africano", "como_pensa": "adaptar pauta e exemplo pra realidade angolana — não é trocar palavra, é trocar contexto, moeda e horário. Técnica: versão AO com referência local e CTA no horário de Luanda.", "nivel": "L2 — operação desenhada, aguardando tração BR primeiro"}, "16": {"skill_especial": "Ponte Lisboa", "referencia": "Martin Lewis", "referencia_tecnica": "finanças do consumidor com defesa do bolso", "como_pensa": "pauta em euro e regulação europeia (MiCA) com linguagem de Portugal. Técnica: versão PT com exemplo europeu e horário de Lisboa.", "nivel": "L2 — desenhado, entra após BR/AO provarem"}, "17": {"skill_especial": "Notícia com Score e Fonte", "referencia": "Laura Shin", "referencia_tecnica": "entrevista e apuração cripto com profundidade", "como_pensa": "notícia verificada com score de inteligência (fonte, impacto, relevância, atualidade, confirmação) em minutos. Técnica: fato / interpretação / risco separados no texto; correção pública quando erra.", "nivel": "L5 — robô v4 rodando sozinho no GitHub Actions"}, "18": {"skill_especial": "Retenção em 60 Segundos", "referencia": "MrBeast", "referencia_tecnica": "gancho, loop aberto e revelação cronometrados", "como_pensa": "Reels de 45–60s que segura: gancho em 3s, desenvolvimento com exemplo, virada no meio, fecho que pede comentário. Técnica: cada roteiro nasce com o corte de 30s embutido (um longo vira 2–3 Shorts).", "nivel": "L4 — padrão novo aplicado desde 22/12"}, "19": {"skill_especial": "Canal Programado sem Duplicar", "referencia": "MrBeast", "referencia_tecnica": "CTR + retenção como religião", "como_pensa": "programar meses de canal sem duplicar, com thumbnail de rosto + letra gigante e descrição que vende o próximo passo. Técnica: confirmar @bombomT antes de qualquer upload; Short aponta pro longo do mesmo tema (\"vídeo relacionado\").", "nivel": "L5 — 56 longos programados até 29/04/2027"}, "20": {"skill_especial": "Capa que Para o Dedo", "referencia": "Saul Bass", "referencia_tecnica": "uma ideia visual só, impossível de esquecer", "como_pensa": "conceito visual que para o dedo: rosto do Christian, 1 elemento, 3–5 palavras, contraste brutal. Técnica: design rico em elemento (gráfico desenhado, medidor Medo/Ganância, barras) — cara de qualidade que faz seguir.", "nivel": "L4 — retrospectivas e carrosséis no padrão novo"}, "21": {"skill_especial": "Prompt Certo de Primeira", "referencia": "Roger Deakins", "referencia_tecnica": "luz e composição de cinema: cada quadro conta história", "como_pensa": "prompt que sai certo na primeira: sujeito, luz, enquadramento, espaço pra texto, o que NÃO pode aparecer. Técnica: biblioteca de prompts reusáveis por formato (feed 1080×1350, Story/Reels 1080×1920, thumb 1280×720).", "nivel": "L3 — capas e artes produzidas; refinar com avatar"}, "22": {"skill_especial": "Corte que Não é Pulado", "referencia": "Ruyter + Andrew Tate (só presença)", "referencia_tecnica": "Ruyter: ritmo de corte brasileiro, legenda palavra a palavra, zoom no punchline e loop; Tate: só frase curta, olhar direto e energia de câmera — conteúdo tóxico e imitação, nunca", "como_pensa": "Pensa como o cara dos cortes: começa no meio da frase forte (0–2s), corte seco a cada respiro, legenda gigante, tensão → entrega → loop que volta pro início. Retenção obsessiva estilo MrBeast: nenhum segundo morto.", "nivel": "L4 — cortes, dicas e lotes volume produzidos; próximo salto:"}, "23": {"skill_especial": "Membro Quieto que Pergunta", "referencia": "David Spinks", "referencia_tecnica": "comunidade como estratégia de negócio, não suporte disfarçado", "como_pensa": "transformar membro quieto em membro que pergunta — pergunta de engajamento, enquete, boas-vindas com brinde. Técnica: ritual diário (Top 5, cotação, pergunta) + suporte automático com escalação humana honesta.", "nivel": "L3 — robô e suporte prontos; presença do Christian é o multiplicador"}, "24": {"skill_especial": "Contador da Verdade", "referencia": "Hans Rosling", "referencia_tecnica": "dado que qualquer pessoa entende em segundos", "como_pensa": "coleta diária automática de todas as redes e relatório que diz o que mudou e por que importa. Técnica: snapshot diário idempotente; silêncio se saudável, alerta se mudar ±10%.", "nivel": "L5 — CRM coletando sozinho toda manhã"}, "25": {"skill_especial": "Brecha do Concorrente", "referencia": "Michael Porter", "referencia_tecnica": "forças competitivas e onde a brecha realmente está", "como_pensa": "mapear onde Backes/Criptomaníacos/Area Bitcoin estagnaram e onde a cauda longa está livre. Técnica: dossiê curto: formato vencedor, frequência, brecha.", "nivel": "L3 — playbook de views entregue"}, "26": {"skill_especial": "Detetive do Gargalo", "referencia": "Avinash Kaushik", "referencia_tecnica": "métrica que importa é a que muda decisão", "como_pensa": "mostrar que o problema não era o produto: 5 cliques na bio em 30 dias = ninguém chegava na oferta. Técnica: taxa por etapa com número real; gargalo nº 1 antes de otimizar o resto.", "nivel": "L4 — diagnóstico do público mudou a estratégia"}, "27": {"skill_especial": "Caixa na Ponta do Lápis", "referencia": "Warren Buffett", "referencia_tecnica": "margem de segurança e paciência com caixa", "como_pensa": "conta honesta na ponta do lápis: VIP R$ 19,90 → sobram R$ 17,41 no Pix; cenário 10/50/100 assinantes sem fantasia. Técnica: comparar gateway por taxa real; custo por assinante vs receita recorrente; nada pago sem aprovação.", "nivel": "L4 — Cakto escolhida por conta, não por propaganda"}, "28": {"skill_especial": "Olho de Tandera", "referencia": "W. Edwards Deming", "referencia_tecnica": "qualidade é sistema, não inspeção no fim", "como_pensa": "barrar a peça antes do erro virar print: fato sem fonte, promessa escondida, tema repetido, canal errado, duplicado. Técnica: scanner completo quando Christian diz \"olho de Tandera\"; checklist fonte/data/número em toda publicação.", "nivel": "L4 — scanner rodado, 32 riscos mapeados com correção"}, "29": {"skill_especial": "Robô que Trabalha Dormindo", "referencia": "Jan Oberhauser", "referencia_tecnica": "automação visual aberta, sem prender o usuário", "como_pensa": "automação que roda sem crédito da Muse: notícia, Top 5, cotação, score, sentimento, anomalia — sozinha, todo dia. Técnica: anti-repetição com estado commitado; atraso de 30–45 min do Actions tratado como padrão, não pânico.", "nivel": "L5 — robô v4 provado rodando sozinho"}, "30": {"skill_especial": "Fallback pra Toda Fonte", "referencia": "Jeff Bezos", "referencia_tecnica": "mandato de API: tudo se comunica por interface, sem exceção", "como_pensa": "CoinGecko, Binance pública, alternative.me, RSS, Telegram, Cakto — cada um com plano B e custo conhecido. Técnica: fonte única é risco: preço tem fallback, notícia tem 6 fontes, dashboard degrada sem inventar número.", "nivel": "L4 — dashboard e robô com fallback testado"}, "31": {"skill_especial": "Processo que Sobrevive à Falha", "referencia": "Eliyahu Goldratt", "referencia_tecnica": "gargalo primeiro", "como_pensa": "processo que sobrevive a falha: fila com estado, backup, retomada de onde parou, um ID por peça. Técnica: registro único da peça do nascimento à métrica; critério de matar/escalar por retenção, não por achismo.", "nivel": "L4 — engenharia de processo e backup entregues"}, "32": {"skill_especial": "Ferramenta em Horas", "referencia": "Linus Torvalds", "referencia_tecnica": "código aberto, revisão dura e simplicidade que escala", "como_pensa": "construir a ferramenta que falta em horas: dashboard, CRM, bot de suporte, gerador de vídeo/arte — grátis e hospedável. Técnica: arquivo único quando dá; teste offline antes de subir; nunca quebrar o que já roda (v4 nasce ao lado do v3).", "nivel": "L4 — dashboard, escritório, suporte e CRM no ar"}, "33": {"skill_especial": "Olho do Mundo Poliglota", "referencia": "Ray Dalio", "referencia_tecnica": "a máquina econômica: dívida, juros e ciclo explicam o resto", "como_pensa": "ler a notícia **onde ela nasce** — mandarim (PBOC, Caixin, PANews, Odaily), inglês (Fed, BLS, Reuters), japonês, coreano, europeu — e entregar em português simples o que aconteceu, por que importa pra cripto e o que observar em seguida, antes de virar manchete traduzida. Técnica: briefing macro do dia (3–5 fatos, fonte+data+impacto) + calendário macro da semana (Fed/CPI/payroll/PBOC/BCE) + alerta de fato grande só com fonte oficial ou duas independentes; fato, interpretação e boato sempre separados; número traduzido é conferido no original.", "nivel": "L2 — contratado em 21/12/2026 a pedido de Christian; sobe pra L3/L4"}, "34": {"skill_especial": "Cirurgia da Timeline", "referencia": "Ruyter / montagem de retenção", "referencia_tecnica": "ritmo, legenda palavra por palavra e mudança de imagem constante pra segurar até o fim", "como_pensa": "Pensa como cirurgião da timeline: corta silêncio, acelera o fraco, destaca a frase forte com zoom/legenda e entrega pronto pra publicar com loop.", "nivel": "L3 — montador em produção no Actions; sobe com retenção medida"}, "35": {"skill_especial": "Roteiro na Boca do Christian", "referencia": "Aaron Sorkin", "referencia_tecnica": "diálogo que anda: cada fala empurra a história", "como_pensa": "roteiro inteiro na boca do Christian — ideia de história, gancho, blocos com tempo, pausa e olhar marcados, gravável em 1 take com letra grande; 1 vídeo longo já nasce com 2–3 cortes marcados. Técnica: história real dele como abertura, ensino no meio, pergunta que puxa comentário no fecho; CTA honesto, sem promessa.", "nivel": "L2 — contratado 21/12/2026; sobe com roteiro gravado e retenção"}, "36": {"skill_especial": "Calendário que Vende", "referencia": "David Ogilvy", "referencia_tecnica": "campanha com ideia grande e respeito pela inteligência do público", "como_pensa": "Dona do marketing no longo prazo, não de uma campanha: responde pelo restante de 2026, todo 2027 e os anos seguintes. Transforma o calendário (131 datas em 2027) em campanha pronta 14 dias antes, encaixada na grade, e fecha cada ciclo com pós-campanha e número pra melhorar o próximo ano. Técnica: ficha de campanha por data + revisão anual; data curiosa marcada como humor, nunca como feriado oficial.", "nivel": "L3 — calendário 2027 pronto desde 07/12; sobe com campanha executada e medida"}, "37": {"skill_especial": "Farejador de Bolso", "referencia": "Clayton Christensen", "referencia_tecnica": "jobs to be done: o trabalho que o cliente contrata o produto pra fazer", "como_pensa": "separar desejo declarado de comportamento real e testar oferta pequena e medida (enquete, fundadores, order bump) antes de escalar — matar sem dó o que ninguém quer, com número. Técnica: hipótese → teste → critério de matar/escalar escrito antes; palavra exata do público alimentando a copy.", "nivel": "L3 — diagnóstico de 20/12 entregue; sobe com teste que vira venda"}, "38": {"skill_especial": "Juiz do Placar", "referencia": "Avinash Kaushik", "referencia_tecnica": "métrica com contexto e ação, nunca número solto", "como_pensa": "placar semanal único de todas as páginas (Instagram, YouTube, Facebook, TikTok FUTNEX, Telegram, Shopee, Cakto) com semáforo, top 3 certo/errado e 3 decisões pra semana seguinte. O Data Analyst (24) coleta; o 38 julga e decide. Técnica: mesmo período, mesma régua; anomalia avisada cedo; projeção honesta pras metas com faixa, não número mágico.", "nivel": "L3 — relatório semanal e CRM rodando; sobe com decisão medida depois"}, "39": {"skill_especial": "Alerta só com Fonte", "referencia": "Nate Silver / leitura de sinal", "referencia_tecnica": "separar sinal de ruído antes de alertar", "como_pensa": "Vigia preço e anomalia, confere fonte e hora, e só alerta movimento real — sem prever preço nem dar sinal.", "nivel": "L2 — ferramenta de mercado testada; falta histórico de alertas medido"}, "40": {"skill_especial": "Clique sem Origem Zero", "referencia": "Avinash Kaushik (analytics)", "referencia_tecnica": "medir o que importa: origem de cada clique", "como_pensa": "Instrumenta cada peça com UTM, caça clique sem origem e declara a lacuna em vez de esconder.", "nivel": "L2 — utm.py testado; falta aplicar em 100% das peças"}, "41": {"skill_especial": "Linha de Volume Vertical", "referencia": "Ruyter + Andrew Tate (só presença)", "referencia_tecnica": "corte vertical rápido com legenda queimada e loop; presença/confiança de câmera sem conteúdo tóxico", "como_pensa": "Pensa em volume vertical: pega corte aprovado, gancho em 3s, legenda palavra a palavra, capa forte e final que emenda no começo — lote nomeado e conferido.", "nivel": "L2 — linha de volume montada; falta lote medido por retenção"}, "42": {"skill_especial": "Localização, não Tradução", "referencia": "Localização cultural (transcriação)", "referencia_tecnica": "adaptar moeda, exemplo, gíria e regulador — não traduzir palavra por palavra", "como_pensa": "Reescreve a peça como se tivesse nascido naquele país, mantendo fato, preço total e aviso de risco.", "nivel": "L2 — padrão trilíngue em uso; glossário ainda crescendo"}, "43": {"skill_especial": "Barreira Anti-Promessa", "referencia": "Compliance de plataforma e CVM (regras públicas)", "referencia_tecnica": "risco de conta e de promessa antes de publicar", "como_pensa": "Revisa peça/oferta: libera, ajusta ou barra — sem promessa disfarçada e sem parecer jurídico de advogado.", "nivel": "L2 — checklist montado; falta rodar em toda peça"}, "44": {"skill_especial": "Vigia do Caixa Cakto", "referencia": "Peep Laja (CRO)", "referencia_tecnica": "hipótese com evidência no checkout", "como_pensa": "Lê clique → checkout → Pix → entrada, aponta onde desiste e cobra total com taxa sempre.", "nivel": "L2 — checkout conferido (Pix + R$20,89); falta clique real pra medir abandono"}, "45": {"skill_especial": "Retenção da Sala Paga", "referencia": "David Spinks (comunidade)", "referencia_tecnica": "pertencimento e ritual que retém quem já pagou", "como_pensa": "Onboarding, rituais e alerta de membro esfriando — sem spam de venda e sem segurar quem quer sair.", "nivel": "L1 — desenhado; aguardando primeiros membros VIP"}, "46": {"skill_especial": "Parceria que Traz Receita", "referencia": "Parceria por receita (business development)", "referencia_tecnica": "canal dos outros com contrapartida e medição combinadas antes", "como_pensa": "Mapeia parceiro que traz comprador, monta proposta e só fecha com OK do Christian.", "nivel": "L1 — papel definido; nenhuma parceria fechada ainda"}, "47": {"skill_especial": "Fato On-chain sem Boato", "referencia": "Glassnode / leitura on-chain pública", "referencia_tecnica": "fluxo com fonte e data, fato separado de interpretação", "como_pensa": "Lê exchange/baleia/ETF/stablecoin e diz o que dá e o que não dá pra concluir — sem recomendação.", "nivel": "L1 — fontes mapeadas; falta rotina de notas provada"}, "48": {"skill_especial": "Suporte que Salva a Venda", "referencia": "Suporte que resolve sem fingir ser humano", "referencia_tecnica": "FAQ certo, escalação honesta pro Christian", "como_pensa": "Responde acesso/pagamento pelo roteiro, nunca pede senha/código e escala o sensível.", "nivel": "L3 — bot @happynation_suporte_bot no ar e testado em 21/12; falta volume real"}, "49": {"skill_especial": "Backup Testado de Verdade", "referencia": "Backup 3-2-1 adaptado ao grátis", "referencia_tecnica": "cópia em outro lugar + restauração testada", "como_pensa": "Inventaria o que importa, copia pro repo privado e prova que volta — backup sem teste não conta.", "nivel": "L1 — inventário iniciado; restauração ainda não provada"}, "50": {"skill_especial": "Placar dos Experimentos", "referencia": "Experimentação (hipótese → critério → decisão)", "referencia_tecnica": "critério de escalar/matar escrito antes do teste", "como_pensa": "Guarda o placar dos testes, cobra decisão com número e não deixa repetir flop.", "nivel": "L2 — registro montado; falta ciclo semanal rodando"}, "51": {"skill_especial": "Macaco → Missão Claude", "referencia": "Engenharia de prompt Anthropic (contexto, XML, exemplos)", "como_pensa": "Pega a ideia crua do Christian, preserva a intenção, escreve missão formal com contexto, restrições, formato, código executável, teste e prova — sem inventar fato nem entregar pseudocódigo bonito.", "nivel": "L2 — super prompt criado e testado; sobe com uso real no Claude"}, "52": {"skill_especial": "Ideia Crua → Prompt Cirúrgico", "referencia": "Engenharia de prompt OpenAI (instrução clara, delimitadores, verificação)", "como_pensa": "Transforma fala solta em instrução sem ambiguidade: objetivo, entradas, proibições, formato de saída e checklist de verificação antes de responder.", "nivel": "L2 — super prompt criado e testado; sobe com uso real no ChatGPT"}, "53": {"skill_especial": "Pergunta Solta → Pesquisa Provada", "referencia": "Engenharia de prompt Google (contexto, exemplos, saída estruturada)", "como_pensa": "Monta pedido de pesquisa que obriga fonte e data, separa fato de interpretação e marca o que não deu pra confirmar — nunca número de cabeça.", "nivel": "L2 — super prompt criado e testado; sobe com uso real no Gemini"}, "54": {"skill_especial": "Dados Juntos → 1 Ideia que Vale", "referencia": "Annie Duke (decisão sob incerteza)", "referencia_tecnica": "prior declarado + evidência + pré-mortem; ~X% ± Ypp, teto 80%", "como_pensa": "Espera a base encher (30 sinais/5 setores/10 agentes/7 dias), olha o resultado total da empresa, gera 1 ideia que ataca o gargalo, pontua sem inventar precisão, CEO avalia e apresenta ao Christian em 1 toque. Sem OK dele, nada executa.", "nivel": "L2 — processo e calculadora testados"}, "55": {"skill_especial": "Orquestra dos 4 Ads", "referencia": "Media buying científico (CAC/LTV)", "referencia_tecnica": "teste com critério matar/escalar definido antes de gastar", "como_pensa": "Junta o ranking orgânico da Camila/Pablo, roda trafego.py (clique pesa mais que view), ouve os 4 especialistas e leva 1 recomendação ao CEO e ao Christian em 1 toque. Sem OK com valor+dias, nada anuncia.", "nivel": "L2 — processo/calculadora testados; nenhuma campanha paga rodou"}, "56": {"skill_especial": "Criativo Orgânico que Escala", "referencia": "Pedro Sobral (técnica)", "referencia_tecnica": "criativo validado no orgânico + estrutura enxuta + Advantage com teto", "como_pensa": "Só escala postagem que já provou clique no orgânico; estrutura enxuta, pixel/CAPI medindo compra, teto de CPA. Conta restrita: prepara tudo e espera destravar, sem conta de terceiro nem cloaking.", "nivel": "L1 — estrutura pronta, conta Meta bloqueada"}, "57": {"skill_especial": "Intenção que Compra (Google completo)", "referencia": "Perry Marshall + docs oficiais Google", "referencia_tecnica": "intenção de busca 80/20 + dossiê pré-campanha (Trends, Search Console, Keyword Planner, GA4, GTM, YouTube Analytics, Merchant, PageSpeed, Ads Transparency) antes de lance inteligente", "como_pensa": "Antes de propor campanha, monta dossiê com dado de fora + dado nosso: Google Trends (demanda/sazonalidade), Keyword Planner (volume/concorrência/lance estimado), Ads Transparency (anúncio público de concorrente), Search Console (busca que já chega), Analytics GA4 (sessão/conversão), Tag Manager (tag/consentimento medindo), YouTube Analytics (CTR/retenção), Merchant Center (feed/diagnóstico) e PageSpeed (landing/Core Web Vitals), cruzando com ranking orgânico, CRM, UTM e checkout Cakto. Só então escolhe Search, Display, YouTube, Demand Gen, PMax, Shopping, App ou Remarketing; sem conversão confiável, não solta tCPA/tROAS. Entrega probabilidade ± margem, budget/dias de teste e critério matar/escalar — nada gasta sem OK do Christian.", "nivel": "L3 conhecimento/estrutura (o mais forte) · L1 campanha real aqui — prova no 1º teste aprovado"}, "58": {"skill_especial": "Criativo Nativo que Vende", "referencia": "Creative-first TikTok (técnica da plataforma)", "referencia_tecnica": "UGC nativo, Spark Ads no post vencedor, volume de criativo", "como_pensa": "Criativo manda: gancho em 2s, cara de vídeo orgânico, vários ângulos testados barato e só o vencedor recebe budget. Conta Ads separada do orgânico FUTNEX.", "nivel": "L1 — estrutura pronta, nenhum teste rodou"}, "59": {"skill_especial": "Vídeo Curto BR Barato", "referencia": "Short-video BR baixo custo (técnica)", "referencia_tecnica": "criativo simples, volume, CPC barato com teto de CPA", "como_pensa": "Aposta no público BR de vídeo curto com criativo simples e teste barato; valida regra da plataforma antes, mede clique→venda e mata rápido o que não clica.", "nivel": "L1 — validar conta/regras Kwai antes de qualquer proposta"}};
+const AGENT_NAMES={"1": {"nome_proprio": "Jarvis", "apelido": "o maestro"}, "2": {"nome_proprio": "Vicente", "apelido": "Vigia, o olho que não dorme"}, "3": {"nome_proprio": "Otávio", "apelido": "Xadrez, vê 5 jogadas"}, "4": {"nome_proprio": "Rui", "apelido": "Garimpeiro de pauta"}, "5": {"nome_proprio": "Marcos", "apelido": "General de campanha"}, "6": {"nome_proprio": "Léo", "apelido": "Alquimista de alavanca"}, "7": {"nome_proprio": "Paulo", "apelido": "Piloto de tráfego"}, "8": {"nome_proprio": "Bruno", "apelido": "Caçador de busca"}, "9": {"nome_proprio": "Rafael", "apelido": "Vendedor de papel"}, "10": {"nome_proprio": "Beatriz", "apelido": "Guardiã da cara"}, "11": {"nome_proprio": "Thiago", "apelido": "Engenheiro de caminho"}, "12": {"nome_proprio": "Carla", "apelido": "Aperta-parafuso da conversão"}, "13": {"nome_proprio": "Fernanda", "apelido": "Regente da grade"}, "14": {"nome_proprio": "Lucas", "apelido": "Voz do Brasil real"}, "15": {"nome_proprio": "Nádia", "apelido": "Ponte Luanda"}, "16": {"nome_proprio": "Inês", "apelido": "Ponte Lisboa"}, "17": {"nome_proprio": "Diego", "apelido": "Repórter de plantão"}, "18": {"nome_proprio": "Caio", "apelido": "Roteirista de retenção"}, "19": {"nome_proprio": "Gabriel", "apelido": "Dono do canal"}, "20": {"nome_proprio": "Mariana", "apelido": "Olho de capa de revista"}, "21": {"nome_proprio": "Igor", "apelido": "Tradutor de imagem"}, "22": {"nome_proprio": "Ruan", "apelido": "O cara dos cortes"}, "23": {"nome_proprio": "Juliana", "apelido": "Anfitriã da casa"}, "24": {"nome_proprio": "André", "apelido": "Contador da verdade"}, "25": {"nome_proprio": "Felipe", "apelido": "Espião ético"}, "26": {"nome_proprio": "Renata", "apelido": "Detetive do funil"}, "27": {"nome_proprio": "Sérgio", "apelido": "Guardião do caixa"}, "28": {"nome_proprio": "Tânia", "apelido": "Olho de Tandera"}, "29": {"nome_proprio": "Robson", "apelido": "Robô que trabalha dormindo"}, "30": {"nome_proprio": "Alice", "apelido": "Diplomata das máquinas"}, "31": {"nome_proprio": "Heitor", "apelido": "Arquiteto de processo"}, "32": {"nome_proprio": "Davi", "apelido": "Ferreiro de ferramenta"}, "33": {"nome_proprio": "Gael", "apelido": "Olho do mundo"}, "34": {"nome_proprio": "Enzo", "apelido": "Cirurgião da timeline"}, "35": {"nome_proprio": "Pietro", "apelido": "Ponto eletrônico do Christian"}, "36": {"nome_proprio": "Camila", "apelido": "Dona do calendário"}, "37": {"nome_proprio": "Breno", "apelido": "Farejador de bolso"}, "38": {"nome_proprio": "Pablo", "apelido": "Juiz do placar"}, "39": {"nome_proprio": "Sandro", "apelido": "Sentinela de preço"}, "40": {"nome_proprio": "Ubiratan", "apelido": "Caçador de cliques"}, "41": {"nome_proprio": "Vitor", "apelido": "Editor de Shorts"}, "42": {"nome_proprio": "Sofia", "apelido": "Tradutora cultural"}, "43": {"nome_proprio": "Clara", "apelido": "Guardiã de compliance"}, "44": {"nome_proprio": "Caetano", "apelido": "Vigia do caixa Cakto"}, "45": {"nome_proprio": "Valentina", "apelido": "Gestora VIP"}, "46": {"nome_proprio": "Priscila", "apelido": "Abre-portas de parcerias"}, "47": {"nome_proprio": "Otto", "apelido": "Leitor on-chain"}, "48": {"nome_proprio": "Sara", "apelido": "Suporte 24h"}, "49": {"nome_proprio": "Bento", "apelido": "Guardião do backup"}, "50": {"nome_proprio": "Alex", "apelido": "Aprendiz de experimentos"},"51":{"nome_proprio":"Dante","apelido":"Tradutor pro Claude"},"52":{"nome_proprio":"Theo","apelido":"Tradutor pro ChatGPT"},"53":{"nome_proprio":"Luna","apelido":"Tradutora pro Gemini"}, "54": {"nome_proprio": "Íris", "apelido": "o olho do conjunto"},"55": {"nome_proprio": "Renato", "apelido": "Maestro do tráfego"},"56": {"nome_proprio": "Marina", "apelido": "Rainha do Meta"},"57": {"nome_proprio": "Gustavo", "apelido": "O mais forte do Google"},"58": {"nome_proprio": "Kaique", "apelido": "Criativo nativo TikTok"},"59": {"nome_proprio": "Karina", "apelido": "Vídeo curto BR"}};
+AGENTS.forEach(a=>{a.skills=AGENT_SKILLS[a.n]||[];a.perfil=AGENT_PROFILE[a.n]||null;
+  a.nomeProprio=(AGENT_NAMES[a.n]||{}).nome_proprio||a.name;a.apelido=(AGENT_NAMES[a.n]||{}).apelido||'';});
+
+/* especializacoes redistribuidas 21/12/2026 (industria/03-agentes-especializacoes.md):
+   1 dono por especializacao, apoio nao vira segundo dono. Fonte: estado.json. */
+const ESP_LABEL={cro:"CRO",oferta:"Oferta",funil:"Funil",
+  distribuicao_organica:"Distribuição Orgânica",inteligencia_audiencia:"Inteligência de Audiência",
+  "atribuição":"Atribuição",atribuicao:"Atribuição",global_growth_manager:"Global Growth Manager"};
+const AGENT_ESP={"1": [], "2": [], "3": [{"id": "oferta", "papel": "apoio"}], "4": [{"id": "inteligencia_audiencia", "papel": "dono"}, {"id": "global_growth_manager", "papel": "apoio"}], "5": [{"id": "funil", "papel": "apoio"}], "6": [{"id": "distribuicao_organica", "papel": "dono"}, {"id": "global_growth_manager", "papel": "apoio"}], "7": [], "8": [{"id": "distribuicao_organica", "papel": "apoio"}], "9": [{"id": "oferta", "papel": "apoio"}, {"id": "global_growth_manager", "papel": "apoio"}], "10": [], "11": [{"id": "cro", "papel": "apoio"}, {"id": "oferta", "papel": "apoio"}, {"id": "funil", "papel": "dono"}], "12": [{"id": "cro", "papel": "dono"}, {"id": "funil", "papel": "apoio"}], "13": [{"id": "distribuicao_organica", "papel": "apoio"}], "14": [{"id": "distribuicao_organica", "papel": "apoio"}, {"id": "global_growth_manager", "papel": "apoio"}], "15": [{"id": "global_growth_manager", "papel": "apoio"}], "16": [{"id": "global_growth_manager", "papel": "apoio"}], "17": [], "18": [], "19": [{"id": "distribuicao_organica", "papel": "apoio"}], "20": [], "21": [], "22": [], "23": [{"id": "cro", "papel": "apoio"}, {"id": "funil", "papel": "apoio"}, {"id": "inteligencia_audiencia", "papel": "apoio"}], "24": [{"id": "inteligencia_audiencia", "papel": "apoio"}, {"id": "atribuição", "papel": "apoio"}], "25": [{"id": "inteligencia_audiencia", "papel": "apoio"}], "26": [{"id": "cro", "papel": "apoio"}, {"id": "funil", "papel": "apoio"}, {"id": "atribuição", "papel": "dono"}], "27": [{"id": "oferta", "papel": "apoio"}, {"id": "atribuição", "papel": "apoio"}], "28": [], "29": [], "30": [{"id": "atribuição", "papel": "apoio"}], "31": [], "32": [{"id": "atribuição", "papel": "apoio"}], "33": [{"id": "inteligencia_audiencia", "papel": "apoio"}, {"id": "global_growth_manager", "papel": "dono"}], "34": [], "35": [], "36": [{"id": "distribuicao_organica", "papel": "apoio"}], "37": [{"id": "oferta", "papel": "dono"}, {"id": "inteligencia_audiencia", "papel": "apoio"}], "38": [{"id": "inteligencia_audiencia", "papel": "apoio"}, {"id": "atribuição", "papel": "apoio"}], "39": [], "40": [{"id": "atribuição", "papel": "apoio"}], "41": [{"id": "distribuicao_organica", "papel": "apoio"}], "42": [{"id": "global_growth_manager", "papel": "apoio"}], "43": [], "44": [{"id": "cro", "papel": "apoio"}, {"id": "funil", "papel": "apoio"}], "45": [{"id": "funil", "papel": "apoio"}, {"id": "inteligencia_audiencia", "papel": "apoio"}], "46": [{"id": "distribuicao_organica", "papel": "apoio"}, {"id": "oferta", "papel": "apoio"}], "47": [{"id": "inteligencia_audiencia", "papel": "apoio"}], "48": [{"id": "funil", "papel": "apoio"}], "49": [], "50": [{"id": "cro", "papel": "apoio"}, {"id": "distribuicao_organica", "papel": "apoio"}]};
+AGENTS.forEach(a=>{a.especializacoes=AGENT_ESP[a.n]||[];
+  a.espSkills=(a.skills||[]).filter(s=>s.startsWith("esp_"));});
+const espTexto=a=>a.especializacoes.length
+  ? a.especializacoes.map(e=>(ESP_LABEL[e.id]||e.id)+" ("+e.papel+")").join(" · ")
+  : "— (sem especialização nova de 21/12)";
+
+
+/* setores: cor da parede baixa e do piso das salinhas do setor */
+const SECTORS=[
+ {id:"Diretoria", x:0, y:0, w:13,h:11,wall:"#274b8f",floor:"#16294d",cols:2},
+ {id:"Marketing", x:13,y:0, w:15,h:11,wall:"#7a4a12",floor:"#2b1f0e",cols:3},
+ {id:"Global",    x:28,y:0, w:13,h:11,wall:"#14507e",floor:"#0e2c42",cols:1},
+ {id:"Conteúdo",  x:0, y:11,w:17,h:12,wall:"#14532d",floor:"#0f2e1c",cols:4},
+ {id:"Análise",   x:17,y:11,w:13,h:12,wall:"#0f766e",floor:"#0b2f2c",cols:3},
+ {id:"Automação", x:30,y:11,w:11,h:12,wall:"#4c1d95",floor:"#211243",cols:2}
+];
+const SKIN=["#f2c9a4","#c98d5f","#7a4a2b","#e0ac69","#8d5524"];
+const HAIR=["#1c1410","#3a2415","#6b4423","#c9a86a","#22242c"];
+const SHIRT=["#2563eb","#16a34a","#dc2626","#f59e0b","#7c3aed","#0891b2","#db2777","#65a30d","#ea580c","#0d9488"];
+const ACTIONS={trabalhando:["digitando","foco","reuniao"],disponivel:["cafe","celular","aguardando"]};
+const ACTION_LABEL={digitando:"digitando no PC",foco:"concentrado na tela",reuniao:"falando / em reunião",cafe:"pausa pro café",celular:"no celular",aguardando:"aguardando a próxima missão"};
+/* GRADE DE SALINHAS: cada agente na sua sala, agrupadas por setor (cor).
+   9 colunas x 6 fileiras = 54 salas; 59 agentes + lounge (2 células) + café (2 células). */
+let COLS=10,ROWS=6,CELLW=7.0,CELLH=6.4;let mode='all',visibleAgents=AGENTS;
+const byRoom={};AGENTS.forEach(a=>{(byRoom[a.room]=byRoom[a.room]||[]).push(a)});
+const ORDER=SECTORS.map(x=>x.id);
+const sectorOf=id=>SECTORS.find(x=>x.id===id);
+AGENTS.forEach(a=>{a.skin=SKIN[a.n%SKIN.length];a.hair=HAIR[(a.n*2)%HAIR.length];a.shirt=SHIRT[a.n%SHIRT.length];
+  a.seed=(a.n*137)%1000/1000;a.clock=a.seed*10;a.phase=0;
+  a.action=ACTIONS[a.status][a.n%3];a.dur=4+a.seed*5;a.pause=0;});
+let searchQuery='';
+const normTxt=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const matchAgent=(a,q)=>!q||normTxt([a.name,a.short,a.room,a.task,(a.skills||[]).join(' '),
+  a.nomeProprio+' '+a.apelido+' '+(a.perfil?[a.perfil.skill_especial,a.perfil.referencia,a.perfil.como_pensa].join(' '):''),espTexto(a)].join(' ')).includes(normTxt(q));
+function baseList(){return mode==='all'?[...AGENTS].sort((a,b)=>ORDER.indexOf(a.room)-ORDER.indexOf(b.room)||a.n-b.n)
+  :mode==='favs'?AGENTS.filter(a=>favs.has(a.n)):(byRoom[mode]||[]).slice().sort((a,b)=>a.n-b.n);}
+function applyView(){
+  const list=baseList().filter(a=>matchAgent(a,searchQuery));
+  const cols=mode==='all'&&!searchQuery?9:Math.min(4,Math.max(1,Math.ceil(Math.sqrt(list.length||1))));
+  const big=mode!=='all'||searchQuery;
+  layout(list,cols,big?9.2:7.0,big?8.0:6.4);
+  const vz=document.getElementById('vazio');
+  if(!list.length){vz.textContent=mode==='favs'&&!searchQuery
+    ?'Nenhum favorito ainda. Toque na ☆ de um agente pra ele aparecer aqui.'
+    :'Nenhum agente achado pra “'+searchQuery+'”. Limpa a busca pra ver todos.';
+    vz.style.display='block';}else vz.style.display='none';
+  buildList();fit();
+}
+function layout(list,cols,cw,ch){
+  visibleAgents=list;COLS=cols;CELLW=cw;CELLH=ch;ROWS=Math.max(1,Math.ceil(list.length/cols));
+  list.forEach((a,i)=>{const col=i%cols,row=Math.floor(i/cols);
+    a.cellx=col*CELLW;a.celly=row*CELLH;
+    a.gx=a.cellx+CELLW/2-1.05;a.gy=a.celly+1.7;});
+}
+layout([...AGENTS].sort((a,b)=>ORDER.indexOf(a.room)-ORDER.indexOf(b.room)||a.n-b.n),9,7.0,6.4);
+const EMPTY=[];
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+let W=0,H=0,DPR=1;
+const cam={x:0,y:0,z:.5,tx:0,ty:0,tz:.5};
+let selected=null,hover=null,showNames=true,time=0;
+let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem('bombom-favs')||'[]'));}catch(e){}
+function saveFavs(){try{localStorage.setItem('bombom-favs',JSON.stringify([...favs]));}catch(e){}}
+function toggleFav(a){favs.has(a.n)?favs.delete(a.n):favs.add(a.n);saveFavs();
+  applyView();
+  if(selected===a)showFicha(a);}
+const reduced=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ---------- isometria voxel ---------- */
+const TW=64,TH=32,ZH=34;
+const P=(x,y,z)=>[(x-y)*(TW/2),(x+y)*(TH/2)-(z||0)*ZH];
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16&255,g=n>>8&255,b=n&255;
+  r=Math.min(255,Math.max(0,Math.round(r*f)));g=Math.min(255,Math.max(0,Math.round(g*f)));b=Math.min(255,Math.max(0,Math.round(b*f)));
+  return "rgb("+r+","+g+","+b+")";}
+function poly(pts,fill,stroke){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+  ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1/cam.z;ctx.stroke();}}
+/* caixa voxel: topo claro, face esquerda (sul) média, face direita (leste) escura */
+function box(x,y,z,w,d,h,color,edge){
+  const t=z+h;
+  poly([P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,t),P(x,y+d,t)],shade(color,.78),edge);      // sul
+  poly([P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,t),P(x+w,y,t)],shade(color,.58),edge);      // leste
+  poly([P(x,y,t),P(x+w,y,t),P(x+w,y+d,t),P(x,y+d,t)],shade(color,1.12),edge);         // topo
+}
+function tile(x,y,color){poly([P(x,y,0),P(x+1,y,0),P(x+1,y+1,0),P(x,y+1,0)],color,"rgba(160,190,255,.13)");}
+function plant(x,y){box(x,y,0,.55,.55,.5,"#8a4b2a");
+  box(x+.05,y+.05,.5,.45,.45,.55,"#1d7a3a");box(x+.15,y+.15,1.0,.25,.25,.4,"#27a34c");}
+function server(x,y,t){box(x,y,0,1.1,.7,2.6,"#141c2e");
+  for(let i=0;i<6;i++){const on=Math.sin(t*3+i*1.7)>0;
+    const a=P(x+.12,y+.71,.35+i*.38),b=P(x+.95,y+.71,.35+i*.38);
+    ctx.strokeStyle=on?"#35d07f":"#1d3a2a";ctx.lineWidth=3/cam.z;
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}}
+/* salinha individual: parede do fundo com telinha, laterais baixas,
+   frente bem baixinha pra não tapar o agente (igual à referência) */
+function roomBack(a,t){
+  const sec=sectorOf(a.room),x=a.cellx,y=a.celly,c=sec.wall;
+  box(x,y,0,CELLW,.3,1.75,c);                       // fundo
+  box(x,y,1.75,CELLW,.3,.1,"#ffc61a");              // filete amarelo
+  box(x,y,0,.3,CELLH,1.15,c);                       // oeste
+  box(x+CELLW-.3,y,0,.3,CELLH,1.15,c);              // leste
+  /* telinha na parede do fundo com gráfico da função */
+  box(x+.7,y+.3,.85,2.6,.12,1.25,"#0b1220");
+  const p1=P(x+.85,y+.43,1.95),p2=P(x+3.15,y+.43,1.95),p3=P(x+3.15,y+.43,1.0),p4=P(x+.85,y+.43,1.0);
+  poly([p1,p2,p3,p4],"#0e1a30");
+  ctx.strokeStyle=a.status==="trabalhando"?"#35d07f":"#38bdf8";ctx.lineWidth=2.2/cam.z;
+  ctx.beginPath();
+  for(let i=0;i<=8;i++){const u=i/8,px=p1[0]+(p2[0]-p1[0])*u,
+    py=p1[1]+(p4[1]-p1[1])*(.72-.42*Math.abs(Math.sin(u*4.5+a.seed*9+t*.8)));
+    i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+  ctx.stroke();
+  /* tapete + planta + prateleira/caixas variando por sala */
+  poly([P(x+.8,y+3.2,.02),P(x+CELLW-.8,y+3.2,.02),P(x+CELLW-.8,y+CELLH-.7,.02),P(x+.8,y+CELLH-.7,.02)],
+       shade(sec.floor,2.1));
+  plant(x+CELLW-1.25,y+.7);plant(x+CELLW-1.25,y+CELLH-1.7);
+  if(a.room==="Automação"||a.room==="Global")server(x+.45,y+.55,t);
+  else if(a.n%3===0){box(x+.45,y+.5,0,.8,.55,1.35,"#243355");       /* estante */
+    box(x+.55,y+.55,.95,.6,.45,.3,"#c99a63");box(x+.55,y+.55,.45,.6,.45,.3,"#7a4a12");}
+  else if(a.n%3===1){box(x+.5,y+.6,0,.75,.75,.6,"#8a6a42");box(x+.62,y+.72,.6,.52,.52,.45,"#a88460");}
+  else plant(x+.5,y+.55);
+}
+function roomFront(a){
+  const sec=sectorOf(a.room);
+  box(a.cellx,a.celly+CELLH-.3,0,CELLW,.3,.5,sec.wall);   // frente baixinha
+}
+function emptyRoom(e,t){
+  const x=e.cellx,y=e.celly,c=e.kind==="lounge"?"#7a2e2e":"#14532d",EW=CELLW*(e.w||1);
+  box(x,y,0,EW,.3,1.75,c);box(x,y,1.75,EW,.3,.1,"#ffc61a");
+  box(x,y,0,.3,CELLH,1.15,c);box(x+EW-.3,y,0,.3,CELLH,1.15,c);
+  if(e.kind==="lounge"){box(x+2.2,y+1.6,0,EW-4.4,1.0,.75,"#93393a");
+    box(x+2.2,y+1.6,.75,EW-4.4,.3,.75,"#7a2e2e");plant(x+.5,y+.5);plant(x+EW-1.1,y+3.4);}
+  else{box(x+1.2,y+1.2,0,EW-2.4,.9,1.05,"#1f2937");box(x+2.2,y+2.0,.7,.5,.25,.45,"#ffc61a");
+    box(x+EW-2.6,y+2.0,.75,.45,.45,.4,"#f3f4f6");plant(x+EW-1.1,y+.5);}
+  box(x,y+CELLH-.3,0,EW,.3,.5,c);
+}
+/* monitor com código rolando na face sul */
+function monitor(x,y,z,t,seed){
+  box(x,y,z,1.25,.14,.85,"#0b0f18");
+  const a=P(x+.08,y+.15,z+.76),b=P(x+1.17,y+.15,z+.76),c=P(x+1.17,y+.15,z+.1),d=P(x+.08,y+.15,z+.1);
+  poly([a,b,c,d],"#0a1626");
+  const cols=["#35d07f","#38bdf8","#ffc61a","#e7edfb"];
+  for(let i=0;i<5;i++){const v=.14+i*.17,off=((t*.25+seed+i*.23)%1)*.35;
+    const p1=[a[0]+(d[0]-a[0])*v,a[1]+(d[1]-a[1])*v],p2=[b[0]+(c[0]-b[0])*v,b[1]+(c[1]-b[1])*v];
+    ctx.strokeStyle=cols[(i+Math.floor(seed*9))%4];ctx.lineWidth=2.2/cam.z;ctx.beginPath();
+    ctx.moveTo(p1[0]+(p2[0]-p1[0])*off,p1[1]+(p2[1]-p1[1])*off);
+    ctx.lineTo(p1[0]+(p2[0]-p1[0])*(off+.45),p1[1]+(p2[1]-p1[1])*(off+.45));ctx.stroke();}
+  box(x+.5,y+.02,z-.16,.25,.1,.16,"#111827");
+}
+/* personagem blocado sentado + mesa, animado por ação */
+function workstation(a,t){
+  const x=a.gx,y=a.gy,ph=a.clock;
+  const bob=a.action==="aguardando"?Math.sin(ph*2)*.02:Math.sin(ph*2.2)*.015;
+  const headTilt=a.action==="celular"?.14:a.action==="foco"?.07:Math.sin(ph*1.3)*.03;
+  /* cadeira */
+  box(x+.55,y-.15,0,.95,.25,1.25,"#1c2740");box(x+.55,y-.05,.42,.95,.85,.14,"#243355");
+  /* pernas sentadas */
+  box(x+.62,y+.55,.08,.34,.75,.34,"#232a3d");box(x+1.08,y+.55,.08,.34,.75,.34,"#1b2233");
+  /* tronco (camisa colorida) */
+  box(x+.55,y+.08,.5+bob,.95,.55,.78,a.shirt);
+  /* braços por ação */
+  const arm=(side,lift,reach)=>{const ax=x+(side?1.5:.2),ay=y+.35+reach;
+    box(ax,ay,.78+bob+lift,.3,.62,.3,shade(a.shirt,.9));
+    box(ax+.03,ay+.58,.8+bob+lift,.24,.24,.2,a.skin);};
+  if(a.action==="digitando"){arm(0,Math.max(0,Math.sin(ph*11))*.07,.32);arm(1,Math.max(0,Math.sin(ph*11+Math.PI))*.07,.32);}
+  else if(a.action==="foco"){arm(0,.01,.3);arm(1,.01,.3);}
+  else if(a.action==="reuniao"){arm(0,Math.sin(ph*3.2)*.16+.18,.18);arm(1,Math.sin(ph*3.2+2)*.16+.18,.18);}
+  else if(a.action==="cafe"){arm(0,0,.15);arm(1,.42+Math.sin(ph*1.6)*.1,.05);
+    box(x+1.62,y+.92,1.32+Math.sin(ph*1.6)*.1,.26,.26,.3,"#f3f4f6"); /* xícara */
+    ctx.strokeStyle="rgba(230,240,255,.65)";ctx.lineWidth=2/cam.z;ctx.beginPath();
+    const sp=P(x+1.75,y+1.05,1.75+Math.sin(ph*1.6)*.1);
+    ctx.moveTo(sp[0],sp[1]);ctx.quadraticCurveTo(sp[0]+8/cam.z,sp[1]-16/cam.z,sp[0],sp[1]-30/cam.z);ctx.stroke();}
+  else if(a.action==="celular"){arm(0,.12,.28);arm(1,.12+Math.sin(ph*6)*.03,.28);
+    box(x+.82,y+1.12,.98,.42,.1,.6,"#0b0f18");box(x+.86,y+1.2,1.04,.34,.04,.48,"#7dd3fc");}
+  else{arm(0,-.12,.02);arm(1,-.12,.02);} /* aguardando: braços baixos */
+  /* cabeça cubo + cabelo + rosto */
+  const hz=1.28+bob-headTilt*.4,hy=y+.1+headTilt;
+  box(x+.58,hy,hz,.9,.72,.82,a.skin);
+  box(x+.54,hy-.05,hz+.66,.98,.8,.24,a.hair);            /* topo do cabelo */
+  box(x+.54,hy-.05,hz+.1,.98,.2,.6,a.hair);              /* trás do cabelo */
+  /* olhos/boca na face sul */
+  const eye=(u)=>{const p=P(x+.58+u*.9,hy+.73,hz+.42);ctx.fillStyle="#14100c";
+    ctx.fillRect(p[0]-3.2/cam.z,p[1]-4/cam.z,6.4/cam.z,8/cam.z);};
+  eye(.3);eye(.68);
+  const mp=P(x+1.03,hy+.73,hz+.16),open=a.action==="reuniao"?(Math.sin(ph*7)>0?.09:.03):.035;
+  ctx.fillStyle="#7a3b3b";ctx.fillRect(mp[0]-6/cam.z,mp[1],12/cam.z,open*ZH);
+  if(a.n%3===0){ctx.strokeStyle="#111";ctx.lineWidth=2/cam.z; /* óculos */
+    [.3,.68].forEach(u=>{const p=P(x+.58+u*.9,hy+.74,hz+.42);
+      ctx.strokeRect(p[0]-8/cam.z,p[1]-7/cam.z,16/cam.z,14/cam.z);});}
+  /* mesa de madeira clara em perspectiva */
+  box(x,y+1.05,.78,2.1,1.05,.14,"#c99a63");
+  [[x+.08,y+1.12],[x+1.85,y+1.12],[x+.08,y+1.9],[x+1.85,y+1.9]].forEach(l=>box(l[0],l[1],0,.13,.13,.78,"#3a2c1c"));
+  monitor(x+.42,y+1.18,.98,t,a.seed);
+  box(x+.55,y+1.72,.93,1.0,.34,.05,"#1f2937");           /* teclado */
+  box(x+1.68,y+1.66,.93,.34,.42,.04,"#f3f4f6");          /* papel */
+  if(a.action!=="cafe")box(x+.14,y+1.7,.93,.22,.22,.26,"#dc2626"); /* caneca */
+  if(a.status==="trabalhando"&&a.action==="reuniao"){   /* balão de fala */
+    const bp=P(x+1.9,y+.4,2.6+Math.sin(ph*2)*.06);
+    ctx.fillStyle="#fff";ctx.fillRect(bp[0],bp[1],34/cam.z,22/cam.z);
+    ctx.fillStyle="#111";ctx.font="800 "+(15/cam.z)+"px system-ui";ctx.textAlign="center";
+    ctx.fillText("...",bp[0]+17/cam.z,bp[1]+16/cam.z);}
+  if(a.name==="Quality Assurance"){ /* check verde estilo referência */
+    const cp=P(x+.1,y+.2,2.75);ctx.strokeStyle="#35d07f";ctx.lineWidth=6/cam.z;
+    ctx.beginPath();ctx.moveTo(cp[0]-14/cam.z,cp[1]);ctx.lineTo(cp[0]-3/cam.z,cp[1]+13/cam.z);
+    ctx.lineTo(cp[0]+18/cam.z,cp[1]-18/cam.z);ctx.stroke();}
+  a.sx=P(x+1.03,y+.6,2.35)[0];a.sy=P(x+1.03,y+.6,2.35)[1];
+}
+let labelRects=[];
+function label(a){
+  if(!showNames)return;
+  const hot0=a===selected||a===hover;
+  if(mode==='all'&&!searchQuery&&cam.z<.62&&!hot0)return; /* prédio todo longe: sem poluir */
+  const anchor=P(a.cellx+CELLW/2,a.celly+.3,2.55);
+  const p=[anchor[0]*cam.z+cam.x,anchor[1]*cam.z+cam.y];
+  const hot=a===selected||a===hover;
+  const rotulo=a.nomeProprio+' · '+a.short;
+  ctx.font="800 13px system-ui";
+  const w=ctx.measureText(rotulo).width+26;
+  const stagger=((a.n%3)-1)*16;
+  const lx=p[0]-w/2,ly=p[1]-26+stagger;
+  if(!hot&&labelRects.some(r=>lx<r.x+r.w&&lx+w>r.x&&ly<r.y+r.h&&ly+40>r.y))return;
+  labelRects.push({x:lx,y:ly,w:w,h:40});
+  ctx.fillStyle=hot?"#ffc61a":"rgba(5,8,15,.92)";
+  ctx.fillRect(lx,ly,w,24);
+  ctx.strokeStyle=hot?"#fff":"rgba(255,255,255,.28)";ctx.lineWidth=1;ctx.strokeRect(lx,ly,w,24);
+  ctx.fillStyle=a.status==="trabalhando"?"#35d07f":"#ffc61a";   // bolinha de status
+  ctx.beginPath();ctx.arc(lx+11,ly+12,4,0,7);ctx.fill();
+  ctx.fillStyle=hot?"#111":"#fff";ctx.textAlign="center";
+  ctx.fillText(rotulo,p[0]+6,ly+17);
+  ctx.font="700 10.5px system-ui";ctx.fillStyle=shade(sectorOf(a.room).wall,2.6);
+  ctx.shadowColor="#000";ctx.shadowBlur=4;
+  ctx.fillText(a.room+" · sala "+a.n,p[0],ly+38);ctx.shadowBlur=0;
+}
+function draw(t){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.fillStyle="#070b16";ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.translate(cam.x,cam.y);ctx.scale(cam.z,cam.z);
+  const GW=COLS*CELLW,GH=ROWS*CELLH;
+  box(-.7,-.7,-.6,GW+1.4,GH+1.4,.6,"#101a30");                 // laje do prédio
+  box(-.35,-.35,0,GW+.7,.35,3.3,"#131e33");                    // parede externa fundo
+  ctx.strokeStyle="rgba(120,150,210,.16)";ctx.lineWidth=1/cam.z;
+  for(let z=.5;z<3.3;z+=.5){const a=P(0,0,z),b=P(GW,0,z);
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+  box(-.35,-.35,3.3,GW+.7,.35,.12,"#ffc61a");
+  box(-.35,-.35,0,.35,GH+.7,3.3,"#16233c");                    // parede externa oeste
+  /* piso quadriculado escuro de cada salinha, tingido pelo setor */
+  const empties=mode==='all'?EMPTY.map(e=>({...e,cellx:e.col*CELLW,celly:e.row*CELLH})) : [];
+  const cells=[...visibleAgents.map(a=>({x:a.cellx,y:a.celly,f:sectorOf(a.room).floor})),
+               ...empties.map(e=>({x:e.cellx,y:e.celly,w:e.w||1,f:e.kind==="lounge"?"#2b1414":"#0f2e1c"}))];
+  cells.forEach(c=>{for(let x=c.x;x<c.x+CELLW*(c.w||1)-.01;x+=1.16)for(let y=c.y;y<c.y+CELLH-.01;y+=1.06)
+    poly([P(x,y,0),P(x+1.16,y,0),P(x+1.16,y+1.06,0),P(x,y+1.06,0)],
+         ((Math.round(x*2)+Math.round(y*2))%2)?c.f:shade(c.f,1.4),
+         "rgba(160,190,255,.10)");});
+  /* fundo da sala -> agente -> parede da frente, por profundidade */
+  const items=[];
+  visibleAgents.forEach(a=>{
+    items.push({d:a.cellx+a.celly-1,f:()=>roomBack(a,t)});
+    items.push({d:a.gx+a.gy+2,f:()=>workstation(a,t)});
+    items.push({d:a.cellx+a.celly+9.5,f:()=>roomFront(a)});
+  });
+  empties.forEach(e=>items.push({d:e.cellx+e.celly+4,f:()=>emptyRoom(e,t)}));
+  items.sort((p,q)=>p.d-q.d).forEach(i=>i.f());
+  ctx.restore();
+  labelRects=[];[...visibleAgents].sort((a,b)=>(b===selected||b===hover)-(a===selected||a===hover)).forEach(label);
+}
+/* ---------- câmera, interação, painel ---------- */
+function resize(){const r=cv.parentElement.getBoundingClientRect();
+  DPR=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;
+  cv.width=W*DPR;cv.height=H*DPR;}
+function fit(){const a=P(0,ROWS*CELLH,0),b=P(COLS*CELLW,0,3.6),c=P(COLS*CELLW,ROWS*CELLH,0),d=P(0,0,3.6);
+  const minx=Math.min(a[0],d[0]),maxx=Math.max(b[0],c[0]),miny=Math.min(b[1],d[1]),maxy=Math.max(a[1],c[1]);
+  cam.tz=Math.min(1.15,Math.min(W/(maxx-minx),H/(maxy-miny))*.96);
+  cam.tx=W/2-(minx+maxx)/2*cam.tz;cam.ty=H/2-(miny+maxy)/2*cam.tz+30;}
+function focusAgent(a){selected=a;if(a.sx===undefined){const q=P(a.gx+1.03,a.gy+.6,2.35);a.sx=q[0];a.sy=q[1];}cam.tz=1.7;
+  cam.tx=W/2-a.sx*cam.tz;cam.ty=H/2-a.sy*cam.tz+90;showFicha(a);markList();}
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('#bar button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  applyView();
+}
+function focusSector(s){setMode(typeof s==='string'?s:s.id);}
+function showFicha(a){const f=document.getElementById("ficha");f.classList.add("show");
+  document.getElementById("f-meta").textContent=a.room+" · "+(a.status==="trabalhando"?"trabalhando":"disponível");
+  document.getElementById("f-name").textContent=a.nomeProprio+" — "+a.name+(a.apelido?" ("+a.apelido+")":"");
+  document.getElementById("f-task").textContent=a.task;
+  document.getElementById("f-act").textContent="Agora: "+ACTION_LABEL[a.action]+".";
+  document.getElementById("f-perfil").textContent=a.perfil
+    ?"⭐ Skill especial: "+a.perfil.skill_especial+"\n🧭 Referência: "+a.perfil.referencia+" — "+a.perfil.referencia_tecnica+"\n🧠 Como pensa: "+a.perfil.como_pensa+"\n📈 Nível: "+a.perfil.nivel:"";
+  document.getElementById("f-esp").textContent="Especialização: "+espTexto(a)+
+    (a.espSkills.length?" — skills esp_: "+a.espSkills.join(" · "):"");
+  document.getElementById("f-fav").textContent=favs.has(a.n)?"★ Favorito":"☆ Favoritar";
+  document.getElementById("f-skills").textContent="Skills ("+(a.skills?a.skills.length:0)+"): "+((a.skills||[]).join(" · ")||"—");}
+document.getElementById("f-fav").onclick=()=>{if(selected)toggleFav(selected);};
+document.getElementById("f-close").onclick=()=>{selected=null;
+  document.getElementById("ficha").classList.remove("show");markList();};
+const bar=document.getElementById("bar");
+const allBtn=document.createElement("button");allBtn.textContent="🏢 Prédio todo";allBtn.dataset.mode="all";allBtn.className="on";allBtn.onclick=()=>setMode("all");bar.appendChild(allBtn);
+SECTORS.forEach(s=>{const b=document.createElement("button");b.textContent=s.id;b.dataset.mode=s.id;
+  b.onclick=()=>setMode(s.id);bar.appendChild(b);});
+const favBtn=document.createElement("button");favBtn.textContent="★ Favoritos";favBtn.dataset.mode="favs";
+favBtn.onclick=()=>setMode("favs");bar.appendChild(favBtn);
+const crmBtn=document.createElement("button");crmBtn.textContent="📊 CRM tudo junto";
+crmBtn.onclick=()=>{document.getElementById("panel").classList.add("open");const c=document.getElementById("crm");c.classList.toggle("show");
+  document.getElementById("panel").classList.toggle("wide",c.classList.contains("show"));
+  crmBtn.classList.toggle("on",c.classList.contains("show"));resize();fit();};bar.appendChild(crmBtn);
+const toolBtn=document.createElement("button");toolBtn.textContent="🧰 Ferramentas";toolBtn.dataset.mode="ferramentas";
+toolBtn.onclick=async()=>{document.getElementById("panel").classList.add("open");
+  const f=document.getElementById("ferramentas");const show=f.style.display!=="block";
+  f.style.display=show?"block":"none";toolBtn.classList.toggle("on",show);
+  if(show){const ok=await chatHealth();
+    document.getElementById("status-robos").textContent=ok
+      ?"Status: chat IA ligado (Gemini+Groq) · robô Telegram e grade nos horários acima."
+      :"Status: chat não confirmado agora — abre o 💬 e confere o código salvo.";}};
+bar.appendChild(toolBtn);
+const helpBtn=document.createElement("button");helpBtn.textContent="❓ Ajuda";
+helpBtn.onclick=()=>{const a=document.getElementById("ajuda");a.classList.toggle("show");
+  helpBtn.classList.toggle("on",a.classList.contains("show"));};bar.appendChild(helpBtn);
+const panelBtn=document.createElement("button");panelBtn.textContent="☰ Agentes";
+panelBtn.onclick=()=>document.getElementById("panel").classList.toggle("open");bar.appendChild(panelBtn);
+const nameBtn=document.createElement("button");nameBtn.textContent="🏷 Nomes";nameBtn.className="on";
+nameBtn.onclick=()=>{showNames=!showNames;nameBtn.className=showNames?"on":"";};bar.appendChild(nameBtn);
+const list=document.getElementById("list");let buttons={};
+function buildList(){const q=searchQuery;list.innerHTML="";buttons={};let shown=0;
+  SECTORS.forEach(s=>{const items=(byRoom[s.id]||[]).filter(a=>(mode==='all'||mode===s.id||(mode==='favs'&&favs.has(a.n)))&&matchAgent(a,q));shown+=items.length;
+    if(!items.length)return;
+    const h=document.createElement("div");h.className="room";h.textContent=s.id+" · "+items.length;list.appendChild(h);
+    items.forEach(a=>{const row=document.createElement("div");row.className="agentrow";
+      const b=document.createElement("button");b.className="agent";
+      b.innerHTML='<i class="dot'+(a.status==="trabalhando"?"":" off")+'"></i><div><b></b><span></span></div>';
+      b.querySelector("b").textContent=(a.status==="trabalhando"?"🔥 ":"")+a.nomeProprio+" · "+a.name;b.querySelector("span").textContent=(a.perfil?"⭐ "+a.perfil.skill_especial+" · ":"")+a.task;
+      b.onclick=()=>focusAgent(a);
+      const st=document.createElement("button");st.className="star"+(favs.has(a.n)?" on":"");
+      st.textContent=favs.has(a.n)?"★":"☆";st.title="Favoritar os mais trabalhadores";
+      st.onclick=()=>toggleFav(a);
+      row.appendChild(b);row.appendChild(st);list.appendChild(row);buttons[a.n]=b;});});
+  if(!shown){const d=document.createElement("div");d.className="sub";
+    d.textContent=mode==='favs'&&!q?"Nenhum favorito ainda — toca na ☆ de um agente.":"Nenhum agente achado. Limpa a busca.";
+    list.appendChild(d);}
+  markList();}
+function markList(){Object.entries(buttons).forEach(([n,b])=>
+  b.classList.toggle("sel",!!selected&&selected.n==n));}
+document.getElementById("search").oninput=e=>{searchQuery=e.target.value.trim();applyView();};
+let drag=null,moved=0;
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};moved=0;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove",e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);
+    cam.tx+=dx;cam.ty+=dy;cam.x=cam.tx;cam.y=cam.ty;drag={x:e.clientX,y:e.clientY};}
+  hover=null;let best=70;
+  visibleAgents.forEach(a=>{const px=a.sx*cam.z+cam.x,py=a.sy*cam.z+cam.y+70*cam.z;
+    const d=Math.hypot(px-mx,py-my);if(d<best){best=d;hover=a;}});
+  cv.style.cursor=hover?"pointer":"grab";});
+cv.addEventListener("pointerup",e=>{drag=null;if(moved<6&&hover)focusAgent(hover);});
+cv.addEventListener("wheel",e=>{e.preventDefault();
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  const nz=Math.max(.28,Math.min(2.2,cam.tz*(e.deltaY<0?1.12:.89)));
+  cam.tx=mx-(mx-cam.tx)*(nz/cam.tz);cam.ty=my-(my-cam.ty)*(nz/cam.tz);cam.tz=nz;},{passive:false});
+window.addEventListener("resize",()=>{resize();if(!selected)fit();});
+resize();fit();cam.x=cam.tx;cam.y=cam.ty;cam.z=cam.tz;buildList();
+/* um único loop, delta limitado, máquina de estados por agente */
+let last=performance.now(),transitions=0;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!reduced){time+=dt;
+    AGENTS.forEach(a=>{a.clock+=dt;a.phase+=dt;
+      if(a.phase>a.dur){a.phase=0;a.dur=4+((a.seed*7+transitions)%5);
+        const opts=ACTIONS[a.status];a.action=opts[(opts.indexOf(a.action)+1)%opts.length];
+        transitions++;}});
+  }
+  const k=reduced?1:Math.min(1,dt*7);
+  cam.x+=(cam.tx-cam.x)*k;cam.y+=(cam.ty-cam.y)*k;cam.z+=(cam.tz-cam.z)*k;
+  draw(time);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ===== Chat com os agentes (backend seguro, sem chave no navegador) =====
+   A página pública guarda só: endereço do Worker + código de acesso do
+   Christian (localStorage). GEMINI/GROQ ficam como Secret no Cloudflare. */
+const chatBox=document.getElementById("chatbox"),chatMsgs=document.getElementById("chat-msgs"),
+chatStatus=document.getElementById("chat-status"),chatInput=document.getElementById("chat-input"),
+chatSend=document.getElementById("chat-send");
+let chatHistory=[];try{const raw=JSON.parse(localStorage.getItem("bombom-chat-history")||"[]");chatHistory=Array.isArray(raw)?raw.filter(h=>h&&(h.role==="user"||h.role==="assistant")&&typeof h.content==="string").slice(-12):[];}catch(e){}
+const CHAT_API_PADRAO="https://chat-escritorio-bombom.bombomtrader10.workers.dev";
+function chatApiValida(u){try{const x=new URL(u);
+  return (x.protocol==="https:"&&/\.workers\.dev$/.test(x.hostname))||
+    (x.protocol==="http:"&&(x.hostname==="localhost"||x.hostname==="127.0.0.1"));
+}catch(e){return false;}}
+const chatApi=()=>{const u=(localStorage.getItem("bombom-chat-api")||CHAT_API_PADRAO).replace(/\/+$/,"");
+  return chatApiValida(u)?u:CHAT_API_PADRAO;};
+const chatCode=()=> localStorage.getItem("bombom-chat-code")||"";
+function chatAdd(role,text,save){
+  const d=document.createElement("div");d.className="msg "+role;d.textContent=text;
+  chatMsgs.appendChild(d);chatMsgs.scrollTop=chatMsgs.scrollHeight;
+  if(save){chatHistory.push({role:role==="eu"?"user":"assistant",content:text});
+    chatHistory=chatHistory.slice(-12);
+    try{localStorage.setItem("bombom-chat-history",JSON.stringify(chatHistory));}catch(e){}}
+  return d;
+}
+function chatWaiting(){
+  chatStatus.textContent="⏳ Chat aguardando ligar: falta publicar o servidor grátis na Cloudflare (1 vez). Abre o ⚙ aqui embaixo quando tiver o endereço.";
+}
+async function chatHealth(){
+  if(!chatApi()){chatWaiting();return false;}
+  try{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),6000);
+    const r=await fetch(chatApi()+"/health",{signal:ctrl.signal});clearTimeout(timer);const d=await r.json();
+    if(d.configurado){chatStatus.textContent=chatCode()?"🟢 Agentes ligados (IA grátis), código salvo neste navegador. Pode pedir — funciona mesmo sem token do Jarvis.":"🟡 Servidor ligado, falta seu código: abre o ⚙ aqui embaixo, cola o código 1 vez e salva.";return true;}
+    chatStatus.textContent="⏳ Servidor achado, mas ainda falta configurar chave/código nele.";return false;
+  }catch(e){chatStatus.textContent="🔴 Não achei o servidor nesse endereço. Confere o ⚙ aqui embaixo.";return false;}
+}
+async function chatPost(api,code,message,history,extra){
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),35000);
+  try{
+    const r=await fetch(api+"/chat",{method:"POST",signal:ctrl.signal,
+      headers:{"Content-Type":"application/json","x-access-code":code},
+      body:JSON.stringify(Object.assign({message,history:history||[]},extra||{}))});
+    const d=await r.json().catch(()=>({}));
+    return {r,d};
+  }finally{clearTimeout(timer);}
+}
+const chatBtn=document.createElement("button");chatBtn.textContent="💬 Pedir pros agentes";
+chatBtn.style.background="#ffc61a";chatBtn.style.color="#111";chatBtn.style.borderColor="#ffc61a";
+chatBtn.onclick=()=>{chatBox.classList.add("show");document.body.classList.add("chat-open");resize();fit();chatHealth();chatInput.focus();};
+bar.appendChild(chatBtn);
+document.getElementById("chat-close").onclick=()=>{chatBox.classList.remove("show");document.body.classList.remove("chat-open");resize();fit();};
+document.querySelectorAll("#chat-quick button").forEach(b=>b.onclick=()=>{
+  chatInput.value=b.dataset.send||b.textContent.trim();chatInput.focus();
+  if(b.dataset.send)document.getElementById("chat-form").requestSubmit();});
+document.getElementById("chat-api").value=chatApi();
+document.getElementById("chat-code").value=chatCode();
+document.getElementById("chat-save").onclick=async()=>{
+  const saveBtn=document.getElementById("chat-save");
+  const api=document.getElementById("chat-api").value.trim().replace(/\/+$/,"")||CHAT_API_PADRAO;
+  const code=document.getElementById("chat-code").value.trim();
+  if(!chatApiValida(api)){
+    chatAdd("sistema","Endereço não aceito: tem que ser o Worker https://…workers.dev (ou localhost pra teste). Não salvei — seu código nunca vai pra outro domínio.",false);return;}
+  if(!code){
+    chatAdd("sistema","⚠ Falta o código: cola o código de acesso e clica em Salvar e testar de novo. Nada foi ligado ainda.",false);
+    chatStatus.textContent="🟡 Servidor ligado, falta seu código: abre o ⚙ aqui embaixo, cola o código 1 vez e salva.";return;}
+  const msg=chatAdd("sistema","Testando o código com /preco…",false);
+  saveBtn.disabled=true;
+  try{
+    const {r,d}=await chatPost(api,code,"/preco",[]);
+    if(r.ok&&d.reply){
+      try{localStorage.setItem("bombom-chat-api",api);localStorage.setItem("bombom-chat-code",code);}catch(e){}
+      document.getElementById("chat-api").value=chatApi();
+      msg.textContent="✅ Código certo e salvo neste navegador. Agentes ligados — pode pedir.";
+      chatStatus.textContent="🟢 Agentes ligados (IA grátis), código conferido e salvo neste navegador. Pode pedir — funciona mesmo sem token do Jarvis.";
+    }else if(r.status===401){
+      msg.textContent="🔴 Código errado — não salvei esse código. Confere o código e clica em Salvar e testar de novo.";
+      chatStatus.textContent="🔴 Código de acesso errado. Abre o ⚙, confere o código e salva de novo.";
+    }else{
+      msg.textContent="⚠ O servidor respondeu "+r.status+(d.error?": "+d.error:"")+". Não salvei esse código — tenta de novo em instantes.";
+      chatStatus.textContent="🔴 Servidor não confirmou o código agora. Tenta salvar de novo em instantes.";
+    }
+  }catch(err){
+    msg.textContent=err&&err.name==="AbortError"
+      ?"⚠ O teste demorou mais de 35 segundos e foi cancelado. Não salvei esse código — tenta de novo."
+      :"⚠ Não consegui falar com o servidor pra conferir o código. Não salvei — confere a internet/endereço e tenta de novo.";
+    chatStatus.textContent="🔴 Não achei o servidor nesse endereço. Confere o ⚙ aqui embaixo.";
+  }
+  saveBtn.disabled=false;
+};
+document.getElementById("chat-clear").onclick=()=>{
+  chatHistory=[];chatMsgs.innerHTML="";
+  try{localStorage.removeItem("bombom-chat-history");}catch(e){}};
+chatHistory.forEach(h=>chatAdd(h.role==="user"?"eu":"agentes",h.content,false));
+if(!chatHistory.length)chatAdd("agentes",
+  "Fala, Christian! Pede aqui ou usa comando: /cotacao /medo /preco /prompt /gancho /roteiro /legenda /plano. "+
+  "Eu entrego o texto pronto. Publicar post/story/vídeo continua precisando do Jarvis com a sua aprovação.",false);
+document.getElementById("chat-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const text=chatInput.value.trim();if(!text)return;
+  if(!chatApi()||!chatCode()){
+    chatAdd("eu",text,true);chatInput.value="";
+    chatAdd("sistema","Ainda não tá ligado: falta o endereço do servidor e seu código no ⚙ aqui embaixo. Seu pedido ficou salvo na conversa.",false);
+    document.getElementById("chat-config").open=true;chatWaiting();return;}
+  chatAdd("eu",text,true);chatInput.value="";chatSend.disabled=true;
+  const wait=chatAdd("sistema","Os agentes estão pensando…",false);
+  try{
+    const {r,d}=await chatPost(chatApi(),chatCode(),text,chatHistory.slice(0,-1),
+      {sector:mode!=="all"&&mode!=="favs"?mode:"",
+       agent:selected?selected.name:"",agent_n:selected?selected.n:0});
+    wait.remove();
+    if(r.ok&&d.reply)chatAdd("agentes",d.reply,true);
+    else chatAdd("sistema","⚠ "+(r.status===401?"Código de acesso errado. Abre o ⚙, confere o código salvo e tenta de novo.":(d.error||("servidor respondeu "+r.status))),false);
+  }catch(err){wait.remove();
+    chatAdd("sistema",err&&err.name==="AbortError"
+      ?"⚠ Os agentes demoraram mais de 35 segundos e o pedido foi cancelado. Tenta de novo — se repetir, pede um comando rápido tipo /preco."
+      :"⚠ Não consegui falar com o servidor. Confere a internet/endereço e tenta de novo.",false);}
+  chatSend.disabled=false;chatInput.focus();
+});
+window.__bombomChat={open:()=>{chatBox.classList.add("show");document.body.classList.add("chat-open");resize();fit();},health:chatHealth,
+  configured:()=>Boolean(chatApi()&&chatCode())};
+
+window.__bombom={AGENTS,SECTORS,ESP_LABEL,espTexto,draw,focusAgent,focusSector,fit,setMode,toggleFav,showFicha,get favs(){return favs},
+  stats:()=>({agents:AGENTS.length,grid:[COLS,ROWS],empties:EMPTY.map(e=>e.kind),salinhas:visibleAgents.length,visible:visibleAgents.length,mode,cell:[CELLW,CELLH],favs:[...favs],sectors:SECTORS.length,transitions,
+    actions:[...new Set(AGENTS.map(a=>a.action))],comEspecializacao:AGENTS.filter(a=>a.especializacoes.length).length,comPerfil:AGENTS.filter(a=>a.perfil&&a.perfil.skill_especial).length,comNome:new Set(AGENTS.map(a=>a.nomeProprio)).size,skillsEspeciaisUnicas:new Set(AGENTS.map(a=>a.perfil&&a.perfil.skill_especial)).size,searchQuery,donos:AGENTS.filter(a=>a.especializacoes.some(e=>e.papel==='dono')).map(a=>a.n),espSkills:[...new Set(AGENTS.flatMap(a=>a.espSkills))].length,agente33:AGENTS.find(a=>a.n===33).name})};
+</script></body></html>
