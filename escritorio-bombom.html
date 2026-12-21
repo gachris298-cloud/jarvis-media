@@ -28,7 +28,7 @@ header p{margin-top:6px;font-size:17px;color:#aebadd;max-width:430px;line-height
 .dot.off{background:#ffc61a}
 .agent b{display:block;font-size:15px}
 .agent span{color:#93a5c9;font-size:12.5px;line-height:1.35}
-#ficha{position:absolute;z-index:7;left:28px;top:150px;width:330px;max-width:calc(100% - 56px);background:#0a1120f2;border:1px solid #2a3a5f;border-top:6px solid #ffc61a;padding:18px;display:none;box-shadow:0 18px 50px #000a}
+#ficha{max-height:calc(100vh - 170px);overflow-y:auto;position:absolute;z-index:7;left:28px;top:150px;width:330px;max-width:calc(100% - 56px);background:#0a1120f2;border:1px solid #2a3a5f;border-top:6px solid #ffc61a;padding:18px;display:none;box-shadow:0 18px 50px #000a}
 #ficha.show{display:block}
 #ficha h3{font-size:24px;margin-bottom:4px}
 #ficha .meta{color:#ffc61a;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
@@ -58,7 +58,7 @@ header p{margin-top:6px;font-size:17px;color:#aebadd;max-width:430px;line-height
   <canvas id="cv"></canvas>
   <header><h1>Escritório Bombom</h1>
   <p>38 agentes, cada um no seu escritório. Clique num setor pra ver só ele, grande.</p></header>
-  <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><p id="f-skills"></p><button id="f-close">Fechar</button><button id="f-fav">☆ Favoritar</button></div>
+  <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><p id="f-esp"></p><p id="f-skills"></p><button id="f-close">Fechar</button><button id="f-fav">☆ Favoritar</button></div>
   <div id="bar"></div>
   <div id="hint">arrastar = mover · roda do mouse = zoom</div>
  </div>
@@ -103,44 +103,44 @@ header p{margin-top:6px;font-size:17px;color:#aebadd;max-width:430px;line-height
    mesas de madeira clara, monitor com código, personagem blocado sentado,
    etiquetas retangulares amarelas/pretas. Um mundo, uma câmera, um loop. */
 const AGENTS=[
-["Diretoria",1,"CEO Agent","trabalhando","Coordenando a agência e as frentes de hoje"],
-["Diretoria",2,"COO Agent","trabalhando","Supervisionando robô, grade e agendamentos"],
-["Diretoria",3,"Strategy Agent","disponivel","Aguardando dados dos primeiros assinantes"],
-["Diretoria",4,"Research Agent","disponivel","Aguardando próxima pauta de pesquisa"],
-["Marketing",5,"CMO Agent","trabalhando","Funil de fundadores do VIP (21–28/12)"],
-["Marketing",6,"Growth Hacker","disponivel","Aguardando tráfego para testar alavancas"],
-["Marketing",7,"Performance Agent","disponivel","Sem campanha paga ativa (restrição Meta)"],
-["Marketing",8,"SEO Agent","trabalhando","SEO de busca aplicado nos vídeos longos"],
-["Marketing",9,"Copywriter","disponivel","Estoque de legendas pronto; aguardando pauta nova"],
-["Marketing",10,"Branding Agent","disponivel","Aguardando decisão sobre bio do Instagram"],
-["Marketing",11,"Funnel Agent","trabalhando","Funil conteúdo → Telegram → checkout Cakto"],
-["Marketing",12,"CRO Agent","disponivel","Aguardando cliques reais no checkout"],
-["Conteúdo",13,"Content Manager","trabalhando","Grade do Instagram até 18/01/2027"],
-["Conteúdo",14,"Social Media BR","trabalhando","Instagram @bombomchiquechique + notícia do dia"],
-["Conteúdo",15,"Social Media Angola","disponivel","Sem canal angolano ativo ainda"],
-["Conteúdo",16,"Social Media Portugal","disponivel","Sem canal português ativo ainda"],
-["Conteúdo",17,"Crypto Journalist","trabalhando","Robô de notícias v4 no Telegram"],
-["Conteúdo",18,"Scriptwriter","disponivel","Estoque de roteiros pronto"],
-["Conteúdo",19,"YouTube Specialist","trabalhando","Canal @bombomT rumo à monetização"],
-["Conteúdo",20,"Creative Director","disponivel","Aguardando próxima campanha visual"],
-["Conteúdo",21,"Image Prompt Engineer","disponivel","Aguardando demanda de arte nova"],
-["Conteúdo",22,"Video Producer","disponivel","Estoque de vídeos curtos pronto"],
-["Conteúdo",23,"Community Manager","disponivel","Aguardando primeiros membros VIP"],
-["Análise",24,"Data Analyst","trabalhando","CRM de métricas coletando todo dia"],
-["Análise",25,"Competitor Analyst","disponivel","Aguardando próxima rodada de benchmark"],
-["Análise",26,"Conversion Analyst","disponivel","Aguardando cadastros/cliques para medir"],
-["Análise",27,"Financial Analyst","disponivel","Aguardando primeiras vendas"],
-["Análise",28,"Quality Assurance","trabalhando","Olho de Tandera: scanner de pontos cegos"],
-["Automação",29,"Automation Engineer","trabalhando","GitHub Actions: robô + rotinas diárias"],
-["Automação",30,"API Specialist","disponivel","Vínculo Instagram↔Página pausado (restrição Meta)"],
-["Automação",31,"Workflow Engineer","trabalhando","Filas, agendamento e anti-duplicação"],
-["Automação",32,"Developer Agent","trabalhando","Dashboard VIP + bot de suporte"],
-["Global",33,"Global Macro / Poliglota","trabalhando","Macro Fed/China/Ásia/Europa — mandarim e todas as línguas"],
-["Conteúdo",34,"Editor de Vídeo","trabalhando","Finalizando vídeo: ritmo, legenda palavra por palavra e loop"],
-["Conteúdo",35,"Roteirista Pessoal do Christian","disponivel","Disponível pra escrever o roteiro inteiro do próximo vídeo do Christian"],
-["Marketing",36,"Gestor de Eventos Sazonais","trabalhando","Campanhas de todas as datas de 2027 (131 datas)"],
-["Análise",37,"Analista do que o Público Quer Comprar","trabalhando","Descobrindo o que o público quer comprar: VIP, curso e teste de oferta"],
-["Análise",38,"Analista de Métricas de Todas as Páginas","trabalhando","Placar de todas as páginas: certo/errado e decisão da semana"]
+["Diretoria", 1, "CEO Agent", "trabalhando", "Coordenando a agência e as frentes de hoje"],
+["Diretoria", 2, "COO Agent", "trabalhando", "Supervisionando robô, grade e agendamentos"],
+["Diretoria", 3, "Strategy Agent", "disponivel", "Aguardando dados dos primeiros assinantes"],
+["Diretoria", 4, "Research Agent", "disponivel", "Aguardando próxima pauta de pesquisa"],
+["Marketing", 5, "CMO Agent", "trabalhando", "Funil de fundadores do VIP (21-28/12)"],
+["Marketing", 6, "Growth Hacker", "disponivel", "Aguardando tráfego para testar alavancas"],
+["Marketing", 7, "Performance Agent", "disponivel", "Sem campanha paga ativa (restrição Meta)"],
+["Marketing", 8, "SEO Agent", "trabalhando", "SEO de busca aplicado nos vídeos longos"],
+["Marketing", 9, "Copywriter", "disponivel", "Estoque de legendas pronto; aguardando pauta nova"],
+["Marketing", 10, "Branding Agent", "disponivel", "Aguardando decisão sobre bio do Instagram"],
+["Marketing", 11, "Funnel Agent", "trabalhando", "Funil conteúdo → Telegram → checkout Cakto"],
+["Marketing", 12, "CRO Agent", "disponivel", "Aguardando cliques reais no checkout"],
+["Conteúdo", 13, "Content Manager", "trabalhando", "Grade do Instagram até 18/01/2027"],
+["Conteúdo", 14, "Social Media BR", "trabalhando", "Instagram @bombomchiquechique + notícia do dia"],
+["Conteúdo", 15, "Social Media Angola", "disponivel", "Sem canal angolano ativo ainda"],
+["Conteúdo", 16, "Social Media Portugal", "disponivel", "Sem canal português ativo ainda"],
+["Conteúdo", 17, "Crypto Journalist", "trabalhando", "Robô de notícias v4 no Telegram"],
+["Conteúdo", 18, "Scriptwriter", "disponivel", "Estoque de roteiros pronto"],
+["Conteúdo", 19, "YouTube Specialist", "trabalhando", "Canal @bombomT rumo à monetização"],
+["Conteúdo", 20, "Creative Director", "disponivel", "Aguardando próxima campanha visual"],
+["Conteúdo", 21, "Image Prompt Engineer", "disponivel", "Aguardando demanda de arte nova"],
+["Conteúdo", 22, "Video Producer", "disponivel", "Estoque de vídeos curtos pronto"],
+["Conteúdo", 23, "Community Manager", "disponivel", "Aguardando primeiros membros VIP (@CaktoBot vinculado em 21/12)"],
+["Análise", 24, "Data Analyst", "trabalhando", "CRM de métricas coletando todo dia"],
+["Análise", 25, "Competitor Analyst", "disponivel", "Aguardando próxima rodada de benchmark"],
+["Análise", 26, "Conversion Analyst", "disponivel", "Aguardando cadastros/cliques para medir"],
+["Análise", 27, "Financial Analyst", "disponivel", "Aguardando primeiras vendas"],
+["Análise", 28, "Quality Assurance", "trabalhando", "Olho de Tandera: scanner de pontos cegos"],
+["Automação", 29, "Automation Engineer", "trabalhando", "GitHub Actions: robô + rotinas diárias"],
+["Automação", 30, "API Specialist", "disponivel", "Vínculo Instagram↔Página pausado (restrição Meta)"],
+["Automação", 31, "Workflow Engineer", "trabalhando", "Filas, agendamento e anti-duplicação"],
+["Automação", 32, "Developer Agent", "trabalhando", "Dashboard VIP + bot de suporte"],
+["Global", 33, "Global Growth Manager", "trabalhando", "Global Growth: macro poliglota + localização cultural PT/ES/EN, 1 missão diária por mercado candidato (sem abrir canal sem OK do Christian)"],
+["Conteúdo", 34, "Editor de Vídeo", "trabalhando", "Finalizando vídeo: ritmo, legenda palavra por palavra e loop"],
+["Conteúdo", 35, "Roteirista Pessoal do Christian", "disponivel", "Disponível pra escrever o roteiro inteiro do próximo vídeo do Christian"],
+["Marketing", 36, "Gestor de Marketing de Eventos Sazonais", "trabalhando", "Campanhas de todas as datas de 2027 (131 datas)"],
+["Análise", 37, "Analista do que o Público Quer Comprar", "trabalhando", "Descobrindo o que o público quer comprar: VIP, curso e teste de oferta"],
+["Análise", 38, "Analista de Métricas de Todas as Páginas", "trabalhando", "Placar de todas as páginas: certo/errado e decisão da semana"]
 ].map(a=>({room:a[0],n:a[1],name:a[2],status:a[3],task:a[4]}));
 /* etiqueta curta da função, igual às plaquinhas da referência */
 const SHORT={1:"CEO",2:"COO",3:"Estratégia",4:"Pesquisa",5:"CMO",6:"Growth",7:"Performance",
@@ -148,12 +148,26 @@ const SHORT={1:"CEO",2:"COO",3:"Estratégia",4:"Pesquisa",5:"CMO",6:"Growth",7:"
 15:"Social Angola",16:"Social Portugal",17:"Radar · Notícias",18:"Roteirista",19:"YouTube",
 20:"Diretor Criativo",21:"Designer",22:"Produtor de Vídeo",23:"Comunidade",24:"Dados",
 25:"Concorrência",26:"Conversão",27:"Financeiro",28:"Porteiro · Qualidade",29:"Automação",
-30:"APIs",31:"Workflows",32:"Desenvolvedor",33:"Global Macro",34:"Montador · Editor",
+30:"APIs",31:"Workflows",32:"Desenvolvedor",33:"Global Growth",34:"Montador · Editor",
 35:"Roteirista Pessoal",36:"Sazonal 2027",37:"Aprendiz · Demanda",38:"Métricas"};
 AGENTS.forEach(a=>a.short=SHORT[a.n]||a.name);
-/* skills novas 21/12/2026 (41) mapeadas por agente — fonte: SKILLS.md/estado.json */
-const AGENT_SKILLS={"1": ["account_security_2fa_anti_scam", "adhd_accessible_execution_ux", "claude_credit_token_budgeting", "fact_check_and_single_tap", "multiagent_orchestration_38"], "2": ["account_security_2fa_anti_scam", "anomaly_detection_ops", "backup_recovery_no_local_disk", "claude_credit_token_budgeting", "multiagent_orchestration_38", "operation_xray_audit", "scheduled_content_queue_recovery"], "3": ["offer_validation_presell", "partnerships_and_collabs_revenue"], "4": ["fact_check_and_single_tap", "signal_interpretation_causality"], "5": ["cakto_funnel_monetization", "founders_launch_campaign", "partnerships_and_collabs_revenue", "sazonalidade_conteudo_2027"], "6": ["offer_validation_presell", "partnerships_and_collabs_revenue"], "7": ["ob_affiliate_funnel_cadastro_ftd_ethics", "ob_crypto_compliance_br"], "8": ["thumbnail_ctr_youtube_instagram", "youtube_seo_growth"], "9": ["founders_launch_campaign", "hooks_copy_trilingue", "persona_voz_christian"], "10": ["adhd_accessible_execution_ux", "visual_agent_scene_building"], "11": ["cakto_funnel_monetization", "checkout_conversion_recovery", "digital_course_lessons_productization", "founders_launch_campaign", "funnel_math_unit_economics", "pricing_net_and_anchoring", "shopee_affiliate_video_sales"], "12": ["checkout_conversion_recovery", "subscription_retention_churn", "support_that_sells_and_saves"], "13": ["digital_course_lessons_productization", "reaproveitamento_multiplataforma", "sazonalidade_conteudo_2027", "scheduled_content_queue_recovery"], "14": ["hooks_copy_trilingue", "lives_engajamento_vendas", "noticias_urgentes_crypto_br"], "15": ["comunidade_telegram_engajamento", "hooks_copy_trilingue"], "16": ["comunidade_telegram_engajamento", "hooks_copy_trilingue"], "17": ["comunidade_telegram_engajamento", "free_automation_telegram_actions", "noticias_urgentes_crypto_br", "ob_crypto_compliance_br", "rss_news_ranking_pipeline"], "18": ["persona_voz_christian", "reels_roteiro_retencao"], "19": ["reaproveitamento_multiplataforma", "thumbnail_ctr_youtube_instagram", "youtube_seo_growth"], "20": ["adhd_accessible_execution_ux", "carrossel_design_dados", "thumbnail_ctr_youtube_instagram", "visual_agent_scene_building"], "21": ["carrossel_design_dados"], "22": ["reaproveitamento_multiplataforma", "reels_roteiro_retencao", "shopee_affiliate_video_sales", "tts_video_pipeline_ffmpeg"], "23": ["checkout_conversion_recovery", "comunidade_telegram_engajamento", "founders_launch_campaign", "free_automation_telegram_actions", "lives_engajamento_vendas", "subscription_retention_churn", "support_that_sells_and_saves"], "24": ["anomaly_detection_ops", "carrossel_design_dados", "data_accounting_reconciliation", "metrics_to_decision", "operation_xray_audit"], "25": ["metrics_to_decision", "signal_interpretation_causality"], "26": ["funnel_math_unit_economics", "ob_affiliate_funnel_cadastro_ftd_ethics", "signal_interpretation_causality"], "27": ["cakto_funnel_monetization", "data_accounting_reconciliation", "funnel_math_unit_economics", "operation_xray_audit", "pricing_net_and_anchoring"], "28": ["account_security_2fa_anti_scam", "fact_check_and_single_tap", "ob_affiliate_funnel_cadastro_ftd_ethics", "ob_crypto_compliance_br", "proof_before_done_testing", "secure_dashboard_data_publishing"], "29": ["anomaly_detection_ops", "free_automation_telegram_actions", "github_actions_debug_free", "rss_news_ranking_pipeline"], "30": ["rss_news_ranking_pipeline", "secure_dashboard_data_publishing"], "31": ["backup_recovery_no_local_disk", "github_actions_debug_free", "multiagent_orchestration_38", "scheduled_content_queue_recovery"], "32": ["backup_recovery_no_local_disk", "github_actions_debug_free", "proof_before_done_testing", "secure_dashboard_data_publishing", "tts_video_pipeline_ffmpeg", "visual_agent_scene_building"], "33": ["noticias_urgentes_crypto_br"], "34": ["proof_before_done_testing", "reels_roteiro_retencao", "tts_video_pipeline_ffmpeg"], "35": ["digital_course_lessons_productization", "lives_engajamento_vendas", "persona_voz_christian"], "36": ["sazonalidade_conteudo_2027"], "37": ["offer_validation_presell", "pricing_net_and_anchoring"], "38": ["data_accounting_reconciliation", "metrics_to_decision", "operation_xray_audit", "signal_interpretation_causality", "subscription_retention_churn"]};
+/* skills por agente sincronizadas com agencia/memoria/estado.json em 21/12/2026
+   (inclui as esp_* das especializacoes redistribuidas - industria/03) */
+const AGENT_SKILLS={"1": ["account_security_2fa_anti_scam", "adhd_accessible_execution_ux", "claude_credit_token_budgeting", "fact_check_and_single_tap", "multiagent_orchestration_38"], "2": ["account_security_2fa_anti_scam", "anomaly_detection_ops", "backup_recovery_no_local_disk", "claude_credit_token_budgeting", "multiagent_orchestration_38", "operation_xray_audit", "scheduled_content_queue_recovery"], "3": ["offer_validation_presell", "partnerships_and_collabs_revenue", "esp_oferta_dossie_valor_entrega_prova"], "4": ["fact_check_and_single_tap", "signal_interpretation_causality", "esp_audiencia_segmentacao_pais_idioma_intencao", "esp_audiencia_voz_dores_objecoes", "esp_audiencia_sinal_demanda_vs_curiosidade", "esp_global_localizacao_cultural_pt_es_en"], "5": ["cakto_funnel_monetization", "founders_launch_campaign", "partnerships_and_collabs_revenue", "sazonalidade_conteudo_2027", "esp_funil_mapa_etapas_um_proximo_passo"], "6": ["offer_validation_presell", "partnerships_and_collabs_revenue", "esp_distribuicao_estoque_existente_loops", "esp_distribuicao_canal_nativo_reaproveitamento", "esp_distribuicao_experimento_7dias_escalar_matar", "esp_global_localizacao_cultural_pt_es_en"], "7": ["ob_affiliate_funnel_cadastro_ftd_ethics", "ob_crypto_compliance_br"], "8": ["thumbnail_ctr_youtube_instagram", "youtube_seo_growth", "esp_distribuicao_estoque_existente_loops"], "9": ["founders_launch_campaign", "hooks_copy_trilingue", "persona_voz_christian", "esp_oferta_dossie_valor_entrega_prova", "esp_global_localizacao_cultural_pt_es_en"], "10": ["adhd_accessible_execution_ux", "visual_agent_scene_building"], "11": ["cakto_funnel_monetization", "checkout_conversion_recovery", "digital_course_lessons_productization", "founders_launch_campaign", "funnel_math_unit_economics", "pricing_net_and_anchoring", "shopee_affiliate_video_sales", "esp_cro_hipotese_evidencia_uma_variavel", "esp_oferta_dossie_valor_entrega_prova", "esp_funil_mapa_etapas_um_proximo_passo", "esp_funil_conteudo_telegram_cakto_entrada", "esp_funil_gargalo_e_handoff_entre_agentes"], "12": ["checkout_conversion_recovery", "subscription_retention_churn", "support_that_sells_and_saves", "esp_cro_hipotese_evidencia_uma_variavel", "esp_cro_mapa_friccao_bio_checkout_entrada", "esp_cro_recuperacao_abandono_pix_sem_dark_pattern", "esp_funil_mapa_etapas_um_proximo_passo"], "13": ["digital_course_lessons_productization", "reaproveitamento_multiplataforma", "sazonalidade_conteudo_2027", "scheduled_content_queue_recovery", "esp_distribuicao_estoque_existente_loops"], "14": ["hooks_copy_trilingue", "lives_engajamento_vendas", "noticias_urgentes_crypto_br", "esp_distribuicao_estoque_existente_loops", "esp_global_localizacao_cultural_pt_es_en"], "15": ["comunidade_telegram_engajamento", "hooks_copy_trilingue", "esp_global_localizacao_cultural_pt_es_en"], "16": ["comunidade_telegram_engajamento", "hooks_copy_trilingue", "esp_global_localizacao_cultural_pt_es_en"], "17": ["comunidade_telegram_engajamento", "free_automation_telegram_actions", "noticias_urgentes_crypto_br", "ob_crypto_compliance_br", "rss_news_ranking_pipeline"], "18": ["persona_voz_christian", "reels_roteiro_retencao"], "19": ["reaproveitamento_multiplataforma", "thumbnail_ctr_youtube_instagram", "youtube_seo_growth", "esp_distribuicao_estoque_existente_loops"], "20": ["adhd_accessible_execution_ux", "carrossel_design_dados", "thumbnail_ctr_youtube_instagram", "visual_agent_scene_building"], "21": ["carrossel_design_dados"], "22": ["reaproveitamento_multiplataforma", "reels_roteiro_retencao", "shopee_affiliate_video_sales", "tts_video_pipeline_ffmpeg"], "23": ["checkout_conversion_recovery", "comunidade_telegram_engajamento", "founders_launch_campaign", "free_automation_telegram_actions", "lives_engajamento_vendas", "subscription_retention_churn", "support_that_sells_and_saves", "esp_cro_hipotese_evidencia_uma_variavel", "esp_funil_mapa_etapas_um_proximo_passo", "esp_audiencia_segmentacao_pais_idioma_intencao"], "24": ["anomaly_detection_ops", "carrossel_design_dados", "data_accounting_reconciliation", "metrics_to_decision", "operation_xray_audit", "esp_audiencia_segmentacao_pais_idioma_intencao", "esp_atribuicao_utm_link_por_peca_canal"], "25": ["metrics_to_decision", "signal_interpretation_causality", "esp_audiencia_segmentacao_pais_idioma_intencao"], "26": ["funnel_math_unit_economics", "ob_affiliate_funnel_cadastro_ftd_ethics", "signal_interpretation_causality", "esp_cro_hipotese_evidencia_uma_variavel", "esp_funil_mapa_etapas_um_proximo_passo", "esp_atribuicao_utm_link_por_peca_canal", "esp_atribuicao_clique_cadastro_compra_origem", "esp_atribuicao_primeiro_ultimo_toque_lacuna"], "27": ["cakto_funnel_monetization", "data_accounting_reconciliation", "funnel_math_unit_economics", "operation_xray_audit", "pricing_net_and_anchoring", "esp_oferta_dossie_valor_entrega_prova", "esp_atribuicao_utm_link_por_peca_canal"], "28": ["account_security_2fa_anti_scam", "fact_check_and_single_tap", "ob_affiliate_funnel_cadastro_ftd_ethics", "ob_crypto_compliance_br", "proof_before_done_testing", "secure_dashboard_data_publishing"], "29": ["anomaly_detection_ops", "free_automation_telegram_actions", "github_actions_debug_free", "rss_news_ranking_pipeline"], "30": ["rss_news_ranking_pipeline", "secure_dashboard_data_publishing", "esp_atribuicao_utm_link_por_peca_canal"], "31": ["backup_recovery_no_local_disk", "github_actions_debug_free", "multiagent_orchestration_38", "scheduled_content_queue_recovery"], "32": ["backup_recovery_no_local_disk", "github_actions_debug_free", "proof_before_done_testing", "secure_dashboard_data_publishing", "tts_video_pipeline_ffmpeg", "visual_agent_scene_building", "esp_atribuicao_utm_link_por_peca_canal"], "33": ["noticias_urgentes_crypto_br", "esp_audiencia_segmentacao_pais_idioma_intencao", "esp_global_localizacao_cultural_pt_es_en", "esp_global_mercados_candidatos_validacao", "esp_global_missao_diaria_crescimento", "esp_global_macro_poliglota_fonte_original"], "34": ["proof_before_done_testing", "reels_roteiro_retencao", "tts_video_pipeline_ffmpeg"], "35": ["digital_course_lessons_productization", "lives_engajamento_vendas", "persona_voz_christian"], "36": ["sazonalidade_conteudo_2027", "esp_distribuicao_estoque_existente_loops"], "37": ["offer_validation_presell", "pricing_net_and_anchoring", "esp_oferta_dossie_valor_entrega_prova", "esp_oferta_teste_presell_criterio_matar_escalar", "esp_oferta_preco_garantia_bonus_sem_hype", "esp_audiencia_segmentacao_pais_idioma_intencao"], "38": ["data_accounting_reconciliation", "metrics_to_decision", "operation_xray_audit", "signal_interpretation_causality", "subscription_retention_churn", "esp_audiencia_segmentacao_pais_idioma_intencao", "esp_atribuicao_utm_link_por_peca_canal"]};
 AGENTS.forEach(a=>a.skills=AGENT_SKILLS[a.n]||[]);
+
+/* especializacoes redistribuidas 21/12/2026 (industria/03-agentes-especializacoes.md):
+   1 dono por especializacao, apoio nao vira segundo dono. Fonte: estado.json. */
+const ESP_LABEL={cro:"CRO",oferta:"Oferta",funil:"Funil",
+  distribuicao_organica:"Distribuição Orgânica",inteligencia_audiencia:"Inteligência de Audiência",
+  "atribuição":"Atribuição",atribuicao:"Atribuição",global_growth_manager:"Global Growth Manager"};
+const AGENT_ESP={"1": [], "2": [], "3": [{"id": "oferta", "papel": "apoio"}], "4": [{"id": "inteligencia_audiencia", "papel": "dono"}, {"id": "global_growth_manager", "papel": "apoio"}], "5": [{"id": "funil", "papel": "apoio"}], "6": [{"id": "distribuicao_organica", "papel": "dono"}, {"id": "global_growth_manager", "papel": "apoio"}], "7": [], "8": [{"id": "distribuicao_organica", "papel": "apoio"}], "9": [{"id": "oferta", "papel": "apoio"}, {"id": "global_growth_manager", "papel": "apoio"}], "10": [], "11": [{"id": "cro", "papel": "apoio"}, {"id": "oferta", "papel": "apoio"}, {"id": "funil", "papel": "dono"}], "12": [{"id": "cro", "papel": "dono"}, {"id": "funil", "papel": "apoio"}], "13": [{"id": "distribuicao_organica", "papel": "apoio"}], "14": [{"id": "distribuicao_organica", "papel": "apoio"}, {"id": "global_growth_manager", "papel": "apoio"}], "15": [{"id": "global_growth_manager", "papel": "apoio"}], "16": [{"id": "global_growth_manager", "papel": "apoio"}], "17": [], "18": [], "19": [{"id": "distribuicao_organica", "papel": "apoio"}], "20": [], "21": [], "22": [], "23": [{"id": "cro", "papel": "apoio"}, {"id": "funil", "papel": "apoio"}, {"id": "inteligencia_audiencia", "papel": "apoio"}], "24": [{"id": "inteligencia_audiencia", "papel": "apoio"}, {"id": "atribuição", "papel": "apoio"}], "25": [{"id": "inteligencia_audiencia", "papel": "apoio"}], "26": [{"id": "cro", "papel": "apoio"}, {"id": "funil", "papel": "apoio"}, {"id": "atribuição", "papel": "dono"}], "27": [{"id": "oferta", "papel": "apoio"}, {"id": "atribuição", "papel": "apoio"}], "28": [], "29": [], "30": [{"id": "atribuição", "papel": "apoio"}], "31": [], "32": [{"id": "atribuição", "papel": "apoio"}], "33": [{"id": "inteligencia_audiencia", "papel": "apoio"}, {"id": "global_growth_manager", "papel": "dono"}], "34": [], "35": [], "36": [{"id": "distribuicao_organica", "papel": "apoio"}], "37": [{"id": "oferta", "papel": "dono"}, {"id": "inteligencia_audiencia", "papel": "apoio"}], "38": [{"id": "inteligencia_audiencia", "papel": "apoio"}, {"id": "atribuição", "papel": "apoio"}]};
+AGENTS.forEach(a=>{a.especializacoes=AGENT_ESP[a.n]||[];
+  a.espSkills=(a.skills||[]).filter(s=>s.startsWith("esp_"));});
+const espTexto=a=>a.especializacoes.length
+  ? a.especializacoes.map(e=>(ESP_LABEL[e.id]||e.id)+" ("+e.papel+")").join(" · ")
+  : "— (sem especialização nova de 21/12)";
+
 
 /* setores: cor da parede baixa e do piso das salinhas do setor */
 const SECTORS=[
@@ -411,6 +425,8 @@ function showFicha(a){const f=document.getElementById("ficha");f.classList.add("
   document.getElementById("f-name").textContent=a.name;
   document.getElementById("f-task").textContent=a.task;
   document.getElementById("f-act").textContent="Agora: "+ACTION_LABEL[a.action]+".";
+  document.getElementById("f-esp").textContent="Especialização: "+espTexto(a)+
+    (a.espSkills.length?" — skills esp_: "+a.espSkills.join(" · "):"");
   document.getElementById("f-fav").textContent=favs.has(a.n)?"★ Favorito":"☆ Favoritar";
   document.getElementById("f-skills").textContent="Skills ("+(a.skills?a.skills.length:0)+"): "+((a.skills||[]).join(" · ")||"—");}
 document.getElementById("f-fav").onclick=()=>{if(selected)toggleFav(selected);};
@@ -430,7 +446,7 @@ const nameBtn=document.createElement("button");nameBtn.textContent="🏷 Nomes";
 nameBtn.onclick=()=>{showNames=!showNames;nameBtn.className=showNames?"on":"";};bar.appendChild(nameBtn);
 const list=document.getElementById("list");let buttons={};
 function buildList(q){list.innerHTML="";buttons={};
-  SECTORS.forEach(s=>{const items=(byRoom[s.id]||[]).filter(a=>(mode==='all'||mode===s.id||(mode==='favs'&&favs.has(a.n)))&&(!q||a.name.toLowerCase().includes(q)||(a.skills||[]).some(s=>s.includes(q))));
+  SECTORS.forEach(s=>{const items=(byRoom[s.id]||[]).filter(a=>(mode==='all'||mode===s.id||(mode==='favs'&&favs.has(a.n)))&&(!q||a.name.toLowerCase().includes(q)||(a.skills||[]).some(s=>s.includes(q))||espTexto(a).toLowerCase().includes(q)));
     if(!items.length)return;
     const h=document.createElement("div");h.className="room";h.textContent=s.id+" · "+items.length;list.appendChild(h);
     items.forEach(a=>{const row=document.createElement("div");row.className="agentrow";
@@ -479,7 +495,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__bombom={AGENTS,SECTORS,draw,focusAgent,focusSector,fit,setMode,toggleFav,get favs(){return favs},
+window.__bombom={AGENTS,SECTORS,ESP_LABEL,espTexto,draw,focusAgent,focusSector,fit,setMode,toggleFav,showFicha,get favs(){return favs},
   stats:()=>({agents:AGENTS.length,salinhas:visibleAgents.length,visible:visibleAgents.length,mode,cell:[CELLW,CELLH],favs:[...favs],sectors:SECTORS.length,transitions,
-    actions:[...new Set(AGENTS.map(a=>a.action))]})};
+    actions:[...new Set(AGENTS.map(a=>a.action))],comEspecializacao:AGENTS.filter(a=>a.especializacoes.length).length,donos:AGENTS.filter(a=>a.especializacoes.some(e=>e.papel==='dono')).map(a=>a.n),espSkills:[...new Set(AGENTS.flatMap(a=>a.espSkills))].length,agente33:AGENTS.find(a=>a.n===33).name})};
 </script></body></html>
