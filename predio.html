@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prédio Bombom Trader — Agência por Andares</title>
+<title>Prédio Bombom Trader v2 — Agência por Andares</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b0e14;color:#f3ead8;font-family:Georgia,'Times New Roman',serif}
 #app{display:flex;flex-direction:column;height:100vh}
@@ -110,17 +110,43 @@ const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function floorAgents(f){return f.id==="Café"?agents.filter(a=>a.status==="a"):agents.filter(a=>a.dept===f.id)}
 /* ---------- textura procedural (cacheada) ---------- */
-function noisePat(base,amt,scale){const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");
+const PAT_CACHE=new Map();
+function noisePat(base,amt,scale){const key="n|"+base+"|"+amt+"|"+scale;
+ if(PAT_CACHE.has(key))return PAT_CACHE.get(key);
+ const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");
  g.fillStyle=base;g.fillRect(0,0,128,128);let s=42;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
  for(let i=0;i<2600;i++){const v=(rnd()-.5)*amt;g.fillStyle=`rgba(${v>0?255:0},${v>0?240:0},${v>0?210:10},${Math.abs(v)})`;
- g.fillRect(rnd()*128,rnd()*128,scale,scale)}return ctx.createPattern(c,"repeat")}
-function fabricPat(base,line){const c=document.createElement("canvas");c.width=c.height=8;const g=c.getContext("2d");
- g.fillStyle=base;g.fillRect(0,0,8,8);g.strokeStyle=line;g.lineWidth=1;
- g.beginPath();g.moveTo(0,4);g.lineTo(8,4);g.moveTo(4,0);g.lineTo(4,8);g.stroke();return ctx.createPattern(c,"repeat")}
+ g.fillRect(rnd()*128,rnd()*128,scale,scale)}
+ const pat=ctx.createPattern(c,"repeat");PAT_CACHE.set(key,pat);return pat}
+function fabricPat(base,line){const key="f|"+base+"|"+line;
+ if(PAT_CACHE.has(key))return PAT_CACHE.get(key);
+ const c=document.createElement("canvas");c.width=c.height=16;const g=c.getContext("2d");
+ g.fillStyle=base;g.fillRect(0,0,16,16);g.strokeStyle=line;g.lineWidth=1;
+ g.beginPath();for(let i=0;i<=16;i+=4){g.moveTo(0,i);g.lineTo(16,i);g.moveTo(i,0);g.lineTo(i,16)}g.stroke();
+ g.fillStyle="rgba(0,0,0,.10)";for(let i=0;i<16;i+=4)for(let j=0;j<16;j+=4)if((i+j)%8===0)g.fillRect(i,j,4,4);
+ const pat=ctx.createPattern(c,"repeat");PAT_CACHE.set(key,pat);return pat}
 function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;
  r=Math.min(255,Math.max(0,Math.round(r*f)));g=Math.min(255,Math.max(0,Math.round(g*f)));b=Math.min(255,Math.max(0,Math.round(b*f)));
  return `rgb(${r},${g},${b})`}
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+/* ===== v2 · técnicas do time IA =====
+   silhueta primeiro · 3 valores por material · ruído pré-renderizado (PAT_CACHE)
+   luz source-atop no sprite · rim light · sombra de contato em camadas
+   ponto de fuga único · camadas (fundo/meio/frente) · respiração e piscar */
+/* 3 valores por material: [sombra, base, luz] — nunca cor chapada */
+const MAT_CACHE=new Map();
+function mat(hex){if(!hex||hex[0]!=="#")return[hex,hex,hex];
+ if(MAT_CACHE.has(hex))return MAT_CACHE.get(hex);
+ const m=[shade(hex,0.58),hex,shade(hex,1.32)];MAT_CACHE.set(hex,m);return m}
+/* luz coerente por andar: uma fonte só, canto superior esquerdo */
+const LIGHT={mafia:["rgba(255,205,120,","#ffcf7a"],cyber:["rgba(120,230,255,","#22d3ee"],
+ cyber2:["rgba(190,160,255,","#a78bfa"],street:["rgba(255,236,200,","#ffd9a0"],
+ data:["rgba(170,255,220,","#6ee7b7"],global:["rgba(170,225,255,","#7dd3fc"],
+ cafe:["rgba(255,190,110,","#ffb35c"]};
+function getCanvas(a,key,w,h){let c=a[key];
+ if(!c){c=document.createElement("canvas");a[key]=c}
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ return c}
 /* ---------- cenário por andar (pré-renderizado) ---------- */
 const THEME={
  mafia:{wall:["#3a2a18","#241708"],panel:"#4a3520",trim:"#c9a227",floor:["#6b4a26","#3d2812"],rug:"#7f1d2d",glow:"rgba(255,190,80,.20)"},
@@ -139,10 +165,19 @@ function flag(g,x,y,w,h,code){g.save();rr(g,x,y,w,h,2);g.clip();
  g.restore();g.strokeStyle="rgba(0,0,0,.45)";g.strokeRect(x,y,w,h)}
 function buildBg(W,H){
  const th=THEME[floor.style],c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
- const horizon=H*0.66;
+ const horizon=H*0.66, VP={x:W*0.5,y:H*0.60}; /* ponto de fuga único do andar */
  let gr=g.createLinearGradient(0,0,0,horizon);gr.addColorStop(0,th.wall[0]);gr.addColorStop(1,th.wall[1]);
  g.fillStyle=gr;g.fillRect(0,0,W,horizon);
  g.fillStyle=noisePat("rgba(0,0,0,0)",.10,1.4);g.fillRect(0,0,W,horizon);
+ /* paredes laterais e teto convergindo pro ponto de fuga */
+ g.fillStyle=shade(th.wall[1].startsWith("#")?th.wall[1]:"#222222",0.72);
+ g.beginPath();g.moveTo(0,0);g.lineTo(VP.x-W*0.30,VP.y-H*0.34);g.lineTo(VP.x-W*0.30,horizon);g.lineTo(0,horizon);g.closePath();g.fill();
+ g.beginPath();g.moveTo(W,0);g.lineTo(VP.x+W*0.30,VP.y-H*0.34);g.lineTo(VP.x+W*0.30,horizon);g.lineTo(W,horizon);g.closePath();g.fill();
+ g.fillStyle="rgba(0,0,0,.38)";
+ g.beginPath();g.moveTo(0,0);g.lineTo(W,0);g.lineTo(VP.x+W*0.30,VP.y-H*0.34);g.lineTo(VP.x-W*0.30,VP.y-H*0.34);g.closePath();g.fill();
+ g.strokeStyle=th.trim;g.globalAlpha=.4;g.lineWidth=2;
+ for(const fx of[0.06,0.24,0.5,0.76,0.94]){g.beginPath();g.moveTo(W*fx,0);g.lineTo(VP.x,VP.y-H*0.30);g.stroke()}
+ g.globalAlpha=1;
  /* lambril / painéis */
  g.fillStyle=th.panel;g.fillRect(0,horizon-H*0.16,W,H*0.16);
  g.strokeStyle=th.trim;g.globalAlpha=.55;g.lineWidth=2;
@@ -205,7 +240,7 @@ function buildBg(W,H){
  g.fillStyle=gr;g.fillRect(0,horizon,W,H-horizon);
  g.fillStyle=noisePat("rgba(0,0,0,0)",.12,1.6);g.fillRect(0,horizon,W,H-horizon);
  g.strokeStyle="rgba(0,0,0,.4)";g.lineWidth=1.5;
- for(let i=0;i<=14;i++){const x=W*i/14;g.beginPath();g.moveTo(W/2+(x-W/2)*0.55,horizon);g.lineTo(x,H);g.stroke()}
+ for(let i=0;i<=16;i++){const x=W*i/16;g.beginPath();g.moveTo(VP.x,VP.y);g.lineTo(x,H);g.stroke()}
  for(let i=1;i<6;i++){const y=horizon+(H-horizon)*Math.pow(i/6,1.6);g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
  /* tapete */
  g.fillStyle=th.rug;g.globalAlpha=.85;
@@ -220,13 +255,15 @@ function buildBg(W,H){
 /* ---------- mesa + setup ---------- */
 function drawDesk(g,x,y,w,a,t){
  const th=THEME[floor.style];
- g.fillStyle="rgba(0,0,0,.45)";g.beginPath();g.ellipse(x,y+6,w*0.62,12,0,0,7);g.fill();
+ g.fillStyle="rgba(0,0,0,.28)";g.beginPath();g.ellipse(x+w*0.05,y+8,w*0.68,14,0,0,7);g.fill();
+ g.fillStyle="rgba(0,0,0,.5)";g.beginPath();g.ellipse(x,y+5,w*0.54,9,0,0,7);g.fill();
  /* cadeira */
  g.fillStyle="#17130f";rr(g,x-w*0.20,y-w*0.62,w*0.40,w*0.55,14);g.fill();
  g.strokeStyle="rgba(255,255,255,.14)";g.stroke();
  /* tampo madeira */
  let gr=g.createLinearGradient(x-w/2,y-w*0.30,x+w/2,y-w*0.18);
- gr.addColorStop(0,"#7a5636");gr.addColorStop(.5,"#96693f");gr.addColorStop(1,"#5f4023");
+ const wood=mat("#96693f");
+ gr.addColorStop(0,wood[2]);gr.addColorStop(.5,wood[1]);gr.addColorStop(1,wood[0]);
  g.fillStyle=gr;rr(g,x-w/2,y-w*0.30,w,w*0.075,5);g.fill();
  g.strokeStyle="rgba(40,22,8,.7)";g.stroke();
  g.strokeStyle="rgba(60,36,14,.5)";g.lineWidth=1;
@@ -260,17 +297,31 @@ function drawDesk(g,x,y,w,a,t){
 /* ---------- pessoa grande, proporcional, com textura ---------- */
 function outfitOf(a){if(floor.id==="Café")return{Diretoria:"mafia",Marketing:"cyber",Conteúdo:"street",Análise:"data",Automação:"cyber2",Global:"global"}[a.dept];
  return floor.style}
-function drawPerson(g,a,x,yBase,h,t,action){
+function drawPersonBody(g,a,x,yBase,h,t,action){
  const style=outfitOf(a),u=h/100; /* unidade: pessoa = 100u */
- const bob=action==="walk"?Math.abs(Math.sin(t*7+a.phase))*2.2*u:Math.sin(t*1.8+a.phase)*0.5*u;
- const y=yBase-bob, hipY=y-46*u, shY=y-80*u, headR=9.5*u, headY=shY-headR-3*u;
+ /* respiração: peito sobe/desce devagar, ombro acompanha */
+ const breath=REDUCED?0:Math.sin(t*1.35+a.phase);
+ const bob=action==="walk"?Math.abs(Math.sin(t*7+a.phase))*2.2*u:breath*0.55*u;
+ const y=yBase-bob, hipY=y-46*u, shY=y-80*u-breath*0.7*u, headR=9.5*u, headY=shY-headR-3*u-breath*0.35*u;
  const swing=action==="walk"?Math.sin(t*7+a.phase):0;
- /* sombra de contato */
- g.fillStyle="rgba(0,0,0,.5)";g.beginPath();g.ellipse(x,yBase+3*u,17*u,3.4*u,0,0,7);g.fill();
- const skin=a.skin,skinD=shade(skin.startsWith("#")?skin:"#c68642",0.72),skinL=shade(skin.startsWith("#")?skin:"#c68642",1.18);
+ const skinM=mat(a.skin),skin=a.skin,skinD=skinM[0],skinL=skinM[2];
  const cloth={mafia:"#23202a",cyber:"#141824",cyber2:"#1a1230",street:a.accent,data:"#e8e4da",global:"#14304a",cafe:"#3a3f4a"}[style];
- const clothD=shade(cloth.startsWith("#")?cloth:"#333",0.62),clothL=shade(cloth.startsWith("#")?cloth:"#333",1.35);
+ const clothM=mat(cloth.startsWith("#")?cloth:"#333333"),clothD=clothM[0],clothL=clothM[2];
  const pants=style==="street"?"#2b3a55":style==="data"?"#374151":"#1b1b22";
+ /* 1) SILHUETA PRIMEIRO: forma escura expandida garante leitura de longe;
+       o detalhe entra por cima, nunca o contrário */
+ g.fillStyle="rgba(6,5,8,.92)";g.strokeStyle="rgba(6,5,8,.92)";g.lineCap="round";
+ g.lineWidth=11*u;
+ g.beginPath();g.moveTo(x-6*u,hipY);g.lineTo(x-7*u,y-2*u);g.stroke();
+ g.beginPath();g.moveTo(x+6*u,hipY);g.lineTo(x+7*u,y-2*u);g.stroke();
+ g.lineWidth=10.5*u;
+ g.beginPath();g.moveTo(x-17*u,shY+7*u);g.quadraticCurveTo(x-22*u,(shY+hipY)/2,x-18*u,hipY+9*u);g.stroke();
+ g.beginPath();g.moveTo(x+17*u,shY+7*u);g.quadraticCurveTo(x+22*u,(shY+hipY)/2,x+18*u,hipY+9*u);g.stroke();
+ g.beginPath();
+ g.moveTo(x-19.5*u,shY+3*u);g.quadraticCurveTo(x-20.5*u,(shY+hipY)/2,x-12.5*u,hipY+4*u);
+ g.lineTo(x+12.5*u,hipY+4*u);g.quadraticCurveTo(x+20.5*u,(shY+hipY)/2,x+19.5*u,shY+3*u);
+ g.quadraticCurveTo(x,shY-6*u,x-19.5*u,shY+3*u);g.closePath();g.fill();
+ g.beginPath();g.ellipse(x,headY,headR*0.98,headR*1.16,0,0,7);g.fill();
  /* pernas */
  function leg(side,phase){const fx=x+side*6.5*u+swing*phase*7*u,fy=y-(action==="walk"?Math.max(0,Math.sin(t*7+a.phase+phase))*4*u:0);
   const kx=(x+side*6*u+fx)/2+side*1.2*u,ky=(hipY+fy)/2;
@@ -285,7 +336,7 @@ function drawPerson(g,a,x,yBase,h,t,action){
   g.beginPath();g.ellipse(fx+3.4*u,fy-2.8*u,4.6*u,1.7*u,0,0,7);g.fill()}
  leg(-1,0);leg(1,Math.PI);
  /* tronco com tecido */
- const tw=17.5*u; /* meia-largura ombro */
+ const tw=17.5*u*(1+breath*0.022); /* meia-largura ombro, respira */
  let gr=g.createLinearGradient(x-tw,shY,x+tw,hipY);
  gr.addColorStop(0,clothL);gr.addColorStop(.45,cloth);gr.addColorStop(1,clothD);
  g.fillStyle=gr;g.beginPath();
@@ -388,7 +439,7 @@ function drawPerson(g,a,x,yBase,h,t,action){
  for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(x+i*headR*0.3,headY-headR*1.02);
   g.quadraticCurveTo(x+i*headR*0.36,headY-headR*0.7,x+i*headR*0.34,headY-headR*0.42);g.stroke()}
  /* sobrancelha, olhos, nariz, boca */
- const blink=(t*0.4+a.phase)%3.7<0.09;
+ const blink=!REDUCED&&((t+a.phase*1.7)%(3.4+(a.n%5)*0.45))<0.11;
  g.strokeStyle="rgba(30,18,10,.85)";g.lineWidth=1.5*u;g.lineCap="round";
  g.beginPath();g.moveTo(x-headR*0.52,headY-headR*0.16);g.lineTo(x-headR*0.14,headY-headR*0.20);g.stroke();
  g.beginPath();g.moveTo(x+headR*0.14,headY-headR*0.20);g.lineTo(x+headR*0.52,headY-headR*0.16);g.stroke();
@@ -440,8 +491,41 @@ function drawPerson(g,a,x,yBase,h,t,action){
   g.fillStyle=a.accent;g.beginPath();g.arc(x-headR*0.32,headY+headR*0.72,2.2*u,0,7);g.fill()}
  if(a.status==="wait"){g.fillStyle="#dc2626";g.beginPath();g.arc(x+tw+4*u,headY-headR*1.5,6*u,0,7);g.fill();
   g.fillStyle="#fff";g.font=`900 ${9*u}px Arial`;g.textAlign="center";g.fillText("!",x+tw+4*u,headY-headR*1.5+3.2*u)}
+}
+/* wrapper: sprite + luz source-atop + rim light + sombra de contato + plaquinha */
+function drawPerson(g,a,x,yBase,h,t,action){
+ const style=outfitOf(a),u=h/100,[glow,rimCol]=LIGHT[style]||LIGHT.cafe;
+ const sw=Math.ceil(h*0.86),sh=Math.ceil(h*1.30),baseY=sh-h*0.05;
+ const sprite=getCanvas(a,"_sprite",sw,sh),sg=sprite.getContext("2d");
+ sg.clearRect(0,0,sw,sh);
+ drawPersonBody(sg,a,sw/2,baseY,h,t,action);
+ /* 2) LUZ source-atop: só pega onde já tem personagem, nunca o fundo */
+ sg.globalCompositeOperation="source-atop";
+ let lg=sg.createRadialGradient(sw*0.30,sh*0.16,10,sw*0.42,sh*0.42,sh*0.85);
+ lg.addColorStop(0,glow+"0.34)");lg.addColorStop(0.45,glow+"0.05)");lg.addColorStop(1,"rgba(0,0,0,0.34)");
+ sg.fillStyle=lg;sg.fillRect(0,0,sw,sh);
+ lg=sg.createLinearGradient(0,sh*0.55,0,sh);
+ lg.addColorStop(0,"rgba(0,0,0,0)");lg.addColorStop(1,"rgba(0,0,0,0.30)");
+ sg.fillStyle=lg;sg.fillRect(0,0,sw,sh);
+ /* grão pré-renderizado por cima da pele/roupa (textura, não sujeira) */
+ sg.globalAlpha=0.055;sg.fillStyle=noisePat("rgba(0,0,0,0)",0.5,1.2);
+ sg.save();sg.translate((a.n*37)%128,(a.n*53)%128);sg.fillRect(-128,-128,sw+256,sh+256);sg.restore();
+ sg.globalAlpha=1;sg.globalCompositeOperation="source-over";
+ /* 3) SOMBRA DE CONTATO em camadas: ambiente, projetada e núcleo escuro */
+ g.fillStyle="rgba(0,0,0,.22)";g.beginPath();g.ellipse(x+h*0.07,yBase+5*u,h*0.24,5.2*u,0,0,7);g.fill();
+ g.fillStyle="rgba(0,0,0,.38)";g.beginPath();g.ellipse(x+h*0.03,yBase+3.4*u,h*0.185,4*u,0,0,7);g.fill();
+ g.fillStyle="rgba(0,0,0,.62)";g.beginPath();g.ellipse(x,yBase+2*u,h*0.13,2.7*u,0,0,7);g.fill();
+ /* 4) RIM LIGHT: silhueta tingida deslocada pra luz (topo-esquerda) */
+ const rim=getCanvas(a,"_rim",sw,sh),rg=rim.getContext("2d");
+ rg.clearRect(0,0,sw,sh);rg.globalCompositeOperation="source-over";
+ rg.drawImage(sprite,0,0);
+ rg.globalCompositeOperation="source-in";rg.fillStyle=rimCol;rg.fillRect(0,0,sw,sh);
+ rg.globalCompositeOperation="source-over";
+ g.save();g.globalAlpha=0.5;g.globalCompositeOperation="screen";
+ g.drawImage(rim,x-sw/2-2.6,yBase-baseY-2.2);g.restore();
+ g.drawImage(sprite,x-sw/2,yBase-baseY);
  a.x=x;a.y=yBase;a.h=h;
- /* nome em plaquinha */
+ /* nome em plaquinha (camada da frente, sem luz por cima) */
  g.font=`700 ${Math.max(11,h*0.075)}px Arial`;g.textAlign="center";
  const label=a.name.replace(" Agent",""),tw2=g.measureText(label).width+16;
  g.fillStyle=selected===a?"rgba(201,162,39,.95)":"rgba(8,8,10,.72)";
@@ -489,10 +573,27 @@ function frame(ts){
  const t=REDUCED?0:ts/1000;
  const key=floor.id+"|"+W+"x"+H;
  if(key!==bgKey){bgCache=buildBg(W,H);bgKey=key}
+ /* CAMADAS: 1 fundo pré-renderizado · 2 feixes de luz · 3 fileira de trás
+    · 4 névoa de profundidade · 5 fileira da frente · 6 vinheta */
  ctx.drawImage(bgCache,0,0,W,H);
+ ctx.save();ctx.globalCompositeOperation="screen";
+ const shaftA=REDUCED?0.05:0.045+Math.sin(t*0.5)*0.012;
+ for(let i=0;i<4;i++){const wx=W*(0.10+i*0.24);
+  const sg2=ctx.createLinearGradient(wx,0,wx+W*0.16,H*0.85);
+  sg2.addColorStop(0,`rgba(255,214,150,${shaftA})`);sg2.addColorStop(1,"rgba(255,214,150,0)");
+  ctx.fillStyle=sg2;ctx.beginPath();
+  ctx.moveTo(wx,H*0.08);ctx.lineTo(wx+W*0.13,H*0.08);
+  ctx.lineTo(wx+W*0.30,H*0.88);ctx.lineTo(wx+W*0.10,H*0.88);ctx.closePath();ctx.fill()}
+ ctx.restore();
  if(floor.id==="Café")drawCafeProps(t);
  const spots=layout(floorAgents(floor)).sort((p,q)=>p.y-q.y);
+ const midY=spots.length?spots[Math.floor(spots.length/2)].y:0;
+ let hazeDone=false;
  for(const s of spots){
+  if(!hazeDone&&s.y>midY&&spots.length>4){hazeDone=true;
+   const hz=ctx.createLinearGradient(0,H*0.55,0,H*0.92);
+   hz.addColorStop(0,"rgba(180,200,230,0)");hz.addColorStop(0.5,"rgba(180,200,230,.07)");hz.addColorStop(1,"rgba(180,200,230,0)");
+   ctx.fillStyle=hz;ctx.fillRect(0,H*0.55,W,H*0.37)}
   let x=s.x,action;
   if(s.a.status==="w")action="type";
   else if(s.a.status==="wait")action="wait";
@@ -502,6 +603,10 @@ function frame(ts){
   drawPerson(ctx,s.a,x,s.y,s.h,t,action);
   if(selected===s.a){ctx.strokeStyle="#ffe9a3";ctx.lineWidth=2.5;ctx.setLineDash([7,6]);
    ctx.beginPath();ctx.ellipse(x,s.y+4,s.h*0.24,s.h*0.055,0,0,7);ctx.stroke();ctx.setLineDash([])}}
+ /* camada da frente: vinheta suave fecha a cena */
+ const vg=ctx.createRadialGradient(W/2,H*0.46,Math.min(W,H)*0.42,W/2,H*0.52,Math.max(W,H)*0.78);
+ vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.42)");
+ ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
 }
 /* ---------- UI ---------- */
 const nav=document.getElementById("floors"),listEl=document.getElementById("list");
