@@ -26,11 +26,60 @@ dialog{border:none;border-radius:22px;background:#161926;color:#fff;padding:26px
 dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}dialog h2{font-size:28px;margin-bottom:6px}dialog p{font-size:17px;line-height:1.55;color:#dde}
 dialog button{margin-top:16px;font-size:16px;font-weight:800;padding:11px 20px;border-radius:999px;border:none;background:#f5c542;cursor:pointer}
 .note{padding:0 20px 18px;color:#889;font-size:13px}
+
+.stage{cursor:zoom-in}
+.stage img.bg{will-change:transform,translate;transition:filter .6s}
+.stage.zoom img.bg{animation-duration:9s}
+#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
+.glow{position:absolute;z-index:2;pointer-events:none;border-radius:50%;mix-blend-mode:screen;filter:blur(30px)}
+.g1{width:42%;height:55%;left:4%;top:2%;background:radial-gradient(circle,#ffd76a55,transparent 70%);animation:flick 4.2s steps(1) infinite}
+.g2{width:36%;height:50%;right:2%;top:8%;background:radial-gradient(circle,#3fd0ff44,transparent 70%);animation:flick 5.7s steps(1) infinite reverse}
+.g3{width:60%;height:34%;left:20%;bottom:-8%;background:radial-gradient(circle,#ff5a8a33,transparent 70%);animation:breathe 6s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.85}7%{opacity:.35}9%{opacity:.95}23%{opacity:.5}25%{opacity:.9}61%{opacity:.45}63%{opacity:1}82%{opacity:.6}}
+@keyframes breathe{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+.sweep{position:absolute;inset:-20% -60%;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#ffffff14 50%,transparent 58%);animation:sweep 9s ease-in-out infinite}
+@keyframes sweep{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
+.chip{transition:transform .25s,background .2s}
+.chip:hover{transform:translate(-50%,-100%) scale(1.18);z-index:9}
+.chip i{box-shadow:0 0 0 0 currentColor}
+.chip.work i{animation:pulseG 1.4s ease-out infinite}
+.chip.wait i{animation:blinkA .8s steps(2) infinite}
+.chip.free i{animation:pulseB 3.2s ease-out infinite}
+@keyframes pulseG{0%{box-shadow:0 0 0 0 #2ee66baa}100%{box-shadow:0 0 0 11px transparent}}
+@keyframes pulseB{0%{box-shadow:0 0 0 0 #4da3ff88}100%{box-shadow:0 0 0 9px transparent}}
+@keyframes blinkA{50%{opacity:.15}}
+.chip.wait{animation:float 3s ease-in-out infinite,shake 2.4s ease-in-out infinite}
+@keyframes shake{0%,88%,100%{rotate:0deg}90%{rotate:-2.5deg}94%{rotate:2.5deg}97%{rotate:-1.5deg}}
+.floorTitle{transition:transform .3s}.floorTitle h2{animation:titleIn .7s cubic-bezier(.2,1.4,.3,1)}
+@keyframes titleIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+/* elevador */
+#lift{position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+.door{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(90deg,#2a2d38,#454a5c 45%,#22252f);box-shadow:inset 0 0 60px #000c;transition:transform .55s cubic-bezier(.7,0,.3,1)}
+.door:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,#00000033 46px 48px)}
+.doorL{left:0;transform:translateX(-102%)}.doorR{right:0;transform:translateX(102%)}
+#lift.closed .doorL,#lift.closed .doorR{transform:none}
+#liftNum{position:absolute;left:50%;top:12%;transform:translate(-50%,-50%);z-index:16;font-size:clamp(44px,7vw,92px);font-weight:900;color:#f5c542;text-shadow:0 0 34px #f5c54288,0 4px 0 #000;opacity:0;transition:opacity .25s;text-align:center}
+#lift.closed #liftNum{opacity:1}
+#liftNum small{display:block;font-size:clamp(14px,2vw,22px);color:#fff;letter-spacing:3px}
+.stage.moving{animation:liftShake .5s linear infinite}
+@keyframes liftShake{0%,100%{transform:translateY(0)}25%{transform:translateY(1.5px)}75%{transform:translateY(-1.5px)}}
+/* painel vivo */
+.row{transition:background .3s,transform .3s}
+.row.hot{background:#f5c54226;transform:translateX(4px)}
+.dot.work{animation:pulseG 1.4s ease-out infinite}.dot.wait{animation:blinkA .8s steps(2) infinite}
+#ticker{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#f5c54214;border:1px solid #f5c54244;font-size:14px;line-height:1.45}
+#ticker b{color:#f5c542}
+.counts.tick{animation:tickPop .5s ease}
+@keyframes tickPop{40%{transform:scale(1.06)}}
+dialog[open]{animation:dlgIn .35s cubic-bezier(.2,1.5,.3,1)}
+@keyframes dlgIn{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
 </style></head><body>
 <header><h1>🏢 Prédio <span>IA</span> — Agência Bombom Trader</h1><div class="sub">33 agentes · pintura de verdade · <span id="clock"></span> BRT</div></header>
 <nav id="nav"></nav>
-<main><section class="stage" id="stage"><img class="bg" id="bg" alt="Andar da agência"><div class="floorTitle"><h2 id="ft"></h2><p id="fs"></p></div><div id="chips"></div></section>
-<aside class="panel"><h3>📡 O que tá acontecendo</h3><div class="counts" id="counts"></div><div id="list"></div></aside></main>
+<main><section class="stage" id="stage"><img class="bg" id="bg" alt="Andar da agência"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="sweep"></div><canvas id="fx"></canvas><div class="floorTitle"><h2 id="ft"></h2><p id="fs"></p></div><div id="chips"></div><div id="lift"><div class="door doorL"></div><div class="door doorR"></div><div id="liftNum"></div></div></section>
+<aside class="panel"><h3>📡 O que tá acontecendo</h3><div class="counts" id="counts"></div><div id="ticker"></div><div id="list"></div></aside></main>
 <p class="note">Visualização do estado conhecido da agência (não é telemetria ao vivo). Análise e Automação reusam pintura com filtro de cor até ganharem arte própria.</p>
 <dialog id="dlg"><h2 id="dname"></h2><p id="dbody"></p><button onclick="dlg.close()">Fechar</button></dialog>
 <script>
@@ -57,9 +106,9 @@ function render(){
  $('nav').innerHTML=FLOORS.map(f=>`<button class="${f.id===cur?'on':''}" onclick="go('${f.id}')">${f.icon} ${f.name}</button>`).join('');
  const f=FLOORS.find(x=>x.id===cur),bg=$('bg');bg.src=f.img;bg.style.filter=f.filter;
  $('ft').textContent=f.icon+' '+f.name;$('fs').textContent=f.sub;
- $('chips').innerHTML=A.filter(a=>a[2]===cur).map(a=>`<button class="chip" style="left:${a[5]}%;top:${a[6]}%" onclick="ficha(A[${A.indexOf(a)}])"><i style="background:${ST[a[3]][0]}"></i>${a[0]}</button>`).join('');
+ $('chips').innerHTML=A.filter(a=>a[2]===cur).map(a=>`<button class="chip ${a[3]}" style="left:${a[5]}%;top:${a[6]}%" onclick="ficha(A[${A.indexOf(a)}])"><i style="background:${ST[a[3]][0]}"></i>${a[0]}</button>`).join('');
  const order={work:0,wait:1,free:2};
- $('list').innerHTML=[...A].sort((x,y)=>order[x[3]]-order[y[3]]).map(a=>`<div class="row" onclick="go('${a[2]}');ficha(A[${A.indexOf(a)}])"><span class="dot" style="background:${ST[a[3]][0]}"></span><div><b>${a[0]}</b> <small>${a[1]} · ${ST[a[3]][1]}</small><small>${a[4]}</small></div></div>`).join('');
+ $('list').innerHTML=[...A].sort((x,y)=>order[x[3]]-order[y[3]]).map(a=>`<div class="row" onclick="const d=a=>0;go('${a[2]}');setTimeout(()=>ficha(A[${A.indexOf(a)}]),'${a[2]}'===cur?0:1350)"><span class="dot ${a[3]}" style="background:${ST[a[3]][0]}"></span><div><b>${a[0]}</b> <small>${a[1]} · ${ST[a[3]][1]}</small><small>${a[4]}</small></div></div>`).join('');
  const c=s=>A.filter(a=>a[3]===s).length;
  $('counts').textContent=`33 agentes · ${c('work')} trabalhando · ${c('free')} disponíveis · ${c('wait')} aguardando`;
 }
@@ -68,4 +117,57 @@ document.addEventListener('keydown',e=>{let i=FLOORS.findIndex(f=>f.id===cur);if
 $('stage').addEventListener('mousemove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('bg').style.translate=`${x*-14}px ${y*-10}px`});
 setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}),1000);
 FLOORS.forEach(f=>new Image().src=f.img);render();
+
+// ===== ANIMAÇÕES VIVAS =====
+let busy=false;
+const _go=go;
+go=function(id){
+ if(id===cur||busy)return; busy=true;
+ const from=FLOORS.findIndex(f=>f.id===cur),to=FLOORS.findIndex(f=>f.id===id),dir=to>from?'▲ SUBINDO':'▼ DESCENDO';
+ const lift=$('lift');$('liftNum').innerHTML=(to+1)+'<small>'+dir+' · '+FLOORS[to].name.toUpperCase()+'</small>';
+ lift.classList.add('closed');$('stage').classList.add('moving');
+ setTimeout(()=>{_go(id)},620);
+ setTimeout(()=>{lift.classList.remove('closed');$('stage').classList.remove('moving');busy=false},1250);
+};
+// parallax em camadas + hover zoom
+const stage=$('stage');
+stage.addEventListener('mousemove',e=>{
+ const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ $('bg').style.translate=`${x*-26}px ${y*-18}px`;
+ $('chips').style.transform=`translate(${x*14}px,${y*10}px)`;
+ document.querySelector('.floorTitle').style.transform=`translate(${x*8}px,${y*6}px)`;
+ stage.dataset.mx=x;stage.dataset.my=y;
+});
+stage.addEventListener('mouseenter',()=>stage.classList.add('zoom'));
+stage.addEventListener('mouseleave',()=>{stage.classList.remove('zoom');$('bg').style.translate='0 0';$('chips').style.transform='';document.querySelector('.floorTitle').style.transform=''});
+// partículas / poeira dourada
+const cv=$('fx'),ctx=cv.getContext('2d');let W,H,parts=[];
+function sizeFx(){W=cv.width=stage.clientWidth;H=cv.height=stage.clientHeight}
+sizeFx();addEventListener('resize',sizeFx);
+for(let i=0;i<90;i++)parts.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.4,s:.00012+Math.random()*.00045,ph:Math.random()*6.28,hue:Math.random()<.7?'245,197,66':'120,210,255'});
+let t0=performance.now();
+(function loop(now){
+ requestAnimationFrame(loop);
+ if(document.hidden)return;
+ const t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
+ const mx=+(stage.dataset.mx||0),my=+(stage.dataset.my||0);
+ for(const p of parts){
+  p.y-=p.s; if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+  const x=(p.x+Math.sin(t*.7+p.ph)*.008+mx*.02)*W, y=(p.y+my*.015)*H;
+  const a=.25+.55*Math.abs(Math.sin(t*1.6+p.ph));
+  ctx.beginPath();ctx.arc(x,y,p.r,0,6.28);
+  ctx.fillStyle=`rgba(${p.hue},${a})`;ctx.shadowColor=`rgba(${p.hue},.9)`;ctx.shadowBlur=9;ctx.fill();
+ }
+ ctx.shadowBlur=0;
+})(t0);
+// painel vivo: ticker rotativo + destaque
+const work=A.filter(a=>a[3]==='work');let ti=0;
+function tick(){
+ const a=work[ti%work.length];ti++;
+ $('ticker').innerHTML='⚡ <b>'+a[0]+'</b> ('+a[1]+') — '+a[4]+' · andar '+FLOORS.find(f=>f.id===a[2]).name;
+ document.querySelectorAll('.row').forEach(r=>r.classList.toggle('hot',r.textContent.startsWith(a[0])));
+ const c=$('counts');c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick');
+}
+tick();setInterval(tick,4000);
+
 </script></body></html>
