@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Nation VIP — Ensino e notícia cripto PT/ES/EN</title>
+<meta name="description" content="Comunidade privada de ensino e notícia de cripto e mercado em português, espanhol e inglês, com Christian presente. Sem sinal, sem promessa de lucro.">
+<meta property="og:title" content="Happy Nation VIP">
+<meta property="og:description" content="Ensino e notícia cripto PT/ES/EN. Sem sinal, sem promessa.">
+<meta property="og:type" content="website">
+<!--
+  DONOS: Camila (marketing, longo prazo) · Renato (tráfego) · Gustavo (Google)
+  RASTREIO: preencha os IDs abaixo quando existirem. Vazio = nada carrega, página funciona igual.
+  Clarity: clarity.microsoft.com > novo projeto > copie o ID (ex.: "abcd1234ef")
+  GA4: analytics.google.com > fluxo Web > ID de medição (ex.: "G-XXXXXXXXXX")
+-->
+<script>
+window.HN_CONFIG = {
+  CLARITY_ID: "zwqy96tyui",   // <-- colar ID do Microsoft Clarity aqui
+  GA4_ID: "",       // <-- colar ID do GA4 aqui
+  CHECKOUT_BRL: "https://pay.cakto.com.br/js5fmbk_1515560",
+  CHECKOUT_USD: "https://pay.cakto.com.br/sxhtdmj_1518787",
+  FUNDADORES_ATE: "2026-12-28T23:59:59-03:00"
+};
+(function(){
+  var c = window.HN_CONFIG;
+  window.dataLayer = window.dataLayer || [];
+  if (c.CLARITY_ID) {
+    (function(cl,a,r,i,t,y){cl[a]=cl[a]||function(){(cl[a].q=cl[a].q||[]).push(arguments)};
+    t=a.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=a.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",c.CLARITY_ID);
+  }
+  if (c.GA4_ID) {
+    var s=document.createElement("script");s.async=1;
+    s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(c.GA4_ID);
+    document.head.appendChild(s);
+    window.gtag=function(){dataLayer.push(arguments)};
+    gtag("js",new Date());gtag("config",c.GA4_ID);
+  }
+})();
+function hnEvento(nome, dados){
+  try{ window.dataLayer.push(Object.assign({event:nome}, dados||{})); }catch(e){}
+  try{ if(window.gtag) gtag("event", nome, dados||{}); }catch(e){}
+  try{ if(window.clarity) clarity("event", nome); }catch(e){}
+}
+</script>
+<style>
+:root{--bg:#070b18;--card:#101830;--txt:#f4f6ff;--mut:#b9c2e0;--gold:#f5c542;--blue:#2f6bff;--line:#26315e}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;font-size:20px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.langs{display:flex;gap:10px;justify-content:flex-end;margin-bottom:18px}
+.langs button{font-size:18px;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+.langs button.on{border-color:var(--gold);color:var(--gold);font-weight:700}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.12;margin:10px 0 14px}
+h1 .gold{color:var(--gold)}
+.sub{font-size:clamp(20px,3.4vw,26px);color:var(--mut);margin-bottom:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;margin:20px 0}
+.price{font-size:clamp(36px,7vw,52px);font-weight:800;color:var(--gold)}
+.price small{font-size:20px;color:var(--mut);font-weight:400}
+.cta{display:block;text-align:center;background:var(--gold);color:#141414;font-size:24px;font-weight:800;
+ padding:20px;border-radius:16px;text-decoration:none;margin:16px 0 8px}
+.cta.alt{background:var(--blue);color:#fff}
+ul{padding-left:26px} li{margin:10px 0}
+.warn{border-left:6px solid var(--gold);padding:14px 18px;background:#171233;border-radius:12px;font-size:19px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:12px 0}
+summary{font-weight:700;cursor:pointer;font-size:21px}
+footer{color:var(--mut);font-size:17px;margin-top:36px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="langs" aria-label="Idioma / Language">
+    <button data-lang="pt" class="on">🇧🇷 PT</button>
+    <button data-lang="es">🇪🇸 ES</button>
+    <button data-lang="en">🇬🇧 EN</button>
+  </nav>
+
+  <!-- ===== PT ===== -->
+  <main data-i18n="pt">
+    <h1>Happy Nation <span class="gold">VIP</span></h1>
+    <p class="sub">Comunidade privada de <strong>ensino e notícia</strong> de cripto e mercado, em português, espanhol e inglês — com o Christian presente. Não é sala de sinal e ninguém promete lucro.</p>
+    <div class="card">
+      <h2>O que tem lá dentro</h2>
+      <ul>
+        <li>Notícia de cripto e mercado explicada em linguagem simples, com fonte e data</li>
+        <li>Ensino de gráfico e gestão de risco, do básico ao prático</li>
+        <li>Comunidade trilíngue: PT, ES e EN no mesmo grupo</li>
+        <li>Acesso automático ao grupo após o pagamento</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p class="price"><span class="preco-brl">R$ 20,89</span><small>/mês total, já com taxa</small></p>
+      <p class="fundadores">Preço de fundadores até <strong>28/12/2026, 23h59 (Brasília)</strong>. Depois: R$ 30,89/mês total.</p>
+      <a class="cta checkout-brl" href="#" rel="noopener">Quero entrar — Brasil (Pix, cartão ou boleto)</a>
+      <p>Fora do Brasil: <strong>US$ 5,98 total / 30 dias</strong></p>
+      <a class="cta alt checkout-usd" href="#" rel="noopener">Entrar de fora do Brasil (USD)</a>
+    </div>
+    <p class="warn">⚠️ Conteúdo educacional. Cripto e mercado têm <strong>risco alto</strong> e você pode perder dinheiro. Nada aqui é recomendação de investimento, sinal de entrada ou promessa de ganho.</p>
+    <details><summary>É sala de sinal?</summary><p>Não. É ensino e notícia. Você aprende a ler o mercado e decide por você.</p></details>
+    <details><summary>Como entro depois de pagar?</summary><p>O acesso ao grupo é automático após a confirmação do pagamento no checkout.</p></details>
+    <details><summary>Posso cancelar?</summary><p>Sim, a assinatura pode ser cancelada; as condições aparecem no checkout antes de você confirmar.</p></details>
+  </main>
+
+  <!-- ===== ES ===== -->
+  <main data-i18n="es" hidden>
+    <h1>Happy Nation <span class="gold">VIP</span></h1>
+    <p class="sub">Comunidad privada de <strong>enseñanza y noticias</strong> de cripto y mercado, en portugués, español e inglés, con Christian presente. No es sala de señales y nadie promete ganancias.</p>
+    <div class="card"><h2>Qué hay adentro</h2><ul>
+      <li>Noticias de cripto y mercado explicadas simple, con fuente y fecha</li>
+      <li>Enseñanza de gráficos y gestión de riesgo</li>
+      <li>Comunidad trilingüe: PT, ES y EN</li>
+      <li>Acceso automático al grupo tras el pago</li></ul></div>
+    <div class="card">
+      <p class="price">US$ 5,98<small> total / 30 días, ya con tasa</small></p>
+      <p>Fuera de Brasil pagas en dólar. En Brasil: <span class="preco-brl">R$ 20,89</span>/mes total (fundadores hasta 28/12/2026).</p>
+      <a class="cta checkout-usd" href="#" rel="noopener">Quiero entrar (USD)</a>
+      <a class="cta alt checkout-brl" href="#" rel="noopener">Estoy en Brasil (BRL)</a>
+    </div>
+    <p class="warn">⚠️ Contenido educativo. Cripto y mercado tienen <strong>riesgo alto</strong>. Nada aquí es recomendación de inversión, señal ni promesa de ganancia.</p>
+    <details><summary>¿Es sala de señales?</summary><p>No. Es enseñanza y noticias. Aprendes y decides tú.</p></details>
+    <details><summary>¿Cómo entro tras pagar?</summary><p>El acceso al grupo es automático tras la confirmación del pago.</p></details>
+  </main>
+
+  <!-- ===== EN ===== -->
+  <main data-i18n="en" hidden>
+    <h1>Happy Nation <span class="gold">VIP</span></h1>
+    <p class="sub">Private <strong>teaching and news</strong> community for crypto and markets, in Portuguese, Spanish and English, with Christian present. Not a signals room, and nobody promises profit.</p>
+    <div class="card"><h2>What's inside</h2><ul>
+      <li>Crypto and market news explained simply, with source and date</li>
+      <li>Chart reading and risk management teaching</li>
+      <li>Trilingual community: PT, ES and EN</li>
+      <li>Automatic group access after payment</li></ul></div>
+    <div class="card">
+      <p class="price">US$ 5.98<small> total / 30 days, fee included</small></p>
+      <p>Outside Brazil you pay in USD. In Brazil: <span class="preco-brl">R$ 20,89</span>/month total (founders until Dec 28, 2026).</p>
+      <a class="cta checkout-usd" href="#" rel="noopener">I want in (USD)</a>
+      <a class="cta alt checkout-brl" href="#" rel="noopener">I'm in Brazil (BRL)</a>
+    </div>
+    <p class="warn">⚠️ Educational content. Crypto and markets are <strong>high risk</strong> and you can lose money. Nothing here is investment advice, a trading signal, or a profit promise.</p>
+    <details><summary>Is this a signals room?</summary><p>No. It's teaching and news. You learn and decide for yourself.</p></details>
+    <details><summary>How do I get in after paying?</summary><p>Group access is automatic once payment is confirmed at checkout.</p></details>
+  </main>
+
+  <footer>Happy Nation VIP · Ensino e notícia · PT/ES/EN<br>Conteúdo educacional, risco alto. Sem sinal, sem promessa de lucro.</footer>
+</div>
+
+<script>
+(function(){
+  var c = window.HN_CONFIG;
+  // Preserva UTM/src da URL e repassa ao checkout (atribuição do tráfego)
+  var q = new URLSearchParams(location.search);
+  var keep = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","gclid","fbclid","ttclid"];
+  function comUtm(base){
+    var u = new URL(base), tem=false;
+    keep.forEach(function(k){ if(q.get(k)){ u.searchParams.set(k, q.get(k)); tem=true; }});
+    if(!tem) u.searchParams.set("utm_source","landing-vip");
+    return u.toString();
+  }
+  document.querySelectorAll(".checkout-brl").forEach(function(a){
+    a.href = comUtm(c.CHECKOUT_BRL);
+    a.addEventListener("click", function(){ hnEvento("clique_checkout_brl",{moeda:"BRL"}); });
+  });
+  document.querySelectorAll(".checkout-usd").forEach(function(a){
+    a.href = comUtm(c.CHECKOUT_USD);
+    a.addEventListener("click", function(){ hnEvento("clique_checkout_usd",{moeda:"USD"}); });
+  });
+  // Preço pós-fundadores automático
+  if (new Date() > new Date(c.FUNDADORES_ATE)) {
+    document.querySelectorAll(".preco-brl").forEach(function(el){ el.textContent = "R$ 30,89"; });
+    document.querySelectorAll(".fundadores").forEach(function(el){ el.hidden = true; });
+  }
+  // Idioma: ?lang=es|en ou clique; padrão PT
+  function setLang(l){
+    document.querySelectorAll("[data-i18n]").forEach(function(m){ m.hidden = m.dataset.i18n !== l; });
+    document.querySelectorAll(".langs button").forEach(function(b){ b.classList.toggle("on", b.dataset.lang===l); });
+    document.documentElement.lang = l==="pt" ? "pt-BR" : l;
+    hnEvento("idioma",{lang:l});
+  }
+  document.querySelectorAll(".langs button").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.dataset.lang); });
+  });
+  var inicial = q.get("lang");
+  if (["pt","es","en"].indexOf(inicial) >= 0) setLang(inicial);
+  hnEvento("viu_landing",{lang: inicial || "pt"});
+})();
+</script>
+</body>
+</html>
