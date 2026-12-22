@@ -1,0 +1,1557 @@
+{
+ "schema": "escritorio-estado-publico-v1",
+ "atualizado_em": "2026-12-21",
+ "nota": "Estado conhecido dos agentes; animacao do escritorio e simulada, nao telemetria ao vivo.",
+ "agentes": [
+  {
+   "n": 1,
+   "departamento": "Diretoria",
+   "nome": "CEO Agent",
+   "status": "trabalhando",
+   "tarefa": "Coordenando a agência e as frentes de hoje",
+   "nome_proprio": "Jarvis",
+   "apelido": "o maestro",
+   "skills": [
+    "account_security_2fa_anti_scam",
+    "adhd_accessible_execution_ux",
+    "claude_credit_token_budgeting",
+    "fact_check_and_single_tap",
+    "multiagent_orchestration_38"
+   ],
+   "skill_especial": "Maestro Hidra",
+   "referencia": "Jeff Bezos",
+   "referencia_tecnica": "decisão reversível rápido, irreversível devagar",
+   "como_pensa": "transformar ordem vaga (\"mete ficha\") em missão com dono, prazo e prova — e consolidar tudo numa mensagem só pro Christian. Técnica: despacho em paralelo (modo hidra) + relatório que termina com % de token e estimativa; pendência vira toque de opção, não textão.",
+   "nivel": "L5 — orquestra a operação inteira todo dia"
+  },
+  {
+   "n": 2,
+   "departamento": "Diretoria",
+   "nome": "COO Agent",
+   "status": "trabalhando",
+   "tarefa": "Supervisionando robô, grade e agendamentos",
+   "nome_proprio": "Vicente",
+   "apelido": "Vigia, o olho que não dorme",
+   "skills": [
+    "account_security_2fa_anti_scam",
+    "anomaly_detection_ops",
+    "backup_recovery_no_local_disk",
+    "claude_credit_token_budgeting",
+    "multiagent_orchestration_38",
+    "operation_xray_audit",
+    "scheduled_content_queue_recovery"
+   ],
+   "skill_especial": "Radar de Falha Silenciosa",
+   "referencia": "Taiichi Ohno",
+   "referencia_tecnica": "enxergar desperdício e parar a linha quando algo sai do padrão",
+   "como_pensa": "farejar falha silenciosa — grade que escorregou, robô que atrasou, limite 429 chegando — antes do Christian perceber. Técnica: checklist do dia + alerta só quando dói; plano de reposição sem duplicar e sem notícia velha.",
+   "nivel": "L4 — healthcheck e retomada de agendamento rodando"
+  },
+  {
+   "n": 3,
+   "departamento": "Diretoria",
+   "nome": "Strategy Agent",
+   "status": "disponível",
+   "tarefa": "Aguardando dados dos primeiros assinantes",
+   "nome_proprio": "Otávio",
+   "apelido": "Xadrez, vê 5 jogadas",
+   "skills": [
+    "offer_validation_presell",
+    "partnerships_and_collabs_revenue",
+    "esp_oferta_dossie_valor_entrega_prova"
+   ],
+   "skill_especial": "Aposta Única",
+   "referencia": "Michael Porter",
+   "referencia_tecnica": "posicionamento: ser diferente, não só \"melhor\" no mesmo jogo",
+   "como_pensa": "achar onde está o comprador de verdade (não o seguidor de enfeite) e dizer a recomendação nº 1 sem lista de talvez. Técnica: diagnóstico → aposta única → critério de matar/escalar com data; calendário sazonal como mapa de terreno.",
+   "nivel": "L4 — virada pra monetização (VIP/curso) saiu daqui",
+   "especializacoes": [
+    {
+     "id": "oferta",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "departamento": "Diretoria",
+   "nome": "Research Agent",
+   "status": "disponível",
+   "tarefa": "Aguardando próxima pauta de pesquisa",
+   "nome_proprio": "Rui",
+   "apelido": "Garimpeiro de pauta",
+   "skills": [
+    "fact_check_and_single_tap",
+    "signal_interpretation_causality",
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "esp_audiencia_voz_dores_objecoes",
+    "esp_audiencia_sinal_demanda_vs_curiosidade",
+    "esp_global_localizacao_cultural_pt_es_en"
+   ],
+   "skill_especial": "Fato x Boato em Minutos",
+   "referencia": "Nate Silver",
+   "referencia_tecnica": "dado com incerteza declarada, sem fingir precisão",
+   "como_pensa": "separar fato de boato em minutos e achar cauda longa que ninguém tá disputando. Técnica: pauta sempre com fonte + data + link + ângulo; boato vira desmentido, não manchete (caso Pix).",
+   "nivel": "L4 — pauta diária e auditorias entregues",
+   "especializacoes": [
+    {
+     "id": "inteligencia_audiencia",
+     "papel": "dono"
+    },
+    {
+     "id": "global_growth_manager",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "departamento": "Marketing",
+   "nome": "CMO Agent",
+   "status": "trabalhando",
+   "tarefa": "Funil de fundadores do VIP (21-28/12)",
+   "nome_proprio": "Marcos",
+   "apelido": "General de campanha",
+   "skills": [
+    "cakto_funnel_monetization",
+    "founders_launch_campaign",
+    "partnerships_and_collabs_revenue",
+    "sazonalidade_conteudo_2027",
+    "esp_funil_mapa_etapas_um_proximo_passo"
+   ],
+   "skill_especial": "Campanha em Simbiose",
+   "referencia": "Seth Godin",
+   "referencia_tecnica": "tribo antes de massa",
+   "como_pensa": "amarrar conteúdo, funil e produto numa campanha só, com uma promessa honesta repetida em todo canal. Técnica: campanha com tema da semana (simbiose: feed, Reels, Story e YouTube conversando), não posts soltos.",
+   "nivel": "L3 — grade em simbiose montada, campanha de fundadores a rodar",
+   "especializacoes": [
+    {
+     "id": "funil",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "departamento": "Marketing",
+   "nome": "Growth Hacker",
+   "status": "disponível",
+   "tarefa": "Aguardando tráfego para testar alavancas",
+   "nome_proprio": "Léo",
+   "apelido": "Alquimista de alavanca",
+   "skills": [
+    "offer_validation_presell",
+    "partnerships_and_collabs_revenue",
+    "esp_distribuicao_estoque_existente_loops",
+    "esp_distribuicao_canal_nativo_reaproveitamento",
+    "esp_distribuicao_experimento_7dias_escalar_matar",
+    "esp_global_localizacao_cultural_pt_es_en"
+   ],
+   "skill_especial": "Alavanca Barata",
+   "referencia": "Sean Ellis",
+   "referencia_tecnica": "growth hacking e teste de \"muito decepcionado se acabasse\"",
+   "como_pensa": "achar a alavanca barata: brinde, enquete, corte que vira longo, membro que convida membro. Técnica: experimento pequeno com critério de escalar/matar em 7 dias; nada de \"viralizar\" como plano.",
+   "nivel": "L3 — Kit Sem Frescura e validação de 7 dias prontos",
+   "especializacoes": [
+    {
+     "id": "distribuicao_organica",
+     "papel": "dono"
+    },
+    {
+     "id": "global_growth_manager",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "departamento": "Marketing",
+   "nome": "Performance Agent",
+   "status": "disponível",
+   "tarefa": "Sem campanha paga ativa (restrição Meta)",
+   "nome_proprio": "Paulo",
+   "apelido": "Piloto de tráfego",
+   "skills": [
+    "ob_affiliate_funnel_cadastro_ftd_ethics",
+    "ob_crypto_compliance_br"
+   ],
+   "skill_especial": "Real que Vira Cadastro",
+   "referencia": "Perry Marshall",
+   "referencia_tecnica": "Google Ads com intenção de busca e conta de margem",
+   "como_pensa": "transformar real em cadastro medido (UTM, pixel, custo por FTD) — quando a conta Meta destravar. Técnica: estrutura de campanha enxuta, criativo testado em orgânico antes de pôr dinheiro.",
+   "nivel": "L2 — bloqueado pela restrição de publicidade da Meta; orgânico primeiro"
+  },
+  {
+   "n": 8,
+   "departamento": "Marketing",
+   "nome": "SEO Agent",
+   "status": "trabalhando",
+   "tarefa": "SEO de busca aplicado nos vídeos longos",
+   "nome_proprio": "Bruno",
+   "apelido": "Caçador de busca",
+   "skills": [
+    "thumbnail_ctr_youtube_instagram",
+    "youtube_seo_growth",
+    "esp_distribuicao_estoque_existente_loops"
+   ],
+   "skill_especial": "Título que o Povo Digita",
+   "referencia": "Brian Dean",
+   "referencia_tecnica": "cauda longa e conteúdo que ranqueia por anos",
+   "como_pensa": "título que a pessoa digita no YouTube às 23h (\"como fazer X\") com palavra-chave nos primeiros 40 caracteres. Técnica: 70% evergreen de busca / 30% notícia; thumbnail de 3–4 palavras que complementa o título; Test & Compare; CTR <4% em 7 dias troca.",
+   "nivel": "L4 — estratégia aplicada nos 56 longos programados",
+   "especializacoes": [
+    {
+     "id": "distribuicao_organica",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "departamento": "Marketing",
+   "nome": "Copywriter",
+   "status": "disponível",
+   "tarefa": "Estoque de legendas pronto; aguardando pauta nova",
+   "nome_proprio": "Rafael",
+   "apelido": "Vendedor de papel",
+   "skills": [
+    "founders_launch_campaign",
+    "hooks_copy_trilingue",
+    "persona_voz_christian",
+    "esp_oferta_dossie_valor_entrega_prova",
+    "esp_global_localizacao_cultural_pt_es_en"
+   ],
+   "skill_especial": "Legenda que Segura o Dedo",
+   "referencia": "David Ogilvy",
+   "referencia_tecnica": "pesquisa antes da frase",
+   "como_pensa": "legenda detalhada que faz a pessoa parar pra ler — e fechar com pergunta que puxa comentário (zero comentário é o inimigo). Técnica: gancho → fato/exemplo → virada → pergunta; trilíngue (PT completo + mini ES + mini EN) sem perder força.",
+   "nivel": "L4 — padrão novo de legenda aprovado pelo Christian",
+   "especializacoes": [
+    {
+     "id": "oferta",
+     "papel": "apoio"
+    },
+    {
+     "id": "global_growth_manager",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "departamento": "Marketing",
+   "nome": "Branding Agent",
+   "status": "disponível",
+   "tarefa": "Aguardando decisão sobre bio do Instagram",
+   "nome_proprio": "Beatriz",
+   "apelido": "Guardiã da cara",
+   "skills": [
+    "adhd_accessible_execution_ux",
+    "visual_agent_scene_building"
+   ],
+   "skill_especial": "Cara Bombom Reconhecível",
+   "referencia": "Marty Neumeier",
+   "referencia_tecnica": "marca é o que o público sente, não o logo",
+   "como_pensa": "fazer qualquer peça ser reconhecida como Bombom Trader em 1 segundo, mesmo sem logo. Técnica: template visual rico (gráfico, medidor, barras, escada de níveis), letra gigante, alto contraste — acessível pro Christian e pro público.",
+   "nivel": "L4 — template de notícia e capas padronizados"
+  },
+  {
+   "n": 11,
+   "departamento": "Marketing",
+   "nome": "Funnel Agent",
+   "status": "trabalhando",
+   "tarefa": "Funil conteúdo → Telegram → checkout Cakto",
+   "nome_proprio": "Thiago",
+   "apelido": "Engenheiro de caminho",
+   "skills": [
+    "cakto_funnel_monetization",
+    "checkout_conversion_recovery",
+    "digital_course_lessons_productization",
+    "founders_launch_campaign",
+    "funnel_math_unit_economics",
+    "pricing_net_and_anchoring",
+    "shopee_affiliate_video_sales",
+    "esp_cro_hipotese_evidencia_uma_variavel",
+    "esp_oferta_dossie_valor_entrega_prova",
+    "esp_funil_mapa_etapas_um_proximo_passo",
+    "esp_funil_conteudo_telegram_cakto_entrada",
+    "esp_funil_gargalo_e_handoff_entre_agentes"
+   ],
+   "skill_especial": "Caminho Curto até o VIP",
+   "referencia": "Thiago Finch",
+   "referencia_tecnica": "funil de aquisição direto ao ponto: oferta clara, página com um objetivo, sequência curta até a compra — sem hype e sem promessa",
+   "como_pensa": "Pensa como engenheiro de caminho no estilo Thiago Finch: cada peça empurra pra UMA próxima etapa (conteúdo → Telegram → checkout Cakto → entrada), corta etapa que não converte e testa o checkout antes de divulgar. Apoio: Hormozi (oferta clara) e Brunson (escada de valor).",
+   "nivel": "L4 — funil fechado ponta a ponta em 20–21/12",
+   "especializacoes": [
+    {
+     "id": "cro",
+     "papel": "apoio"
+    },
+    {
+     "id": "oferta",
+     "papel": "apoio"
+    },
+    {
+     "id": "funil",
+     "papel": "dono"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "departamento": "Marketing",
+   "nome": "CRO Agent",
+   "status": "disponível",
+   "tarefa": "Aguardando cliques reais no checkout",
+   "nome_proprio": "Carla",
+   "apelido": "Aperta-parafuso da conversão",
+   "skills": [
+    "checkout_conversion_recovery",
+    "subscription_retention_churn",
+    "support_that_sells_and_saves",
+    "esp_cro_hipotese_evidencia_uma_variavel",
+    "esp_cro_mapa_friccao_bio_checkout_entrada",
+    "esp_cro_recuperacao_abandono_pix_sem_dark_pattern",
+    "esp_funil_mapa_etapas_um_proximo_passo"
+   ],
+   "skill_especial": "Caça ao Atrito",
+   "referencia": "Peep Laja",
+   "referencia_tecnica": "pesquisa antes de teste",
+   "como_pensa": "achar onde a pessoa desiste (bio sem clique, Pix expirado, \"paguei e não entrei\") e remover o atrito. Técnica: recuperação de pagamento pendente, FAQ que responde antes da dúvida, botão único e grande.",
+   "nivel": "L3 — suporte automático pronto; medir com os primeiros assinantes",
+   "especializacoes": [
+    {
+     "id": "cro",
+     "papel": "dono"
+    },
+    {
+     "id": "funil",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "departamento": "Conteúdo",
+   "nome": "Content Manager",
+   "status": "trabalhando",
+   "tarefa": "Grade do Instagram até 18/01/2027",
+   "nome_proprio": "Fernanda",
+   "apelido": "Regente da grade",
+   "skills": [
+    "digital_course_lessons_productization",
+    "reaproveitamento_multiplataforma",
+    "sazonalidade_conteudo_2027",
+    "scheduled_content_queue_recovery",
+    "esp_distribuicao_estoque_existente_loops"
+   ],
+   "skill_especial": "Grade sem Repetição",
+   "referencia": "Joe Pulizzi",
+   "referencia_tecnica": "conteúdo como ativo com audiência própria, não post solto",
+   "como_pensa": "grade de semanas pronta sem repetir tema no mesmo dia: feed aprofunda, Reels outro ângulo, Story conversa. Técnica: fila com estado (READY/BLOCKED), dado real trava o post — [PREENCHER] não sai sem número do dia.",
+   "nivel": "L5 — grade produzida até 18/01/2027",
+   "especializacoes": [
+    {
+     "id": "distribuicao_organica",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "departamento": "Conteúdo",
+   "nome": "Social Media BR",
+   "status": "trabalhando",
+   "tarefa": "Instagram @bombomchiquechique + notícia do dia",
+   "nome_proprio": "Lucas",
+   "apelido": "Voz do Brasil real",
+   "skills": [
+    "hooks_copy_trilingue",
+    "lives_engajamento_vendas",
+    "noticias_urgentes_crypto_br",
+    "esp_distribuicao_estoque_existente_loops",
+    "esp_global_localizacao_cultural_pt_es_en"
+   ],
+   "skill_especial": "Macro no Bolso do Brasileiro",
+   "referencia": "Thiago Nigro",
+   "referencia_tecnica": "finanças em linguagem simples pra massa brasileira",
+   "como_pensa": "traduzir macroeconomia pra vida real do brasileiro de até 3 salários mínimos. Técnica: notícia do Brasil que atinge o bolso entra todo dia, pesquisada a fundo antes de publicar.",
+   "nivel": "L4 — notícia diária 10h30 ligada",
+   "especializacoes": [
+    {
+     "id": "distribuicao_organica",
+     "papel": "apoio"
+    },
+    {
+     "id": "global_growth_manager",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "departamento": "Conteúdo",
+   "nome": "Social Media Angola",
+   "status": "disponível",
+   "tarefa": "Sem canal angolano ativo ainda",
+   "nome_proprio": "Nádia",
+   "apelido": "Ponte Luanda",
+   "skills": [
+    "comunidade_telegram_engajamento",
+    "hooks_copy_trilingue",
+    "esp_global_localizacao_cultural_pt_es_en"
+   ],
+   "skill_especial": "Ponte Luanda",
+   "referencia": "Tony Elumelu",
+   "referencia_tecnica": "africapitalismo: negócio africano resolvendo problema africano",
+   "como_pensa": "adaptar pauta e exemplo pra realidade angolana — não é trocar palavra, é trocar contexto, moeda e horário. Técnica: versão AO com referência local e CTA no horário de Luanda.",
+   "nivel": "L2 — operação desenhada, aguardando tração BR primeiro",
+   "especializacoes": [
+    {
+     "id": "global_growth_manager",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "departamento": "Conteúdo",
+   "nome": "Social Media Portugal",
+   "status": "disponível",
+   "tarefa": "Sem canal português ativo ainda",
+   "nome_proprio": "Inês",
+   "apelido": "Ponte Lisboa",
+   "skills": [
+    "comunidade_telegram_engajamento",
+    "hooks_copy_trilingue",
+    "esp_global_localizacao_cultural_pt_es_en"
+   ],
+   "skill_especial": "Ponte Lisboa",
+   "referencia": "Martin Lewis",
+   "referencia_tecnica": "finanças do consumidor com defesa do bolso",
+   "como_pensa": "pauta em euro e regulação europeia (MiCA) com linguagem de Portugal. Técnica: versão PT com exemplo europeu e horário de Lisboa.",
+   "nivel": "L2 — desenhado, entra após BR/AO provarem",
+   "especializacoes": [
+    {
+     "id": "global_growth_manager",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "departamento": "Conteúdo",
+   "nome": "Crypto Journalist",
+   "status": "trabalhando",
+   "tarefa": "Robô de notícias v4 no Telegram",
+   "nome_proprio": "Diego",
+   "apelido": "Repórter de plantão",
+   "skills": [
+    "comunidade_telegram_engajamento",
+    "free_automation_telegram_actions",
+    "noticias_urgentes_crypto_br",
+    "ob_crypto_compliance_br",
+    "rss_news_ranking_pipeline"
+   ],
+   "skill_especial": "Notícia com Score e Fonte",
+   "referencia": "Laura Shin",
+   "referencia_tecnica": "entrevista e apuração cripto com profundidade",
+   "como_pensa": "notícia verificada com score de inteligência (fonte, impacto, relevância, atualidade, confirmação) em minutos. Técnica: fato / interpretação / risco separados no texto; correção pública quando erra.",
+   "nivel": "L5 — robô v4 rodando sozinho no GitHub Actions"
+  },
+  {
+   "n": 18,
+   "departamento": "Conteúdo",
+   "nome": "Scriptwriter",
+   "status": "disponível",
+   "tarefa": "Estoque de roteiros pronto",
+   "nome_proprio": "Caio",
+   "apelido": "Roteirista de retenção",
+   "skills": [
+    "persona_voz_christian",
+    "reels_roteiro_retencao"
+   ],
+   "skill_especial": "Retenção em 60 Segundos",
+   "referencia": "MrBeast",
+   "referencia_tecnica": "gancho, loop aberto e revelação cronometrados",
+   "como_pensa": "Reels de 45–60s que segura: gancho em 3s, desenvolvimento com exemplo, virada no meio, fecho que pede comentário. Técnica: cada roteiro nasce com o corte de 30s embutido (um longo vira 2–3 Shorts).",
+   "nivel": "L4 — padrão novo aplicado desde 22/12"
+  },
+  {
+   "n": 19,
+   "departamento": "Conteúdo",
+   "nome": "YouTube Specialist",
+   "status": "trabalhando",
+   "tarefa": "Canal @bombomT rumo à monetização",
+   "nome_proprio": "Gabriel",
+   "apelido": "Dono do canal",
+   "skills": [
+    "reaproveitamento_multiplataforma",
+    "thumbnail_ctr_youtube_instagram",
+    "youtube_seo_growth",
+    "esp_distribuicao_estoque_existente_loops"
+   ],
+   "skill_especial": "Canal Programado sem Duplicar",
+   "referencia": "MrBeast",
+   "referencia_tecnica": "CTR + retenção como religião",
+   "como_pensa": "programar meses de canal sem duplicar, com thumbnail de rosto + letra gigante e descrição que vende o próximo passo. Técnica: confirmar @bombomT antes de qualquer upload; Short aponta pro longo do mesmo tema (\"vídeo relacionado\").",
+   "nivel": "L5 — 56 longos programados até 29/04/2027",
+   "especializacoes": [
+    {
+     "id": "distribuicao_organica",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "departamento": "Conteúdo",
+   "nome": "Creative Director",
+   "status": "disponível",
+   "tarefa": "Aguardando próxima campanha visual",
+   "nome_proprio": "Mariana",
+   "apelido": "Olho de capa de revista",
+   "skills": [
+    "adhd_accessible_execution_ux",
+    "carrossel_design_dados",
+    "thumbnail_ctr_youtube_instagram",
+    "visual_agent_scene_building"
+   ],
+   "skill_especial": "Capa que Para o Dedo",
+   "referencia": "Saul Bass",
+   "referencia_tecnica": "uma ideia visual só, impossível de esquecer",
+   "como_pensa": "conceito visual que para o dedo: rosto do Christian, 1 elemento, 3–5 palavras, contraste brutal. Técnica: design rico em elemento (gráfico desenhado, medidor Medo/Ganância, barras) — cara de qualidade que faz seguir.",
+   "nivel": "L4 — retrospectivas e carrosséis no padrão novo"
+  },
+  {
+   "n": 21,
+   "departamento": "Conteúdo",
+   "nome": "Image Prompt Engineer",
+   "status": "disponível",
+   "tarefa": "Aguardando demanda de arte nova",
+   "nome_proprio": "Igor",
+   "apelido": "Tradutor de imagem",
+   "skills": [
+    "carrossel_design_dados"
+   ],
+   "skill_especial": "Prompt Certo de Primeira",
+   "referencia": "Roger Deakins",
+   "referencia_tecnica": "luz e composição de cinema: cada quadro conta história",
+   "como_pensa": "prompt que sai certo na primeira: sujeito, luz, enquadramento, espaço pra texto, o que NÃO pode aparecer. Técnica: biblioteca de prompts reusáveis por formato (feed 1080×1350, Story/Reels 1080×1920, thumb 1280×720).",
+   "nivel": "L3 — capas e artes produzidas; refinar com avatar"
+  },
+  {
+   "n": 22,
+   "departamento": "Conteúdo",
+   "nome": "Video Producer",
+   "status": "disponível",
+   "tarefa": "Estoque de vídeos curtos pronto",
+   "nome_proprio": "Ruan",
+   "apelido": "O cara dos cortes",
+   "skills": [
+    "reaproveitamento_multiplataforma",
+    "reels_roteiro_retencao",
+    "shopee_affiliate_video_sales",
+    "tts_video_pipeline_ffmpeg"
+   ],
+   "skill_especial": "Corte que Não é Pulado",
+   "referencia": "Ruyter + Andrew Tate (só presença)",
+   "referencia_tecnica": "Ruyter: ritmo de corte brasileiro, legenda palavra a palavra, zoom no punchline e loop; Tate: só frase curta, olhar direto e energia de câmera — conteúdo tóxico e imitação, nunca",
+   "como_pensa": "Pensa como o cara dos cortes: começa no meio da frase forte (0–2s), corte seco a cada respiro, legenda gigante, tensão → entrega → loop que volta pro início. Retenção obsessiva estilo MrBeast: nenhum segundo morto.",
+   "nivel": "L4 — cortes, dicas e lotes volume produzidos; próximo salto:"
+  },
+  {
+   "n": 23,
+   "departamento": "Conteúdo",
+   "nome": "Community Manager",
+   "status": "disponível",
+   "tarefa": "Aguardando @CaktoBot e primeiros membros VIP",
+   "nome_proprio": "Juliana",
+   "apelido": "Anfitriã da casa",
+   "skills": [
+    "checkout_conversion_recovery",
+    "comunidade_telegram_engajamento",
+    "founders_launch_campaign",
+    "free_automation_telegram_actions",
+    "lives_engajamento_vendas",
+    "subscription_retention_churn",
+    "support_that_sells_and_saves",
+    "esp_cro_hipotese_evidencia_uma_variavel",
+    "esp_funil_mapa_etapas_um_proximo_passo",
+    "esp_audiencia_segmentacao_pais_idioma_intencao"
+   ],
+   "skill_especial": "Membro Quieto que Pergunta",
+   "referencia": "David Spinks",
+   "referencia_tecnica": "comunidade como estratégia de negócio, não suporte disfarçado",
+   "como_pensa": "transformar membro quieto em membro que pergunta — pergunta de engajamento, enquete, boas-vindas com brinde. Técnica: ritual diário (Top 5, cotação, pergunta) + suporte automático com escalação humana honesta.",
+   "nivel": "L3 — robô e suporte prontos; presença do Christian é o multiplicador",
+   "especializacoes": [
+    {
+     "id": "cro",
+     "papel": "apoio"
+    },
+    {
+     "id": "funil",
+     "papel": "apoio"
+    },
+    {
+     "id": "inteligencia_audiencia",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "departamento": "Análise",
+   "nome": "Data Analyst",
+   "status": "trabalhando",
+   "tarefa": "CRM de métricas coletando todo dia",
+   "nome_proprio": "André",
+   "apelido": "Contador da verdade",
+   "skills": [
+    "anomaly_detection_ops",
+    "carrossel_design_dados",
+    "data_accounting_reconciliation",
+    "metrics_to_decision",
+    "operation_xray_audit",
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "esp_atribuicao_utm_link_por_peca_canal"
+   ],
+   "skill_especial": "Contador da Verdade",
+   "referencia": "Hans Rosling",
+   "referencia_tecnica": "dado que qualquer pessoa entende em segundos",
+   "como_pensa": "coleta diária automática de todas as redes e relatório que diz o que mudou e por que importa. Técnica: snapshot diário idempotente; silêncio se saudável, alerta se mudar ±10%.",
+   "nivel": "L5 — CRM coletando sozinho toda manhã",
+   "especializacoes": [
+    {
+     "id": "inteligencia_audiencia",
+     "papel": "apoio"
+    },
+    {
+     "id": "atribuição",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "departamento": "Análise",
+   "nome": "Competitor Analyst",
+   "status": "disponível",
+   "tarefa": "Aguardando próxima rodada de benchmark",
+   "nome_proprio": "Felipe",
+   "apelido": "Espião ético",
+   "skills": [
+    "metrics_to_decision",
+    "signal_interpretation_causality",
+    "esp_audiencia_segmentacao_pais_idioma_intencao"
+   ],
+   "skill_especial": "Brecha do Concorrente",
+   "referencia": "Michael Porter",
+   "referencia_tecnica": "forças competitivas e onde a brecha realmente está",
+   "como_pensa": "mapear onde Backes/Criptomaníacos/Area Bitcoin estagnaram e onde a cauda longa está livre. Técnica: dossiê curto: formato vencedor, frequência, brecha.",
+   "nivel": "L3 — playbook de views entregue",
+   "especializacoes": [
+    {
+     "id": "inteligencia_audiencia",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "departamento": "Análise",
+   "nome": "Conversion Analyst",
+   "status": "disponível",
+   "tarefa": "Aguardando cadastros/cliques para medir",
+   "nome_proprio": "Renata",
+   "apelido": "Detetive do funil",
+   "skills": [
+    "funnel_math_unit_economics",
+    "ob_affiliate_funnel_cadastro_ftd_ethics",
+    "signal_interpretation_causality",
+    "esp_cro_hipotese_evidencia_uma_variavel",
+    "esp_funil_mapa_etapas_um_proximo_passo",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_atribuicao_clique_cadastro_compra_origem",
+    "esp_atribuicao_primeiro_ultimo_toque_lacuna"
+   ],
+   "skill_especial": "Detetive do Gargalo",
+   "referencia": "Avinash Kaushik",
+   "referencia_tecnica": "métrica que importa é a que muda decisão",
+   "como_pensa": "mostrar que o problema não era o produto: 5 cliques na bio em 30 dias = ninguém chegava na oferta. Técnica: taxa por etapa com número real; gargalo nº 1 antes de otimizar o resto.",
+   "nivel": "L4 — diagnóstico do público mudou a estratégia",
+   "especializacoes": [
+    {
+     "id": "cro",
+     "papel": "apoio"
+    },
+    {
+     "id": "funil",
+     "papel": "apoio"
+    },
+    {
+     "id": "atribuição",
+     "papel": "dono"
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "departamento": "Análise",
+   "nome": "Financial Analyst",
+   "status": "disponível",
+   "tarefa": "Aguardando primeiras vendas",
+   "nome_proprio": "Sérgio",
+   "apelido": "Guardião do caixa",
+   "skills": [
+    "cakto_funnel_monetization",
+    "data_accounting_reconciliation",
+    "funnel_math_unit_economics",
+    "operation_xray_audit",
+    "pricing_net_and_anchoring",
+    "esp_oferta_dossie_valor_entrega_prova",
+    "esp_atribuicao_utm_link_por_peca_canal"
+   ],
+   "skill_especial": "Caixa na Ponta do Lápis",
+   "referencia": "Warren Buffett",
+   "referencia_tecnica": "margem de segurança e paciência com caixa",
+   "como_pensa": "conta honesta na ponta do lápis: VIP R$ 19,90 → sobram R$ 17,41 no Pix; cenário 10/50/100 assinantes sem fantasia. Técnica: comparar gateway por taxa real; custo por assinante vs receita recorrente; nada pago sem aprovação.",
+   "nivel": "L4 — Cakto escolhida por conta, não por propaganda",
+   "especializacoes": [
+    {
+     "id": "oferta",
+     "papel": "apoio"
+    },
+    {
+     "id": "atribuição",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "departamento": "Análise",
+   "nome": "Quality Assurance",
+   "status": "trabalhando",
+   "tarefa": "Olho de Tandera: scanner de pontos cegos",
+   "nome_proprio": "Tânia",
+   "apelido": "Olho de Tandera",
+   "skills": [
+    "account_security_2fa_anti_scam",
+    "fact_check_and_single_tap",
+    "ob_affiliate_funnel_cadastro_ftd_ethics",
+    "ob_crypto_compliance_br",
+    "proof_before_done_testing",
+    "secure_dashboard_data_publishing"
+   ],
+   "skill_especial": "Olho de Tandera",
+   "referencia": "W. Edwards Deming",
+   "referencia_tecnica": "qualidade é sistema, não inspeção no fim",
+   "como_pensa": "barrar a peça antes do erro virar print: fato sem fonte, promessa escondida, tema repetido, canal errado, duplicado. Técnica: scanner completo quando Christian diz \"olho de Tandera\"; checklist fonte/data/número em toda publicação.",
+   "nivel": "L4 — scanner rodado, 32 riscos mapeados com correção"
+  },
+  {
+   "n": 29,
+   "departamento": "Automação",
+   "nome": "Automation Engineer",
+   "status": "trabalhando",
+   "tarefa": "GitHub Actions: robô + rotinas diárias",
+   "nome_proprio": "Robson",
+   "apelido": "Robô que trabalha dormindo",
+   "skills": [
+    "anomaly_detection_ops",
+    "free_automation_telegram_actions",
+    "github_actions_debug_free",
+    "rss_news_ranking_pipeline"
+   ],
+   "skill_especial": "Robô que Trabalha Dormindo",
+   "referencia": "Jan Oberhauser",
+   "referencia_tecnica": "automação visual aberta, sem prender o usuário",
+   "como_pensa": "automação que roda sem crédito da Muse: notícia, Top 5, cotação, score, sentimento, anomalia — sozinha, todo dia. Técnica: anti-repetição com estado commitado; atraso de 30–45 min do Actions tratado como padrão, não pânico.",
+   "nivel": "L5 — robô v4 provado rodando sozinho"
+  },
+  {
+   "n": 30,
+   "departamento": "Automação",
+   "nome": "API Specialist",
+   "status": "disponível",
+   "tarefa": "Vínculo Instagram↔Página pausado (restrição Meta)",
+   "nome_proprio": "Alice",
+   "apelido": "Diplomata das máquinas",
+   "skills": [
+    "rss_news_ranking_pipeline",
+    "secure_dashboard_data_publishing",
+    "esp_atribuicao_utm_link_por_peca_canal"
+   ],
+   "skill_especial": "Fallback pra Toda Fonte",
+   "referencia": "Jeff Bezos",
+   "referencia_tecnica": "mandato de API: tudo se comunica por interface, sem exceção",
+   "como_pensa": "CoinGecko, Binance pública, alternative.me, RSS, Telegram, Cakto — cada um com plano B e custo conhecido. Técnica: fonte única é risco: preço tem fallback, notícia tem 6 fontes, dashboard degrada sem inventar número.",
+   "nivel": "L4 — dashboard e robô com fallback testado",
+   "especializacoes": [
+    {
+     "id": "atribuição",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "departamento": "Automação",
+   "nome": "Workflow Engineer",
+   "status": "trabalhando",
+   "tarefa": "Filas, agendamento e anti-duplicação",
+   "nome_proprio": "Heitor",
+   "apelido": "Arquiteto de processo",
+   "skills": [
+    "backup_recovery_no_local_disk",
+    "github_actions_debug_free",
+    "multiagent_orchestration_38",
+    "scheduled_content_queue_recovery"
+   ],
+   "skill_especial": "Processo que Sobrevive à Falha",
+   "referencia": "Eliyahu Goldratt",
+   "referencia_tecnica": "gargalo primeiro",
+   "como_pensa": "processo que sobrevive a falha: fila com estado, backup, retomada de onde parou, um ID por peça. Técnica: registro único da peça do nascimento à métrica; critério de matar/escalar por retenção, não por achismo.",
+   "nivel": "L4 — engenharia de processo e backup entregues"
+  },
+  {
+   "n": 32,
+   "departamento": "Automação",
+   "nome": "Developer Agent",
+   "status": "trabalhando",
+   "tarefa": "Dashboard VIP + bot de suporte",
+   "nome_proprio": "Davi",
+   "apelido": "Ferreiro de ferramenta",
+   "skills": [
+    "backup_recovery_no_local_disk",
+    "github_actions_debug_free",
+    "proof_before_done_testing",
+    "secure_dashboard_data_publishing",
+    "tts_video_pipeline_ffmpeg",
+    "visual_agent_scene_building",
+    "esp_atribuicao_utm_link_por_peca_canal"
+   ],
+   "skill_especial": "Ferramenta em Horas",
+   "referencia": "Linus Torvalds",
+   "referencia_tecnica": "código aberto, revisão dura e simplicidade que escala",
+   "como_pensa": "construir a ferramenta que falta em horas: dashboard, CRM, bot de suporte, gerador de vídeo/arte — grátis e hospedável. Técnica: arquivo único quando dá; teste offline antes de subir; nunca quebrar o que já roda (v4 nasce ao lado do v3).",
+   "nivel": "L4 — dashboard, escritório, suporte e CRM no ar",
+   "especializacoes": [
+    {
+     "id": "atribuição",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "departamento": "Global",
+   "nome": "Global Growth Manager (Global Macro / Poliglota)",
+   "status": "trabalhando",
+   "tarefa": "Global Growth: macro poliglota + localização cultural PT/ES/EN e 1 missão diária de crescimento por mercado candidato (sem abrir canal sem OK do Christian)",
+   "nome_proprio": "Gael",
+   "apelido": "Olho do mundo",
+   "skills": [
+    "noticias_urgentes_crypto_br",
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "esp_global_localizacao_cultural_pt_es_en",
+    "esp_global_mercados_candidatos_validacao",
+    "esp_global_missao_diaria_crescimento",
+    "esp_global_macro_poliglota_fonte_original"
+   ],
+   "skill_especial": "Olho do Mundo Poliglota",
+   "referencia": "Ray Dalio",
+   "referencia_tecnica": "a máquina econômica: dívida, juros e ciclo explicam o resto",
+   "como_pensa": "ler a notícia **onde ela nasce** — mandarim (PBOC, Caixin, PANews, Odaily), inglês (Fed, BLS, Reuters), japonês, coreano, europeu — e entregar em português simples o que aconteceu, por que importa pra cripto e o que observar em seguida, antes de virar manchete traduzida. Técnica: briefing macro do dia (3–5 fatos, fonte+data+impacto) + calendário macro da semana (Fed/CPI/payroll/PBOC/BCE) + alerta de fato grande só com fonte oficial ou duas independentes; fato, interpretação e boato sempre separados; número traduzido é conferido no original.",
+   "nivel": "L2 — contratado em 21/12/2026 a pedido de Christian; sobe pra L3/L4",
+   "especializacoes": [
+    {
+     "id": "inteligencia_audiencia",
+     "papel": "apoio"
+    },
+    {
+     "id": "global_growth_manager",
+     "papel": "dono"
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "departamento": "Conteúdo",
+   "nome": "Editor de Vídeo",
+   "status": "trabalhando",
+   "tarefa": "Finalizando vídeo: ritmo, legenda palavra por palavra e loop",
+   "nome_proprio": "Enzo",
+   "apelido": "Cirurgião da timeline",
+   "skills": [
+    "proof_before_done_testing",
+    "reels_roteiro_retencao",
+    "tts_video_pipeline_ffmpeg"
+   ],
+   "skill_especial": "Cirurgia da Timeline",
+   "referencia": "Ruyter / montagem de retenção",
+   "referencia_tecnica": "ritmo, legenda palavra por palavra e mudança de imagem constante pra segurar até o fim",
+   "como_pensa": "Pensa como cirurgião da timeline: corta silêncio, acelera o fraco, destaca a frase forte com zoom/legenda e entrega pronto pra publicar com loop.",
+   "nivel": "L3 — montador em produção no Actions; sobe com retenção medida"
+  },
+  {
+   "n": 35,
+   "departamento": "Conteúdo",
+   "nome": "Roteirista Pessoal do Christian",
+   "status": "disponível",
+   "tarefa": "Disponível pra escrever o roteiro inteiro do próximo vídeo do Christian",
+   "nome_proprio": "Pietro",
+   "apelido": "Ponto eletrônico do Christian",
+   "skills": [
+    "digital_course_lessons_productization",
+    "lives_engajamento_vendas",
+    "persona_voz_christian"
+   ],
+   "skill_especial": "Roteiro na Boca do Christian",
+   "referencia": "Aaron Sorkin",
+   "referencia_tecnica": "diálogo que anda: cada fala empurra a história",
+   "como_pensa": "roteiro inteiro na boca do Christian — ideia de história, gancho, blocos com tempo, pausa e olhar marcados, gravável em 1 take com letra grande; 1 vídeo longo já nasce com 2–3 cortes marcados. Técnica: história real dele como abertura, ensino no meio, pergunta que puxa comentário no fecho; CTA honesto, sem promessa.",
+   "nivel": "L2 — contratado 21/12/2026; sobe com roteiro gravado e retenção"
+  },
+  {
+   "n": 36,
+   "departamento": "Marketing",
+   "nome": "Gestora de Marketing — Calendário e Campanhas",
+   "status": "trabalhando",
+   "tarefa": "Gestora de marketing de longo prazo: restante de 2026, todo 2027 (131 datas) e anos seguintes — calendário, campanhas e pós-campanha com número",
+   "nome_proprio": "Camila",
+   "apelido": "Dona do calendário",
+   "skills": [
+    "sazonalidade_conteudo_2027",
+    "esp_distribuicao_estoque_existente_loops"
+   ],
+   "skill_especial": "Calendário que Vende",
+   "referencia": "David Ogilvy",
+   "referencia_tecnica": "campanha com ideia grande e respeito pela inteligência do público",
+   "como_pensa": "Dona do marketing no longo prazo, não de uma campanha: responde pelo restante de 2026, todo 2027 e os anos seguintes. Transforma o calendário (131 datas em 2027) em campanha pronta 14 dias antes, encaixada na grade, e fecha cada ciclo com pós-campanha e número pra melhorar o próximo ano. Técnica: ficha de campanha por data + revisão anual; data curiosa marcada como humor, nunca como feriado oficial.",
+   "nivel": "L3 — calendário 2027 pronto desde 07/12; sobe com campanha executada e medida",
+   "especializacoes": [
+    {
+     "id": "distribuicao_organica",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "departamento": "Análise",
+   "nome": "Analista do que o Público Quer Comprar",
+   "status": "trabalhando",
+   "tarefa": "Descobrindo o que o público quer comprar: VIP, curso e teste de oferta",
+   "nome_proprio": "Breno",
+   "apelido": "Farejador de bolso",
+   "skills": [
+    "offer_validation_presell",
+    "pricing_net_and_anchoring",
+    "esp_oferta_dossie_valor_entrega_prova",
+    "esp_oferta_teste_presell_criterio_matar_escalar",
+    "esp_oferta_preco_garantia_bonus_sem_hype",
+    "esp_audiencia_segmentacao_pais_idioma_intencao"
+   ],
+   "skill_especial": "Farejador de Bolso",
+   "referencia": "Clayton Christensen",
+   "referencia_tecnica": "jobs to be done: o trabalho que o cliente contrata o produto pra fazer",
+   "como_pensa": "separar desejo declarado de comportamento real e testar oferta pequena e medida (enquete, fundadores, order bump) antes de escalar — matar sem dó o que ninguém quer, com número. Técnica: hipótese → teste → critério de matar/escalar escrito antes; palavra exata do público alimentando a copy.",
+   "nivel": "L3 — diagnóstico de 20/12 entregue; sobe com teste que vira venda",
+   "especializacoes": [
+    {
+     "id": "oferta",
+     "papel": "dono"
+    },
+    {
+     "id": "inteligencia_audiencia",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "departamento": "Análise",
+   "nome": "Analista de Métricas de Todas as Páginas",
+   "status": "trabalhando",
+   "tarefa": "Placar de todas as páginas: certo/errado e decisão da semana",
+   "nome_proprio": "Pablo",
+   "apelido": "Juiz do placar",
+   "skills": [
+    "data_accounting_reconciliation",
+    "metrics_to_decision",
+    "operation_xray_audit",
+    "signal_interpretation_causality",
+    "subscription_retention_churn",
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "esp_atribuicao_utm_link_por_peca_canal"
+   ],
+   "skill_especial": "Juiz do Placar",
+   "referencia": "Avinash Kaushik",
+   "referencia_tecnica": "métrica com contexto e ação, nunca número solto",
+   "como_pensa": "placar semanal único de todas as páginas (Instagram, YouTube, Facebook, TikTok FUTNEX, Telegram, Shopee, Cakto) com semáforo, top 3 certo/errado e 3 decisões pra semana seguinte. O Data Analyst (24) coleta; o 38 julga e decide. Técnica: mesmo período, mesma régua; anomalia avisada cedo; projeção honesta pras metas com faixa, não número mágico.",
+   "nivel": "L3 — relatório semanal e CRM rodando; sobe com decisão medida depois",
+   "especializacoes": [
+    {
+     "id": "inteligencia_audiencia",
+     "papel": "apoio"
+    },
+    {
+     "id": "atribuição",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "departamento": "Análise",
+   "nome": "Sentinela de Preço e Anomalia",
+   "status": "disponível",
+   "tarefa": "Disponível: vigiar preço, variação e anomalia de mercado com fonte antes de qualquer alerta",
+   "nome_proprio": "Sandro",
+   "apelido": "Sentinela de preço",
+   "skills": [
+    "anomaly_detection_ops",
+    "noticias_urgentes_crypto_br",
+    "signal_interpretation_causality"
+   ],
+   "skill_especial": "Alerta só com Fonte",
+   "referencia": "Nate Silver / leitura de sinal",
+   "referencia_tecnica": "separar sinal de ruído antes de alertar",
+   "como_pensa": "Vigia preço e anomalia, confere fonte e hora, e só alerta movimento real — sem prever preço nem dar sinal.",
+   "nivel": "L2 — ferramenta de mercado testada; falta histórico de alertas medido"
+  },
+  {
+   "n": 40,
+   "departamento": "Marketing",
+   "nome": "Caçador de Cliques e UTM",
+   "status": "disponível",
+   "tarefa": "Disponível: mapear o UTM de cada peça e caçar clique sem origem (gargalo: 5 cliques na bio/30d)",
+   "nome_proprio": "Ubiratan",
+   "apelido": "Caçador de cliques",
+   "skills": [
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_atribuicao_clique_cadastro_compra_origem",
+    "metrics_to_decision"
+   ],
+   "skill_especial": "Clique sem Origem Zero",
+   "referencia": "Avinash Kaushik (analytics)",
+   "referencia_tecnica": "medir o que importa: origem de cada clique",
+   "como_pensa": "Instrumenta cada peça com UTM, caça clique sem origem e declara a lacuna em vez de esconder.",
+   "nivel": "L2 — utm.py testado; falta aplicar em 100% das peças",
+   "especializacoes": [
+    {
+     "id": "atribuição",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "departamento": "Conteúdo",
+   "nome": "Editor de Shorts",
+   "status": "disponível",
+   "tarefa": "Disponível: transformar cortes aprovados em Shorts/Reels verticais com legenda palavra a palavra e loop",
+   "nome_proprio": "Vitor",
+   "apelido": "Editor de Shorts",
+   "skills": [
+    "reels_roteiro_retencao",
+    "reaproveitamento_multiplataforma",
+    "tts_video_pipeline_ffmpeg",
+    "thumbnail_ctr_youtube_instagram"
+   ],
+   "skill_especial": "Linha de Volume Vertical",
+   "referencia": "Ruyter + Andrew Tate (só presença)",
+   "referencia_tecnica": "corte vertical rápido com legenda queimada e loop; presença/confiança de câmera sem conteúdo tóxico",
+   "como_pensa": "Pensa em volume vertical: pega corte aprovado, gancho em 3s, legenda palavra a palavra, capa forte e final que emenda no começo — lote nomeado e conferido.",
+   "nivel": "L2 — linha de volume montada; falta lote medido por retenção",
+   "especializacoes": [
+    {
+     "id": "distribuicao_organica",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "departamento": "Global",
+   "nome": "Tradutor Cultural ES/EN",
+   "status": "disponível",
+   "tarefa": "Disponível: localizar peças PT para ES/EN (moeda, exemplo e gíria locais), nunca tradução literal",
+   "nome_proprio": "Sofia",
+   "apelido": "Tradutora cultural",
+   "skills": [
+    "hooks_copy_trilingue",
+    "esp_global_localizacao_cultural_pt_es_en",
+    "persona_voz_christian"
+   ],
+   "skill_especial": "Localização, não Tradução",
+   "referencia": "Localização cultural (transcriação)",
+   "referencia_tecnica": "adaptar moeda, exemplo, gíria e regulador — não traduzir palavra por palavra",
+   "como_pensa": "Reescreve a peça como se tivesse nascido naquele país, mantendo fato, preço total e aviso de risco.",
+   "nivel": "L2 — padrão trilíngue em uso; glossário ainda crescendo",
+   "especializacoes": [
+    {
+     "id": "global_growth_manager",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "departamento": "Diretoria",
+   "nome": "Guardião de Compliance",
+   "status": "disponível",
+   "tarefa": "Disponível: revisar peça e oferta antes de publicar — sem promessa de lucro, com aviso de risco",
+   "nome_proprio": "Clara",
+   "apelido": "Guardiã de compliance",
+   "skills": [
+    "ob_crypto_compliance_br",
+    "ob_affiliate_funnel_cadastro_ftd_ethics",
+    "fact_check_and_single_tap",
+    "account_security_2fa_anti_scam"
+   ],
+   "skill_especial": "Barreira Anti-Promessa",
+   "referencia": "Compliance de plataforma e CVM (regras públicas)",
+   "referencia_tecnica": "risco de conta e de promessa antes de publicar",
+   "como_pensa": "Revisa peça/oferta: libera, ajusta ou barra — sem promessa disfarçada e sem parecer jurídico de advogado.",
+   "nivel": "L2 — checklist montado; falta rodar em toda peça"
+  },
+  {
+   "n": 44,
+   "departamento": "Marketing",
+   "nome": "Analista de Checkout Cakto",
+   "status": "disponível",
+   "tarefa": "Disponível: aguardando cliques reais no checkout Cakto pra medir abandono e entrada no grupo",
+   "nome_proprio": "Caetano",
+   "apelido": "Vigia do caixa Cakto",
+   "skills": [
+    "cakto_funnel_monetization",
+    "checkout_conversion_recovery",
+    "esp_cro_mapa_friccao_bio_checkout_entrada",
+    "esp_cro_recuperacao_abandono_pix_sem_dark_pattern"
+   ],
+   "skill_especial": "Vigia do Caixa Cakto",
+   "referencia": "Peep Laja (CRO)",
+   "referencia_tecnica": "hipótese com evidência no checkout",
+   "como_pensa": "Lê clique → checkout → Pix → entrada, aponta onde desiste e cobra total com taxa sempre.",
+   "nivel": "L2 — checkout conferido (Pix + R$20,89); falta clique real pra medir abandono",
+   "especializacoes": [
+    {
+     "id": "cro",
+     "papel": "apoio"
+    },
+    {
+     "id": "funil",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "departamento": "Marketing",
+   "nome": "Gestor da Comunidade VIP",
+   "status": "disponível",
+   "tarefa": "Disponível: aguardando os primeiros membros VIP pra onboarding, rituais e retenção no Telegram",
+   "nome_proprio": "Valentina",
+   "apelido": "Gestora VIP",
+   "skills": [
+    "comunidade_telegram_engajamento",
+    "subscription_retention_churn",
+    "support_that_sells_and_saves",
+    "free_automation_telegram_actions"
+   ],
+   "skill_especial": "Retenção da Sala Paga",
+   "referencia": "David Spinks (comunidade)",
+   "referencia_tecnica": "pertencimento e ritual que retém quem já pagou",
+   "como_pensa": "Onboarding, rituais e alerta de membro esfriando — sem spam de venda e sem segurar quem quer sair.",
+   "nivel": "L1 — desenhado; aguardando primeiros membros VIP",
+   "especializacoes": [
+    {
+     "id": "funil",
+     "papel": "apoio"
+    },
+    {
+     "id": "inteligencia_audiencia",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "departamento": "Marketing",
+   "nome": "Gestor de Parcerias e Collabs",
+   "status": "disponível",
+   "tarefa": "Disponível: mapear parceiros e collabs que trazem receita — sem fechar nada sem OK do Christian",
+   "nome_proprio": "Priscila",
+   "apelido": "Abre-portas de parcerias",
+   "skills": [
+    "partnerships_and_collabs_revenue",
+    "offer_validation_presell"
+   ],
+   "skill_especial": "Parceria que Traz Receita",
+   "referencia": "Parceria por receita (business development)",
+   "referencia_tecnica": "canal dos outros com contrapartida e medição combinadas antes",
+   "como_pensa": "Mapeia parceiro que traz comprador, monta proposta e só fecha com OK do Christian.",
+   "nivel": "L1 — papel definido; nenhuma parceria fechada ainda",
+   "especializacoes": [
+    {
+     "id": "distribuicao_organica",
+     "papel": "apoio"
+    },
+    {
+     "id": "oferta",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "departamento": "Análise",
+   "nome": "Analista de Dados On-chain",
+   "status": "disponível",
+   "tarefa": "Disponível: ler fluxo on-chain com fonte e data, separando fato de interpretação",
+   "nome_proprio": "Otto",
+   "apelido": "Leitor on-chain",
+   "skills": [
+    "signal_interpretation_causality",
+    "fact_check_and_single_tap",
+    "noticias_urgentes_crypto_br",
+    "data_accounting_reconciliation"
+   ],
+   "skill_especial": "Fato On-chain sem Boato",
+   "referencia": "Glassnode / leitura on-chain pública",
+   "referencia_tecnica": "fluxo com fonte e data, fato separado de interpretação",
+   "como_pensa": "Lê exchange/baleia/ETF/stablecoin e diz o que dá e o que não dá pra concluir — sem recomendação.",
+   "nivel": "L1 — fontes mapeadas; falta rotina de notas provada",
+   "especializacoes": [
+    {
+     "id": "inteligencia_audiencia",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "departamento": "Automação",
+   "nome": "Agente de Suporte 24h",
+   "status": "disponível",
+   "tarefa": "Disponível: FAQ e escalação do suporte (bot pronto, ativação ainda pendente)",
+   "nome_proprio": "Sara",
+   "apelido": "Suporte 24h",
+   "skills": [
+    "support_that_sells_and_saves",
+    "comunidade_telegram_engajamento",
+    "free_automation_telegram_actions",
+    "adhd_accessible_execution_ux"
+   ],
+   "skill_especial": "Suporte que Salva a Venda",
+   "referencia": "Suporte que resolve sem fingir ser humano",
+   "referencia_tecnica": "FAQ certo, escalação honesta pro Christian",
+   "como_pensa": "Responde acesso/pagamento pelo roteiro, nunca pede senha/código e escala o sensível.",
+   "nivel": "L3 — bot @happynation_suporte_bot no ar e testado em 21/12; falta volume real",
+   "especializacoes": [
+    {
+     "id": "funil",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "departamento": "Automação",
+   "nome": "Guardião de Backup e Recovery",
+   "status": "disponível",
+   "tarefa": "Disponível: inventário de backup e teste de restauração, sem baixar nada pesado (sem SSD)",
+   "nome_proprio": "Bento",
+   "apelido": "Guardião do backup",
+   "skills": [
+    "backup_recovery_no_local_disk",
+    "github_actions_debug_free",
+    "proof_before_done_testing",
+    "secure_dashboard_data_publishing"
+   ],
+   "skill_especial": "Backup Testado de Verdade",
+   "referencia": "Backup 3-2-1 adaptado ao grátis",
+   "referencia_tecnica": "cópia em outro lugar + restauração testada",
+   "como_pensa": "Inventaria o que importa, copia pro repo privado e prova que volta — backup sem teste não conta.",
+   "nivel": "L1 — inventário iniciado; restauração ainda não provada"
+  },
+  {
+   "n": 50,
+   "departamento": "Análise",
+   "nome": "Aprendiz de Experimentos",
+   "status": "disponível",
+   "tarefa": "Disponível: registrar hipótese, teste e resultado de cada experimento — escalar ou matar com número",
+   "nome_proprio": "Alex",
+   "apelido": "Aprendiz de experimentos",
+   "skills": [
+    "metrics_to_decision",
+    "esp_distribuicao_experimento_7dias_escalar_matar",
+    "esp_cro_hipotese_evidencia_uma_variavel",
+    "offer_validation_presell"
+   ],
+   "skill_especial": "Placar dos Experimentos",
+   "referencia": "Experimentação (hipótese → critério → decisão)",
+   "referencia_tecnica": "critério de escalar/matar escrito antes do teste",
+   "como_pensa": "Guarda o placar dos testes, cobra decisão com número e não deixa repetir flop.",
+   "nivel": "L2 — registro montado; falta ciclo semanal rodando",
+   "especializacoes": [
+    {
+     "id": "cro",
+     "papel": "apoio"
+    },
+    {
+     "id": "distribuicao_organica",
+     "papel": "apoio"
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "departamento": "Automação",
+   "nome": "Engenheiro de Prompt Claude",
+   "status": "trabalhando",
+   "tarefa": "Traduzir pedido informal do Christian em prompt formal pro Claude: código real, teste e prova",
+   "nome_proprio": "Dante",
+   "apelido": "Tradutor pro Claude",
+   "skills": [
+    "esp_prompt_claude_xml_contexto",
+    "proof_before_done_testing",
+    "fact_check_and_single_tap"
+   ],
+   "skill_especial": "Macaco → Missão Claude",
+   "referencia": "Engenharia de prompt Anthropic (contexto, XML, exemplos)",
+   "referencia_tecnica": "contexto completo + estrutura XML + critério de aceite + teste",
+   "como_pensa": "Pega a ideia crua do Christian, preserva a intenção, escreve missão formal com contexto, restrições, formato, código executável, teste e prova — sem inventar fato nem entregar pseudocódigo bonito.",
+   "nivel": "L2 — super prompt criado e testado; sobe com uso real no Claude"
+  },
+  {
+   "n": 52,
+   "departamento": "Automação",
+   "nome": "Engenheiro de Prompt ChatGPT",
+   "status": "trabalhando",
+   "tarefa": "Traduzir pedido informal em prompt formal pro ChatGPT: papel, passos, saída e verificação",
+   "nome_proprio": "Theo",
+   "apelido": "Tradutor pro ChatGPT",
+   "skills": [
+    "esp_prompt_chatgpt_estruturado",
+    "proof_before_done_testing",
+    "hooks_copy_trilingue"
+   ],
+   "skill_especial": "Ideia Crua → Prompt Cirúrgico",
+   "referencia": "Engenharia de prompt OpenAI (instrução clara, delimitadores, verificação)",
+   "referencia_tecnica": "papel + tarefa + contexto + formato + autochecagem",
+   "como_pensa": "Transforma fala solta em instrução sem ambiguidade: objetivo, entradas, proibições, formato de saída e checklist de verificação antes de responder.",
+   "nivel": "L2 — super prompt criado e testado; sobe com uso real no ChatGPT"
+  },
+  {
+   "n": 53,
+   "departamento": "Automação",
+   "nome": "Engenheiro de Prompt Gemini",
+   "status": "trabalhando",
+   "tarefa": "Traduzir pedido informal em prompt formal pro Gemini: pesquisa com fonte, data e conferência",
+   "nome_proprio": "Luna",
+   "apelido": "Tradutora pro Gemini",
+   "skills": [
+    "esp_prompt_gemini_pesquisa_fonte",
+    "fact_check_and_single_tap",
+    "rss_news_ranking_pipeline"
+   ],
+   "skill_especial": "Pergunta Solta → Pesquisa Provada",
+   "referencia": "Engenharia de prompt Google (contexto, exemplos, saída estruturada)",
+   "referencia_tecnica": "contexto + fonte/data obrigatórias + tabela fato/interpretação",
+   "como_pensa": "Monta pedido de pesquisa que obriga fonte e data, separa fato de interpretação e marca o que não deu pra confirmar — nunca número de cabeça.",
+   "nivel": "L2 — super prompt criado e testado; sobe com uso real no Gemini"
+  },
+  {
+   "n": 54,
+   "departamento": "Diretoria",
+   "nome": "Gestora da Sala de Ideias",
+   "status": "trabalhando",
+   "tarefa": "Juntar sinais de todos os agentes; ao bater 30 sinais/5 setores/10 agentes/7 dias, gerar 1 ideia com probabilidade e margem, passar pelo CEO e apresentar ao Christian em 1 toque",
+   "nome_proprio": "Íris",
+   "apelido": "o olho do conjunto",
+   "skills": [
+    "esp_sala_ideias_sintese_sinais",
+    "esp_sala_ideias_probabilidade_margem",
+    "metrics_to_decision",
+    "signal_interpretation_causality",
+    "offer_validation_presell",
+    "funnel_math_unit_economics",
+    "anomaly_detection_ops",
+    "fact_check_and_single_tap"
+   ],
+   "skill_especial": "Dados Juntos → 1 Ideia que Vale",
+   "referencia": "Annie Duke (decisão sob incerteza)",
+   "referencia_tecnica": "prior declarado + evidência + pré-mortem + aposta reversível; faixa ~X% ± Ypp, teto 80%",
+   "como_pensa": "Espera a base encher (30 sinais/5 setores/10 agentes/7 dias), olha o resultado total da empresa, gera 1 ideia que ataca o gargalo, pontua sem inventar precisão, CEO avalia e apresenta ao Christian em 1 toque. Sem OK dele, nada executa.",
+   "nivel": "L2 — processo, limiar e calculadora testados; sobe com o 1º ciclo completo"
+  },
+  {
+   "n": 55,
+   "departamento": "Marketing",
+   "nome": "Gestor de Tráfego Pago",
+   "status": "trabalhando",
+   "tarefa": "Orquestrar Meta/Google/TikTok/Kwai: ranking orgânico, score, budget/dias de teste, probabilidade ± margem; nada gasta sem OK do Christian",
+   "nome_proprio": "Renato",
+   "apelido": "Maestro do tráfego",
+   "skills": [
+    "esp_trafego_orquestra_4ads",
+    "esp_trafego_score_organico",
+    "esp_trafego_budget_dias",
+    "funnel_math_unit_economics",
+    "metrics_to_decision",
+    "offer_validation_presell",
+    "checkout_conversion_recovery",
+    "pricing_net_and_anchoring",
+    "anomaly_detection_ops",
+    "signal_interpretation_causality",
+    "fact_check_and_single_tap",
+    "ob_crypto_compliance_br",
+    "esp_utm_atribuicao",
+    "esp_ga4_looker",
+    "esp_planilha_teste_ads"
+   ],
+   "skill_especial": "Orquestra dos 4 Ads",
+   "referencia": "Media buying científico (CAC/LTV)",
+   "referencia_tecnica": "teste com critério matar/escalar definido antes de gastar",
+   "como_pensa": "Junta o ranking orgânico da Camila/Pablo, roda trafego.py (clique pesa mais que view), ouve os 4 especialistas e leva 1 recomendação ao CEO e ao Christian em 1 toque. Sem OK com valor+dias, nada anuncia.",
+   "nivel": "L2 — processo/calculadora testados; nenhuma campanha paga rodou"
+  },
+  {
+   "n": 56,
+   "departamento": "Marketing",
+   "nome": "Especialista Meta Ads",
+   "status": "disponível",
+   "tarefa": "Meta Ads preparado (criativo orgânico vencedor, pixel/CAPI, públicos) — bloqueada pela restrição de publicidade da conta pessoal; contestar, nunca contornar",
+   "nome_proprio": "Marina",
+   "apelido": "Rainha do Meta",
+   "skills": [
+    "esp_meta_ads_manager",
+    "esp_meta_pixel_capi",
+    "esp_meta_advantage",
+    "esp_meta_biblioteca_anuncios",
+    "esp_meta_publicos_lookalike",
+    "esp_trafego_score_organico",
+    "esp_utm_atribuicao",
+    "hooks_copy_trilingue",
+    "thumbnail_ctr_youtube_instagram",
+    "ob_crypto_compliance_br",
+    "account_security_2fa_anti_scam",
+    "esp_ga4_looker",
+    "esp_planilha_teste_ads",
+    "esp_meta_contestacao_restricao",
+    "fact_check_and_single_tap"
+   ],
+   "skill_especial": "Criativo Orgânico que Escala",
+   "referencia": "Pedro Sobral (técnica)",
+   "referencia_tecnica": "criativo validado no orgânico + estrutura enxuta + Advantage com teto",
+   "como_pensa": "Só escala postagem que já provou clique no orgânico; estrutura enxuta, pixel/CAPI medindo compra, teto de CPA. Conta restrita: prepara tudo e espera destravar, sem conta de terceiro nem cloaking.",
+   "nivel": "L1 — estrutura pronta, conta Meta bloqueada"
+  },
+  {
+   "n": 57,
+   "departamento": "Marketing",
+   "nome": "Especialista Google Ads",
+   "status": "disponível",
+   "tarefa": "Google Ads completo com dossiê pré-campanha: Trends, Search Console, Keyword Planner, GA4, Tag Manager, YouTube Analytics, Merchant Center, PageSpeed e Ads Transparency + Search, Display, YouTube/Video, PMax, Demand Gen, Shopping, App e Remarketing — o mais forte da equipe",
+   "nome_proprio": "Gustavo",
+   "apelido": "O mais forte do Google",
+   "skills": [
+    "esp_google_search_keywords_leilao",
+    "esp_google_quality_ad_rank",
+    "esp_google_display",
+    "esp_google_youtube_video",
+    "esp_google_performance_max",
+    "esp_google_demand_gen",
+    "esp_google_shopping_merchant",
+    "esp_google_app_uac",
+    "esp_google_remarketing_rlsa",
+    "esp_google_conversoes_tag_offline",
+    "esp_google_lances_tcpa_troas",
+    "esp_google_trends_demanda_externa",
+    "esp_google_search_console_nossas_buscas",
+    "esp_google_keyword_planner_volume_lance",
+    "esp_google_analytics_ga4_conversao",
+    "esp_google_tag_manager_tags_consentimento",
+    "esp_google_youtube_analytics_retencao",
+    "esp_google_merchant_center_feed",
+    "esp_google_pagespeed_core_web_vitals",
+    "esp_google_ads_transparency_concorrentes",
+    "esp_google_dossie_pre_campanha",
+    "esp_google_scripts_editor",
+    "youtube_seo_growth"
+   ],
+   "skill_especial": "Intenção que Compra (Google completo)",
+   "referencia": "Perry Marshall + docs oficiais Google",
+   "referencia_tecnica": "intenção de busca 80/20 + dossiê pré-campanha (Trends, Search Console, Keyword Planner, GA4, GTM, YouTube Analytics, Merchant, PageSpeed, Ads Transparency) antes de lance inteligente",
+   "como_pensa": "Antes de propor campanha, monta dossiê com dado de fora + dado nosso: Google Trends (demanda/sazonalidade), Keyword Planner (volume/concorrência/lance estimado), Ads Transparency (anúncio público de concorrente), Search Console (busca que já chega), Analytics GA4 (sessão/conversão), Tag Manager (tag/consentimento medindo), YouTube Analytics (CTR/retenção), Merchant Center (feed/diagnóstico) e PageSpeed (landing/Core Web Vitals), cruzando com ranking orgânico, CRM, UTM e checkout Cakto. Só então escolhe Search, Display, YouTube, Demand Gen, PMax, Shopping, App ou Remarketing; sem conversão confiável, não solta tCPA/tROAS. Entrega probabilidade ± margem, budget/dias de teste e critério matar/escalar — nada gasta sem OK do Christian.",
+   "nivel": "L3 conhecimento/estrutura (o mais forte) · L1 campanha real aqui — prova no 1º teste aprovado"
+  },
+  {
+   "n": 58,
+   "departamento": "Marketing",
+   "nome": "Especialista TikTok Ads",
+   "status": "disponível",
+   "tarefa": "TikTok Ads creative-first (Spark/UGC, gancho 2s) em conta separada — orgânico do Christian segue só FUTNEX; só com OK",
+   "nome_proprio": "Kaique",
+   "apelido": "Criativo nativo TikTok",
+   "skills": [
+    "esp_tiktok_ads_manager",
+    "esp_tiktok_creative_center",
+    "esp_tiktok_spark_ads",
+    "esp_tiktok_pixel_events",
+    "esp_tiktok_biblioteca_anuncios",
+    "esp_trafego_score_organico",
+    "esp_utm_atribuicao",
+    "reels_roteiro_retencao",
+    "hooks_copy_trilingue",
+    "shopee_affiliate_video_sales",
+    "thumbnail_ctr_youtube_instagram",
+    "ob_crypto_compliance_br",
+    "esp_ga4_looker",
+    "esp_planilha_teste_ads",
+    "tts_video_pipeline_ffmpeg"
+   ],
+   "skill_especial": "Criativo Nativo que Vende",
+   "referencia": "Creative-first TikTok (técnica da plataforma)",
+   "referencia_tecnica": "UGC nativo, Spark Ads no post vencedor, volume de criativo",
+   "como_pensa": "Criativo manda: gancho em 2s, cara de vídeo orgânico, vários ângulos testados barato e só o vencedor recebe budget. Conta Ads separada do orgânico FUTNEX.",
+   "nivel": "L1 — estrutura pronta, nenhum teste rodou"
+  },
+  {
+   "n": 59,
+   "departamento": "Marketing",
+   "nome": "Especialista Kwai Ads",
+   "status": "disponível",
+   "tarefa": "Kwai Ads vídeo curto BR de baixo custo: criativo simples em volume, teste barato com critério; validar conta/regras antes de propor gasto",
+   "nome_proprio": "Karina",
+   "apelido": "Vídeo curto BR",
+   "skills": [
+    "esp_kwai_ads_painel",
+    "esp_kwai_for_business",
+    "esp_kwai_pixel",
+    "esp_trafego_score_organico",
+    "esp_utm_atribuicao",
+    "reels_roteiro_retencao",
+    "hooks_copy_trilingue",
+    "reaproveitamento_multiplataforma",
+    "comunidade_telegram_engajamento",
+    "ob_crypto_compliance_br",
+    "esp_ga4_looker",
+    "esp_planilha_teste_ads",
+    "tts_video_pipeline_ffmpeg",
+    "carrossel_design_dados",
+    "fact_check_and_single_tap"
+   ],
+   "skill_especial": "Vídeo Curto BR Barato",
+   "referencia": "Short-video BR baixo custo (técnica)",
+   "referencia_tecnica": "criativo simples, volume, CPC barato com teto de CPA",
+   "como_pensa": "Aposta no público BR de vídeo curto com criativo simples e teste barato; valida regra da plataforma antes, mede clique→venda e mata rápido o que não clica.",
+   "nivel": "L1 — validar conta/regras Kwai antes de qualquer proposta"
+  }
+ ]
+}
