@@ -17,7 +17,8 @@ header p{margin-top:6px;font-size:20px;color:#c4d2ee;max-width:520px;line-height
 #bar button{background:#0d1526;color:#dbe6ff;border:1px solid #2a3a5f;border-radius:8px;padding:13px 17px;min-height:54px;font-size:18px;font-weight:700;cursor:pointer}
 #bar button:hover,#bar button.on{background:#ffc61a;color:#111;border-color:#ffc61a}
 #hint{position:absolute;left:28px;bottom:84px;z-index:5;color:#c4d2ee;font-size:17px;background:#0a1120cc;padding:6px 10px;border-radius:6px;text-shadow:0 1px 8px #000}
-#panel{width:380px;flex:none;background:#0a1120;border-left:1px solid #1d2a47;display:flex;flex-direction:column}
+#panel{width:380px;flex:none;background:#0a1120;border-left:1px solid #1d2a47;display:none;flex-direction:column}
+#panel.open{display:flex}
 #panel h2{font-size:26px;padding:18px 18px 4px}
 #panel .sub{padding:0 18px 12px;color:#c4d2ee;font-size:18px;line-height:1.5}
 #estado-status.selo-ok{color:#7ee2ae}#estado-status.selo-atrasado{color:#ffc61a}#estado-status.selo-velho{color:#ff9d7a;font-weight:700}
@@ -151,6 +152,13 @@ body.com-alerta #topo{padding-top:104px}
 @keyframes festa-danca{from{transform:rotate(-9deg) translateY(0)}to{transform:rotate(9deg) translateY(-16px)}}
 #festa-titulo{font-size:34px;font-weight:900;color:#ffc61a;line-height:1.25;margin:8px 0}
 #festa-texto{font-size:21px;line-height:1.45}
+#festa-zoom,.ver-ganhador{margin-top:14px;min-height:56px;padding:12px 22px;font-size:20px;font-weight:800;background:#35d07f;color:#06281a;border:2px solid #7ee2ae;border-radius:12px;cursor:pointer}
+.ver-ganhador{margin:4px 0 8px 10px;min-height:48px;font-size:18px}
+#zoom-ganhador{display:none;position:fixed;left:50%;top:86px;transform:translateX(-50%);z-index:45;background:#0a1120f2;border:4px solid #35d07f;border-radius:16px;padding:16px 26px;text-align:center;color:#fff;box-shadow:0 16px 60px #000d;max-width:calc(100vw - 32px)}
+#zoom-ganhador.show{display:block}
+#zoom-ganhador .nome{font-size:44px;font-weight:900;color:#ffc61a;line-height:1.15}
+#zoom-ganhador .sub{font-size:20px;color:#c4d2ee}
+#zoom-fechar{margin-top:10px;min-height:48px;padding:8px 20px;font-size:18px;font-weight:800;background:#ffc61a;color:#111;border:0;border-radius:10px;cursor:pointer}
 #festa-fechar{margin-top:14px;min-height:56px;padding:12px 26px;font-size:21px;font-weight:800;background:#ffc61a;color:#111;border:2px solid #ffe08a;border-radius:12px;cursor:pointer}
 #setores button.festa-setor{outline:5px solid #35d07f;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){
@@ -178,13 +186,13 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
   <canvas id="cv"></canvas>
   <div id="topo">
   <header><h1>Escritório Bombom</h1>
-  <p><span id="contagem-agentes">…</span> agentes, cada um no seu escritório. Toque num setor pra ver SÓ ele, grande. Toque de novo pra voltar.</p></header>
+  <p><span id="contagem-agentes">…</span> agentes, setor por setor. Toque num setor pra isolar.</p></header>
   <nav id="setores" aria-label="Setores do escritório"></nav>
-  <section id="eficacia" aria-label="Eficácia da equipe">
+  <section id="eficacia" class="minimizada" aria-label="Eficácia da equipe">
     <div id="eficacia-cab" title="Arraste pra mover a barra">
       <span class="alca" aria-hidden="true">⠿</span>
       <h2>Eficácia da equipe</h2>
-      <button id="eficacia-min" type="button" aria-label="Minimizar barra de eficácia" aria-expanded="true">–</button>
+      <button id="eficacia-min" type="button" aria-label="Restaurar barra de eficácia" aria-expanded="false">+</button>
     </div>
     <div id="eficacia-corpo">
     <p class="formula">Fórmula: eficácia = funcionários com tarefa/heartbeat comprovado no período ÷ total × 100. Arraste pelo título pra tirar da frente; toque em – pra minimizar.</p>
@@ -193,11 +201,11 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
     <p class="falta" id="eficacia-falta">Pra barra acender falta: registro de tarefas concluídas ou heartbeat por agente no estado.json. Sem essa prova, fica “sem dado ainda” — nunca % inventada.</p>
     </div>
   </section>
-  <section id="ranking" aria-label="Ranking do lanchinho">
+  <section id="ranking" class="minimizado" aria-label="Ranking do lanchinho">
     <div id="ranking-cab" title="Arraste pra mover o painel">
       <span class="alca" aria-hidden="true">⠿</span>
       <h2>🥪 Ranking do lanchinho</h2>
-      <button id="ranking-min" type="button" aria-label="Minimizar ranking do lanchinho" aria-expanded="true">–</button>
+      <button id="ranking-min" type="button" aria-label="Restaurar ranking do lanchinho" aria-expanded="false">+</button>
     </div>
     <div id="ranking-corpo">
     <p class="formula">Ponto de verdade: entrega boa +2 · morgada -1 · alucinação pega -2 · tarefa feita +3. Quem pontua é chamado mais e vira exemplo; quem cai entra em treinamento. Arraste pelo título; toque em – pra minimizar.</p>
@@ -250,15 +258,17 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
     <div id="festa-palhaco" aria-hidden="true">🤡</div>
     <div id="festa-titulo">🎉 META BATIDA! 🎉</div>
     <div id="festa-texto"></div>
+    <button id="festa-zoom" type="button">🔍 Ver ganhador (zoom)</button>
     <button id="festa-fechar" type="button">Fechar a festa</button>
   </div>
 </div>
+<div id="zoom-ganhador" role="status"><div class="sub">🔍 Zoom no ganhador</div><div class="nome" id="zoom-nome"></div><div class="sub" id="zoom-sub"></div><button id="zoom-fechar" type="button">Fechar zoom</button></div>
 <div id="vazio"></div><div id="bar"></div>
-  <div id="hint">arrastar = mover · roda do mouse = zoom</div>
+  <div id="hint" style="display:none">arrastar = mover · roda do mouse = zoom</div>
  </div>
  <aside id="panel"><h2>O que tá acontecendo</h2>
   <div class="sub" id="estado-status">Estado embutido (base 21/12/2026, agentes 60–64 de 22/12) + animação simulada. Não é telemetria ao vivo. Conferindo estado.json…</div>
-  <div id="real-vs-simulado"><b>Real:</b> chat/maestro quando você pede, e a contagem/lista de agentes do estado.json.<br><b>Simulado:</b> animação e status “trabalhando/disponível” de cada agente — sem heartbeat, não é telemetria ao vivo.</div>
+  <details id="real-vs-simulado"><summary><b>Real:</b> chat/maestro e lista do estado · <b>Simulado:</b> animação/status — toque pra detalhe</summary><span id="real-vs-detalhe"></span></details>
   <div id="crm">
   <div class="sub" style="padding:0">Coleta real do CRM em <b>21/12/2026</b>. Número ausente = fonte indisponível, nunca inventado.</div>
   <div class="tot">
@@ -475,7 +485,7 @@ const EMPTY=[];
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 let W=0,H=0,DPR=1;
 const cam={x:0,y:0,z:.5,tx:0,ty:0,tz:.5};
-let selected=null,hover=null,showNames=true,time=0;
+let selected=null,hover=null,showNames=false,time=0;
 let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem('bombom-favs')||'[]'));}catch(e){}
 function saveFavs(){try{localStorage.setItem('bombom-favs',JSON.stringify([...favs]));}catch(e){}}
 function toggleFav(a){favs.has(a.n)?favs.delete(a.n):favs.add(a.n);saveFavs();
@@ -608,7 +618,7 @@ function workstation(a,t){
   box(x+.55,y+1.72,.93,1.0,.34,.05,"#1f2937");           /* teclado */
   box(x+1.68,y+1.66,.93,.34,.42,.04,"#f3f4f6");          /* papel */
   if(a.action!=="cafe")box(x+.14,y+1.7,.93,.22,.22,.26,"#dc2626"); /* caneca */
-  if(a.status==="trabalhando"&&a.action==="reuniao"){   /* balão de fala */
+  if(a.status==="trabalhando"&&a.action==="reuniao"&&(a===selected||a===hover)){   /* balão só no focado, sem poluir */
     const bp=P(x+1.9,y+.4,2.6+Math.sin(ph*2)*.06);
     ctx.fillStyle="#fff";ctx.fillRect(bp[0],bp[1],34/cam.z,22/cam.z);
     ctx.fillStyle="#111";ctx.font="800 "+(15/cam.z)+"px system-ui";ctx.textAlign="center";
@@ -621,14 +631,13 @@ function workstation(a,t){
 }
 let labelRects=[];
 function label(a){
-  if(!showNames)return;
   const hot0=a===selected||a===hover;
-  if(mode==='all'&&!searchQuery&&cam.z<.62&&!hot0)return; /* prédio todo longe: sem poluir */
+  if(!showNames&&!hot0)return; /* limpo: nome só no hover/toque/selecionado/ganhador */
   const anchor=P(a.cellx+CELLW/2,a.celly+.3,2.55);
   const p=[anchor[0]*cam.z+cam.x,anchor[1]*cam.z+cam.y];
   const hot=a===selected||a===hover;
   const rotulo=a.nomeProprio+' · '+a.short;
-  ctx.font="800 16px system-ui";
+  ctx.font="800 18px system-ui";
   const w=ctx.measureText(rotulo).width+30;
   const stagger=((a.n%3)-1)*16;
   const lx=p[0]-w/2,ly=p[1]-26+stagger;
@@ -641,9 +650,6 @@ function label(a){
   ctx.beginPath();ctx.arc(lx+13,ly+15,5,0,7);ctx.fill();
   ctx.fillStyle=hot?"#111":"#fff";ctx.textAlign="center";
   ctx.fillText(rotulo,p[0]+7,ly+21);
-  ctx.font="700 13px system-ui";ctx.fillStyle=shade(sectorOf(a.room).wall,2.6);
-  ctx.shadowColor="#000";ctx.shadowBlur=4;
-  ctx.fillText(a.room+" · sala "+a.n,p[0],ly+45);ctx.shadowBlur=0;
 }
 function draw(t){
   ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -675,6 +681,17 @@ function draw(t){
   empties.forEach(e=>items.push({d:e.cellx+e.celly+4,f:()=>emptyRoom(e,t)}));
   items.sort((p,q)=>p.d-q.d).forEach(i=>i.f());
   ctx.restore();
+  /* setor rotulado GRANDE e limpo: 1 placa por setor, agentes juntos */
+  const grupos={};visibleAgents.forEach(a=>{(grupos[a.room]=grupos[a.room]||[]).push(a);});
+  Object.entries(grupos).forEach(([setor,lista])=>{
+    const minx=Math.min(...lista.map(a=>a.cellx)),miny=Math.min(...lista.map(a=>a.celly));
+    const anchor=P(minx+CELLW/2,miny+.1,3.9);
+    const px=anchor[0]*cam.z+cam.x,py=anchor[1]*cam.z+cam.y;
+    const txt=setor.toUpperCase()+" · "+lista.length;
+    ctx.font="900 24px system-ui";const w=ctx.measureText(txt).width+36;
+    ctx.fillStyle=sectorOf(setor).wall;ctx.fillRect(px-w/2,py-20,w,40);
+    ctx.strokeStyle="#ffc61a";ctx.lineWidth=2;ctx.strokeRect(px-w/2,py-20,w,40);
+    ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(txt,px,py+8);});
   labelRects=[];[...visibleAgents].sort((a,b)=>(b===selected||b===hover)-(a===selected||a===hover)).forEach(label);
 }
 /* ---------- câmera, interação, painel ---------- */
@@ -743,8 +760,8 @@ const helpBtn=document.createElement("button");helpBtn.textContent="❓ Ajuda";
 helpBtn.onclick=()=>{const a=document.getElementById("ajuda");a.classList.toggle("show");
   helpBtn.classList.toggle("on",a.classList.contains("show"));};bar.appendChild(helpBtn);
 const panelBtn=document.createElement("button");panelBtn.textContent="☰ Agentes";
-panelBtn.onclick=()=>document.getElementById("panel").classList.toggle("open");bar.appendChild(panelBtn);
-const nameBtn=document.createElement("button");nameBtn.textContent="🏷 Nomes";nameBtn.className="on";
+panelBtn.onclick=()=>{document.getElementById("panel").classList.toggle("open");resize();fit();};bar.appendChild(panelBtn);
+const nameBtn=document.createElement("button");nameBtn.textContent="🏷 Nomes";
 nameBtn.onclick=()=>{showNames=!showNames;nameBtn.className=showNames?"on":"";};bar.appendChild(nameBtn);
 const list=document.getElementById("list");let buttons={};
 function buildList(){const q=searchQuery;list.innerHTML="";buttons={};let shown=0;
@@ -939,14 +956,52 @@ function aplicarRanking(ranking){
     else d.textContent=txt;lista.appendChild(d);};
   const top=dados&&Array.isArray(dados.top)?dados.top.filter(x=>x&&typeof x.nome_proprio==="string"&&typeof x.pontos==="number"):[];
   if(!top.length){linha("sem dado ainda — nenhum ponto registrado. Pede uma peça pra equipe no chat.");return;}
-  top.slice(0,5).forEach((x,i)=>linha((i+1)+". 🥪 "+x.nome_proprio+(x.departamento?" ("+x.departamento+")":"")+" — "+x.pontos+" pts",i===0));
+  const botaoZoom=(nome,setor)=>{const b=document.createElement("button");b.type="button";b.className="ver-ganhador";
+    b.textContent="🔍 Ver ganhador";b.onclick=()=>zoomGanhador(nome,setor);lista.appendChild(b);};
+  top.slice(0,5).forEach((x,i)=>{linha((i+1)+". 🥪 "+x.nome_proprio+(x.departamento?" ("+x.departamento+")":"")+" — "+x.pontos+" pts",i===0);
+    if(i===0)botaoZoom(x.nome_proprio,x.departamento);});
   const mes=dados.funcionario_mes;
-  if(mes&&typeof mes.nome_proprio==="string")
-    linha("🏆 Funcionário do mês: 🥪 "+mes.nome_proprio+" — "+mes.pontos_mes+" pts neste mês",true);
+  if(mes&&typeof mes.nome_proprio==="string"){linha("🏆 Funcionário do mês: 🥪 "+mes.nome_proprio+" — "+mes.pontos_mes+" pts neste mês",true);
+    botaoZoom(mes.nome_proprio,mes.departamento);}
   const treino=Array.isArray(dados.treinamento)?dados.treinamento.filter(x=>x&&typeof x.nome_proprio==="string"):[];
   if(treino.length)
     linha("🎓 Em treinamento: "+treino.map(x=>x.nome_proprio+" ("+x.pontos+" pts)").join(", "));
 }
+/* Zoom no ganhador: isola o setor dele, câmera amplia na mesa, nome GRANDE.
+   Defeito real 22/12/2026: festa sem zoom, dono não viu quem ganhou. */
+function acharAgenteGanhador(nome){
+  const alvo=normTxt(nome||"");if(!alvo)return null;
+  return AGENTS.find(a=>normTxt(a.nomeProprio)===alvo)||
+    AGENTS.find(a=>normTxt(a.nomeProprio).startsWith(alvo))||null;
+}
+function escolherGanhadorDemo(ranking,param){
+  if(param&&String(param).trim())return String(param).trim();
+  const mes=ranking&&ranking.funcionario_mes;
+  if(mes&&typeof mes.nome_proprio==="string")return mes.nome_proprio;
+  const top=ranking&&Array.isArray(ranking.top)?ranking.top[0]:null;
+  if(top&&typeof top.nome_proprio==="string"&&top.pontos>0)return top.nome_proprio;
+  return "Jarvis"; /* exemplo da demonstração, rotulado como demonstração */
+}
+let ultimoZoomGanhador=null;
+function zoomGanhador(nome,setor){
+  const a=acharAgenteGanhador(nome);
+  const banner=document.getElementById("zoom-ganhador");
+  if(banner){
+    document.getElementById("zoom-nome").textContent="🥪 "+(a?a.nomeProprio:(nome||"Ganhador"));
+    document.getElementById("zoom-sub").textContent=a
+      ?(a.name+" · setor "+a.room+" isolado e ampliado na mesa dele")
+      :("setor "+(setor||"")+" — agente não achado na sala, isolando o setor");
+    banner.className="show";
+  }
+  const sala=a?a.room:setor;
+  if(sala&&SECTORS.some(x=>x.id===sala))setMode(sala);
+  if(a){a.sx=undefined;a.sy=undefined;focusAgent(a);
+    cam.tz=2.2;cam.tx=W/2-a.sx*cam.tz;cam.ty=H/2-a.sy*cam.tz+90;}
+  ultimoZoomGanhador={nome:a?a.nomeProprio:nome,setor:sala||setor||"",zoom:cam.tz,mode};
+  return ultimoZoomGanhador;
+}
+document.getElementById("zoom-fechar").addEventListener("click",()=>{
+  document.getElementById("zoom-ganhador").className="";});
 let festaTimer=null;
 function fecharFesta(){
   const el=document.getElementById("festa");if(!el)return;
@@ -963,8 +1018,11 @@ function aplicarFesta(festa){
   if(!ativa){el.className="";return;}
   let vista="";try{vista=localStorage.getItem("hn-festa-vista")||"";}catch(e){}
   if(f.id&&vista===String(f.id)){el.className="";return;}
+  document.getElementById("festa-titulo").textContent=f.demo
+    ?"🎉 DEMONSTRAÇÃO 🎉":"🎉 META BATIDA! 🎉";
   const texto=document.getElementById("festa-texto");
-  texto.textContent=f.rotulo.trim()+(f.agente?" — festa na mesa de "+f.agente+(f.setor?" ("+f.setor+")":"")+"!":"!");
+  texto.textContent=f.rotulo.trim()+(f.agente?" — festa na mesa de "+f.agente+(f.setor?" ("+f.setor+")":"")+"!":"!")+
+    (f.demo?" Demonstração, meta não batida.":"");
   /* destaca o setor vencedor nos botões grandes */
   document.querySelectorAll("#setores button").forEach(b=>{
     b.classList.toggle("festa-setor",!!f.setor&&b.textContent.includes(f.setor));});
@@ -1003,6 +1061,21 @@ function aplicarFesta(festa){
   },33);
 }
 document.getElementById("festa-fechar").addEventListener("click",fecharFesta);
+document.getElementById("festa-zoom").addEventListener("click",()=>{
+  const f=festaAtual;fecharFesta();if(f)zoomGanhador(f.agente,f.setor);});
+/* ?festa=demo abre a festa de demonstração com zoom no ganhador.
+   Rotulada demonstração: abrir o link NÃO bate meta nenhuma. */
+function abrirFestaDemo(){
+  const params=new URLSearchParams(location.search);
+  if(params.get("festa")!=="demo"&&!params.get("ganhador"))return false;
+  const nome=escolherGanhadorDemo(rankingAtual,params.get("ganhador"));
+  const a=acharAgenteGanhador(nome);
+  aplicarFesta({ativo:true,demo:true,id:"demo-"+Date.now(),
+    rotulo:"Demonstração da festa de meta — fogos, chuva de dinheiro e palhaço, do jeito que vai ser quando bater",
+    agente:a?a.nomeProprio:nome,setor:a?a.room:""});
+  zoomGanhador(nome,a?a.room:"");
+  return true;
+}
 function aplicarAlerta(alerta){
   const el=document.getElementById("alerta");if(!el)return;
   const ativo=!!(alerta&&alerta.ativo===true&&typeof alerta.texto==="string"&&alerta.texto.trim());
@@ -1015,7 +1088,7 @@ function aplicarAlerta(alerta){
   document.body.classList.add("com-alerta");
 }
 function aplicarSimuladoVsReal(sv){
-  const el=document.getElementById("real-vs-simulado");if(!el||!sv||typeof sv!=="object")return;
+  const el=document.getElementById("real-vs-detalhe");if(!el||!sv||typeof sv!=="object")return;
   const lista=v=>Array.isArray(v)?v.filter(x=>typeof x==="string"&&x.trim()):[];
   const real=lista(sv.real),sim=lista(sv.simulado);
   if(!real.length&&!sim.length)return;
@@ -1111,6 +1184,7 @@ async function atualizarPlacarVivo(){
   }catch(e){/* silêncio honesto: mantém o que o estado.json mostrou */}
 }
 atualizarPlacarVivo();
+setTimeout(abrirFestaDemo,900); /* espera o placar vivo pra zoom no ganhador certo */
 setInterval(atualizarPlacarVivo,ESTADO_INTERVALO_MS);
 atualizarEstado();
 estadoTimer=setInterval(atualizarEstado,ESTADO_INTERVALO_MS);
@@ -1250,7 +1324,7 @@ window.__bombom={AGENTS,SECTORS,ESP_LABEL,espTexto,draw,focusAgent,focusSector,f
   function limitar(x,y){const r=box.getBoundingClientRect();return[Math.max(4,Math.min(x,innerWidth-Math.min(r.width,120)-4)),Math.max(4,Math.min(y,innerHeight-64))];}
   function mover(x,y){const[l,t]=limitar(x,y);box.classList.add('arrastada');box.style.left=l+'px';box.style.top=t+'px';box.style.width=Math.min(980,innerWidth-16)+'px';}
   function aplicarMin(min){box.classList.toggle('minimizada',min);btn.textContent=min?'+':'–';btn.setAttribute('aria-expanded',String(!min));btn.setAttribute('aria-label',min?'Restaurar barra de eficácia':'Minimizar barra de eficácia');}
-  try{const salvo=JSON.parse(localStorage.getItem(CHAVE)||'null');if(salvo){if(salvo.min)aplicarMin(true);if(salvo.arrastada&&isFinite(salvo.x)&&isFinite(salvo.y))mover(salvo.x,salvo.y);}}catch(e){}
+  try{const salvo=JSON.parse(localStorage.getItem(CHAVE)||'null');aplicarMin(!(salvo&&salvo.min===false));if(salvo){if(salvo.arrastada&&isFinite(salvo.x)&&isFinite(salvo.y))mover(salvo.x,salvo.y);}}catch(e){}
   btn.addEventListener('click',e=>{e.stopPropagation();aplicarMin(!box.classList.contains('minimizada'));salvar();});
   btn.addEventListener('pointerdown',e=>e.stopPropagation());
   let arrasto=null;
@@ -1279,7 +1353,7 @@ window.__bombom={AGENTS,SECTORS,ESP_LABEL,espTexto,draw,focusAgent,focusSector,f
   function limitar(x,y){const r=box.getBoundingClientRect();return[Math.max(4,Math.min(x,innerWidth-Math.min(r.width,120)-4)),Math.max(4,Math.min(y,innerHeight-64))];}
   function mover(x,y){const[l,t]=limitar(x,y);box.classList.add('arrastado');box.style.left=l+'px';box.style.top=t+'px';box.style.width=Math.min(980,innerWidth-16)+'px';}
   function aplicarMin(min){box.classList.toggle('minimizado',min);btn.textContent=min?'+':'–';btn.setAttribute('aria-expanded',String(!min));btn.setAttribute('aria-label',min?'Restaurar ranking do lanchinho':'Minimizar ranking do lanchinho');}
-  try{const salvo=JSON.parse(localStorage.getItem(CHAVE)||'null');if(salvo){if(salvo.min)aplicarMin(true);if(salvo.arrastado&&isFinite(salvo.x)&&isFinite(salvo.y))mover(salvo.x,salvo.y);}}catch(e){}
+  try{const salvo=JSON.parse(localStorage.getItem(CHAVE)||'null');aplicarMin(!(salvo&&salvo.min===false));if(salvo){if(salvo.arrastado&&isFinite(salvo.x)&&isFinite(salvo.y))mover(salvo.x,salvo.y);}}catch(e){}
   btn.addEventListener('click',e=>{e.stopPropagation();aplicarMin(!box.classList.contains('minimizado'));salvar();});
   btn.addEventListener('pointerdown',e=>e.stopPropagation());
   let arrasto=null;
