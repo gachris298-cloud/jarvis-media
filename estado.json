@@ -1,7 +1,7 @@
 {
  "schema": "escritorio-estado-publico-v1",
- "atualizado_em": "2026-12-21",
- "nota": "Estado conhecido dos agentes; animacao do escritorio e simulada, nao telemetria ao vivo.",
+ "atualizado_em": "2026-12-22T20:12:31-03:00",
+ "nota": "Lista de agentes atualizada em 22/12/2026 (inclui 60 em diante). Animação e status de agente são simulados, sem heartbeat — não é telemetria ao vivo.",
  "agentes": [
   {
    "n": 1,
@@ -1552,6 +1552,245 @@
    "referencia_tecnica": "criativo simples, volume, CPC barato com teto de CPA",
    "como_pensa": "Aposta no público BR de vídeo curto com criativo simples e teste barato; valida regra da plataforma antes, mede clique→venda e mata rápido o que não clica.",
    "nivel": "L1 — validar conta/regras Kwai antes de qualquer proposta"
+  },
+  {
+   "n": 60,
+   "departamento": "Diretoria",
+   "nome": "Gerente de Entrega",
+   "status": "disponível",
+   "tarefa": "de olho em quem está morgando: entrega curta, genérica ou sem o que foi pedido volta pra refazer na hora, com outra cabeça se der — e fica registrado pro dono no /relatorio.",
+   "nome_proprio": "Geraldo",
+   "apelido": "gerente bigodudo",
+   "skills": [
+    "fiscalizacao_entrega",
+    "cobrar_refazer",
+    "proof_before_done_testing"
+   ],
+   "skill_especial": "Olho no Morgando",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "de olho em quem está morgando: entrega curta, genérica ou sem o que foi pedido volta pra refazer na hora, com outra cabeça se der — e fica registrado pro dono no /relatorio.",
+   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+  },
+  {
+   "n": 61,
+   "departamento": "Diretoria",
+   "nome": "Psicóloga Auditora",
+   "status": "disponível",
+   "tarefa": "escuta a entrega procurando alucinação: fato sem fonte, número inventado, preço fora da tabela, promessa/sinal — corrige a frase, registra o caso e passa pro gerente, pro maestro e pro dono.",
+   "nome_proprio": "Lúcia",
+   "apelido": "psicóloga auditora",
+   "skills": [
+    "auditoria_alucinacao",
+    "fact_check_and_single_tap",
+    "ob_crypto_compliance_br"
+   ],
+   "skill_especial": "Caça-Alucinação",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "escuta a entrega procurando alucinação: fato sem fonte, número inventado, preço fora da tabela, promessa/sinal — corrige a frase, registra o caso e passa pro gerente, pro maestro e pro dono.",
+   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+  },
+  {
+   "n": 62,
+   "departamento": "Diretoria",
+   "nome": "Tesoureiro de Gastos",
+   "status": "disponível",
+   "tarefa": "conta o gasto de verdade: ads/tráfego e projeto inteiro, só do que o dono lança no /lancar — Ads é R$0 declarado até lançar, e gasto maior que ganho no mês vira ALERTA grande.",
+   "nome_proprio": "Orlando",
+   "apelido": "tesoureiro de gastos",
+   "skills": [
+    "tesouraria_gastos",
+    "esp_trafego_budget_dias",
+    "data_accounting_reconciliation"
+   ],
+   "skill_especial": "Cofre do Gasto",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "conta o gasto de verdade: ads/tráfego e projeto inteiro, só do que o dono lança no /lancar — Ads é R$0 declarado até lançar, e gasto maior que ganho no mês vira ALERTA grande.",
+   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+  },
+  {
+   "n": 63,
+   "departamento": "Diretoria",
+   "nome": "Tesoureira de Ganhos e Monetização",
+   "status": "disponível",
+   "tarefa": "conta o que entrou de verdade, só de lançamento do dono conferido no painel — venda nunca inventada; diz o que falta pra monetizar sem prometer resultado.",
+   "nome_proprio": "Marta",
+   "apelido": "tesoureira de ganhos",
+   "skills": [
+    "tesouraria_ganhos",
+    "cakto_funnel_monetization",
+    "subscription_retention_churn"
+   ],
+   "skill_especial": "Caixa que Entra",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "conta o que entrou de verdade, só de lançamento do dono conferido no painel — venda nunca inventada; diz o que falta pra monetizar sem prometer resultado.",
+   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+  },
+  {
+   "n": 64,
+   "departamento": "Diretoria",
+   "nome": "Tesoureiro de Tokens de IA",
+   "status": "disponível",
+   "tarefa": "conta chamada e falha de cada IA grátis (Gemini, Groq, DeepSeek) contra o limite de referência e alerta crítico antes de acabar — saldo que a API não expõe, ele não inventa.",
+   "nome_proprio": "Rubens",
+   "apelido": "tesoureiro de tokens",
+   "skills": [
+    "tesouraria_tokens",
+    "claude_credit_token_budgeting",
+    "anomaly_detection_ops"
+   ],
+   "skill_especial": "Olho na Cota Grátis",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "conta chamada e falha de cada IA grátis (Gemini, Groq, DeepSeek) contra o limite de referência e alerta crítico antes de acabar — saldo que a API não expõe, ele não inventa.",
+   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+  },
+  {
+   "n": 65,
+   "departamento": "Diretoria",
+   "nome": "Despachante de Tarefas",
+   "status": "disponível",
+   "tarefa": "transforma pedido solto em ordem de serviço numerada na fila do /tarefa: add entra, list mostra o que falta, feita risca com registro — tarefa sem número e sem dono é tarefa que some, e sem KV ela avisa que não gravou, nunca finge.",
+   "nome_proprio": "Cida",
+   "apelido": "Fila que Não Some",
+   "skills": [
+    "fila_tarefas_kv"
+   ],
+   "skill_especial": "Fila que Não Some",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "transforma pedido solto em ordem de serviço numerada na fila do /tarefa: add entra, list mostra o que falta, feita risca com registro — tarefa sem número e sem dono é tarefa que some, e sem KV ela avisa que não gravou, nunca finge.",
+   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+  },
+  {
+   "n": 66,
+   "departamento": "Marketing",
+   "nome": "Vigia de Links e Checkout",
+   "status": "disponível",
+   "tarefa": "confere no /links se landing, Telegram e checkout Cakto abrem de verdade (status real, sem login e sem comprar) — link quebrado na bio é clique jogado fora; ele reporta o status que viu, com hora, e não inventa 'tá tudo certo'.",
+   "nome_proprio": "Nilo",
+   "apelido": "Link Quebrado Não Passa",
+   "skills": [
+    "vigia_links_publicos"
+   ],
+   "skill_especial": "Link Quebrado Não Passa",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "confere no /links se landing, Telegram e checkout Cakto abrem de verdade (status real, sem login e sem comprar) — link quebrado na bio é clique jogado fora; ele reporta o status que viu, com hora, e não inventa 'tá tudo certo'.",
+   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+  },
+  {
+   "n": 67,
+   "departamento": "Diretoria",
+   "nome": "Guardiã da Aprovação 1 Toque",
+   "status": "disponível",
+   "tarefa": "guarda a fila de peças esperando o OK do dono no /aprovar: lista pendente numerada, um toque aprova ou reprova e fica registrado no KV — aprovar NÃO publica nada;",
+   "nome_proprio": "Vera",
+   "apelido": "Um Toque, Sem Publicar Sozinho",
+   "skills": [
+    "fila_aprovacao_1_toque",
+    "fact_check_and_single_tap"
+   ],
+   "skill_especial": "Um Toque, Sem Publicar Sozinho",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "guarda a fila de peças esperando o OK do dono no /aprovar: lista pendente numerada, um toque aprova ou reprova e fica registrado no KV — aprovar NÃO publica nada;",
+   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+  },
+  {
+   "n": 68,
+   "departamento": "Análise",
+   "nome": "Analista de Views e Alcance",
+   "status": "disponível",
+   "tarefa": "conta view e alcance só do número que o dono registra no /views (canal, peça, número) — Ubiratan conta clique, ele conta quem viu;",
+   "nome_proprio": "Alcides",
+   "apelido": "View Registrada, Não Chutada",
+   "skills": [
+    "views_registradas_kv"
+   ],
+   "skill_especial": "View Registrada, Não Chutada",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "conta view e alcance só do número que o dono registra no /views (canal, peça, número) — Ubiratan conta clique, ele conta quem viu;",
+   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
   }
- ]
+ ],
+ "alerta": {
+  "ativo": false,
+  "nivel": "",
+  "texto": "",
+  "atualizado_em": ""
+ },
+ "simulado_vs_real": {
+  "real": [
+   "chat/maestro quando o dono pede (Worker responde na hora)",
+   "contagem e lista de agentes deste estado.json",
+   "banner de alerta quando o campo alerta estiver ativo"
+  ],
+  "simulado": [
+   "animação dos agentes na tela",
+   "status trabalhando/disponível de cada agente (sem heartbeat)",
+   "ação exibida na ficha (digitando, café etc.)"
+  ],
+  "nota": "Status simulado não prova que o agente esteja trabalhando agora; prova só o papel dele na equipe."
+ },
+ "eficacia": {
+  "formula": "eficácia = funcionários com tarefa/heartbeat comprovado no período ÷ total × 100",
+  "falta": "registro de tarefas concluídas ou heartbeat por agente no estado.json",
+  "nota": "trabalhando=0 significa 0 COM PROVA registrada, não que ninguém trabalhe; sem prova o percentual fica null (sem dado).",
+  "geral": {
+   "percentual": null,
+   "trabalhando": 0,
+   "total": 68,
+   "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
+   "atualizado_em": "2026-12-22T20:12:31-03:00"
+  },
+  "setores": {
+   "Diretoria": {
+    "percentual": null,
+    "trabalhando": 0,
+    "total": 13,
+    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
+    "atualizado_em": "2026-12-22T20:12:31-03:00"
+   },
+   "Marketing": {
+    "percentual": null,
+    "trabalhando": 0,
+    "total": 19,
+    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
+    "atualizado_em": "2026-12-22T20:12:31-03:00"
+   },
+   "Conteúdo": {
+    "percentual": null,
+    "trabalhando": 0,
+    "total": 14,
+    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
+    "atualizado_em": "2026-12-22T20:12:31-03:00"
+   },
+   "Análise": {
+    "percentual": null,
+    "trabalhando": 0,
+    "total": 11,
+    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
+    "atualizado_em": "2026-12-22T20:12:31-03:00"
+   },
+   "Automação": {
+    "percentual": null,
+    "trabalhando": 0,
+    "total": 9,
+    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
+    "atualizado_em": "2026-12-22T20:12:31-03:00"
+   },
+   "Global": {
+    "percentual": null,
+    "trabalhando": 0,
+    "total": 2,
+    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
+    "atualizado_em": "2026-12-22T20:12:31-03:00"
+   }
+  }
+ }
 }
