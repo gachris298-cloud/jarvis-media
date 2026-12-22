@@ -1,6 +1,6 @@
 {
  "schema": "escritorio-estado-publico-v1",
- "atualizado_em": "2026-12-22T20:12:31-03:00",
+ "atualizado_em": "2026-12-22T20:21:49-03:00",
  "nota": "Lista de agentes atualizada em 22/12/2026 (inclui 60 em diante). Animação e status de agente são simulados, sem heartbeat — não é telemetria ao vivo.",
  "agentes": [
   {
@@ -1792,5 +1792,7 @@
     "atualizado_em": "2026-12-22T20:12:31-03:00"
    }
   }
- }
+ },
+ "ranking": null,
+ "festa": null
 }
