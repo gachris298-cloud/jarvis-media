@@ -110,6 +110,20 @@ body.com-alerta #topo{padding-top:104px}
 @media(max-width:820px){#eficacia{padding:11px 12px}#eficacia h2{font-size:22px}
 .efi-linha{grid-template-columns:118px 1fr}.efi-linha .nome{font-size:18px}.efi-linha .valor{font-size:17px}
 .efi-setores{grid-template-columns:1fr}.efi-setores .efi-linha{grid-template-columns:118px 1fr}}
+
+/* Barra eficácia: minimizar + arrastar (mouse/dedo) */
+#eficacia{position:relative;z-index:12}
+#eficacia.arrastada{position:fixed;margin:0;box-shadow:0 12px 40px #000c}
+#eficacia-cab{display:flex;align-items:center;gap:10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:2px 0 6px}
+#eficacia-cab:active{cursor:grabbing}
+#eficacia-cab h2{flex:1}
+#eficacia .alca{font-size:26px;line-height:1;color:#8fb0e8;flex:none}
+#eficacia-min{flex:none;min-width:56px;min-height:56px;font-size:28px;font-weight:800;background:#ffc61a;color:#111;border:2px solid #ffe08a;border-radius:12px;cursor:pointer;touch-action:manipulation}
+#eficacia.minimizada{padding:8px 12px;max-width:340px}
+#eficacia.minimizada #eficacia-corpo{display:none}
+#eficacia.minimizada #eficacia-cab{padding:0}
+#eficacia.minimizada h2{font-size:20px}
+@media(max-width:820px){#eficacia.arrastada{max-width:calc(100vw - 16px)}}
 #real-vs-simulado{margin:0 18px 14px;padding:13px 14px;background:#0d1830;border:2px solid #2a3a5f;border-left:7px solid #ffc61a;border-radius:8px;font-size:18px;line-height:1.5;color:#e7edfb}
 #real-vs-simulado b{color:#ffc61a}
 @media(max-width:820px){#chatbox{right:8px;top:8px;width:calc(100vw - 16px);height:calc(100vh - 16px)}}
@@ -134,11 +148,17 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
   <p><span id="contagem-agentes">…</span> agentes, cada um no seu escritório. Toque num setor pra ver SÓ ele, grande. Toque de novo pra voltar.</p></header>
   <nav id="setores" aria-label="Setores do escritório"></nav>
   <section id="eficacia" aria-label="Eficácia da equipe">
-    <h2>Eficácia da equipe</h2>
-    <p class="formula">Fórmula: eficácia = funcionários com tarefa/heartbeat comprovado no período ÷ total × 100.</p>
+    <div id="eficacia-cab" title="Arraste pra mover a barra">
+      <span class="alca" aria-hidden="true">⠿</span>
+      <h2>Eficácia da equipe</h2>
+      <button id="eficacia-min" type="button" aria-label="Minimizar barra de eficácia" aria-expanded="true">–</button>
+    </div>
+    <div id="eficacia-corpo">
+    <p class="formula">Fórmula: eficácia = funcionários com tarefa/heartbeat comprovado no período ÷ total × 100. Arraste pelo título pra tirar da frente; toque em – pra minimizar.</p>
     <div id="eficacia-geral"></div>
     <div class="efi-setores" id="eficacia-setores"></div>
     <p class="falta" id="eficacia-falta">Pra barra acender falta: registro de tarefas concluídas ou heartbeat por agente no estado.json. Sem essa prova, fica “sem dado ainda” — nunca % inventada.</p>
+    </div>
   </section>
   </div>
   <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><p class="perfil" id="f-perfil"></p><p id="f-esp"></p><p id="f-skills"></p><button id="f-close">Fechar</button><button id="f-fav">☆ Favoritar</button></div>
@@ -1074,4 +1094,36 @@ window.__bombomChat={open:()=>{chatBox.classList.add("show");document.body.class
 window.__bombom={AGENTS,SECTORS,ESP_LABEL,espTexto,draw,focusAgent,focusSector,fit,setMode,toggleFav,showFicha,get favs(){return favs},
   stats:()=>({agents:AGENTS.length,alertaAtivo,grid:[COLS,ROWS],empties:EMPTY.map(e=>e.kind),salinhas:visibleAgents.length,visible:visibleAgents.length,mode,cell:[CELLW,CELLH],favs:[...favs],sectors:SECTORS.length,transitions,
     actions:[...new Set(AGENTS.map(a=>a.action))],comEspecializacao:AGENTS.filter(a=>a.especializacoes.length).length,comPerfil:AGENTS.filter(a=>a.perfil&&a.perfil.skill_especial).length,comNome:new Set(AGENTS.map(a=>a.nomeProprio)).size,skillsEspeciaisUnicas:new Set(AGENTS.map(a=>a.perfil&&a.perfil.skill_especial)).size,searchQuery,donos:AGENTS.filter(a=>a.especializacoes.some(e=>e.papel==='dono')).map(a=>a.n),espSkills:[...new Set(AGENTS.flatMap(a=>a.espSkills))].length,agente33:AGENTS.find(a=>a.n===33).name})};
-</script></body></html>
+</script><script>
+/* Barra de eficácia: minimizar + arrastar (pointer events: mouse e dedo).
+   Arrasta SÓ pela alça/título, então botões de setor e rolagem seguem livres. */
+(function(){
+  const box=document.getElementById('eficacia'),cab=document.getElementById('eficacia-cab'),btn=document.getElementById('eficacia-min');
+  if(!box||!cab||!btn)return;
+  const CHAVE='hn-eficacia-pos-v1';
+  function salvar(){try{const r=box.getBoundingClientRect();localStorage.setItem(CHAVE,JSON.stringify({min:box.classList.contains('minimizada'),arrastada:box.classList.contains('arrastada'),x:Math.round(r.left),y:Math.round(r.top)}));}catch(e){}}
+  function limitar(x,y){const r=box.getBoundingClientRect();return[Math.max(4,Math.min(x,innerWidth-Math.min(r.width,120)-4)),Math.max(4,Math.min(y,innerHeight-64))];}
+  function mover(x,y){const[l,t]=limitar(x,y);box.classList.add('arrastada');box.style.left=l+'px';box.style.top=t+'px';box.style.width=Math.min(980,innerWidth-16)+'px';}
+  function aplicarMin(min){box.classList.toggle('minimizada',min);btn.textContent=min?'+':'–';btn.setAttribute('aria-expanded',String(!min));btn.setAttribute('aria-label',min?'Restaurar barra de eficácia':'Minimizar barra de eficácia');}
+  try{const salvo=JSON.parse(localStorage.getItem(CHAVE)||'null');if(salvo){if(salvo.min)aplicarMin(true);if(salvo.arrastada&&isFinite(salvo.x)&&isFinite(salvo.y))mover(salvo.x,salvo.y);}}catch(e){}
+  btn.addEventListener('click',e=>{e.stopPropagation();aplicarMin(!box.classList.contains('minimizada'));salvar();});
+  btn.addEventListener('pointerdown',e=>e.stopPropagation());
+  let arrasto=null;
+  cab.addEventListener('pointerdown',e=>{
+    if(e.target===btn)return;
+    const r=box.getBoundingClientRect();
+    arrasto={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top,mexeu:false};
+    cab.setPointerCapture(e.pointerId);
+  });
+  cab.addEventListener('pointermove',e=>{
+    if(!arrasto||e.pointerId!==arrasto.id)return;
+    if(Math.abs(e.movementX)+Math.abs(e.movementY)>0)arrasto.mexeu=true;
+    mover(e.clientX-arrasto.dx,e.clientY-arrasto.dy);
+    e.preventDefault();
+  });
+  function fim(e){if(arrasto&&e.pointerId===arrasto.id){arrasto=null;salvar();}}
+  cab.addEventListener('pointerup',fim);cab.addEventListener('pointercancel',fim);
+  addEventListener('resize',()=>{if(box.classList.contains('arrastada')){const r=box.getBoundingClientRect();mover(r.left,r.top);}});
+})();
+</script>
+</body></html>
