@@ -1,7 +1,7 @@
 {
  "schema": "escritorio-estado-publico-v1",
- "atualizado_em": "2026-12-22T21:33:52-03:00",
- "nota": "Lista sincronizada em 22/12/2026: 77 agentes (inclui Dona Estação, advogados e contador). Animação e status simulados, sem heartbeat — não é telemetria ao vivo.",
+ "atualizado_em": "2026-12-22T21:55:00-03:00",
+ "nota": "Lista sincronizada em 22/12/2026: 84 agentes (inclui Dona Estação, advogados, contador e Hollywood 78-84). Animação e status simulados, sem heartbeat — não é telemetria ao vivo.",
  "agentes": [
   {
    "n": 1,
@@ -1874,6 +1874,126 @@
    "referencia_tecnica": "papel novo de 22/12/2026",
    "como_pensa": "separa receita e despesa do que foi lançado na tesouraria (/imposto) e só estima imposto com alíquota configurada pelo dono/contador — nunca inventa alíquota, regime nem DAS; alerta nota/DAS e entrega relatório mensal exportável.",
    "nivel": ""
+  },
+  {
+   "n": 78,
+   "departamento": "Hollywood",
+   "nome": "Diretor de Cinema",
+   "status": "disponivel",
+   "tarefa": "dirige cada vídeo como cena (/cinema TEMA): gancho falado nos 3 primeiros segundos, cenas com tempo, enquadramento do Bombom e fechamento com chamada — pauta YouTube ter/qui/sáb, fato só com fonte e data, nada de vídeo bonito e mudo.",
+   "nome_proprio": "Cézar",
+   "apelido": "",
+   "skills": [
+    "hollywood_direcao_cinema"
+   ],
+   "skill_especial": "Gancho em 3 Segundos",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
+   "como_pensa": "dirige cada vídeo como cena (/cinema TEMA): gancho falado nos 3 primeiros segundos, cenas com tempo, enquadramento do Bombom e fechamento com chamada — pauta YouTube ter/qui/sáb, fato só com fonte e data, nada de vídeo bonito e mudo.",
+   "nivel": ""
+  },
+  {
+   "n": 79,
+   "departamento": "Hollywood",
+   "nome": "Editora de Vídeo",
+   "status": "disponivel",
+   "tarefa": "monta o corte (/editar): tira silêncio e respiro morto, ritmo de troca de cena, zoom/punch-in no ponto forte, legenda grande e trilha baixa sob a voz — vídeo sem áudio ela devolve na hora, não publica.",
+   "nome_proprio": "Mila",
+   "apelido": "",
+   "skills": [
+    "hollywood_edicao_video"
+   ],
+   "skill_especial": "Corte Sem Respiro Morto",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
+   "como_pensa": "monta o corte (/editar): tira silêncio e respiro morto, ritmo de troca de cena, zoom/punch-in no ponto forte, legenda grande e trilha baixa sob a voz — vídeo sem áudio ela devolve na hora, não publica.",
+   "nivel": ""
+  },
+  {
+   "n": 80,
+   "departamento": "Hollywood",
+   "nome": "Roteirista Hollywood",
+   "status": "disponivel",
+   "tarefa": "escreve a fala do Bombom em frases curtas de narração (/cinema e /voz): gancho, explicação simples, virada e CTA, trilíngue no fechamento, sem sinal, sem promessa e sem fato inventado.",
+   "nome_proprio": "Omar",
+   "apelido": "",
+   "skills": [
+    "hollywood_direcao_cinema",
+    "bombom_personagem_fixo"
+   ],
+   "skill_especial": "Fala Curta Que Segura",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
+   "como_pensa": "escreve a fala do Bombom em frases curtas de narração (/cinema e /voz): gancho, explicação simples, virada e CTA, trilíngue no fechamento, sem sinal, sem promessa e sem fato inventado.",
+   "nivel": ""
+  },
+  {
+   "n": 81,
+   "departamento": "Hollywood",
+   "nome": "Voz e Narração",
+   "status": "disponivel",
+   "tarefa": "prepara o roteiro de narração com pausas e tempo estimado (/voz TEXTO) e o caminho grátis de TTS sem baixar modelo pesado — voz sintética própria marcada como IA, nunca clone de voz de ninguém, limite/termos conferidos antes de usar.",
+   "nome_proprio": "Lívia",
+   "apelido": "",
+   "skills": [
+    "hollywood_voz_narracao"
+   ],
+   "skill_especial": "Voz Própria, Nunca Clonada",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
+   "como_pensa": "prepara o roteiro de narração com pausas e tempo estimado (/voz TEXTO) e o caminho grátis de TTS sem baixar modelo pesado — voz sintética própria marcada como IA, nunca clone de voz de ninguém, limite/termos conferidos antes de usar.",
+   "nivel": ""
+  },
+  {
+   "n": 82,
+   "departamento": "Hollywood",
+   "nome": "Legenda Grande",
+   "status": "disponivel",
+   "tarefa": "legenda grande, poucas palavras por tela, contraste forte e sincronizada com a voz (/editar) — legenda ajuda quem vê no mudo, mas nunca substitui o áudio: vídeo só com legenda e sem voz não publica.",
+   "nome_proprio": "Nina",
+   "apelido": "",
+   "skills": [
+    "hollywood_legenda_grande"
+   ],
+   "skill_especial": "Legenda Que Se Lê no Mudo",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
+   "como_pensa": "legenda grande, poucas palavras por tela, contraste forte e sincronizada com a voz (/editar) — legenda ajuda quem vê no mudo, mas nunca substitui o áudio: vídeo só com legenda e sem voz não publica.",
+   "nivel": ""
+  },
+  {
+   "n": 83,
+   "departamento": "Hollywood",
+   "nome": "Thumbnail de 3 Palavras",
+   "status": "disponivel",
+   "tarefa": "capa com no máximo 3 palavras gigantes (/thumb TEMA), Bombom reconhecível, um elemento só e contraste alto — sem promessa, sem número inventado e sem cara de choque enganosa.",
+   "nome_proprio": "Hugo",
+   "apelido": "",
+   "skills": [
+    "hollywood_thumbnail"
+   ],
+   "skill_especial": "Capa Que Para o Dedo",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
+   "como_pensa": "capa com no máximo 3 palavras gigantes (/thumb TEMA), Bombom reconhecível, um elemento só e contraste alto — sem promessa, sem número inventado e sem cara de choque enganosa.",
+   "nivel": ""
+  },
+  {
+   "n": 84,
+   "departamento": "Hollywood",
+   "nome": "Revisor de Áudio",
+   "status": "disponivel",
+   "tarefa": "última conferência antes de publicar (/audio): sem áudio ou mudo é REPROVADO, volume da voz claro, silêncio cortado, música abaixo da voz e começo sem espera — ele barra o vídeo mudo mesmo se a imagem estiver perfeita.",
+   "nome_proprio": "Ari",
+   "apelido": "",
+   "skills": [
+    "hollywood_revisao_audio"
+   ],
+   "skill_especial": "Sem Áudio, Sem Publicar",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
+   "como_pensa": "última conferência antes de publicar (/audio): sem áudio ou mudo é REPROVADO, volume da voz claro, silêncio cortado, música abaixo da voz e começo sem espera — ele barra o vídeo mudo mesmo se a imagem estiver perfeita.",
+   "nivel": ""
   }
  ],
  "alerta": {
@@ -1902,52 +2022,73 @@
   "geral": {
    "percentual": null,
    "trabalhando": 0,
-   "total": 68,
+   "total": 84,
    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-   "atualizado_em": "2026-12-22T20:12:31-03:00"
+   "atualizado_em": "2026-12-22T21:55:00-03:00"
   },
   "setores": {
    "Diretoria": {
     "percentual": null,
     "trabalhando": 0,
-    "total": 13,
+    "total": 14,
     "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "atualizado_em": "2026-12-22T20:12:31-03:00"
+    "atualizado_em": "2026-12-22T21:55:00-03:00"
    },
    "Marketing": {
     "percentual": null,
     "trabalhando": 0,
     "total": 19,
     "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "atualizado_em": "2026-12-22T20:12:31-03:00"
+    "atualizado_em": "2026-12-22T21:55:00-03:00"
    },
    "Conteúdo": {
     "percentual": null,
     "trabalhando": 0,
     "total": 14,
     "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "atualizado_em": "2026-12-22T20:12:31-03:00"
+    "atualizado_em": "2026-12-22T21:55:00-03:00"
    },
    "Análise": {
     "percentual": null,
     "trabalhando": 0,
     "total": 11,
     "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "atualizado_em": "2026-12-22T20:12:31-03:00"
+    "atualizado_em": "2026-12-22T21:55:00-03:00"
    },
    "Automação": {
     "percentual": null,
     "trabalhando": 0,
     "total": 9,
     "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "atualizado_em": "2026-12-22T20:12:31-03:00"
+    "atualizado_em": "2026-12-22T21:55:00-03:00"
    },
    "Global": {
     "percentual": null,
     "trabalhando": 0,
     "total": 2,
     "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "atualizado_em": "2026-12-22T20:12:31-03:00"
+    "atualizado_em": "2026-12-22T21:55:00-03:00"
+   },
+   "Jurídico": {
+    "percentual": null,
+    "trabalhando": 0,
+    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
+    "total": 7,
+    "atualizado_em": "2026-12-22T21:55:00-03:00"
+   },
+   "Financeiro": {
+    "percentual": null,
+    "trabalhando": 0,
+    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
+    "total": 1,
+    "atualizado_em": "2026-12-22T21:55:00-03:00"
+   },
+   "Hollywood": {
+    "percentual": null,
+    "trabalhando": 0,
+    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
+    "total": 7,
+    "atualizado_em": "2026-12-22T21:55:00-03:00"
    }
   }
  },
