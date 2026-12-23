@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Escritório Bombom — Agência</title>
+<title>Escritório Bombom — Escudo de Andrômeda</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#070b16;color:#eef2fb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;font-size:18px;line-height:1.45}
@@ -185,8 +185,8 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
   <div id="alerta" role="alert"></div>
   <canvas id="cv"></canvas>
   <div id="topo">
-  <header><h1>Escritório Bombom</h1>
-  <p><span id="contagem-agentes">…</span> agentes, setor por setor. Toque num setor pra isolar.</p></header>
+  <header><h1>🛡️ Escudo de Andrômeda</h1>
+  <p><span id="contagem-agentes">…</span> agentes, casa por casa. Toque numa casa pra isolar. Comandos do chat intactos.</p></header>
   <nav id="setores" aria-label="Setores do escritório"></nav>
   <section id="eficacia" class="minimizada" aria-label="Eficácia da equipe">
     <div id="eficacia-cab" title="Arraste pra mover a barra">
@@ -214,7 +214,7 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
     </div>
   </section>
   </div>
-  <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><p class="perfil" id="f-perfil"></p><p id="f-esp"></p><p id="f-skills"></p><button id="f-close">Fechar</button><button id="f-fav">☆ Favoritar</button></div>
+  <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><p class="perfil" id="f-estilo"></p><p class="perfil" id="f-perfil"></p><p id="f-esp"></p><p id="f-skills"></p><button id="f-close">Fechar</button><button id="f-fav">☆ Favoritar</button></div>
   
   <section id="chatbox" aria-label="Chat com os agentes">
    <button id="chat-close" aria-label="Fechar chat">×</button>
@@ -433,16 +433,63 @@ const espTexto=a=>a.especializacoes.length
 
 /* setores: cor da parede baixa e do piso das salinhas do setor */
 const SECTORS=[
- {id:"Diretoria", x:0, y:0, w:13,h:11,wall:"#274b8f",floor:"#16294d",cols:2},
- {id:"Marketing", x:13,y:0, w:15,h:11,wall:"#7a4a12",floor:"#2b1f0e",cols:3},
- {id:"Global",    x:28,y:0, w:13,h:11,wall:"#14507e",floor:"#0e2c42",cols:1},
- {id:"Conteúdo",  x:0, y:11,w:17,h:12,wall:"#14532d",floor:"#0f2e1c",cols:4},
- {id:"Análise",   x:17,y:11,w:13,h:12,wall:"#0f766e",floor:"#0b2f2c",cols:3},
- {id:"Automação", x:30,y:11,w:11,h:12,wall:"#4c1d95",floor:"#211243",cols:2}
+ {id:"Diretoria", casa:"Casa do Comando", x:0, y:0, w:13,h:11,wall:"#274b8f",floor:"#16294d",cols:2,armadura:"#f5c542"},
+ {id:"Marketing", casa:"Casa do Gancho", x:13,y:0, w:15,h:11,wall:"#7a4a12",floor:"#2b1f0e",cols:3,armadura:"#fb923c"},
+ {id:"Global",    casa:"Casa das Pontes", x:28,y:0, w:13,h:11,wall:"#14507e",floor:"#0e2c42",cols:1,armadura:"#38bdf8"},
+ {id:"Conteúdo",  casa:"Casa da História", x:0, y:11,w:17,h:12,wall:"#14532d",floor:"#0f2e1c",cols:4,armadura:"#4ade80"},
+ {id:"Análise",   casa:"Casa do Espelho", x:17,y:11,w:13,h:12,wall:"#0f766e",floor:"#0b2f2c",cols:3,armadura:"#2dd4bf"},
+ {id:"Automação", casa:"Casa da Engrenagem", x:30,y:11,w:11,h:12,wall:"#4c1d95",floor:"#211243",cols:2,armadura:"#a78bfa"},
+ {id:"Jurídico",  casa:"Casa do Escudo", x:0,y:23,w:13,h:11,wall:"#334155",floor:"#141e2e",cols:2,armadura:"#c0c8d8"},
+ {id:"Financeiro",casa:"Casa do Cofre", x:13,y:23,w:13,h:11,wall:"#365314",floor:"#1a2b0a",cols:1,armadura:"#facc15"}
 ];
 const SKIN=["#f2c9a4","#c98d5f","#7a4a2b","#e0ac69","#8d5524"];
 const HAIR=["#1c1410","#3a2415","#6b4423","#c9a86a","#22242c"];
 const SHIRT=["#2563eb","#16a34a","#dc2626","#f59e0b","#7c3aed","#0891b2","#db2777","#65a30d","#ea580c","#0d9488"];
+
+/* ===== Escudo de Andrômeda: roupa única por agente (inspiração genérica
+   de constelação/armadura, sem arte nem personagem protegido) =====
+   Cada agente ganha cor, acessório e setup de mesa pela função/setor.
+   Só visual: nenhum comando muda de nome, nada novo pra decorar. */
+const TONS=["tom amanhecer","tom meio-dia","tom entardecer","tom noite","tom estrela","tom lua","tom cometa","tom aurora"];
+const ROUPAS=["moletom","camisa","blazer","camiseta","jaqueta","suéter","polo","colete"];
+const ACESSORIOS=["óculos redondos","fone de ouvido","gravata","lenço no pescoço","boné virado","tiara estrela","cachecol","broche escudo"];
+const SETUPS=["prancheta","livro aberto","calculadora","planta da sorte","troféu pequeno","calendário de mesa","escudinho de mesa","moeda da sorte","globo pequeno","xícara grande"];
+const ESTILO_ESPECIAL={
+ 10:{roupa:"moletom preto HN",cor:"#111827",acessorio:"boné amarelo virado (Bombom)",setup:"prancha do personagem Bombom"},
+ 18:{roupa:"moletom preto HN",cor:"#1f2937",acessorio:"boné amarelo virado (Bombom)",setup:"roteiro do Bombom"},
+ 22:{roupa:"moletom preto HN",cor:"#111827",acessorio:"óculos redondos pretos (Bombom)",setup:"claquete de vídeo"},
+ 60:{roupa:"camisa xadrez de gerente",cor:"#b45309",acessorio:"bigode caprichado",setup:"prancheta de cobrança"},
+ 61:{roupa:"suéter calmo",cor:"#7c3aed",acessorio:"óculos + lenço",setup:"caderninho de escuta"},
+ 62:{roupa:"blazer de cofre",cor:"#365314",acessorio:"gravata verde",setup:"cofrinho de gastos"},
+ 63:{roupa:"blazer dourado",cor:"#a16207",acessorio:"broche moeda",setup:"caixa registradora"},
+ 64:{roupa:"colete de cota",cor:"#0f766e",acessorio:"fone de ouvido",setup:"medidor de tokens"},
+ 65:{roupa:"camisa de despachante",cor:"#2563eb",acessorio:"tiara estrela",setup:"fila de fichas numeradas"},
+ 66:{roupa:"jaqueta de vigia",cor:"#ea580c",acessorio:"lanterna de link",setup:"corrente de links conferidos"},
+ 67:{roupa:"blazer de guardiã",cor:"#db2777",acessorio:"broche escudo",setup:"selo de aprovação 1 toque"},
+ 68:{roupa:"polo de placar",cor:"#0891b2",acessorio:"óculos redondos",setup:"gráfico de views"},
+ 69:{roupa:"vestido das estações",cor:"#16a34a",acessorio:"chapéu das 4 estações",setup:"calendário do ano inteiro"},
+ 70:{roupa:"terno de advogado geral",cor:"#1e3a5f",acessorio:"gravata + broche escudo",setup:"balança da casa"},
+ 71:{roupa:"terno de defesa Meta",cor:"#334155",acessorio:"broche escudo",setup:"pasta de contestação IG"},
+ 72:{roupa:"terno de defesa YouTube",cor:"#7f1d1d",acessorio:"broche escudo",setup:"pasta de apelação de strike"},
+ 73:{roupa:"terno de defesa TikTok",cor:"#111827",acessorio:"broche escudo",setup:"pasta de apelação TikTok"},
+ 74:{roupa:"terno de defesa Shopee",cor:"#9a3412",acessorio:"broche escudo",setup:"pasta do afiliado"},
+ 75:{roupa:"terno de defesa Telegram",cor:"#075985",acessorio:"broche escudo",setup:"pasta do grupo e dos bots"},
+ 76:{roupa:"terno de defesa Cakto",cor:"#581c87",acessorio:"broche escudo",setup:"pasta do checkout"},
+ 77:{roupa:"blazer de contador",cor:"#365314",acessorio:"óculos + gravata",setup:"calculadora de imposto"}
+};
+function estiloDe(a){
+  const sec=sectorOf(a.room)||{casa:"Casa Nova",armadura:"#ffc61a"};
+  const esp=ESTILO_ESPECIAL[a.n]||{};
+  const cor=esp.cor||SHIRT[(a.n*7)%SHIRT.length];
+  a.estilo={casa:sec.casa,armadura:sec.armadura,cor,
+    roupa:esp.roupa||(ROUPAS[a.n%ROUPAS.length]+" da "+sec.casa+", "+TONS[(a.n*3)%TONS.length]),
+    acessorio:esp.acessorio||ACESSORIOS[(a.n*3)%ACESSORIOS.length],
+    setup:(esp.setup||SETUPS[a.n%SETUPS.length])+" · estrela nº "+a.n};
+  a.shirt=cor;return a.estilo;
+}
+const estiloTexto=a=>{const e=a.estilo||estiloDe(a);
+  return "🛡️ "+e.casa+" · roupa: "+e.roupa+" · acessório: "+e.acessorio+" · mesa: "+e.setup;};
+
 const ACTIONS={trabalhando:["digitando","foco","reuniao"],disponivel:["cafe","celular","aguardando"]};
 const ACTION_LABEL={digitando:"digitando no PC",foco:"concentrado na tela",reuniao:"falando / em reunião",cafe:"pausa pro café",celular:"no celular",aguardando:"aguardando a próxima missão"};
 /* GRADE DE SALINHAS: cada agente na sua sala, agrupadas por setor (cor).
@@ -454,7 +501,7 @@ const sectorOf=id=>SECTORS.find(x=>x.id===id);
 /* departamento novo vindo do estado.json (ex.: agentes futuros) ganha sala, sem quebrar a tela */
 function garantirSetor(id){if(!sectorOf(id)){SECTORS.push({id,x:0,y:0,w:13,h:11,wall:"#334155",floor:"#1e293b",cols:2});ORDER.push(id);}return sectorOf(id);}
 AGENTS.forEach(a=>{a.skin=SKIN[a.n%SKIN.length];a.hair=HAIR[(a.n*2)%HAIR.length];a.shirt=SHIRT[a.n%SHIRT.length];
-  a.seed=(a.n*137)%1000/1000;a.clock=a.seed*10;a.phase=0;
+  a.seed=(a.n*137)%1000/1000;a.clock=a.seed*10;a.phase=0;estiloDe(a);
   a.action=ACTIONS[a.status][a.n%3];a.dur=4+a.seed*5;a.pause=0;});
 let searchQuery='';
 const normTxt=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -534,6 +581,14 @@ function roomBack(a,t){
     py=p1[1]+(p4[1]-p1[1])*(.72-.42*Math.abs(Math.sin(u*4.5+a.seed*9+t*.8)));
     i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
   ctx.stroke();
+  /* constelação da casa: estrelinhas ligadas, discreto, sem poluir */
+  const estrelas=[[0,0],[.35,.5],[.7,.15],[1,.65]];
+  ctx.strokeStyle="rgba(255,230,160,.45)";ctx.lineWidth=1.4/cam.z;ctx.beginPath();
+  estrelas.forEach((s,i)=>{const p=P(x+CELLW-2.3+s[0]*1.7,y+.44,1.15+s[1]*.55);
+    i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});
+  ctx.stroke();
+  estrelas.forEach(s=>{const p=P(x+CELLW-2.3+s[0]*1.7,y+.44,1.15+s[1]*.55);
+    ctx.fillStyle="#ffe9a8";ctx.beginPath();ctx.arc(p[0],p[1],3/cam.z,0,7);ctx.fill();});
   /* tapete + planta + prateleira/caixas variando por sala */
   poly([P(x+.8,y+3.2,.02),P(x+CELLW-.8,y+3.2,.02),P(x+CELLW-.8,y+CELLH-.7,.02),P(x+.8,y+CELLH-.7,.02)],
        shade(sec.floor,2.1));
@@ -580,8 +635,13 @@ function workstation(a,t){
   box(x+.55,y-.15,0,.95,.25,1.25,"#1c2740");box(x+.55,y-.05,.42,.95,.85,.14,"#243355");
   /* pernas sentadas */
   box(x+.62,y+.55,.08,.34,.75,.34,"#232a3d");box(x+1.08,y+.55,.08,.34,.75,.34,"#1b2233");
-  /* tronco (camisa colorida) */
+  /* brilho de armadura só em quem está focado (hover/toque/ganhador) */
+  if(a===selected||a===hover){const gp=P(x+1.03,y+.6,.1);
+    ctx.strokeStyle=(a.estilo&&a.estilo.armadura)||"#ffc61a";ctx.lineWidth=4/cam.z;
+    ctx.beginPath();ctx.ellipse(gp[0],gp[1],62/cam.z,26/cam.z,0,0,7);ctx.stroke();}
+  /* tronco (roupa única do agente) */
   box(x+.55,y+.08,.5+bob,.95,.55,.78,a.shirt);
+  box(x+.72,y+.6,.92+bob,.62,.06,.3,(a.estilo&&a.estilo.armadura)||"#ffc61a"); /* peitoral da casa */
   /* braços por ação */
   const arm=(side,lift,reach)=>{const ax=x+(side?1.5:.2),ay=y+.35+reach;
     box(ax,ay,.78+bob+lift,.3,.62,.3,shade(a.shirt,.9));
@@ -608,7 +668,19 @@ function workstation(a,t){
   eye(.3);eye(.68);
   const mp=P(x+1.03,hy+.73,hz+.16),open=a.action==="reuniao"?(Math.sin(ph*7)>0?.09:.03):.035;
   ctx.fillStyle="#7a3b3b";ctx.fillRect(mp[0]-6/cam.z,mp[1],12/cam.z,open*ZH);
-  if(a.n%3===0){ctx.strokeStyle="#111";ctx.lineWidth=2/cam.z; /* óculos */
+  const ac=(a.estilo&&a.estilo.acessorio)||"";
+  if(ac.includes("boné")){box(x+.5,hy-.08,hz+.82,1.06,.85,.18,"#ffc61a");
+    box(x+.5,hy-.5,hz+.78,1.06,.45,.1,"#f5b301");} /* boné amarelo virado */
+  else if(ac.includes("chapéu")){box(x+.38,hy-.18,hz+.8,1.3,1.05,.1,"#16a34a");
+    box(x+.62,hy+.02,hz+.9,.82,.66,.34,"#f59e0b");}
+  else if(ac.includes("fone")){box(x+.42,hy+.18,hz+.34,.18,.4,.42,"#111827");
+    box(x+1.46,hy+.18,hz+.34,.18,.4,.42,"#111827");}
+  else if(ac.includes("tiara")){box(x+.58,hy+.62,hz+.86,.9,.12,.12,"#ffc61a");}
+  if(ac.includes("gravata"))box(x+.94,y+.62,.62+bob,.18,.05,.5,"#111827");
+  if(ac.includes("lenço")||ac.includes("cachecol"))box(x+.6,y+.58,1.18+bob,.86,.08,.18,"#f472b6");
+  if(ac.includes("bigode")){const bp2=P(x+1.03,hy+.74,hz+.24);ctx.fillStyle="#2b1c10";
+    ctx.fillRect(bp2[0]-16/cam.z,bp2[1],32/cam.z,7/cam.z);}
+  if(ac.includes("óculos")||a.n%3===0){ctx.strokeStyle="#111";ctx.lineWidth=2/cam.z; /* óculos */
     [.3,.68].forEach(u=>{const p=P(x+.58+u*.9,hy+.74,hz+.42);
       ctx.strokeRect(p[0]-8/cam.z,p[1]-7/cam.z,16/cam.z,14/cam.z);});}
   /* mesa de madeira clara em perspectiva */
@@ -618,6 +690,7 @@ function workstation(a,t){
   box(x+.55,y+1.72,.93,1.0,.34,.05,"#1f2937");           /* teclado */
   box(x+1.68,y+1.66,.93,.34,.42,.04,"#f3f4f6");          /* papel */
   if(a.action!=="cafe")box(x+.14,y+1.7,.93,.22,.22,.26,"#dc2626"); /* caneca */
+  box(x+1.78,y+1.18,.93,.26,.26,.34,(a.estilo&&a.estilo.armadura)||"#ffc61a"); /* setup único da mesa */
   if(a.status==="trabalhando"&&a.action==="reuniao"&&(a===selected||a===hover)){   /* balão só no focado, sem poluir */
     const bp=P(x+1.9,y+.4,2.6+Math.sin(ph*2)*.06);
     ctx.fillStyle="#fff";ctx.fillRect(bp[0],bp[1],34/cam.z,22/cam.z);
@@ -687,7 +760,7 @@ function draw(t){
     const minx=Math.min(...lista.map(a=>a.cellx)),miny=Math.min(...lista.map(a=>a.celly));
     const anchor=P(minx+CELLW/2,miny+.1,3.9);
     const px=anchor[0]*cam.z+cam.x,py=anchor[1]*cam.z+cam.y;
-    const txt=setor.toUpperCase()+" · "+lista.length;
+    const txt="✦ "+((sectorOf(setor).casa||setor).toUpperCase())+" · "+setor.toUpperCase()+" · "+lista.length;
     ctx.font="900 24px system-ui";const w=ctx.measureText(txt).width+36;
     ctx.fillStyle=sectorOf(setor).wall;ctx.fillRect(px-w/2,py-20,w,40);
     ctx.strokeStyle="#ffc61a";ctx.lineWidth=2;ctx.strokeRect(px-w/2,py-20,w,40);
@@ -721,14 +794,15 @@ function atualizarBotoesSetor(){
     b.classList.toggle('on',mode===id);
     b.onclick=()=>setMode(mode===id&&id!=='all'?'all':id);
     nav.appendChild(b);};
-  mk('all','🏢 Todos',AGENTS.length);
-  SECTORS.forEach(s=>mk(s.id,s.id,(byRoom[s.id]||[]).length));
+  mk('all','🛡️ Todos',AGENTS.length);
+  SECTORS.forEach(s=>mk(s.id,'✦ '+s.id,(byRoom[s.id]||[]).length));
 }
 function focusSector(s){setMode(typeof s==='string'?s:s.id);}
 function showFicha(a){const f=document.getElementById("ficha");f.classList.add("show");
   document.getElementById("f-meta").textContent=a.room+" · status simulado (sem heartbeat): "+(a.statusRaw?a.statusRaw.replace(/_/g," "):(a.status==="trabalhando"?"trabalhando":"disponível"));
   document.getElementById("f-name").textContent=a.nomeProprio+" — "+a.name+(a.apelido?" ("+a.apelido+")":"");
   document.getElementById("f-task").textContent=a.task;
+  document.getElementById("f-estilo").textContent=estiloTexto(a);
   document.getElementById("f-act").textContent="Animação simulada: "+ACTION_LABEL[a.action]+". Não é telemetria ao vivo.";
   document.getElementById("f-perfil").textContent=a.perfil
     ?"⭐ Skill especial: "+a.perfil.skill_especial+"\n🧭 Referência: "+a.perfil.referencia+" — "+a.perfil.referencia_tecnica+"\n🧠 Como pensa: "+a.perfil.como_pensa+"\n📈 Nível: "+a.perfil.nivel:"";
@@ -896,7 +970,7 @@ function novoAgenteDoEstado(e){
     especializacoes:[],espSkills:[],statusRaw:e.status,
     skin:SKIN[e.n%SKIN.length],hair:HAIR[(e.n*2)%HAIR.length],shirt:SHIRT[e.n%SHIRT.length],
     seed:(e.n*137)%1000/1000,phase:0,pause:0};
-  a.clock=a.seed*10;a.action=ACTIONS[status][a.n%3];a.dur=4+a.seed*5;
+  a.clock=a.seed*10;a.action=ACTIONS[status][a.n%3];a.dur=4+a.seed*5;estiloDe(a);
   return a;
 }
 function atualizarContagem(){
@@ -1118,7 +1192,7 @@ function aplicarEstado(dados){
     let a=AGENTS.find(x=>x.n===Number(e.n));
     if(!a){a=novoAgenteDoEstado(e);AGENTS.push(a);mudouSala=true;}
     const novoStatus=normStatus(e.status);
-    if(e.departamento&&e.departamento!==a.room){garantirSetor(e.departamento);a.room=e.departamento;mudouSala=true;}
+    if(e.departamento&&e.departamento!==a.room){garantirSetor(e.departamento);a.room=e.departamento;estiloDe(a);mudouSala=true;}
     if(typeof e.nome==="string"&&e.nome)a.name=e.nome;
     if(typeof e.tarefa==="string"&&e.tarefa)a.task=e.tarefa;
     if(typeof e.nome_proprio==="string"&&e.nome_proprio)a.nomeProprio=e.nome_proprio;

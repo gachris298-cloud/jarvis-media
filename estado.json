@@ -1,7 +1,7 @@
 {
  "schema": "escritorio-estado-publico-v1",
- "atualizado_em": "2026-12-22T20:21:49-03:00",
- "nota": "Lista de agentes atualizada em 22/12/2026 (inclui 60 em diante). Animação e status de agente são simulados, sem heartbeat — não é telemetria ao vivo.",
+ "atualizado_em": "2026-12-22T21:33:52-03:00",
+ "nota": "Lista sincronizada em 22/12/2026: 77 agentes (inclui Dona Estação, advogados e contador). Animação e status simulados, sem heartbeat — não é telemetria ao vivo.",
  "agentes": [
   {
    "n": 1,
@@ -1716,6 +1716,164 @@
    "referencia_tecnica": "papel novo de 22/12/2026",
    "como_pensa": "conta view e alcance só do número que o dono registra no /views (canal, peça, número) — Ubiratan conta clique, ele conta quem viu;",
    "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+  },
+  {
+   "n": 69,
+   "departamento": "Diretoria",
+   "nome": "Planejadora Sazonal e Anual",
+   "status": "disponivel",
+   "tarefa": "guarda o calendário anual da empresa em dados (/ano e /estacao): fundadores, silêncio de venda, preço novo, campanhas previstas sempre marcadas confirmar e rotina semanal/mensal — diz onde estamos,",
+   "nome_proprio": "Estação",
+   "apelido": "",
+   "skills": [
+    "planejamento_sazonal_anual",
+    "reuniao_planejamento_marketing",
+    "tradutor_de_ordem",
+    "mapa_capacidade_uso",
+    "engenharia_fila_24h"
+   ],
+   "skill_especial": "Calendário da Casa",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "guarda o calendário anual da empresa em dados (/ano e /estacao): fundadores, silêncio de venda, preço novo, campanhas previstas sempre marcadas confirmar e rotina semanal/mensal — diz onde estamos,",
+   "nivel": ""
+  },
+  {
+   "n": 70,
+   "departamento": "Jurídico",
+   "nome": "Advogado Geral da Casa",
+   "status": "disponivel",
+   "tarefa": "revisa contrato, oferta, consumidor e LGPD básico em português simples (/advogado): aponta risco, cláusula perigosa e o que pedir antes de assinar — não substitui advogado de verdade e avisa quando precisa OAB (processo, intimação,…",
+   "nome_proprio": "Justo",
+   "apelido": "",
+   "skills": [
+    "advogado_geral_casa",
+    "ob_crypto_compliance_br"
+   ],
+   "skill_especial": "Contrato Sem Pegadinha",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "revisa contrato, oferta, consumidor e LGPD básico em português simples (/advogado): aponta risco, cláusula perigosa e o que pedir antes de assinar — não substitui advogado de verdade e avisa quando precisa OAB (processo, intimação,…",
+   "nivel": ""
+  },
+  {
+   "n": 71,
+   "departamento": "Jurídico",
+   "nome": "Advogado Instagram/Meta",
+   "status": "disponivel",
+   "tarefa": "defende @bombomchiquechique e a Página na Meta (/defesa instagram): texto pronto pra colar pedindo revisão, prova e prazo do aviso — conta pessoal tem restrição de publicidade e vínculo IG-Página está pausado, então nunca força nem…",
+   "nome_proprio": "Ítalo",
+   "apelido": "",
+   "skills": [
+    "defesa_juridica_redes"
+   ],
+   "skill_especial": "Defesa Meta Sem Forçar",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "defende @bombomchiquechique e a Página na Meta (/defesa instagram): texto pronto pra colar pedindo revisão, prova e prazo do aviso — conta pessoal tem restrição de publicidade e vínculo IG-Página está pausado, então nunca força nem…",
+   "nivel": ""
+  },
+  {
+   "n": 72,
+   "departamento": "Jurídico",
+   "nome": "Advogado YouTube/Google",
+   "status": "disponivel",
+   "tarefa": "defende o canal BomBom Trader no YouTube (/defesa youtube): apelação de strike/restrição com fato, data e prova, sem admitir o que não fez e sem contranotificação de copyright se não tiver direito sobre o material.",
+   "nome_proprio": "Yuri",
+   "apelido": "",
+   "skills": [
+    "defesa_juridica_redes"
+   ],
+   "skill_especial": "Strike Não É Sentença",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "defende o canal BomBom Trader no YouTube (/defesa youtube): apelação de strike/restrição com fato, data e prova, sem admitir o que não fez e sem contranotificação de copyright se não tiver direito sobre o material.",
+   "nivel": ""
+  },
+  {
+   "n": 73,
+   "departamento": "Jurídico",
+   "nome": "Advogado TikTok",
+   "status": "disponivel",
+   "tarefa": "defende a conta TikTok, que na casa é só FUTNEX (/defesa tiktok): apelação curta com fato e prova, sem misturar com a Happy Nation e sem prometer resultado da revisão.",
+   "nome_proprio": "Tales",
+   "apelido": "",
+   "skills": [
+    "defesa_juridica_redes"
+   ],
+   "skill_especial": "Apelação TikTok Direta",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "defende a conta TikTok, que na casa é só FUTNEX (/defesa tiktok): apelação curta com fato e prova, sem misturar com a Happy Nation e sem prometer resultado da revisão.",
+   "nivel": ""
+  },
+  {
+   "n": 74,
+   "departamento": "Jurídico",
+   "nome": "Advogada Shopee",
+   "status": "disponivel",
+   "tarefa": "defende o afiliado Shopee (/defesa shopee): contestação pelo app, produto exato do vídeo, declaração de IA quando for o caso e prova com print/link/data — Shopee é só no app dele, sem atalho fora da regra.",
+   "nome_proprio": "Sônia",
+   "apelido": "",
+   "skills": [
+    "defesa_juridica_redes"
+   ],
+   "skill_especial": "Afiliado Dentro da Regra",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "defende o afiliado Shopee (/defesa shopee): contestação pelo app, produto exato do vídeo, declaração de IA quando for o caso e prova com print/link/data — Shopee é só no app dele, sem atalho fora da regra.",
+   "nivel": ""
+  },
+  {
+   "n": 75,
+   "departamento": "Jurídico",
+   "nome": "Advogado Telegram",
+   "status": "disponivel",
+   "tarefa": "defende grupo e bots do Telegram (/defesa telegram): texto pra suporte/apelação com fato e prova, sem spam, sem convite VIP pago aberto e sem admitir infração que não reconhece.",
+   "nome_proprio": "Tomás",
+   "apelido": "",
+   "skills": [
+    "defesa_juridica_redes"
+   ],
+   "skill_especial": "Grupo e Bot Defendidos",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "defende grupo e bots do Telegram (/defesa telegram): texto pra suporte/apelação com fato e prova, sem spam, sem convite VIP pago aberto e sem admitir infração que não reconhece.",
+   "nivel": ""
+  },
+  {
+   "n": 76,
+   "departamento": "Jurídico",
+   "nome": "Advogada Cakto",
+   "status": "disponivel",
+   "tarefa": "defende VIP/curso na Cakto (/defesa cakto): resposta a bloqueio, reembolso e chargeback com comprovante, preço total com taxa e condição do checkout — sem inventar condição nem prometer fora do checkout.",
+   "nome_proprio": "Cássia",
+   "apelido": "",
+   "skills": [
+    "defesa_juridica_redes"
+   ],
+   "skill_especial": "Checkout Defendido",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "defende VIP/curso na Cakto (/defesa cakto): resposta a bloqueio, reembolso e chargeback com comprovante, preço total com taxa e condição do checkout — sem inventar condição nem prometer fora do checkout.",
+   "nivel": ""
+  },
+  {
+   "n": 77,
+   "departamento": "Financeiro",
+   "nome": "Contador de Imposto",
+   "status": "disponivel",
+   "tarefa": "separa receita e despesa do que foi lançado na tesouraria (/imposto) e só estima imposto com alíquota configurada pelo dono/contador — nunca inventa alíquota, regime nem DAS; alerta nota/DAS e entrega relatório mensal exportável.",
+   "nome_proprio": "Baltazar",
+   "apelido": "",
+   "skills": [
+    "contador_imposto_registrado"
+   ],
+   "skill_especial": "Imposto Só Com Alíquota Real",
+   "referencia": "—",
+   "referencia_tecnica": "papel novo de 22/12/2026",
+   "como_pensa": "separa receita e despesa do que foi lançado na tesouraria (/imposto) e só estima imposto com alíquota configurada pelo dono/contador — nunca inventa alíquota, regime nem DAS; alerta nota/DAS e entrega relatório mensal exportável.",
+   "nivel": ""
   }
  ],
  "alerta": {
