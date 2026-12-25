@@ -1075,7 +1075,8 @@ function aplicarRanking(ranking){
   if(!top.length){linha("sem dado ainda — nenhum ponto registrado. Pede uma peça pra equipe no chat.");return;}
   const botaoZoom=(nome,setor)=>{const b=document.createElement("button");b.type="button";b.className="ver-ganhador";
     b.textContent="🔍 Ver ganhador";b.onclick=()=>zoomGanhador(nome,setor);lista.appendChild(b);};
-  top.slice(0,5).forEach((x,i)=>{linha((i+1)+". 🥪 "+x.nome_proprio+(x.departamento?" ("+x.departamento+")":"")+" — "+x.pontos+" pts",i===0);
+  if(dados.atualizado_em)linha("Ranking real do motor · atualizado "+new Date(dados.atualizado_em).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT · atualiza sozinho a cada 30s");
+  top.slice(0,5).forEach((x,i)=>{linha((i+1)+". 🥪 "+x.nome_proprio+(x.departamento?" ("+x.departamento+")":"")+" — "+x.pontos+" pts"+(i===0?" ← ganhando agora (dado real)":""),i===0);
     if(i===0)botaoZoom(x.nome_proprio,x.departamento);});
   const mes=dados.funcionario_mes;
   if(mes&&typeof mes.nome_proprio==="string"){linha("🏆 Funcionário do mês: 🥪 "+mes.nome_proprio+" — "+mes.pontos_mes+" pts neste mês",true);
@@ -1100,11 +1101,11 @@ function escolherGanhadorDemo(ranking,param){
   return "Jarvis"; /* exemplo da demonstração, rotulado como demonstração */
 }
 let ultimoZoomGanhador=null;
-function zoomGanhador(nome,setor){
+function zoomGanhador(nome,setor,demo){
   const a=acharAgenteGanhador(nome);
   const banner=document.getElementById("zoom-ganhador");
   if(banner){
-    document.getElementById("zoom-nome").textContent="🥪 "+(a?a.nomeProprio:(nome||"Ganhador"));
+    document.getElementById("zoom-nome").textContent=(demo?"DEMONSTRAÇÃO · ":"🥪 ")+(a?a.nomeProprio:(nome||"Ganhador"));
     document.getElementById("zoom-sub").textContent=a
       ?(a.name+" · setor "+a.room+" isolado e ampliado na mesa dele")
       :("setor "+(setor||"")+" — agente não achado na sala, isolando o setor");
@@ -1135,11 +1136,18 @@ function aplicarFesta(festa){
   if(!ativa){el.className="";return;}
   let vista="";try{vista=localStorage.getItem("hn-festa-vista")||"";}catch(e){}
   if(f.id&&vista===String(f.id)){el.className="";return;}
+  /* Bug 25/12: festa antiga (Cida, meta tarefas 23/12) reabria toda visita
+     parecendo que ela sempre ganha. Ranking real e outro (Vicente).
+     Festa so abre sozinha se bateu ha menos de 15 min; antiga fica no
+     historico /meta, nao vira animacao repetida. Demo rotulada abre. */
+  const batida=f.batida_em?Date.parse(f.batida_em):NaN;
+  if(!f.demo&&(!Number.isFinite(batida)||Date.now()-batida>15*60000)){el.className="";return;}
+  try{if(f.id)localStorage.setItem("hn-festa-vista",String(f.id));}catch(e){}
   document.getElementById("festa-titulo").textContent=f.demo
     ?"🎉 DEMONSTRAÇÃO 🎉":"🎉 META BATIDA! 🎉";
   const texto=document.getElementById("festa-texto");
   texto.textContent=f.rotulo.trim()+(f.agente?" — festa na mesa de "+f.agente+(f.setor?" ("+f.setor+")":"")+"!":"!")+
-    (f.demo?" Demonstração, meta não batida.":"");
+    (f.demo?" Demonstração, meta não batida.":(f.batida_em?" Batida em "+new Date(f.batida_em).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT.":""));
   /* destaca o setor vencedor nos botões grandes */
   document.querySelectorAll("#setores button").forEach(b=>{
     b.classList.toggle("festa-setor",!!f.setor&&b.textContent.includes(f.setor));});
@@ -1190,7 +1198,7 @@ function abrirFestaDemo(){
   aplicarFesta({ativo:true,demo:true,id:"demo-"+Date.now(),
     rotulo:"Demonstração da festa de meta — fogos, chuva de dinheiro e palhaço, do jeito que vai ser quando bater",
     agente:a?a.nomeProprio:nome,setor:a?a.room:""});
-  zoomGanhador(nome,a?a.room:"");
+  zoomGanhador(nome,a?a.room:"",true);
   return true;
 }
 function aplicarAlerta(alerta){
