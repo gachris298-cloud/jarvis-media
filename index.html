@@ -93,6 +93,7 @@
   .chart-attrib{margin-top:10px;font-size:15px;color:var(--muted)}
   .chart-attrib a{color:var(--gold2)}
   @media (max-width:640px){ .clock{text-align:left} .fg-num{font-size:56px} #chart{height:340px} }
+  :focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -140,13 +141,13 @@
     <div class="chart-head">
       <h2 style="margin:0">📈 Gráfico ao vivo</h2>
       <div class="chart-btns" role="group" aria-label="Moeda">
-        <button class="cbtn active" id="btn-btc" type="button">₿ Bitcoin</button>
-        <button class="cbtn" id="btn-eth" type="button">Ξ Ethereum</button>
+        <button class="cbtn active" id="btn-btc" type="button" aria-pressed="true">₿ Bitcoin</button>
+        <button class="cbtn" id="btn-eth" type="button" aria-pressed="false">Ξ Ethereum</button>
       </div>
       <div class="chart-btns" role="group" aria-label="Período de cada vela">
-        <button class="cbtn tf active" id="tf-1h" type="button">1 hora</button>
-        <button class="cbtn tf" id="tf-4h" type="button">4 horas</button>
-        <button class="cbtn tf" id="tf-1d" type="button">1 dia</button>
+        <button class="cbtn tf active" id="tf-1h" type="button" aria-pressed="true">1 hora</button>
+        <button class="cbtn tf" id="tf-4h" type="button" aria-pressed="false">4 horas</button>
+        <button class="cbtn tf" id="tf-1d" type="button" aria-pressed="false">1 dia</button>
       </div>
     </div>
     <div class="chart-legend" id="chart-legend"><span class="skeleton">Carregando gráfico…</span></div>
@@ -166,7 +167,7 @@
         <div class="fg-label" id="fg-label"><span class="skeleton">carregando…</span></div>
       </div>
       <div class="gauge">
-        <div class="gauge-bar"><div class="gauge-dot" id="fg-dot"></div></div>
+        <div class="gauge-bar" id="fg-gauge" role="meter" aria-label="Índice Medo e Ganância, de 0 a 100" aria-valuemin="0" aria-valuemax="100"><div class="gauge-dot" id="fg-dot"></div></div>
         <div class="gauge-scale"><span>0 · Medo extremo</span><span>50 · Neutro</span><span>100 · Ganância extrema</span></div>
         <div class="meta" id="fg-meta">Fonte: alternative.me</div>
       </div>
@@ -245,6 +246,8 @@ const COINS = [
   {id:"ethereum", price:"eth-price", chg:"eth-chg", meta:"eth-meta"},
   {id:"solana",   price:"sol-price", chg:"sol-chg", meta:"sol-meta"}
 ];
+let pricesOkAt=0, fearOkAt=0, chartOkAt=0;
+const horaBRT=ts=>new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date(ts))+" BRT";
 async function loadPrices(){
   try{
     const url = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd,brl&include_24hr_change=true";
@@ -266,12 +269,15 @@ async function loadPrices(){
       el.className = "chg " + (ch>0.05?"up":ch<-0.05?"down":"flat");
       $(c.meta).textContent = "Fonte: CoinGecko · atualizado agora";
     }
+    pricesOkAt=Date.now();
     markUpdated();
   }catch(e){
     for(const c of COINS){
       if($(c.price).textContent.includes("carregando"))
         setSkeleton($(c.price), "indisponível no momento");
-      $(c.meta).textContent = "Fonte: CoinGecko · tentando de novo em 1 min";
+      $(c.meta).textContent = pricesOkAt
+        ? "⚠️ ATRASADO — último preço bom às "+horaBRT(pricesOkAt)+" · Fonte: CoinGecko · tentando de novo em 1 min"
+        : "Fonte: CoinGecko · tentando de novo em 1 min";
     }
   }
 }
@@ -286,15 +292,20 @@ async function loadFearGreed(){
     const item = d && d.data && d.data[0];
     if(!item) throw new Error("sem dados");
     const val = parseInt(item.value,10);
+    if(!Number.isFinite(val)||val<0||val>100) throw new Error("valor fora de 0-100");
+    fearOkAt=Date.now();
     $("fg-num").textContent = val;
+    $("fg-gauge").setAttribute("aria-valuenow", String(val));
     $("fg-label").textContent = FG_PT[item.value_classification] || item.value_classification;
     $("fg-dot").style.left = val + "%";
     const when = new Date(parseInt(item.timestamp,10)*1000);
     $("fg-meta").textContent = "Fonte: alternative.me · leitura de " +
       new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).format(when) + " BRT";
   }catch(e){
-    setSkeleton($("fg-label"), "indisponível no momento");
-    $("fg-meta").textContent = "Fonte: alternative.me · tentando de novo em 5 min";
+    if(!fearOkAt) setSkeleton($("fg-label"), "indisponível no momento");
+    $("fg-meta").textContent = fearOkAt
+      ? "⚠️ ATRASADO — última leitura boa conferida às "+horaBRT(fearOkAt)+" · Fonte: alternative.me · tentando de novo em 5 min"
+      : "Fonte: alternative.me · tentando de novo em 5 min";
   }
 }
 
@@ -329,6 +340,7 @@ async function fetchFeed(feed){
 }
 function timeAgo(date){
   if(isNaN(date)) return "";
+  if(date.getTime()>Date.now()+5*60000) return "data no futuro na fonte — conferir na matéria";
   const min = Math.max(1,Math.round((Date.now()-date)/60000));
   if(min<60) return "há "+min+" min";
   const h = Math.round(min/60);
@@ -484,13 +496,18 @@ async function loadChart(){
     data = await fetchCandlesGecko(coin.gecko, chartState.tf);
     source = "Candles: CoinGecko (fallback — Binance indisponível agora)";
   }
-  if(!data){ chartLegend(null); return; }
+  if(!data){ chartLegend(null);
+    $("chart-source").textContent = chartOkAt
+      ? "⚠️ Gráfico ATRASADO — última vela boa conferida às "+horaBRT(chartOkAt)+" · tentando de novo em 1 min"
+      : "Gráfico indisponível agora · tentando de novo em 1 min";
+    return; }
   chartState.candles.setData(data);
   chartState.volume.setData(data.filter(c=>c.volume!=null).map(c => ({
     time:c.time, value:c.volume,
     color: c.close>=c.open ? "rgba(46,229,157,.45)" : "rgba(255,93,115,.45)"
   })));
   chartState.last = data[data.length-1];
+  chartOkAt=Date.now();
   chartLegend(chartState.last);
   $("chart-source").textContent = source;
   chartState.chart.timeScale().fitContent();
@@ -500,7 +517,9 @@ async function refreshChartTail(){
   if(!chartState.chart || !chartState.last) return;
   const coin = CHART_COINS[chartState.coin];
   const data = await fetchCandlesBinance(coin.binance, chartState.tf, 3);
-  if(!data) return; /* mantém o que está na tela; nunca apaga nem inventa */
+  if(!data){ /* mantém a vela, mas com selo ATRASADO — nunca velho fingindo ao vivo */
+    $("chart-source").textContent = "⚠️ Gráfico ATRASADO — última vela boa conferida às "+horaBRT(chartOkAt||Date.now())+" · tentando de novo em 1 min";
+    return; }
   for(const c of data){
     chartState.candles.update(c);
     if(c.volume!=null) chartState.volume.update({
@@ -509,17 +528,22 @@ async function refreshChartTail(){
     });
   }
   chartState.last = data[data.length-1];
+  chartOkAt=Date.now();
   chartLegend(chartState.last);
+  $("chart-source").textContent = "Candles: Binance (API pública, sem chave) · atualiza a cada 60s";
 }
 function setChartCoin(coin){
   chartState.coin = coin;
   $("btn-btc").classList.toggle("active", coin==="btc");
   $("btn-eth").classList.toggle("active", coin==="eth");
+  $("btn-btc").setAttribute("aria-pressed", String(coin==="btc"));
+  $("btn-eth").setAttribute("aria-pressed", String(coin==="eth"));
   loadChart();
 }
 function setChartTf(tf){
   chartState.tf = tf;
-  for(const t of ["1h","4h","1d"]) $("tf-"+t).classList.toggle("active", t===tf);
+  for(const t of ["1h","4h","1d"]){ $("tf-"+t).classList.toggle("active", t===tf);
+    $("tf-"+t).setAttribute("aria-pressed", String(t===tf)); }
   loadChart();
 }
 $("btn-btc").addEventListener("click", () => setChartCoin("btc"));

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dashboard executivo interno da indústria de agentes do Christian: motor e agentes ao vivo a cada 30s, audiência em foto datada de 21/12/2026.">
 <title>Dashboard Executivo — Indústria Bombom Trader</title>
 <style>
   :root{--bg:#050914;--card:#0b1530;--card2:#101d42;--gold:#f5c542;--purple:#8b5cf6;--text:#ffffff;--muted:#c7d2fe;--ok:#34d399;--warn:#fbbf24;--line:#26356e}
@@ -27,6 +28,7 @@
   li{margin:8px 0}
   .note{background:#111827;border-left:6px solid var(--gold);padding:16px 20px;border-radius:10px;margin-top:18px}
   a{color:var(--gold)}
+  :focus-visible{outline:4px solid var(--gold);outline-offset:2px}
   footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:17px}
 </style>
 </head>
@@ -37,7 +39,7 @@
   <p class="sub">Indústria de agentes do Christian — audiência em <strong>foto de 21/12/2026 (atrasada)</strong>; motor/agentes/setores <strong>ao vivo a cada 30s</strong> no bloco CRM.<br>
   Regra da casa: número sem fonte aparece como <strong>indisponível</strong> — nunca zero inventado.</p>
 </header>
-<div id="crm-vivo" style="max-width:1180px;margin:16px auto;padding:16px 20px;border:3px solid #f5c542;border-radius:16px;font-size:20px">🔄 Conferindo CRM ao vivo… atualiza sozinho a cada 30s, sem clicar.</div>
+<div id="crm-vivo" role="status" aria-live="polite" style="max-width:1180px;margin:16px auto;padding:16px 20px;border:3px solid #f5c542;border-radius:16px;font-size:20px">🔄 Conferindo CRM ao vivo… atualiza sozinho a cada 30s, sem clicar.</div>
 <main>
 
   <h2>💰 Dinheiro e funil</h2>
@@ -159,27 +161,52 @@
 (function(){
  var el=document.getElementById("crm-vivo"),ultimaOk=0;
  function hora(){return new Date().toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT";}
+ function num(v){return (typeof v==="number"&&Number.isFinite(v))?String(v):"indisponível";}
+ /* Dado remoto entra SO como texto (textContent), nunca como HTML: versao/campo
+    do motor nao vira HTML executavel nesta pagina. */
+ function linhas(partes){
+   el.textContent="";
+   partes.forEach(function(linha,i){
+     if(i)el.appendChild(document.createElement("br"));
+     linha.forEach(function(trecho){
+       if(trecho&&trecho.forte){var s=document.createElement("strong");s.textContent=trecho.forte;el.appendChild(s);}
+       else el.appendChild(document.createTextNode(String(trecho)));
+     });
+   });
+ }
  function atualizar(){
   var t=Date.now();
-  Promise.all([
-   fetch("https://chat-escritorio-bombom.bombomtrader10.workers.dev/health?t="+t,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("health "+r.status);return r.json();}),
-   fetch("https://chat-escritorio-bombom.bombomtrader10.workers.dev/eficacia.json?t="+t,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("eficacia "+r.status);return r.json();})
-  ]).then(function(a){
-   var h=a[0],e=a[1]; if(!h.ok||typeof h.agentes!=="number"||!e.alcance||!e.tarefas) throw new Error("motor");
-   ultimaOk=Date.now();
-   document.getElementById("agentes-vivo").textContent=h.agentes;
-   var setores=(e.capacidade&&e.capacidade.setores)||null;
-   document.getElementById("setores-vivo").textContent=setores?("Setores ao vivo: "+Object.keys(setores).map(function(k){return k+" "+setores[k].agentes;}).join(" · ")+" — soma dos setores: "+Object.keys(setores).reduce(function(t,k){return t+(setores[k].agentes||0);},0)+"."):"Setores ao vivo: indisponível nesta conferência (endpoint sem setores).";
-   var eq=(e.capacidade&&e.capacidade.equipe_toda)||{};
-   el.innerHTML="🟢 <strong>CRM ao vivo</strong> · motor "+h.versao+" · "+h.agentes+" agentes<br>"+
-    "Cliques registrados: <strong>"+e.alcance.cliques+"</strong> · views lançadas: <strong>"+e.alcance.views+"</strong> · tarefas: "+e.tarefas.feitas+" feitas / "+e.tarefas.abertas+" abertas / "+e.tarefas.falhas+" falha<br>"+
-    "Equipe hoje: "+(eq.hoje_feitas??"?")+"/"+(eq.meta_dia??85)+" feitas · eficácia geral "+e.geral+(e.geral_parcial?" PARCIAL ("+e.setores_com_dado+"/"+e.setores_total+", cobertura "+e.cobertura_pct+"%)":"")+"<br>"+
-    "Última atualização: <strong>"+hora()+"</strong> · atualiza sozinho a cada 30s<br>"+
-    "⚠️ Audiência Instagram/YouTube e cliques da bio seguem <strong>foto de 21/12/2026 — ATRASADO</strong>, não é hoje. Sem endpoint público já existente/fonte nova lida, não inventamos número.";
-  }).catch(function(){
-   document.getElementById("agentes-vivo").textContent="indisponível agora";
-   document.getElementById("setores-vivo").textContent="Setores ao vivo: indisponível agora — motor não respondeu; não mostramos número velho como ao vivo.";
-   el.innerHTML="🔴 <strong>CRM atrasado</strong> — motor não respondeu agora. Última conferência boa: "+(ultimaOk?new Date(ultimaOk).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT":"nenhuma nesta abertura")+". Tentando de novo em 30s, sem clicar.";
+  var pHealth=fetch("https://chat-escritorio-bombom.bombomtrader10.workers.dev/health?t="+t,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("health "+r.status);return r.json();});
+  var pEfi=fetch("https://chat-escritorio-bombom.bombomtrader10.workers.dev/eficacia.json?t="+t,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("eficacia "+r.status);return r.json();});
+  Promise.allSettled([pHealth,pEfi]).then(function(res){
+   var h=res[0].status==="fulfilled"?res[0].value:null;
+   var e=res[1].status==="fulfilled"?res[1].value:null;
+   var healthOk=!!(h&&h.ok&&typeof h.agentes==="number"&&Number.isFinite(h.agentes));
+   var efiOk=!!(e&&e.alcance&&e.tarefas);
+   if(healthOk){
+     document.getElementById("agentes-vivo").textContent=h.agentes;
+   }else{
+     document.getElementById("agentes-vivo").textContent="indisponível agora";
+   }
+   var setores=efiOk&&e.capacidade&&e.capacidade.setores?e.capacidade.setores:null;
+   document.getElementById("setores-vivo").textContent=setores?("Setores ao vivo: "+Object.keys(setores).map(function(k){return k+" "+num(setores[k]&&setores[k].agentes);}).join(" · ")+" — soma dos setores: "+Object.keys(setores).reduce(function(t,k){return t+((setores[k]&&Number.isFinite(setores[k].agentes))?setores[k].agentes:0);},0)+"."):"Setores ao vivo: indisponível nesta conferência.";
+   if(healthOk&&efiOk){
+     ultimaOk=Date.now();
+     var eq=(e.capacidade&&e.capacidade.equipe_toda)||{};
+     var meta=(typeof eq.meta_dia==="number"&&Number.isFinite(eq.meta_dia))?String(eq.meta_dia):"meta indisponível";
+     linhas([
+       ["🟢 ",{forte:"CRM ao vivo"}," · motor "+(typeof h.versao==="string"?h.versao:"versão indisponível")+" · "+h.agentes+" agentes"],
+       ["Cliques registrados: ",{forte:num(e.alcance.cliques)}," · views lançadas: ",{forte:num(e.alcance.views)}," · tarefas: "+num(e.tarefas.feitas)+" feitas / "+num(e.tarefas.abertas)+" abertas / "+num(e.tarefas.falhas)+" falha"],
+       ["Equipe hoje: "+num(eq.hoje_feitas)+"/"+meta+" feitas · eficácia geral "+num(e.geral)+(e.geral_parcial?" PARCIAL ("+num(e.setores_com_dado)+"/"+num(e.setores_total)+", cobertura "+num(e.cobertura_pct)+"%)":"")],
+       ["Última atualização: ",{forte:hora()}," · atualiza sozinho a cada 30s"],
+       ["⚠️ Audiência Instagram/YouTube e cliques da bio seguem ",{forte:"foto de 21/12/2026 — ATRASADO"},", não é hoje. Sem endpoint público já existente/fonte nova lida, não inventamos número."]
+     ]);
+   }else{
+     var falta=[];
+     if(!healthOk)falta.push("motor/agentes");
+     if(!efiOk)falta.push("eficácia/cliques/setores");
+     linhas([["🔴 ",{forte:"CRM atrasado parcial"}," — não respondeu agora: "+falta.join(" e ")+". Última conferência completa boa: "+(ultimaOk?new Date(ultimaOk).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT":"nenhuma nesta abertura")+". Tentando de novo em 30s, sem clicar. O que respondeu segue mostrado acima; o resto fica indisponível, sem número velho fingindo ao vivo."]]);
+   }
   });
  }
  atualizar(); setInterval(atualizar,30000);

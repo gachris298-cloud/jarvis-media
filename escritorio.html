@@ -6,7 +6,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#070b16;color:#eef2fb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;font-size:18px;line-height:1.45}
 #app{display:flex;flex:1;min-height:0}
-#faixa-topo{flex:none;display:flex;flex-wrap:wrap;gap:4px 22px;padding:7px 28px;max-width:100vw;overflow:hidden}background:#0a1120;border-bottom:2px solid #ffc61a;font-size:16px;font-weight:700;color:#ffe08a}
+#faixa-topo{flex:none;display:flex;flex-wrap:wrap;gap:4px 22px;padding:7px 28px;max-width:100vw;overflow:hidden;background:#0a1120;border-bottom:2px solid #ffc61a;font-size:16px;font-weight:700;color:#ffe08a}
+:focus-visible{outline:4px solid #ffc61a;outline-offset:2px}
 #frescor{margin-top:8px;font-size:17px;font-weight:800;color:#ffc61a;max-width:640px;line-height:1.4}
 #frescor.selo-ok{color:#7ee2ae}#frescor.selo-atrasado{color:#ffc61a}#frescor.selo-velho{color:#ff9d7a}
 #stage{flex:1;position:relative;min-width:0;background:radial-gradient(1200px 700px at 55% 30%,#101a30 0%,#070b16 65%)}
@@ -188,7 +189,7 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
 <div id="app">
  <div id="stage">
   <div id="alerta" role="alert"></div>
-  <canvas id="cv"></canvas>
+  <canvas id="cv" role="img" aria-label="Mapa do escritório com os agentes nas mesas. Use a lista Agentes e os botões de setor para navegar pelo teclado."></canvas>
   <div id="topo">
   <header><h1>Escritório do Bombom</h1>
   <p><span id="contagem-agentes">…</span> agentes, cada um na sua PA do seu jeito. Toque num setor pra isolar. Comandos do chat intactos.</p><p id="frescor" role="status">Conferindo motor e data dos dados…</p></header>
@@ -219,10 +220,10 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
     </div>
   </section>
   </div>
-  <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><p class="perfil" id="f-estilo"></p><p class="perfil" id="f-perfil"></p><p id="f-esp"></p><p id="f-skills"></p><button id="f-close">Fechar</button><button id="f-fav">☆ Favoritar</button></div>
+  <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><p class="perfil" id="f-estilo"></p><p class="perfil" id="f-perfil"></p><p id="f-esp"></p><p id="f-skills"></p><button id="f-close" type="button">Fechar</button><button id="f-fav" type="button">☆ Favoritar</button></div>
   
   <section id="chatbox" aria-label="Chat com os agentes">
-   <button id="chat-close" aria-label="Fechar chat">×</button>
+   <button id="chat-close" type="button" aria-label="Fechar chat">×</button>
    <header><h2>💬 Pedir pros agentes</h2>
    <div id="chat-status">Conferindo se o chat já tá ligado…</div></header>
    <div id="chat-msgs"></div>
@@ -237,7 +238,7 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
      <button type="button">/prompt claude </button><button type="button">/prompt chatgpt </button><button type="button">/prompt gemini </button><button type="button">/ideia </button><button type="button">/trafego </button><button type="button" data-send="/ajuda">/ajuda</button>
    </div>
    <form id="chat-form">
-     <textarea id="chat-input" rows="2" maxlength="2000" placeholder="Pede em português normal, Christian…"></textarea>
+     <textarea id="chat-input" aria-label="Pedido para os agentes" rows="2" maxlength="2000" placeholder="Pede em português normal, Christian…"></textarea>
      <button id="chat-send" type="submit">Enviar</button>
    </form>
    <details id="chat-config">
@@ -245,8 +246,8 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
      <p>O chat usa IA grátis (Gemini/Groq) por um servidor seguro da Cloudflare.
      A chave da IA <b>nunca</b> fica nesta página. Cole aqui só o endereço do
      servidor e o seu código de acesso. Não cole senha de conta nem dado de cliente.</p>
-     <input id="chat-api" type="url" value="https://chat-escritorio-bombom.bombomtrader10.workers.dev" placeholder="Endereço do servidor (https://…workers.dev)">
-     <input id="chat-code" type="password" placeholder="Seu código de acesso do chat">
+     <input id="chat-api" type="url" aria-label="Endereço do servidor do chat" value="https://chat-escritorio-bombom.bombomtrader10.workers.dev" placeholder="Endereço do servidor (https://…workers.dev)">
+     <input id="chat-code" type="password" aria-label="Código de acesso do chat" autocomplete="off" placeholder="Seu código de acesso do chat">
      <button id="chat-save" type="button">Salvar e testar</button>
      <button id="chat-clear" type="button">Apagar conversa</button>
    </details>
@@ -324,7 +325,7 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
 <a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://pay.cakto.com.br/38et8bj_1515570">Curso R$47,99 total</a><br>
 <a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://t.me/happynation_suporte_bot">Suporte @happynation_suporte_bot</a>
 </p></div>
-<input id="search" placeholder="Buscar nome, agente, skill, Finch, Ruyter...">
+<input id="search" type="search" aria-label="Buscar agente por nome, skill ou referência" placeholder="Buscar nome, agente, skill, Finch, Ruyter...">
   <div id="list"></div>
  </aside>
 </div>
@@ -865,7 +866,7 @@ function focusAgent(a){selected=a;if(a.sx===undefined){const q=P(a.gx+1.03,a.gy+
   cam.tx=W/2-a.sx*cam.tz;cam.ty=H/2-a.sy*cam.tz+90;showFicha(a);markList();}
 function setMode(m){
   mode=m;
-  document.querySelectorAll('#bar button,#setores button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  document.querySelectorAll('#bar button,#setores button').forEach(b=>{b.classList.toggle('on',b.dataset.mode===m);if(b.dataset.mode)b.setAttribute('aria-pressed',String(b.dataset.mode===m));});
   if(typeof aplicarEficacia==="function")aplicarEficacia(null);
   applyView();
 }
@@ -877,7 +878,7 @@ function atualizarBotoesSetor(){
   const mk=(id,rotulo,qtd)=>{const b=document.createElement('button');b.type='button';b.dataset.mode=id;
     b.innerHTML='';b.appendChild(document.createTextNode(rotulo+' '));
     const s=document.createElement('span');s.className='qtd';s.textContent='('+qtd+')';b.appendChild(s);
-    b.classList.toggle('on',mode===id);
+    b.classList.toggle('on',mode===id);b.setAttribute('aria-pressed',String(mode===id));
     b.onclick=()=>setMode(mode===id&&id!=='all'?'all':id);
     nav.appendChild(b);};
   mk('all','🛡️ Todos',AGENTS.length);
@@ -934,7 +935,7 @@ function buildList(){const q=searchQuery;list.innerHTML="";buttons={};let shown=
       b.querySelector("b").textContent=(a.provaRealTexto?"🔥 ":"")+a.nomeProprio+" · "+a.name;b.querySelector("span").textContent=(a.perfil?"⭐ "+a.perfil.skill_especial+" · ":"")+a.task;
       b.onclick=()=>focusAgent(a);
       const st=document.createElement("button");st.className="star"+(favs.has(a.n)?" on":"");
-      st.textContent=favs.has(a.n)?"★":"☆";st.title="Favoritar os mais trabalhadores";
+      st.textContent=favs.has(a.n)?"★":"☆";st.title="Favoritar os mais trabalhadores";st.setAttribute("aria-label",(favs.has(a.n)?"Desfavoritar ":"Favoritar ")+a.nomeProprio);st.setAttribute("aria-pressed",String(favs.has(a.n)));
       st.onclick=()=>toggleFav(a);
       row.appendChild(b);row.appendChild(st);list.appendChild(row);buttons[a.n]=b;});});
   if(!shown){const d=document.createElement("div");d.className="sub";
@@ -1023,6 +1024,7 @@ function idadeTexto(ms){
 function seloEstado(info){
   if(!info)return{classe:"selo-velho",texto:"🔴 dado sem data válida"};
   const idade=Date.now()-info.data.getTime();
+  if(idade<-5*60000)return{classe:"selo-velho",texto:"🔴 dado com data no futuro ("+rotuloDataEstado(info)+") — não confiar como recente"};
   if(idade<=2*60000)return{classe:"selo-ok",texto:"🟢 dado recente ("+idadeTexto(idade)+")"};
   if(idade<=10*60000)return{classe:"selo-atrasado",texto:"🟡 dado atrasado ("+idadeTexto(idade)+")"};
   return{classe:"selo-velho",texto:"🔴 dado velho ("+idadeTexto(idade)+")"};
@@ -1115,7 +1117,7 @@ function aplicarRanking(ranking){
   const linha=(txt,forte)=>{const d=document.createElement("div");d.className="rank-linha";
     if(forte){const b=document.createElement("b");b.textContent=txt;d.appendChild(b);}
     else d.textContent=txt;lista.appendChild(d);};
-  const top=dados&&Array.isArray(dados.top)?dados.top.filter(x=>x&&typeof x.nome_proprio==="string"&&typeof x.pontos==="number"):[];
+  const top=dados&&Array.isArray(dados.top)?dados.top.filter(x=>x&&typeof x.nome_proprio==="string"&&Number.isFinite(x.pontos)):[];
   if(!top.length){linha("sem dado ainda — nenhum ponto registrado. Pede uma peça pra equipe no chat.");return;}
   const botaoZoom=(nome,setor)=>{const b=document.createElement("button");b.type="button";b.className="ver-ganhador";
     b.textContent="🔍 Ver ganhador";b.onclick=()=>zoomGanhador(nome,setor);lista.appendChild(b);};
@@ -1129,11 +1131,11 @@ function aplicarRanking(ranking){
   top.slice(0,5).forEach((x,i)=>{linha((i+1)+". 🥪 "+x.nome_proprio+(x.departamento?" ("+x.departamento+")":"")+" — "+x.pontos+" pts"+(i===0?(rankAtrasado?" ← líder no último placar (não é “agora”)":" ← ganhando agora (dado real)"):""),i===0);
     if(i===0)botaoZoom(x.nome_proprio,x.departamento);});
   const mes=dados.funcionario_mes;
-  if(mes&&typeof mes.nome_proprio==="string"){linha("🏆 Funcionário do mês: 🥪 "+mes.nome_proprio+" — "+mes.pontos_mes+" pts neste mês",true);
+  if(mes&&typeof mes.nome_proprio==="string"&&Number.isFinite(mes.pontos_mes)){linha("🏆 Funcionário do mês: 🥪 "+mes.nome_proprio+" — "+mes.pontos_mes+" pts neste mês",true);
     botaoZoom(mes.nome_proprio,mes.departamento);}
   const treino=Array.isArray(dados.treinamento)?dados.treinamento.filter(x=>x&&typeof x.nome_proprio==="string"):[];
   if(treino.length)
-    linha("🎓 Em treinamento: "+treino.map(x=>x.nome_proprio+" ("+x.pontos+" pts)").join(", "));
+    linha("🎓 Em treinamento: "+treino.map(x=>x.nome_proprio+" ("+(Number.isFinite(x.pontos)?x.pontos:"?")+" pts)").join(", "));
 }
 /* Zoom no ganhador: isola o setor dele, câmera amplia na mesa, nome GRANDE.
    Defeito real 22/12/2026: festa sem zoom, dono não viu quem ganhou. */
@@ -1389,7 +1391,7 @@ async function atualizarPlacarVivo(){
     const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),8000);
     const r=await fetch("https://chat-escritorio-bombom.bombomtrader10.workers.dev/eficacia.json?t="+Date.now(),{cache:"no-store",signal:ctrl.signal});
     clearTimeout(timer);
-    if(!r.ok)return;
+    if(!r.ok)throw new Error("HTTP "+r.status);
     const d=await r.json();
     if(d&&typeof d==="object"){placarEm=Date.now();aplicarHeartbeat(d.heartbeat);aplicarRanking(d.ranking);aplicarFesta(d.festa);
       const hbSetores={};
@@ -1403,7 +1405,13 @@ async function atualizarPlacarVivo(){
         falta:(d.geral_parcial?("PARCIAL: eficácia de tarefas cobre "+d.setores_com_dado+"/"+d.setores_total+" frentes ("+d.cobertura_pct+"%) — clique "+((d.alcance||{}).cliques??"?")+", view "+((d.alcance||{}).views??"?")+". "):"")
           +"Setores = heartbeat real do motor"+(d.heartbeat&&d.heartbeat.ultima_execucao?" (última execução "+new Date(d.heartbeat.ultima_execucao).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT)":"")
           +". Geral (tarefas) e setores (heartbeat) são números diferentes — não somar. Dado do motor de "+(d.atualizado_em?new Date(d.atualizado_em).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT":"sem data")+"."});}
-  }catch(e){/* silêncio honesto: mantém o que o estado.json mostrou */}
+  }catch(e){/* falha do placar: numero velho ganha selo ATRASADO, nunca fica fingindo ao vivo */
+    const quando=placarEm?new Date(placarEm).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT":"nenhuma nesta abertura";
+    const ef=document.getElementById("eficacia-falta");
+    if(ef)ef.textContent="🟡 Placar do motor ATRASADO — última conferência boa: "+quando+". Tentando de novo em 30s, sem clicar. Número acima é o último dado bom, não é agora.";
+    const rf=document.getElementById("ranking-falta");
+    if(rf)rf.textContent="🟡 Ranking ATRASADO — última conferência boa do placar: "+quando+". Tentando de novo em 30s. Ponto acima é do último placar, não é agora.";
+  }
 }
 let atualizandoTudo=false;
 async function atualizarTudo(){
