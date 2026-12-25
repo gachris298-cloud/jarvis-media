@@ -4,8 +4,11 @@
 <title>Escritório do Bombom</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#070b16;color:#eef2fb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;font-size:18px;line-height:1.45}
-#app{display:flex;height:100vh;height:100dvh}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#070b16;color:#eef2fb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;font-size:18px;line-height:1.45}
+#app{display:flex;flex:1;min-height:0}
+#faixa-topo{flex:none;display:flex;flex-wrap:wrap;gap:4px 22px;padding:7px 28px;background:#0a1120;border-bottom:2px solid #ffc61a;font-size:16px;font-weight:700;color:#ffe08a}
+#frescor{margin-top:8px;font-size:17px;font-weight:800;color:#ffc61a;max-width:640px;line-height:1.4}
+#frescor.selo-ok{color:#7ee2ae}#frescor.selo-atrasado{color:#ffc61a}#frescor.selo-velho{color:#ff9d7a}
 #stage{flex:1;position:relative;min-width:0;background:radial-gradient(1200px 700px at 55% 30%,#101a30 0%,#070b16 65%)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 canvas:active{cursor:grabbing}
@@ -179,14 +182,14 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
 #alerta{font-size:22px;padding:14px 16px}body.com-alerta #topo{padding-top:112px}
 #ajuda{left:12px;width:calc(100vw - 24px)}
 #ficha{left:12px;top:118px;width:calc(100% - 24px);max-width:none}}
-</style></head><body><p>Código só neste domínio oficial; nunca senha.</p><p>/ajuda lista todos 68 comandos no chat</p>
+</style></head><body><div id="faixa-topo"><p>Código só neste domínio oficial; nunca senha.</p><p>/ajuda lista todos 68 comandos no chat</p></div>
 <div id="app">
  <div id="stage">
   <div id="alerta" role="alert"></div>
   <canvas id="cv"></canvas>
   <div id="topo">
   <header><h1>Escritório do Bombom</h1>
-  <p><span id="contagem-agentes">…</span> agentes, cada um na sua PA do seu jeito. Toque num setor pra isolar. Comandos do chat intactos.</p></header>
+  <p><span id="contagem-agentes">…</span> agentes, cada um na sua PA do seu jeito. Toque num setor pra isolar. Comandos do chat intactos.</p><p id="frescor" role="status">Conferindo motor e data dos dados…</p></header>
   <nav id="setores" aria-label="Setores do escritório"></nav>
   <section id="eficacia" class="minimizada" aria-label="Eficácia da equipe">
     <div id="eficacia-cab" title="Arraste pra mover a barra">
@@ -195,10 +198,10 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
       <button id="eficacia-min" type="button" aria-label="Restaurar barra de eficácia" aria-expanded="false">+</button>
     </div>
     <div id="eficacia-corpo">
-    <p class="formula">Fórmula: eficácia = funcionários com tarefa/heartbeat comprovado no período ÷ total × 100. Arraste pelo título pra tirar da frente; toque em – pra minimizar.</p>
+    <p class="formula">Dois números DIFERENTES, sem misturar: Geral = % das tarefas fechadas (feitas ÷ feitas+abertas+falhas). Setores = % com heartbeat recente. Arraste pelo título; toque em – pra minimizar.</p>
     <div id="eficacia-geral"></div>
     <div class="efi-setores" id="eficacia-setores"></div>
-    <p class="falta" id="eficacia-falta">Pra barra acender falta: registro de tarefas concluídas ou heartbeat por agente no estado.json. Sem essa prova, fica “sem dado ainda” — nunca % inventada.</p>
+    <p class="falta" id="eficacia-falta">Sem prova do motor, fica “sem dado ainda” — nunca % inventada.</p>
     </div>
   </section>
   <section id="ranking" class="minimizado" aria-label="Ranking do lanchinho">
@@ -396,6 +399,29 @@ const AGENTS=[
 ["Diretoria", 62, "Tesoureiro de Gastos", "disponivel", "Conta gasto só do que o dono lança; Ads R$0 declarado até lançar; gasto maior que ganho vira alerta"],
 ["Diretoria", 63, "Tesoureira de Ganhos e Monetização", "disponivel", "Conta o que entrou de verdade, só de lançamento conferido; venda nunca inventada"],
 ["Diretoria", 64, "Tesoureiro de Tokens de IA", "disponivel", "Conta chamadas/falhas das IAs grátis contra o limite de referência; saldo não exposto não é inventado"],
+,
+/* 65-85 embutidos do estado.json publico (23/12/2026) p/ tela nao nascer com 64 contra 85 do motor */
+["Diretoria", 65, "Despachante de Tarefas", "disponivel", "transforma pedido solto em ordem de serviço numerada na fila do /tarefa: add entra, list mostra o que falta, feita risca com registro — tarefa sem número e sem dono é tarefa que some, e sem KV ela avisa que não gravou, nunca finge."],
+["Marketing", 66, "Vigia de Links e Checkout", "disponivel", "confere no /links se landing, Telegram e checkout Cakto abrem de verdade (status real, sem login e sem comprar) — link quebrado na bio é clique jogado fora; ele reporta o status que viu, com hora, e não inventa 'tá tudo certo'."],
+["Diretoria", 67, "Guardiã da Aprovação 1 Toque", "disponivel", "guarda a fila de peças esperando o OK do dono no /aprovar: lista pendente numerada, um toque aprova ou reprova e fica registrado no KV — aprovar NÃO publica nada;"],
+["Análise", 68, "Analista de Views e Alcance", "disponivel", "conta view e alcance só do número que o dono registra no /views (canal, peça, número) — Ubiratan conta clique, ele conta quem viu;"],
+["Diretoria", 69, "Planejadora Sazonal e Anual", "disponivel", "guarda o calendário anual da empresa em dados (/ano e /estacao): fundadores, silêncio de venda, preço novo, campanhas previstas sempre marcadas confirmar e rotina semanal/mensal — diz onde estamos,"],
+["Jurídico", 70, "Advogado Geral da Casa", "disponivel", "revisa contrato, oferta, consumidor e LGPD básico em português simples (/advogado): aponta risco, cláusula perigosa e o que pedir antes de assinar — não substitui advogado de verdade e avisa quando precisa OAB (processo, intimação,…"],
+["Jurídico", 71, "Advogado Instagram/Meta", "disponivel", "defende @bombomchiquechique e a Página na Meta (/defesa instagram): texto pronto pra colar pedindo revisão, prova e prazo do aviso — conta pessoal tem restrição de publicidade e vínculo IG-Página está pausado, então nunca força nem…"],
+["Jurídico", 72, "Advogado YouTube/Google", "disponivel", "defende o canal BomBom Trader no YouTube (/defesa youtube): apelação de strike/restrição com fato, data e prova, sem admitir o que não fez e sem contranotificação de copyright se não tiver direito sobre o material."],
+["Jurídico", 73, "Advogado TikTok", "disponivel", "defende a conta TikTok, que na casa é só FUTNEX (/defesa tiktok): apelação curta com fato e prova, sem misturar com a Happy Nation e sem prometer resultado da revisão."],
+["Jurídico", 74, "Advogada Shopee", "disponivel", "defende o afiliado Shopee (/defesa shopee): contestação pelo app, produto exato do vídeo, declaração de IA quando for o caso e prova com print/link/data — Shopee é só no app dele, sem atalho fora da regra."],
+["Jurídico", 75, "Advogado Telegram", "disponivel", "defende grupo e bots do Telegram (/defesa telegram): texto pra suporte/apelação com fato e prova, sem spam, sem convite VIP pago aberto e sem admitir infração que não reconhece."],
+["Jurídico", 76, "Advogada Cakto", "disponivel", "defende VIP/curso na Cakto (/defesa cakto): resposta a bloqueio, reembolso e chargeback com comprovante, preço total com taxa e condição do checkout — sem inventar condição nem prometer fora do checkout."],
+["Financeiro", 77, "Contador de Imposto", "disponivel", "separa receita e despesa do que foi lançado na tesouraria (/imposto) e só estima imposto com alíquota configurada pelo dono/contador — nunca inventa alíquota, regime nem DAS; alerta nota/DAS e entrega relatório mensal exportável."],
+["Hollywood", 78, "Diretor de Cinema", "disponivel", "dirige cada vídeo como cena (/cinema TEMA): gancho falado nos 3 primeiros segundos, cenas com tempo, enquadramento do Bombom e fechamento com chamada — pauta YouTube ter/qui/sáb, fato só com fonte e data, nada de vídeo bonito e mudo."],
+["Hollywood", 79, "Editora de Vídeo", "disponivel", "monta o corte (/editar): tira silêncio e respiro morto, ritmo de troca de cena, zoom/punch-in no ponto forte, legenda grande e trilha baixa sob a voz — vídeo sem áudio ela devolve na hora, não publica."],
+["Hollywood", 80, "Roteirista Hollywood", "disponivel", "escreve a fala do Bombom em frases curtas de narração (/cinema e /voz): gancho, explicação simples, virada e CTA, trilíngue no fechamento, sem sinal, sem promessa e sem fato inventado."],
+["Hollywood", 81, "Voz e Narração", "disponivel", "prepara o roteiro de narração com pausas e tempo estimado (/voz TEXTO) e o caminho grátis de TTS sem baixar modelo pesado — voz sintética própria marcada como IA, nunca clone de voz de ninguém, limite/termos conferidos antes de usar."],
+["Hollywood", 82, "Legenda Grande", "disponivel", "legenda grande, poucas palavras por tela, contraste forte e sincronizada com a voz (/editar) — legenda ajuda quem vê no mudo, mas nunca substitui o áudio: vídeo só com legenda e sem voz não publica."],
+["Hollywood", 83, "Thumbnail de 3 Palavras", "disponivel", "capa com no máximo 3 palavras gigantes (/thumb TEMA), Bombom reconhecível, um elemento só e contraste alto — sem promessa, sem número inventado e sem cara de choque enganosa."],
+["Hollywood", 84, "Revisor de Áudio", "disponivel", "última conferência antes de publicar (/audio): sem áudio ou mudo é REPROVADO, volume da voz claro, silêncio cortado, música abaixo da voz e começo sem espera — ele barra o vídeo mudo mesmo se a imagem estiver perfeita."],
+["Diretoria", 85, "Comunicação da Equipe", "disponivel", "Mural da equipe: toda ordem e decisão registrada, quem confirmou e quem falta (/comunicacao /mural /avisos)"]
 ].map(a=>({room:a[0],n:a[1],name:a[2],status:a[3],task:a[4]}));
 /* etiqueta curta da função, igual às plaquinhas da referência */
 const SHORT={1:"CEO",2:"COO",3:"Estratégia",4:"Pesquisa",5:"CMO",6:"Growth",7:"Performance",
@@ -416,6 +442,9 @@ const AGENT_NAMES={"1": {"nome_proprio": "Jarvis", "apelido": "o maestro"}, "2":
 Object.assign(AGENT_NAMES,{"60": {"nome_proprio": "Geraldo", "apelido": "gerente bigodudo"}, "61": {"nome_proprio": "Lúcia", "apelido": "psicóloga auditora"}, "62": {"nome_proprio": "Orlando", "apelido": "tesoureiro de gastos"}, "63": {"nome_proprio": "Marta", "apelido": "tesoureira de ganhos"}, "64": {"nome_proprio": "Rubens", "apelido": "tesoureiro de tokens"}});
 Object.assign(AGENT_SKILLS,{"60": ["fiscalizacao_entrega", "cobrar_refazer", "proof_before_done_testing"], "61": ["auditoria_alucinacao", "fact_check_and_single_tap", "ob_crypto_compliance_br"], "62": ["tesouraria_gastos", "esp_trafego_budget_dias", "data_accounting_reconciliation"], "63": ["tesouraria_ganhos", "cakto_funnel_monetization", "subscription_retention_churn"], "64": ["tesouraria_tokens", "claude_credit_token_budgeting", "anomaly_detection_ops"]});
 Object.assign(AGENT_PROFILE,{"60": {"skill_especial": "Olho no Morgando", "referencia": "—", "referencia_tecnica": "papel novo de 22/12/2026", "como_pensa": "de olho em quem está morgando: entrega curta, genérica ou sem o que foi pedido volta pra refazer na hora, com outra cabeça se der — e fica registrado pro dono no /relatorio.", "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"}, "61": {"skill_especial": "Caça-Alucinação", "referencia": "—", "referencia_tecnica": "papel novo de 22/12/2026", "como_pensa": "escuta a entrega procurando alucinação: fato sem fonte, número inventado, preço fora da tabela, promessa/sinal — corrige a frase, registra o caso e passa pro gerente, pro maestro e pro dono.", "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"}, "62": {"skill_especial": "Cofre do Gasto", "referencia": "—", "referencia_tecnica": "papel novo de 22/12/2026", "como_pensa": "conta o gasto de verdade: ads/tráfego e projeto inteiro, só do que o dono lança no /lancar — Ads é R$0 declarado até lançar, e gasto maior que ganho no mês vira ALERTA grande.", "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"}, "63": {"skill_especial": "Caixa que Entra", "referencia": "—", "referencia_tecnica": "papel novo de 22/12/2026", "como_pensa": "conta o que entrou de verdade, só de lançamento do dono conferido no painel — venda nunca inventada; diz o que falta pra monetizar sem prometer resultado.", "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"}, "64": {"skill_especial": "Olho na Cota Grátis", "referencia": "—", "referencia_tecnica": "papel novo de 22/12/2026", "como_pensa": "conta chamada e falha de cada IA grátis (Gemini, Groq, DeepSeek) contra o limite de referência e alerta crítico antes de acabar — saldo que a API não expõe, ele não inventa.", "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"}});
+Object.assign(AGENT_NAMES,{"65": {"nome_proprio": "Cida", "apelido": "Fila que Não Some"}, "66": {"nome_proprio": "Nilo", "apelido": "Link Quebrado Não Passa"}, "67": {"nome_proprio": "Vera", "apelido": "Um Toque, Sem Publicar Sozinho"}, "68": {"nome_proprio": "Alcides", "apelido": "View Registrada, Não Chutada"}, "69": {"nome_proprio": "Estação", "apelido": ""}, "70": {"nome_proprio": "Justo", "apelido": ""}, "71": {"nome_proprio": "Ítalo", "apelido": ""}, "72": {"nome_proprio": "Yuri", "apelido": ""}, "73": {"nome_proprio": "Tales", "apelido": ""}, "74": {"nome_proprio": "Sônia", "apelido": ""}, "75": {"nome_proprio": "Tomás", "apelido": ""}, "76": {"nome_proprio": "Cássia", "apelido": ""}, "77": {"nome_proprio": "Baltazar", "apelido": ""}, "78": {"nome_proprio": "Cézar", "apelido": ""}, "79": {"nome_proprio": "Mila", "apelido": ""}, "80": {"nome_proprio": "Omar", "apelido": ""}, "81": {"nome_proprio": "Lívia", "apelido": ""}, "82": {"nome_proprio": "Nina", "apelido": ""}, "83": {"nome_proprio": "Hugo", "apelido": ""}, "84": {"nome_proprio": "Ari", "apelido": ""}, "85": {"nome_proprio": "Lia", "apelido": ""}});
+Object.assign(SHORT,{"65": "Despachante", "66": "Vigia Links", "67": "Aprovação", "68": "Views", "69": "Sazonal", "70": "Adv. Geral", "71": "Adv. Meta", "72": "Adv. YouTube", "73": "Adv. TikTok", "74": "Adv. Shopee", "75": "Adv. Telegram", "76": "Adv. Cakto", "77": "Imposto", "78": "Cinema", "79": "Edição Vídeo", "80": "Roteiro Hollywood", "81": "Voz", "82": "Legenda", "83": "Thumbnail", "84": "Áudio", "85": "Comunicação"});
+AGENTS.forEach(a=>a.short=SHORT[a.n]||a.name);
 AGENTS.forEach(a=>{a.skills=AGENT_SKILLS[a.n]||[];a.perfil=AGENT_PROFILE[a.n]||null;
   a.nomeProprio=(AGENT_NAMES[a.n]||{}).nome_proprio||a.name;a.apelido=(AGENT_NAMES[a.n]||{}).apelido||'';});
 
@@ -762,7 +791,7 @@ function label(a){
   ctx.fillStyle=hot?"#ffc61a":"rgba(5,8,15,.92)";
   ctx.fillRect(lx,ly,w,30);
   ctx.strokeStyle=hot?"#fff":"rgba(255,255,255,.28)";ctx.lineWidth=1;ctx.strokeRect(lx,ly,w,30);
-  ctx.fillStyle=a.status==="trabalhando"?"#35d07f":"#ffc61a";   // bolinha de status
+  ctx.fillStyle=a.provaRealTexto?"#35d07f":"#ffc61a";   // bolinha: verde so com heartbeat real; amarelo = sem prova recente
   ctx.beginPath();ctx.arc(lx+13,ly+15,5,0,7);ctx.fill();
   ctx.fillStyle=hot?"#111":"#fff";ctx.textAlign="center";
   ctx.fillText(rotulo,p[0]+7,ly+21);
@@ -799,15 +828,20 @@ function draw(t){
   ctx.restore();
   /* setor rotulado GRANDE e limpo: 1 placa por setor, agentes juntos */
   const grupos={};visibleAgents.forEach(a=>{(grupos[a.room]=grupos[a.room]||[]).push(a);});
+  const placas=[];
   Object.entries(grupos).forEach(([setor,lista])=>{
     const minx=Math.min(...lista.map(a=>a.cellx)),miny=Math.min(...lista.map(a=>a.celly));
     const anchor=P(minx+CELLW/2,miny+.1,3.9);
-    const px=anchor[0]*cam.z+cam.x,py=anchor[1]*cam.z+cam.y;
-    const txt="✦ "+((sectorOf(setor).casa||setor).toUpperCase())+" · "+setor.toUpperCase()+" · "+lista.length;
-    ctx.font="900 24px system-ui";const w=ctx.measureText(txt).width+36;
+    /* rotulo curto no mapa geral (casa+setor sobrepunha vizinho); casa cheia so no setor isolado */
+    const txt="✦ "+(mode===setor?((sectorOf(setor).casa||setor).toUpperCase()+" · "):"")+setor.toUpperCase()+" · "+lista.length;
+    ctx.font="900 21px system-ui";const w=ctx.measureText(txt).width+30;
+    let px=Math.max(w/2+4,Math.min(W-w/2-4,anchor[0]*cam.z+cam.x)),py=anchor[1]*cam.z+cam.y;
+    for(const dy of [0,-46,46,-92,92]){const y=py+dy;
+      if(!placas.some(r=>px-w/2<r.x+r.w&&px+w/2>r.x&&y-20<r.y+r.h&&y+20>r.y)){py=y;break;}}
+    placas.push({x:px-w/2,y:py-20,w:w,h:40});
     ctx.fillStyle=sectorOf(setor).wall;ctx.fillRect(px-w/2,py-20,w,40);
     ctx.strokeStyle="#ffc61a";ctx.lineWidth=2;ctx.strokeRect(px-w/2,py-20,w,40);
-    ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(txt,px,py+8);});
+    ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(txt,px,py+7);});
   labelRects=[];[...visibleAgents].sort((a,b)=>(b===selected||b===hover)-(a===selected||a===hover)).forEach(label);
 }
 /* ---------- câmera, interação, painel ---------- */
@@ -842,7 +876,7 @@ function atualizarBotoesSetor(){
 }
 function focusSector(s){setMode(typeof s==='string'?s:s.id);}
 function showFicha(a){const f=document.getElementById("ficha");f.classList.add("show");
-  document.getElementById("f-meta").textContent=a.room+" · status simulado (sem heartbeat): "+(a.statusRaw?a.statusRaw.replace(/_/g," "):(a.status==="trabalhando"?"trabalhando":"disponível"));
+  document.getElementById("f-meta").textContent=a.room+" · "+(a.provaRealTexto?("✅ prova real (heartbeat): trabalhando, última prova "+a.provaRealTexto+" BRT"):("sem heartbeat recente no motor · status da sala é simulado: "+(a.statusRaw?a.statusRaw.replace(/_/g," "):(a.status==="trabalhando"?"trabalhando":"disponível"))));
   document.getElementById("f-name").textContent=a.nomeProprio+" — "+a.name+(a.apelido?" ("+a.apelido+")":"");
   document.getElementById("f-task").textContent=a.task;
   document.getElementById("f-estilo").textContent=estiloTexto(a);
@@ -887,8 +921,8 @@ function buildList(){const q=searchQuery;list.innerHTML="";buttons={};let shown=
     const h=document.createElement("div");h.className="room";h.textContent=s.id+" · "+items.length;list.appendChild(h);
     items.forEach(a=>{const row=document.createElement("div");row.className="agentrow";
       const b=document.createElement("button");b.className="agent";
-      b.innerHTML='<i class="dot'+(a.status==="trabalhando"?"":" off")+'"></i><div><b></b><span></span></div>';
-      b.querySelector("b").textContent=(a.status==="trabalhando"?"🔥 ":"")+a.nomeProprio+" · "+a.name;b.querySelector("span").textContent=(a.perfil?"⭐ "+a.perfil.skill_especial+" · ":"")+a.task;
+      b.innerHTML='<i class="dot'+(a.provaRealTexto?"":" off")+'"></i><div><b></b><span></span></div>';
+      b.querySelector("b").textContent=(a.provaRealTexto?"🔥 ":"")+a.nomeProprio+" · "+a.name;b.querySelector("span").textContent=(a.perfil?"⭐ "+a.perfil.skill_especial+" · ":"")+a.task;
       b.onclick=()=>focusAgent(a);
       const st=document.createElement("button");st.className="star"+(favs.has(a.n)?" on":"");
       st.textContent=favs.has(a.n)?"★":"☆";st.title="Favoritar os mais trabalhadores";
@@ -1020,7 +1054,8 @@ function atualizarContagem(){
   const el=document.getElementById("contagem-agentes");
   if(el)el.textContent=String(AGENTS.length);
 }
-let alertaAtivo=false,eficaciaAtual=null,rankingAtual=null,festaAtual=null;
+let alertaAtivo=false,eficaciaAtual=null,rankingAtual=null,festaAtual=null,placarEm=0,heartbeatAtual=null;
+const placarFresco=()=>placarEm>0&&Date.now()-placarEm<90000;
 function efiLinha(nome,dado,destaque){
   const d=(dado&&typeof dado==="object")?dado:{};
   const pct=(typeof d.percentual==="number"&&Number.isFinite(d.percentual)&&d.percentual>=0&&d.percentual<=100)?d.percentual:null;
@@ -1035,8 +1070,8 @@ function efiLinha(nome,dado,destaque){
     v.textContent="sem dado ainda"+(trab!==null&&total!==null
       ?" · "+trab+" com prova registrada de "+total+" funcionários":"");
   }else{
-    v.textContent=pct.toLocaleString("pt-BR",{maximumFractionDigits:1})+"% eficaz"
-      +(trab!==null&&total!==null?" · "+trab+" trabalhando × "+Math.max(0,total-trab)+" não trabalhando (de "+total+")":"");
+    v.textContent=pct.toLocaleString("pt-BR",{maximumFractionDigits:1})+"% "+(d.rotulo||"eficaz")
+      +(typeof d.detalhe==="string"&&d.detalhe?" · "+d.detalhe:(trab!==null&&total!==null?" · "+trab+" com prova de "+total:""));
   }
   linha.appendChild(v);
   const trilho=document.createElement("div");trilho.className="efi-trilho";
@@ -1060,7 +1095,7 @@ function aplicarEficacia(efi){
   });
   const falta=document.getElementById("eficacia-falta");
   if(falta&&typeof dados.falta==="string"&&dados.falta.trim())
-    falta.textContent="Pra barra acender falta: "+dados.falta.trim()+" Sem essa prova, fica \u201csem dado ainda\u201d — nunca % inventada.";
+    falta.textContent=dados.falta.trim();
 }
 function aplicarRanking(ranking){
   const lista=document.getElementById("ranking-lista");
@@ -1075,8 +1110,14 @@ function aplicarRanking(ranking){
   if(!top.length){linha("sem dado ainda — nenhum ponto registrado. Pede uma peça pra equipe no chat.");return;}
   const botaoZoom=(nome,setor)=>{const b=document.createElement("button");b.type="button";b.className="ver-ganhador";
     b.textContent="🔍 Ver ganhador";b.onclick=()=>zoomGanhador(nome,setor);lista.appendChild(b);};
-  if(dados.atualizado_em)linha("Ranking real do motor · atualizado "+new Date(dados.atualizado_em).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT · atualiza sozinho a cada 30s");
-  top.slice(0,5).forEach((x,i)=>{linha((i+1)+". 🥪 "+x.nome_proprio+(x.departamento?" ("+x.departamento+")":"")+" — "+x.pontos+" pts"+(i===0?" ← ganhando agora (dado real)":""),i===0);
+  const rankData=dados.atualizado_em?Date.parse(dados.atualizado_em):NaN;
+  const rankIdade=Number.isFinite(rankData)?Date.now()-rankData:null;
+  const rankAtrasado=rankIdade===null||rankIdade>60*60000;
+  linha(Number.isFinite(rankData)
+    ?((rankAtrasado?"🟡 Ranking do motor ATRASADO · último placar de ":"🟢 Ranking real do motor · atualizado ")
+      +new Date(rankData).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT ("+idadeTexto(rankIdade)+") · página confere a cada 30s, ponto novo só quando o motor registrar")
+    :"🔴 Ranking sem data no dado — não dá pra dizer que é de agora");
+  top.slice(0,5).forEach((x,i)=>{linha((i+1)+". 🥪 "+x.nome_proprio+(x.departamento?" ("+x.departamento+")":"")+" — "+x.pontos+" pts"+(i===0?(rankAtrasado?" ← líder no último placar (não é “agora”)":" ← ganhando agora (dado real)"):""),i===0);
     if(i===0)botaoZoom(x.nome_proprio,x.departamento);});
   const mes=dados.funcionario_mes;
   if(mes&&typeof mes.nome_proprio==="string"){linha("🏆 Funcionário do mês: 🥪 "+mes.nome_proprio+" — "+mes.pontos_mes+" pts neste mês",true);
@@ -1141,7 +1182,11 @@ function aplicarFesta(festa){
      Festa so abre sozinha se bateu ha menos de 15 min; antiga fica no
      historico /meta, nao vira animacao repetida. Demo rotulada abre. */
   const batida=f.batida_em?Date.parse(f.batida_em):NaN;
-  if(!f.demo&&(!Number.isFinite(batida)||Date.now()-batida>15*60000)){el.className="";return;}
+  if(!f.demo&&(!Number.isFinite(batida)||Date.now()-batida>15*60000||batida>Date.now()+60000)){
+    el.className="";
+    const rf=document.getElementById("ranking-falta");
+    if(rf&&Number.isFinite(batida))rf.textContent="🎉 Última festa (histórico, NÃO é agora): "+(f.agente||"equipe")+" — "+f.rotulo.trim()+", batida em "+new Date(batida).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT. Placar completo no chat: /ranking · metas: /meta";
+    return;}
   try{if(f.id)localStorage.setItem("hn-festa-vista",String(f.id));}catch(e){}
   document.getElementById("festa-titulo").textContent=f.demo
     ?"🎉 DEMONSTRAÇÃO 🎉":"🎉 META BATIDA! 🎉";
@@ -1228,7 +1273,9 @@ function aplicarEstado(dados){
   const valido=validarEstado(dados);
   if(!valido)return false;
   const{info,porN}=valido;
-  aplicarAlerta(dados.alerta);aplicarSimuladoVsReal(dados.simulado_vs_real);aplicarEficacia(dados.eficacia);aplicarRanking(dados.ranking);aplicarFesta(dados.festa);
+  aplicarAlerta(dados.alerta);aplicarSimuladoVsReal(dados.simulado_vs_real);
+  /* placar vivo manda em eficacia/ranking/festa: estado.json (lista velha) so preenche se placar nao veio/fresco nao esta — sem pisca nem troca Vicente/Cida */
+  if(!placarFresco()){aplicarEficacia(dados.eficacia);aplicarRanking(dados.ranking);aplicarFesta(dados.festa);}
   /* só aplica se cobrir a maioria dos agentes conhecidos:
      JSON trocado/parcial não apaga a sala */
   const conhecidos=AGENTS.filter(a=>porN.has(a.n)).length;
@@ -1294,22 +1341,37 @@ async function atualizarEstado(){
       const el=document.getElementById("contagem-agentes");
       if(el)el.textContent=String(motor.agentes);
       if(motor.agentes!==AGENTS.length){
-        estadoMsg("\u{1F534} tela atrasada: motor "+(motor.versao||"")+" tem "+motor.agentes+" agentes, sala mostra "+AGENTS.length+" (lista de "+(ultimoEstadoBom?ultimoEstadoBom.rotulo:"?")+"). Última atualização: "+horaBRT()+" BRT, próxima em 30s sem clicar.","selo-velho");
+        mostrarFrescor("\u{1F534} tela atrasada: motor "+(motor.versao||"")+" tem "+motor.agentes+" agentes, sala mostra "+AGENTS.length+" (lista de "+(ultimoEstadoBom?ultimoEstadoBom.rotulo:"?")+"). Conferido "+horaBRT()+" BRT, próxima em 30s sem clicar.","selo-velho");
       }else{
-        estadoMsg("\u{1F7E2} motor ao vivo "+(motor.versao||"")+" \u00B7 "+motor.agentes+" agentes \u00B7 última atualização: "+horaBRT()+" BRT (atualiza sozinho a cada 30s, sem clicar). Lista da sala de "+(ultimoEstadoBom?ultimoEstadoBom.rotulo:"?")+". Animação simulada.","selo-ok");
+        const selo=seloEstado(ultimoEstadoBom?ultimoEstadoBom.info:null);
+        mostrarFrescor("Motor ao vivo "+(motor.versao||"")+" · "+motor.agentes+" agentes · conferido "+horaBRT()+" BRT (sozinho a cada 30s) · lista da sala: "+selo.texto+", de "+(ultimoEstadoBom?ultimoEstadoBom.rotulo:"?")+" · ranking/eficácia/heartbeat vêm do motor. Animação simulada.",selo.classe);
       }
     }else{
-      estadoMsg("\u{1F534} motor não respondeu agora; dado da sala de "+(ultimoEstadoBom?ultimoEstadoBom.rotulo:"data desconhecida")+"; última tentativa: "+horaBRT()+" BRT. Tento de novo em 30s.","selo-velho");
+      mostrarFrescor("\u{1F534} motor não respondeu agora; dado da sala de "+(ultimoEstadoBom?ultimoEstadoBom.rotulo:"data desconhecida")+"; última tentativa: "+horaBRT()+" BRT. Tento de novo em 30s.","selo-velho");
     }
   }catch(e){clearTimeout(timer);
     const motor=await conferirMotor();
     if(motor){const el=document.getElementById("contagem-agentes");if(el)el.textContent=String(motor.agentes);}
-    estadoMsg("\u{1F534} lista da sala não respondeu agora"+(ultimoEstadoBom?"; mantendo último dado bom, de "+ultimoEstadoBom.rotulo:"; mostrando embutido")+(motor?". Motor ao vivo "+(motor.versao||"")+" \u00B7 "+motor.agentes+" agentes":"")+". Ultima tentativa: "+horaBRT()+" BRT, tento de novo em 30s.","selo-velho");
+    mostrarFrescor("\u{1F534} lista da sala não respondeu agora"+(ultimoEstadoBom?"; mantendo último dado bom, de "+ultimoEstadoBom.rotulo:"; mostrando embutido")+(motor?". Motor ao vivo "+(motor.versao||"")+" \u00B7 "+motor.agentes+" agentes":"")+". Ultima tentativa: "+horaBRT()+" BRT, tento de novo em 30s.","selo-velho");
   }
 }
 
 aplicarEficacia(null); /* embutido: sem dado até o estado.json provar */
 aplicarRanking(null);
+function aplicarHeartbeat(hb){
+  if(!hb||typeof hb!=="object")return;
+  heartbeatAtual=hb;
+  const prova=new Map();
+  (Array.isArray(hb.trabalhando)?hb.trabalhando:[]).forEach(x=>{
+    if(x&&typeof x.nome==="string")prova.set(normTxt(x.nome),x.ultimo||hb.ultima_execucao||"");});
+  AGENTS.forEach(a=>{const u=prova.get(normTxt(a.nomeProprio));
+    a.provaRealTexto=u?new Date(u).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):null;});
+  buildList();if(selected)showFicha(selected);
+}
+function mostrarFrescor(txt,classe){
+  const el=document.getElementById("frescor");if(el){el.textContent=txt;el.className=classe||"";}
+  estadoMsg(txt,classe);
+}
 /* Placar vivo do Worker (agregado público, sem código e sem dado pessoal):
    ranking/metas/festa do KV. Sem resposta, fica o estado.json — sem inventar. */
 async function atualizarPlacarVivo(){
@@ -1320,16 +1382,33 @@ async function atualizarPlacarVivo(){
     clearTimeout(timer);
     if(!r.ok)return;
     const d=await r.json();
-    if(d&&typeof d==="object"){aplicarRanking(d.ranking);aplicarFesta(d.festa);
-      if(typeof d.geral==="number")aplicarEficacia({geral:{percentual:d.geral,trabalhando:(d.heartbeat&&Array.isArray(d.heartbeat.trabalhando))?d.heartbeat.trabalhando.length:0,total:d.agentes_total||AGENTS.length},setores:{},falta:d.geral_parcial?("PARCIAL "+d.setores_com_dado+"/"+d.setores_total+" setores com dado, cobertura "+d.cobertura_pct+"% — clique "+((d.alcance||{}).cliques??"?")+", view "+((d.alcance||{}).views??"?")+"."):""});}
+    if(d&&typeof d==="object"){placarEm=Date.now();aplicarHeartbeat(d.heartbeat);aplicarRanking(d.ranking);aplicarFesta(d.festa);
+      const hbSetores={};
+      if(d.heartbeat&&d.heartbeat.setores)Object.entries(d.heartbeat.setores).forEach(([nome,v])=>{
+        if(v&&typeof v.total==="number"&&v.total>0)hbSetores[nome]={percentual:Math.round(v.trabalhando/v.total*1000)/10,
+          rotulo:"com heartbeat recente",detalhe:v.trabalhando+" de "+v.total+(v.ultima_prova?" · última prova "+new Date(v.ultima_prova).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})+" BRT":"")};});
+      const tar=d.tarefas||{};
+      if(typeof d.geral==="number")aplicarEficacia({geral:{percentual:d.geral,rotulo:"das tarefas fechadas",
+        detalhe:(tar.feitas??"?")+" feitas · "+(tar.abertas??"?")+" abertas · "+(tar.falhas??"?")+" falha — NÃO é % de gente trabalhando"},
+        setores:hbSetores,
+        falta:(d.geral_parcial?("PARCIAL: eficácia de tarefas cobre "+d.setores_com_dado+"/"+d.setores_total+" frentes ("+d.cobertura_pct+"%) — clique "+((d.alcance||{}).cliques??"?")+", view "+((d.alcance||{}).views??"?")+". "):"")
+          +"Setores = heartbeat real do motor"+(d.heartbeat&&d.heartbeat.ultima_execucao?" (última execução "+new Date(d.heartbeat.ultima_execucao).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT)":"")
+          +". Geral (tarefas) e setores (heartbeat) são números diferentes — não somar. Dado do motor de "+(d.atualizado_em?new Date(d.atualizado_em).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT":"sem data")+"."});}
   }catch(e){/* silêncio honesto: mantém o que o estado.json mostrou */}
 }
-atualizarPlacarVivo();
+let atualizandoTudo=false;
+async function atualizarTudo(){
+  if(document.hidden||atualizandoTudo)return;
+  atualizandoTudo=true;
+  try{await Promise.allSettled([atualizarEstado(),atualizarPlacarVivo()]);}
+  finally{atualizandoTudo=false;}
+}
+atualizarTudo();
 setTimeout(abrirFestaDemo,900); /* espera o placar vivo pra zoom no ganhador certo */
-setInterval(atualizarPlacarVivo,ESTADO_INTERVALO_MS);
-atualizarEstado();
-estadoTimer=setInterval(atualizarEstado,ESTADO_INTERVALO_MS);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)atualizarEstado();});
+estadoTimer=setInterval(atualizarTudo,ESTADO_INTERVALO_MS);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)atualizarTudo();});
+window.addEventListener("focus",atualizarTudo);
+window.addEventListener("online",atualizarTudo);
 
 /* ===== Chat com os agentes (backend seguro, sem chave no navegador) =====
    A página pública guarda só: endereço do Worker + código de acesso do
