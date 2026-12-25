@@ -2034,12 +2034,12 @@
  },
  "eficacia": {
   "formula": "eficácia = funcionários com tarefa/heartbeat comprovado no período ÷ total × 100",
-  "falta": "registro de tarefas concluídas ou heartbeat por agente no estado.json",
+  "falta": "eficácia ao vivo vem de /eficacia.json do motor; este arquivo é só lista da sala",
   "nota": "trabalhando=0 significa 0 COM PROVA registrada, não que ninguém trabalhe; sem prova o percentual fica null (sem dado).",
   "geral": {
    "percentual": null,
    "trabalhando": 0,
-   "total": 84,
+   "total": 85,
    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
    "atualizado_em": "2026-12-22T21:55:00-03:00"
   },
@@ -2047,7 +2047,7 @@
    "Diretoria": {
     "percentual": null,
     "trabalhando": 0,
-    "total": 14,
+    "total": 15,
     "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
     "atualizado_em": "2026-12-22T21:55:00-03:00"
    },

@@ -939,7 +939,7 @@ requestAnimationFrame(frame);
    Por que não atualizava sozinho: página estática (GitHub Pages) com os
    agentes embutidos no HTML e nenhum fetch — só mudava republicando o HTML.
    Agora busca estado.json AO LADO da página (mesma pasta no jarvis-media)
-   a cada 60s e aplica status/tarefa/etc. nos objetos que já existem
+   a cada 30s e aplica status/tarefa/etc. nos objetos que já existem
    (não troca a lista: seleção, favoritos, câmera e animação não quebram).
    Sem estado.json / erro / JSON inválido = fica o embutido, sem quebrar.
    Honesto: NÃO é telemetria ao vivo — só reflete um estado.json novo quando
@@ -1312,7 +1312,8 @@ async function atualizarPlacarVivo(){
     clearTimeout(timer);
     if(!r.ok)return;
     const d=await r.json();
-    if(d&&typeof d==="object"){aplicarRanking(d.ranking);aplicarFesta(d.festa);}
+    if(d&&typeof d==="object"){aplicarRanking(d.ranking);aplicarFesta(d.festa);
+      if(typeof d.geral==="number")aplicarEficacia({geral:{percentual:d.geral,trabalhando:(d.heartbeat&&Array.isArray(d.heartbeat.trabalhando))?d.heartbeat.trabalhando.length:0,total:d.agentes_total||AGENTS.length},setores:{},falta:d.geral_parcial?("PARCIAL "+d.setores_com_dado+"/"+d.setores_total+" setores com dado, cobertura "+d.cobertura_pct+"% — clique "+((d.alcance||{}).cliques??"?")+", view "+((d.alcance||{}).views??"?")+"."):""});}
   }catch(e){/* silêncio honesto: mantém o que o estado.json mostrou */}
 }
 atualizarPlacarVivo();
