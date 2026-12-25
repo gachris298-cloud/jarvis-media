@@ -1,7 +1,7 @@
 {
  "schema": "escritorio-estado-publico-v1",
  "atualizado_em": "2026-12-23T11:07:28-03:00",
- "nota": "Lista sincronizada em 23/12/2026 11:07 BRT: 85 agentes (Lia é a agente n.º 85, comunicação/mural, simulada/nominal (sem heartbeat/telemetria); foto de 23/12/2026, não é hoje; ranking/festa sem dado nesta foto; tarefas são da foto de 23/12/2026, não de hoje; como_pensa truncado na versão pública). Versão e contagem conferidas em 23/12/2026 — aviso de velhice: estado de 23/12, pode estar velho e não é ao vivo (eficácia total 85; Diretoria 15) — então conferidas no /health do motor a cada 30s; animação simulada, não é telemetria de tarefa ao vivo.",
+ "nota": "Lista sincronizada em 23/12/2026 11:07 BRT: 85 agentes (Lia (n.º 85, comunicação/mural) e Ari são simulados/nominais (sem heartbeat/telemetria); foto de 23/12/2026, não é hoje; ranking/festa sem dado nesta foto (ranking=null); skills/skill_especial são rótulos, sem dado provado; tarefas são da foto de 23/12/2026, não de hoje; como_pensa removido da versão pública). Versão e contagem conferidas em 23/12/2026 — aviso de velhice: estado de 23/12, pode estar velho e não é ao vivo (eficácia total 85; Diretoria 15) — então conferidas no /health do motor a cada 30s; animação simulada, não é telemetria de tarefa ao vivo.",
  "agentes": [
   {
    "n": 1,
@@ -21,7 +21,7 @@
    "skill_especial": "Maestro Hidra",
    "referencia": "Jeff Bezos",
    "referencia_tecnica": "decisão reversível rápido, irreversível devagar",
-   "como_pensa": "transformar ordem vaga (\"mete ficha\") em missão com dono, prazo e prova — e consolidar t…",
+   "como_pensa": "removido", 
    "nivel": "L5 — orquestra a operação inteira todo dia"
   },
   {
@@ -44,7 +44,7 @@
    "skill_especial": "Radar de Falha Silenciosa",
    "referencia": "Taiichi Ohno",
    "referencia_tecnica": "enxergar desperdício e parar a linha quando algo sai do padrão",
-   "como_pensa": "farejar falha silenciosa — grade que escorregou, robô que atrasou, limite 429 chegando — a…",
+   "como_pensa": "removido", 
    "nivel": "L4 — healthcheck e retomada de agendamento rodando"
   },
   {
@@ -63,7 +63,7 @@
    "skill_especial": "Aposta Única",
    "referencia": "Michael Porter",
    "referencia_tecnica": "posicionamento: ser diferente, não só \"melhor\" no mesmo jogo",
-   "como_pensa": "achar onde está o comprador de verdade (não o seguidor de enfeite) e dizer a recomendação …",
+   "como_pensa": "removido", 
    "nivel": "L4 — virada pra monetização (VIP/curso) saiu daqui",
    "especializacoes": [
     {
@@ -91,7 +91,7 @@
    "skill_especial": "Fato x Boato em Minutos",
    "referencia": "Nate Silver",
    "referencia_tecnica": "dado com incerteza declarada, sem fingir precisão",
-   "como_pensa": "separar fato de boato em minutos e achar cauda longa que ninguém tá disputando. Técnica: p…",
+   "como_pensa": "removido", 
    "nivel": "L4 — pauta diária e auditorias entregues",
    "especializacoes": [
     {
@@ -122,7 +122,7 @@
    "skill_especial": "Campanha em Simbiose",
    "referencia": "Seth Godin",
    "referencia_tecnica": "tribo antes de massa",
-   "como_pensa": "amarrar conteúdo, funil e produto numa campanha só, com uma promessa honesta repetida em t…",
+   "como_pensa": "removido", 
    "nivel": "L3 — grade em simbiose montada, campanha de fundadores a rodar",
    "especializacoes": [
     {
@@ -150,7 +150,7 @@
    "skill_especial": "Alavanca Barata",
    "referencia": "Sean Ellis",
    "referencia_tecnica": "growth hacking e teste de \"muito decepcionado se acabasse\"",
-   "como_pensa": "achar a alavanca barata: brinde, enquete, corte que vira longo, membro que convida membro.…",
+   "como_pensa": "removido", 
    "nivel": "L3 — Kit Sem Frescura e validação de 7 dias prontos",
    "especializacoes": [
     {
@@ -178,7 +178,7 @@
    "skill_especial": "Real que Vira Cadastro",
    "referencia": "Perry Marshall",
    "referencia_tecnica": "Google Ads com intenção de busca e conta de margem",
-   "como_pensa": "transformar real em cadastro medido (UTM, pixel, custo por FTD) — quando a conta Meta dest…",
+   "como_pensa": "removido", 
    "nivel": "L2 — bloqueado pela restrição de publicidade da Meta; orgânico primeiro"
   },
   {
@@ -197,7 +197,7 @@
    "skill_especial": "Título que o Povo Digita",
    "referencia": "Brian Dean",
    "referencia_tecnica": "cauda longa e conteúdo que ranqueia por anos",
-   "como_pensa": "título que a pessoa digita no YouTube às 23h (\"como fazer X\") com palavra-chave nos prim…",
+   "como_pensa": "removido", 
    "nivel": "L4 — estratégia aplicada nos 56 longos programados",
    "especializacoes": [
     {
@@ -224,7 +224,7 @@
    "skill_especial": "Legenda que Segura o Dedo",
    "referencia": "David Ogilvy",
    "referencia_tecnica": "pesquisa antes da frase",
-   "como_pensa": "legenda detalhada que faz a pessoa parar pra ler — e fechar com pergunta que puxa comentár…",
+   "como_pensa": "removido", 
    "nivel": "L4 — padrão novo de legenda aprovado pelo Christian",
    "especializacoes": [
     {
@@ -252,7 +252,7 @@
    "skill_especial": "Cara Bombom Reconhecível",
    "referencia": "Marty Neumeier",
    "referencia_tecnica": "marca é o que o público sente, não o logo",
-   "como_pensa": "fazer qualquer peça ser reconhecida como Bombom Trader em 1 segundo, mesmo sem logo. Técni…",
+   "como_pensa": "removido", 
    "nivel": "L4 — template de notícia e capas padronizados"
   },
   {
@@ -280,7 +280,7 @@
    "skill_especial": "Caminho Curto até o VIP",
    "referencia": "Thiago Finch",
    "referencia_tecnica": "funil de aquisição direto ao ponto: oferta clara, página com um objetivo, sequência curta até a compra — sem hype e sem promessa",
-   "como_pensa": "Pensa como engenheiro de caminho no estilo Thiago Finch: cada peça empurra pra UMA próxima…",
+   "como_pensa": "removido", 
    "nivel": "L4 — funil fechado ponta a ponta em 20–21/12",
    "especializacoes": [
     {
@@ -317,7 +317,7 @@
    "skill_especial": "Caça ao Atrito",
    "referencia": "Peep Laja",
    "referencia_tecnica": "pesquisa antes de teste",
-   "como_pensa": "achar onde a pessoa desiste (bio sem clique, Pix expirado, \"paguei e não entrei\") e remo…",
+   "como_pensa": "removido", 
    "nivel": "L3 — suporte automático pronto; medir com os primeiros assinantes",
    "especializacoes": [
     {
@@ -348,7 +348,7 @@
    "skill_especial": "Grade sem Repetição",
    "referencia": "Joe Pulizzi",
    "referencia_tecnica": "conteúdo como ativo com audiência própria, não post solto",
-   "como_pensa": "grade de semanas pronta sem repetir tema no mesmo dia: feed aprofunda, Reels outro ângulo,…",
+   "como_pensa": "removido", 
    "nivel": "L5 — grade produzida até 18/01/2027",
    "especializacoes": [
     {
@@ -375,7 +375,7 @@
    "skill_especial": "Macro no Bolso do Brasileiro",
    "referencia": "Thiago Nigro",
    "referencia_tecnica": "finanças em linguagem simples pra massa brasileira",
-   "como_pensa": "traduzir macroeconomia pra vida real do brasileiro de até 3 salários mínimos. Técnica: not…",
+   "como_pensa": "removido", 
    "nivel": "L4 — notícia diária 10h30 ligada",
    "especializacoes": [
     {
@@ -404,7 +404,7 @@
    "skill_especial": "Ponte Luanda",
    "referencia": "Tony Elumelu",
    "referencia_tecnica": "africapitalismo: negócio africano resolvendo problema africano",
-   "como_pensa": "adaptar pauta e exemplo pra realidade angolana — não é trocar palavra, é trocar contexto, …",
+   "como_pensa": "removido", 
    "nivel": "L2 — operação desenhada, aguardando tração BR primeiro",
    "especializacoes": [
     {
@@ -429,7 +429,7 @@
    "skill_especial": "Ponte Lisboa",
    "referencia": "Martin Lewis",
    "referencia_tecnica": "finanças do consumidor com defesa do bolso",
-   "como_pensa": "pauta em euro e regulação europeia (MiCA) com linguagem de Portugal. Técnica: versão PT co…",
+   "como_pensa": "removido", 
    "nivel": "L2 — desenhado, entra após BR/AO provarem",
    "especializacoes": [
     {
@@ -456,7 +456,7 @@
    "skill_especial": "Notícia com Score e Fonte",
    "referencia": "Laura Shin",
    "referencia_tecnica": "entrevista e apuração cripto com profundidade",
-   "como_pensa": "notícia verificada com score de inteligência (fonte, impacto, relevância, atualidade, conf…",
+   "como_pensa": "removido", 
    "nivel": "L5 — robô v4 rodando sozinho no GitHub Actions"
   },
   {
@@ -474,7 +474,7 @@
    "skill_especial": "Retenção em 60 Segundos",
    "referencia": "MrBeast",
    "referencia_tecnica": "gancho, loop aberto e revelação cronometrados",
-   "como_pensa": "Reels de 45–60s que segura: gancho em 3s, desenvolvimento com exemplo, virada no meio, fec…",
+   "como_pensa": "removido", 
    "nivel": "L4 — padrão novo aplicado desde 22/12"
   },
   {
@@ -494,7 +494,7 @@
    "skill_especial": "Canal Programado sem Duplicar",
    "referencia": "MrBeast",
    "referencia_tecnica": "CTR + retenção como religião",
-   "como_pensa": "programar meses de canal sem duplicar, com thumbnail de rosto + letra gigante e descrição …",
+   "como_pensa": "removido", 
    "nivel": "L5 — 56 longos programados até 29/04/2027",
    "especializacoes": [
     {
@@ -520,7 +520,7 @@
    "skill_especial": "Capa que Para o Dedo",
    "referencia": "Saul Bass",
    "referencia_tecnica": "uma ideia visual só, impossível de esquecer",
-   "como_pensa": "conceito visual que para o dedo: rosto do Christian, 1 elemento, 3–5 palavras, contraste b…",
+   "como_pensa": "removido", 
    "nivel": "L4 — retrospectivas e carrosséis no padrão novo"
   },
   {
@@ -537,7 +537,7 @@
    "skill_especial": "Prompt Certo de Primeira",
    "referencia": "Roger Deakins",
    "referencia_tecnica": "luz e composição de cinema: cada quadro conta história",
-   "como_pensa": "prompt que sai certo na primeira: sujeito, luz, enquadramento, espaço pra texto, o que NÃO…",
+   "como_pensa": "removido", 
    "nivel": "L3 — capas e artes produzidas; refinar com avatar"
   },
   {
@@ -557,7 +557,7 @@
    "skill_especial": "Corte que Não é Pulado",
    "referencia": "Ruyter + Andrew Tate (só presença)",
    "referencia_tecnica": "Ruyter: ritmo de corte brasileiro, legenda palavra a palavra, zoom no punchline e loop; Tate: só frase curta, olhar direto e energia de câmera — conteúdo tóxico e imitação, nunca",
-   "como_pensa": "Pensa como o cara dos cortes: começa no meio da frase forte (0–2s), corte seco a cada resp…",
+   "como_pensa": "removido", 
    "nivel": "L4 — cortes, dicas e lotes volume produzidos; próximo salto:"
   },
   {
@@ -583,7 +583,7 @@
    "skill_especial": "Membro Quieto que Pergunta",
    "referencia": "David Spinks",
    "referencia_tecnica": "comunidade como estratégia de negócio, não suporte disfarçado",
-   "como_pensa": "transformar membro quieto em membro que pergunta — pergunta de engajamento, enquete, boas-…",
+   "como_pensa": "removido", 
    "nivel": "L3 — robô e suporte prontos; presença do Christian é o multiplicador",
    "especializacoes": [
     {
@@ -620,7 +620,7 @@
    "skill_especial": "Contador da Verdade",
    "referencia": "Hans Rosling",
    "referencia_tecnica": "dado que qualquer pessoa entende em segundos",
-   "como_pensa": "coleta diária automática de todas as redes e relatório que diz o que mudou e por que impor…",
+   "como_pensa": "removido", 
    "nivel": "L5 — CRM coletando sozinho toda manhã",
    "especializacoes": [
     {
@@ -649,7 +649,7 @@
    "skill_especial": "Brecha do Concorrente",
    "referencia": "Michael Porter",
    "referencia_tecnica": "forças competitivas e onde a brecha realmente está",
-   "como_pensa": "mapear onde Backes/Criptomaníacos/Area Bitcoin estagnaram e onde a cauda longa está livre.…",
+   "como_pensa": "removido", 
    "nivel": "L3 — playbook de views entregue",
    "especializacoes": [
     {
@@ -679,7 +679,7 @@
    "skill_especial": "Detetive do Gargalo",
    "referencia": "Avinash Kaushik",
    "referencia_tecnica": "métrica que importa é a que muda decisão",
-   "como_pensa": "mostrar que o problema não era o produto: 5 cliques na bio em 30 dias = ninguém chegava na…",
+   "como_pensa": "removido", 
    "nivel": "L4 — diagnóstico do público mudou a estratégia",
    "especializacoes": [
     {
@@ -716,7 +716,7 @@
    "skill_especial": "Caixa na Ponta do Lápis",
    "referencia": "Warren Buffett",
    "referencia_tecnica": "margem de segurança e paciência com caixa",
-   "como_pensa": "conta honesta na ponta do lápis: preço sempre total com taxa; cenário 10/50/100 assinantes…",
+   "como_pensa": "removido", 
    "nivel": "L4 — Cakto escolhida por conta, não por propaganda",
    "especializacoes": [
     {
@@ -748,7 +748,7 @@
    "skill_especial": "Olho de Tandera",
    "referencia": "W. Edwards Deming",
    "referencia_tecnica": "qualidade é sistema, não inspeção no fim",
-   "como_pensa": "barrar a peça antes do erro virar print: fato sem fonte, promessa escondida, tema repetido…",
+   "como_pensa": "removido", 
    "nivel": "L4 — scanner rodado, 32 riscos mapeados com correção"
   },
   {
@@ -768,7 +768,7 @@
    "skill_especial": "Robô que Trabalha Dormindo",
    "referencia": "Jan Oberhauser",
    "referencia_tecnica": "automação visual aberta, sem prender o usuário",
-   "como_pensa": "automação que roda sem crédito da Muse: notícia, Top 5, cotação, score, sentimento, anomal…",
+   "como_pensa": "removido", 
    "nivel": "L5 — robô v4 provado rodando sozinho"
   },
   {
@@ -787,7 +787,7 @@
    "skill_especial": "Fallback pra Toda Fonte",
    "referencia": "Jeff Bezos",
    "referencia_tecnica": "mandato de API: tudo se comunica por interface, sem exceção",
-   "como_pensa": "CoinGecko, Binance pública, alternative.me, RSS, Telegram, Cakto — cada um com plano B e c…",
+   "como_pensa": "removido", 
    "nivel": "L4 — dashboard e robô com fallback testado",
    "especializacoes": [
     {
@@ -813,7 +813,7 @@
    "skill_especial": "Processo que Sobrevive à Falha",
    "referencia": "Eliyahu Goldratt",
    "referencia_tecnica": "gargalo primeiro",
-   "como_pensa": "processo que sobrevive a falha: fila com estado, backup, retomada de onde parou, um ID por…",
+   "como_pensa": "removido", 
    "nivel": "L4 — engenharia de processo e backup entregues"
   },
   {
@@ -836,7 +836,7 @@
    "skill_especial": "Ferramenta em Horas",
    "referencia": "Linus Torvalds",
    "referencia_tecnica": "código aberto, revisão dura e simplicidade que escala",
-   "como_pensa": "construir a ferramenta que falta em horas: dashboard, CRM, bot de suporte, gerador de víde…",
+   "como_pensa": "removido", 
    "nivel": "L4 — dashboard, escritório, suporte e CRM no ar",
    "especializacoes": [
     {
@@ -864,7 +864,7 @@
    "skill_especial": "Olho do Mundo Poliglota",
    "referencia": "Ray Dalio",
    "referencia_tecnica": "a máquina econômica: dívida, juros e ciclo explicam o resto",
-   "como_pensa": "ler a notícia **onde ela nasce** — mandarim (PBOC, Caixin, PANews, Odaily), inglês (Fed, B…",
+   "como_pensa": "removido", 
    "nivel": "L2 — contratado em 21/12/2026 a pedido de Christian; sobe pra L3/L4",
    "especializacoes": [
     {
@@ -893,7 +893,7 @@
    "skill_especial": "Cirurgia da Timeline",
    "referencia": "Ruyter / montagem de retenção",
    "referencia_tecnica": "ritmo, legenda palavra por palavra e mudança de imagem constante pra segurar até o fim",
-   "como_pensa": "Pensa como cirurgião da timeline: corta silêncio, acelera o fraco, destaca a frase forte c…",
+   "como_pensa": "removido", 
    "nivel": "L3 — montador em produção no Actions; sobe com retenção medida"
   },
   {
@@ -912,7 +912,7 @@
    "skill_especial": "Roteiro na Boca do Christian",
    "referencia": "Aaron Sorkin",
    "referencia_tecnica": "diálogo que anda: cada fala empurra a história",
-   "como_pensa": "roteiro inteiro na boca do Christian — ideia de história, gancho, blocos com tempo, pausa …",
+   "como_pensa": "removido", 
    "nivel": "L2 — contratado 21/12/2026; sobe com roteiro gravado e retenção"
   },
   {
@@ -930,7 +930,7 @@
    "skill_especial": "Calendário que Vende",
    "referencia": "David Ogilvy",
    "referencia_tecnica": "campanha com ideia grande e respeito pela inteligência do público",
-   "como_pensa": "Dona do marketing no longo prazo, não de uma campanha: responde pelo restante de 2026, tod…",
+   "como_pensa": "removido", 
    "nivel": "L3 — calendário 2027 pronto desde 07/12; sobe com campanha executada e medida",
    "especializacoes": [
     {
@@ -958,7 +958,7 @@
    "skill_especial": "Farejador de Bolso",
    "referencia": "Clayton Christensen",
    "referencia_tecnica": "jobs to be done: o trabalho que o cliente contrata o produto pra fazer",
-   "como_pensa": "separar desejo declarado de comportamento real e testar oferta pequena e medida (enquete, …",
+   "como_pensa": "removido", 
    "nivel": "L3 — diagnóstico de 20/12 entregue; sobe com teste que vira venda",
    "especializacoes": [
     {
@@ -991,7 +991,7 @@
    "skill_especial": "Juiz do Placar",
    "referencia": "Avinash Kaushik",
    "referencia_tecnica": "métrica com contexto e ação, nunca número solto",
-   "como_pensa": "placar semanal único de todas as páginas (Instagram, YouTube, Facebook, TikTok FUTNEX, Tel…",
+   "como_pensa": "removido", 
    "nivel": "L3 — relatório semanal e CRM rodando; sobe com decisão medida depois",
    "especializacoes": [
     {
@@ -1020,7 +1020,7 @@
    "skill_especial": "Alerta só com Fonte",
    "referencia": "Nate Silver / leitura de sinal",
    "referencia_tecnica": "separar sinal de ruído antes de alertar",
-   "como_pensa": "Vigia preço e anomalia, confere fonte e hora, e só alerta movimento real — sem prever preç…",
+   "como_pensa": "removido", 
    "nivel": "L2 — ferramenta de mercado testada; falta histórico de alertas medido"
   },
   {
@@ -1039,7 +1039,7 @@
    "skill_especial": "Clique sem Origem Zero",
    "referencia": "Avinash Kaushik (analytics)",
    "referencia_tecnica": "medir o que importa: origem de cada clique",
-   "como_pensa": "Instrumenta cada peça com UTM, caça clique sem origem e declara a lacuna em vez de esconde…",
+   "como_pensa": "removido", 
    "nivel": "L2 — utm.py testado; falta aplicar em 100% das peças",
    "especializacoes": [
     {
@@ -1065,7 +1065,7 @@
    "skill_especial": "Linha de Volume Vertical",
    "referencia": "Ruyter + Andrew Tate (só presença)",
    "referencia_tecnica": "corte vertical rápido com legenda queimada e loop; presença/confiança de câmera sem conteúdo tóxico",
-   "como_pensa": "Pensa em volume vertical: pega corte aprovado, gancho em 3s, legenda palavra a palavra, ca…",
+   "como_pensa": "removido", 
    "nivel": "L2 — linha de volume montada; falta lote medido por retenção",
    "especializacoes": [
     {
@@ -1090,7 +1090,7 @@
    "skill_especial": "Localização, não Tradução",
    "referencia": "Localização cultural (transcriação)",
    "referencia_tecnica": "adaptar moeda, exemplo, gíria e regulador — não traduzir palavra por palavra",
-   "como_pensa": "Reescreve a peça como se tivesse nascido naquele país, mantendo fato, preço total e aviso …",
+   "como_pensa": "removido", 
    "nivel": "L2 — padrão trilíngue em uso; glossário ainda crescendo",
    "especializacoes": [
     {
@@ -1116,7 +1116,7 @@
    "skill_especial": "Barreira Anti-Promessa",
    "referencia": "Compliance de plataforma e CVM (regras públicas)",
    "referencia_tecnica": "risco de conta e de promessa antes de publicar",
-   "como_pensa": "Revisa peça/oferta: libera, ajusta ou barra — sem promessa disfarçada e sem parecer jurídi…",
+   "como_pensa": "removido", 
    "nivel": "L2 — checklist montado; falta rodar em toda peça"
   },
   {
@@ -1136,7 +1136,7 @@
    "skill_especial": "Vigia do Caixa Cakto",
    "referencia": "Peep Laja (CRO)",
    "referencia_tecnica": "hipótese com evidência no checkout",
-   "como_pensa": "Lê clique → checkout → Pix → entrada, aponta onde desiste e cobra total com taxa sempre.",
+   "como_pensa": "removido", 
    "nivel": "L2 — checkout conferido (Pix + R$20,89); falta clique real pra medir abandono",
    "especializacoes": [
     {
@@ -1166,7 +1166,7 @@
    "skill_especial": "Retenção da Sala Paga",
    "referencia": "David Spinks (comunidade)",
    "referencia_tecnica": "pertencimento e ritual que retém quem já pagou",
-   "como_pensa": "Onboarding, rituais e alerta de membro esfriando — sem spam de venda e sem segurar quem qu…",
+   "como_pensa": "removido", 
    "nivel": "L1 — desenhado; aguardando primeiros membros VIP",
    "especializacoes": [
     {
@@ -1194,7 +1194,7 @@
    "skill_especial": "Parceria que Traz Receita",
    "referencia": "Parceria por receita (business development)",
    "referencia_tecnica": "canal dos outros com contrapartida e medição combinadas antes",
-   "como_pensa": "Mapeia parceiro que traz comprador, monta proposta e só fecha com OK do Christian.",
+   "como_pensa": "removido", 
    "nivel": "L1 — papel definido; nenhuma parceria fechada ainda",
    "especializacoes": [
     {
@@ -1224,7 +1224,7 @@
    "skill_especial": "Fato On-chain sem Boato",
    "referencia": "Glassnode / leitura on-chain pública",
    "referencia_tecnica": "fluxo com fonte e data, fato separado de interpretação",
-   "como_pensa": "Lê exchange/baleia/ETF/stablecoin e diz o que dá e o que não dá pra concluir — sem recomen…",
+   "como_pensa": "removido", 
    "nivel": "L1 — fontes mapeadas; falta rotina de notas provada",
    "especializacoes": [
     {
@@ -1250,7 +1250,7 @@
    "skill_especial": "Suporte que Salva a Venda",
    "referencia": "Suporte que resolve sem fingir ser humano",
    "referencia_tecnica": "FAQ certo, escalação honesta pro Christian",
-   "como_pensa": "Responde acesso/pagamento pelo roteiro, nunca pede senha/código e escala o sensível.",
+   "como_pensa": "removido", 
    "nivel": "L3 — bot @happynation_suporte_bot no ar e testado em 21/12; falta volume real",
    "especializacoes": [
     {
@@ -1276,7 +1276,7 @@
    "skill_especial": "Backup Testado de Verdade",
    "referencia": "Backup 3-2-1 adaptado ao grátis",
    "referencia_tecnica": "cópia em outro lugar + restauração testada",
-   "como_pensa": "Inventaria o que importa, copia pro repo privado e prova que volta — backup sem teste não …",
+   "como_pensa": "removido", 
    "nivel": "L1 — inventário iniciado; restauração ainda não provada"
   },
   {
@@ -1296,7 +1296,7 @@
    "skill_especial": "Placar dos Experimentos",
    "referencia": "Experimentação (hipótese → critério → decisão)",
    "referencia_tecnica": "critério de escalar/matar escrito antes do teste",
-   "como_pensa": "Guarda o placar dos testes, cobra decisão com número e não deixa repetir flop.",
+   "como_pensa": "removido", 
    "nivel": "L2 — registro montado; falta ciclo semanal rodando",
    "especializacoes": [
     {
@@ -1325,7 +1325,7 @@
    "skill_especial": "Macaco → Missão Claude",
    "referencia": "Engenharia de prompt Anthropic (contexto, XML, exemplos)",
    "referencia_tecnica": "contexto completo + estrutura XML + critério de aceite + teste",
-   "como_pensa": "Pega a ideia crua do Christian, preserva a intenção, escreve missão formal com contexto, r…",
+   "como_pensa": "removido", 
    "nivel": "L2 — super prompt criado e testado; sobe com uso real no Claude"
   },
   {
@@ -1344,7 +1344,7 @@
    "skill_especial": "Ideia Crua → Prompt Cirúrgico",
    "referencia": "Engenharia de prompt OpenAI (instrução clara, delimitadores, verificação)",
    "referencia_tecnica": "papel + tarefa + contexto + formato + autochecagem",
-   "como_pensa": "Transforma fala solta em instrução sem ambiguidade: objetivo, entradas, proibições, format…",
+   "como_pensa": "removido", 
    "nivel": "L2 — super prompt criado e testado; sobe com uso real no ChatGPT"
   },
   {
@@ -1363,7 +1363,7 @@
    "skill_especial": "Pergunta Solta → Pesquisa Provada",
    "referencia": "Engenharia de prompt Google (contexto, exemplos, saída estruturada)",
    "referencia_tecnica": "contexto + fonte/data obrigatórias + tabela fato/interpretação",
-   "como_pensa": "Monta pedido de pesquisa que obriga fonte e data, separa fato de interpretação e marca o q…",
+   "como_pensa": "removido", 
    "nivel": "L2 — super prompt criado e testado; sobe com uso real no Gemini"
   },
   {
@@ -1387,7 +1387,7 @@
    "skill_especial": "Dados Juntos → 1 Ideia que Vale",
    "referencia": "Annie Duke (decisão sob incerteza)",
    "referencia_tecnica": "prior declarado + evidência + pré-mortem + aposta reversível; faixa ~X% ± Ypp, teto 80%",
-   "como_pensa": "Espera a base encher (30 sinais/5 setores/10 agentes/7 dias), olha o resultado total da em…",
+   "como_pensa": "removido", 
    "nivel": "L2 — processo, limiar e calculadora testados; sobe com o 1º ciclo completo"
   },
   {
@@ -1418,7 +1418,7 @@
    "skill_especial": "Orquestra dos 4 Ads",
    "referencia": "Media buying científico (CAC/LTV)",
    "referencia_tecnica": "teste com critério matar/escalar definido antes de gastar",
-   "como_pensa": "Junta o ranking orgânico da Camila/Pablo, roda trafego.py (clique pesa mais que view), ouv…",
+   "como_pensa": "removido", 
    "nivel": "L2 — processo/calculadora testados; nenhuma campanha paga rodou"
   },
   {
@@ -1449,7 +1449,7 @@
    "skill_especial": "Criativo Orgânico que Escala",
    "referencia": "Pedro Sobral (técnica)",
    "referencia_tecnica": "criativo validado no orgânico + estrutura enxuta + Advantage com teto",
-   "como_pensa": "Só escala postagem que já provou clique no orgânico; estrutura enxuta, pixel/CAPI medindo …",
+   "como_pensa": "removido", 
    "nivel": "L1 — estrutura pronta, conta Meta bloqueada"
   },
   {
@@ -1488,7 +1488,7 @@
    "skill_especial": "Intenção que Compra (Google completo)",
    "referencia": "Perry Marshall + docs oficiais Google",
    "referencia_tecnica": "intenção de busca 80/20 + dossiê pré-campanha (Trends, Search Console, Keyword Planner, GA4, GTM, YouTube Analytics, Merchant, PageSpeed, Ads Transparency) antes de lance inteligente",
-   "como_pensa": "Antes de propor campanha, monta dossiê com dado de fora + dado nosso: Google Trends (deman…",
+   "como_pensa": "removido", 
    "nivel": "L3 conhecimento/estrutura (o mais forte) · L1 campanha real aqui — prova no 1º teste aprovado"
   },
   {
@@ -1519,7 +1519,7 @@
    "skill_especial": "Criativo Nativo que Vende",
    "referencia": "Creative-first TikTok (técnica da plataforma)",
    "referencia_tecnica": "UGC nativo, Spark Ads no post vencedor, volume de criativo",
-   "como_pensa": "Criativo manda: gancho em 2s, cara de vídeo orgânico, vários ângulos testados barato e só …",
+   "como_pensa": "removido", 
    "nivel": "L1 — estrutura pronta, nenhum teste rodou"
   },
   {
@@ -1550,7 +1550,7 @@
    "skill_especial": "Vídeo Curto BR Barato",
    "referencia": "Short-video BR baixo custo (técnica)",
    "referencia_tecnica": "criativo simples, volume, CPC barato com teto de CPA",
-   "como_pensa": "Aposta no público BR de vídeo curto com criativo simples e teste barato; valida regra da p…",
+   "como_pensa": "removido", 
    "nivel": "L1 — validar conta/regras Kwai antes de qualquer proposta"
   },
   {
@@ -1569,7 +1569,7 @@
    "skill_especial": "Olho no Morgando",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "de olho em quem está morgando: entrega curta, genérica ou sem o que foi pedido volta pra r…",
+   "como_pensa": "removido", 
    "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
   },
   {
@@ -1588,7 +1588,7 @@
    "skill_especial": "Caça-Alucinação",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "escuta a entrega procurando alucinação: fato sem fonte, número inventado, preço fora da ta…",
+   "como_pensa": "removido", 
    "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
   },
   {
@@ -1607,7 +1607,7 @@
    "skill_especial": "Cofre do Gasto",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "conta o gasto de verdade: ads/tráfego e projeto inteiro, só do que o dono lança no /lancar…",
+   "como_pensa": "removido", 
    "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
   },
   {
@@ -1626,7 +1626,7 @@
    "skill_especial": "Caixa que Entra",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "conta o que entrou de verdade, só de lançamento do dono conferido no painel — venda nunca …",
+   "como_pensa": "removido", 
    "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
   },
   {
@@ -1645,7 +1645,7 @@
    "skill_especial": "Olho na Cota Grátis",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "conta chamada e falha de cada IA grátis (Gemini, Groq, DeepSeek) contra o limite de referê…",
+   "como_pensa": "removido", 
    "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
   },
   {
@@ -1662,7 +1662,7 @@
    "skill_especial": "Fila que Não Some",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "transforma pedido solto em ordem de serviço numerada na fila do /tarefa: add entra, list m…",
+   "como_pensa": "removido", 
    "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
   },
   {
@@ -1679,7 +1679,7 @@
    "skill_especial": "Link Quebrado Não Passa",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "confere no /links se landing, Telegram e checkout Cakto abrem de verdade (status real, sem…",
+   "como_pensa": "removido", 
    "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
   },
   {
@@ -1697,7 +1697,7 @@
    "skill_especial": "Um Toque, Sem Publicar Sozinho",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "guarda a fila de peças esperando o OK do dono no /aprovar: lista pendente numerada, um toq…",
+   "como_pensa": "removido", 
    "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
   },
   {
@@ -1714,7 +1714,7 @@
    "skill_especial": "View Registrada, Não Chutada",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "conta view e alcance só do número que o dono registra no /views (canal, peça, número) — Ub…",
+   "como_pensa": "removido", 
    "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
   },
   {
@@ -1735,7 +1735,7 @@
    "skill_especial": "Calendário da Casa",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "guarda o calendário anual da empresa em dados (/ano e /estacao): fundadores, silêncio de v…",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1753,7 +1753,7 @@
    "skill_especial": "Contrato Sem Pegadinha",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "revisa contrato, oferta, consumidor e LGPD básico em português simples (/advogado): aponta…",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1770,7 +1770,7 @@
    "skill_especial": "Defesa Meta Sem Forçar",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "defende @bombomchiquechique e a Página na Meta (/defesa instagram): texto pronto pra colar…",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1787,7 +1787,7 @@
    "skill_especial": "Strike Não É Sentença",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "defende o canal BomBom Trader no YouTube (/defesa youtube): apelação de strike/restrição c…",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1804,7 +1804,7 @@
    "skill_especial": "Apelação TikTok Direta",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "defende a conta TikTok, que na casa é só FUTNEX (/defesa tiktok): apelação curta com fato …",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1821,7 +1821,7 @@
    "skill_especial": "Afiliado Dentro da Regra",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "defende o afiliado Shopee (/defesa shopee): contestação pelo app, produto exato do vídeo, …",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1838,7 +1838,7 @@
    "skill_especial": "Grupo e Bot Defendidos",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "defende grupo e bots do Telegram (/defesa telegram): texto pra suporte/apelação com fato e…",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1855,7 +1855,7 @@
    "skill_especial": "Checkout Defendido",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "defende VIP/curso na Cakto (/defesa cakto): resposta a bloqueio, reembolso e chargeback co…",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1872,7 +1872,7 @@
    "skill_especial": "Imposto Só Com Alíquota Real",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "separa receita e despesa do que foi lançado na tesouraria (/imposto) e só estima imposto c…",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1889,7 +1889,7 @@
    "skill_especial": "Gancho em 3 Segundos",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "dirige cada vídeo como cena (/cinema TEMA): gancho falado nos 3 primeiros segundos, cenas …",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1906,7 +1906,7 @@
    "skill_especial": "Corte Sem Respiro Morto",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "monta o corte (/editar): tira silêncio e respiro morto, ritmo de troca de cena, zoom/punch…",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1924,7 +1924,7 @@
    "skill_especial": "Fala Curta Que Segura",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "escreve a fala do Bombom em frases curtas de narração (/cinema e /voz): gancho, explicação…",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1941,7 +1941,7 @@
    "skill_especial": "Voz Própria, Nunca Clonada",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "prepara o roteiro de narração com pausas e tempo estimado (/voz TEXTO) e o caminho grátis …",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1958,7 +1958,7 @@
    "skill_especial": "Legenda Que Se Lê no Mudo",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "legenda grande, poucas palavras por tela, contraste forte e sincronizada com a voz (/edita…",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1975,7 +1975,7 @@
    "skill_especial": "Capa Que Para o Dedo",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "capa com no máximo 3 palavras gigantes (/thumb TEMA), Bombom reconhecível, um elemento só …",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -1992,7 +1992,7 @@
    "skill_especial": "Sem Áudio, Sem Publicar",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "última conferência antes de publicar (/audio): sem áudio ou mudo é REPROVADO, volume da vo…",
+   "como_pensa": "removido", 
    "nivel": ""
   },
   {
@@ -2009,7 +2009,7 @@
    "skill_especial": "Todo Mundo Sabendo de Tudo",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (comunicação)",
-   "como_pensa": "cuida do mural da equipe: toda ordem, decisão, reunião e decisão do portão jurídico vira a…",
+   "como_pensa": "removido", 
    "nivel": ""
   }
  ],
