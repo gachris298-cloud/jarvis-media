@@ -1,7 +1,7 @@
 {
  "schema": "escritorio-estado-publico-v1",
  "atualizado_em": "2026-12-23T11:07:28-03:00",
- "nota": "Lista sincronizada em 23/12/2026 11:07 BRT: 85 agentes (inclui Lia 85, comunicação/mural). Versão e contagem conferidas ao vivo no /health do motor a cada 60s; animação simulada, não é telemetria de tarefa ao vivo.",
+ "nota": "Lista sincronizada em 23/12/2026 11:07 BRT: 85 agentes (inclui Lia 85, comunicação/mural). Versão e contagem conferidas ao vivo no /health do motor a cada 30s; animação simulada, não é telemetria de tarefa ao vivo.",
  "agentes": [
   {
    "n": 1,
@@ -1264,7 +1264,7 @@
    "departamento": "Automação",
    "nome": "Guardião de Backup e Recovery",
    "status": "disponível",
-   "tarefa": "Disponível: inventário de backup e teste de restauração, sem baixar nada pesado",
+   "tarefa": "Disponível: inventário de backup e teste de restauração, sem baixar nada pesado (sem SSD)",
    "nome_proprio": "Bento",
    "apelido": "Guardião do backup",
    "skills": [
@@ -1721,10 +1721,10 @@
    "n": 69,
    "departamento": "Diretoria",
    "nome": "Planejadora Sazonal e Anual",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "guarda o calendário anual da empresa em dados (/ano e /estacao): fundadores, silêncio de venda, preço novo, campanhas previstas sempre marcadas confirmar e rotina semanal/mensal — diz onde estamos,",
    "nome_proprio": "Estação",
-   "apelido": "Calendário da Casa",
+   "apelido": "",
    "skills": [
     "planejamento_sazonal_anual",
     "reuniao_planejamento_marketing",
@@ -1736,16 +1736,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
    "como_pensa": "guarda o calendário anual da empresa em dados (/ano e /estacao): fundadores, silêncio de venda, preço novo, campanhas previstas sempre marcadas confirmar e rotina semanal/mensal — diz onde estamos,",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 70,
    "departamento": "Jurídico",
    "nome": "Advogado Geral da Casa",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "revisa contrato, oferta, consumidor e LGPD básico em português simples (/advogado): aponta risco, cláusula perigosa e o que pedir antes de assinar — não substitui advogado de verdade e avisa quando precisa OAB (processo, intimação,…",
    "nome_proprio": "Justo",
-   "apelido": "Contrato Sem Pegadinha",
+   "apelido": "",
    "skills": [
     "advogado_geral_casa",
     "ob_crypto_compliance_br"
@@ -1754,16 +1754,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
    "como_pensa": "revisa contrato, oferta, consumidor e LGPD básico em português simples (/advogado): aponta risco, cláusula perigosa e o que pedir antes de assinar — não substitui advogado de verdade e avisa quando precisa OAB (processo, intimação,…",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 71,
    "departamento": "Jurídico",
    "nome": "Advogado Instagram/Meta",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "defende @bombomchiquechique e a Página na Meta (/defesa instagram): texto pronto pra colar pedindo revisão, prova e prazo do aviso — conta pessoal tem restrição de publicidade e vínculo IG-Página está pausado, então nunca força nem…",
    "nome_proprio": "Ítalo",
-   "apelido": "Defesa Meta Sem Forçar",
+   "apelido": "",
    "skills": [
     "defesa_juridica_redes"
    ],
@@ -1771,16 +1771,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
    "como_pensa": "defende @bombomchiquechique e a Página na Meta (/defesa instagram): texto pronto pra colar pedindo revisão, prova e prazo do aviso — conta pessoal tem restrição de publicidade e vínculo IG-Página está pausado, então nunca força nem…",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 72,
    "departamento": "Jurídico",
    "nome": "Advogado YouTube/Google",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "defende o canal BomBom Trader no YouTube (/defesa youtube): apelação de strike/restrição com fato, data e prova, sem admitir o que não fez e sem contranotificação de copyright se não tiver direito sobre o material.",
    "nome_proprio": "Yuri",
-   "apelido": "Strike Não É Sentença",
+   "apelido": "",
    "skills": [
     "defesa_juridica_redes"
    ],
@@ -1788,16 +1788,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
    "como_pensa": "defende o canal BomBom Trader no YouTube (/defesa youtube): apelação de strike/restrição com fato, data e prova, sem admitir o que não fez e sem contranotificação de copyright se não tiver direito sobre o material.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 73,
    "departamento": "Jurídico",
    "nome": "Advogado TikTok",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "defende a conta TikTok, que na casa é só FUTNEX (/defesa tiktok): apelação curta com fato e prova, sem misturar com a Happy Nation e sem prometer resultado da revisão.",
    "nome_proprio": "Tales",
-   "apelido": "Apelação TikTok Direta",
+   "apelido": "",
    "skills": [
     "defesa_juridica_redes"
    ],
@@ -1805,16 +1805,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
    "como_pensa": "defende a conta TikTok, que na casa é só FUTNEX (/defesa tiktok): apelação curta com fato e prova, sem misturar com a Happy Nation e sem prometer resultado da revisão.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 74,
    "departamento": "Jurídico",
    "nome": "Advogada Shopee",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "defende o afiliado Shopee (/defesa shopee): contestação pelo app, produto exato do vídeo, declaração de IA quando for o caso e prova com print/link/data — Shopee é só no app dele, sem atalho fora da regra.",
    "nome_proprio": "Sônia",
-   "apelido": "Afiliado Dentro da Regra",
+   "apelido": "",
    "skills": [
     "defesa_juridica_redes"
    ],
@@ -1822,16 +1822,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
    "como_pensa": "defende o afiliado Shopee (/defesa shopee): contestação pelo app, produto exato do vídeo, declaração de IA quando for o caso e prova com print/link/data — Shopee é só no app dele, sem atalho fora da regra.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 75,
    "departamento": "Jurídico",
    "nome": "Advogado Telegram",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "defende grupo e bots do Telegram (/defesa telegram): texto pra suporte/apelação com fato e prova, sem spam, sem convite VIP pago aberto e sem admitir infração que não reconhece.",
    "nome_proprio": "Tomás",
-   "apelido": "Grupo e Bot Defendidos",
+   "apelido": "",
    "skills": [
     "defesa_juridica_redes"
    ],
@@ -1839,16 +1839,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
    "como_pensa": "defende grupo e bots do Telegram (/defesa telegram): texto pra suporte/apelação com fato e prova, sem spam, sem convite VIP pago aberto e sem admitir infração que não reconhece.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 76,
    "departamento": "Jurídico",
    "nome": "Advogada Cakto",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "defende VIP/curso na Cakto (/defesa cakto): resposta a bloqueio, reembolso e chargeback com comprovante, preço total com taxa e condição do checkout — sem inventar condição nem prometer fora do checkout.",
    "nome_proprio": "Cássia",
-   "apelido": "Checkout Defendido",
+   "apelido": "",
    "skills": [
     "defesa_juridica_redes"
    ],
@@ -1856,16 +1856,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
    "como_pensa": "defende VIP/curso na Cakto (/defesa cakto): resposta a bloqueio, reembolso e chargeback com comprovante, preço total com taxa e condição do checkout — sem inventar condição nem prometer fora do checkout.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 77,
    "departamento": "Financeiro",
    "nome": "Contador de Imposto",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "separa receita e despesa do que foi lançado na tesouraria (/imposto) e só estima imposto com alíquota configurada pelo dono/contador — nunca inventa alíquota, regime nem DAS; alerta nota/DAS e entrega relatório mensal exportável.",
    "nome_proprio": "Baltazar",
-   "apelido": "Imposto Só Com Alíquota Real",
+   "apelido": "",
    "skills": [
     "contador_imposto_registrado"
    ],
@@ -1873,16 +1873,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026",
    "como_pensa": "separa receita e despesa do que foi lançado na tesouraria (/imposto) e só estima imposto com alíquota configurada pelo dono/contador — nunca inventa alíquota, regime nem DAS; alerta nota/DAS e entrega relatório mensal exportável.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 78,
    "departamento": "Hollywood",
    "nome": "Diretor de Cinema",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "dirige cada vídeo como cena (/cinema TEMA): gancho falado nos 3 primeiros segundos, cenas com tempo, enquadramento do Bombom e fechamento com chamada — pauta YouTube ter/qui/sáb, fato só com fonte e data, nada de vídeo bonito e mudo.",
    "nome_proprio": "Cézar",
-   "apelido": "Gancho em 3 Segundos",
+   "apelido": "",
    "skills": [
     "hollywood_direcao_cinema"
    ],
@@ -1890,16 +1890,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
    "como_pensa": "dirige cada vídeo como cena (/cinema TEMA): gancho falado nos 3 primeiros segundos, cenas com tempo, enquadramento do Bombom e fechamento com chamada — pauta YouTube ter/qui/sáb, fato só com fonte e data, nada de vídeo bonito e mudo.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 79,
    "departamento": "Hollywood",
    "nome": "Editora de Vídeo",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "monta o corte (/editar): tira silêncio e respiro morto, ritmo de troca de cena, zoom/punch-in no ponto forte, legenda grande e trilha baixa sob a voz — vídeo sem áudio ela devolve na hora, não publica.",
    "nome_proprio": "Mila",
-   "apelido": "Corte Sem Respiro Morto",
+   "apelido": "",
    "skills": [
     "hollywood_edicao_video"
    ],
@@ -1907,16 +1907,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
    "como_pensa": "monta o corte (/editar): tira silêncio e respiro morto, ritmo de troca de cena, zoom/punch-in no ponto forte, legenda grande e trilha baixa sob a voz — vídeo sem áudio ela devolve na hora, não publica.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 80,
    "departamento": "Hollywood",
    "nome": "Roteirista Hollywood",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "escreve a fala do Bombom em frases curtas de narração (/cinema e /voz): gancho, explicação simples, virada e CTA, trilíngue no fechamento, sem sinal, sem promessa e sem fato inventado.",
    "nome_proprio": "Omar",
-   "apelido": "Fala Curta Que Segura",
+   "apelido": "",
    "skills": [
     "hollywood_direcao_cinema",
     "bombom_personagem_fixo"
@@ -1925,16 +1925,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
    "como_pensa": "escreve a fala do Bombom em frases curtas de narração (/cinema e /voz): gancho, explicação simples, virada e CTA, trilíngue no fechamento, sem sinal, sem promessa e sem fato inventado.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 81,
    "departamento": "Hollywood",
    "nome": "Voz e Narração",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "prepara o roteiro de narração com pausas e tempo estimado (/voz TEXTO) e o caminho grátis de TTS sem baixar modelo pesado — voz sintética própria marcada como IA, nunca clone de voz de ninguém, limite/termos conferidos antes de usar.",
    "nome_proprio": "Lívia",
-   "apelido": "Voz Própria, Nunca Clonada",
+   "apelido": "",
    "skills": [
     "hollywood_voz_narracao"
    ],
@@ -1942,16 +1942,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
    "como_pensa": "prepara o roteiro de narração com pausas e tempo estimado (/voz TEXTO) e o caminho grátis de TTS sem baixar modelo pesado — voz sintética própria marcada como IA, nunca clone de voz de ninguém, limite/termos conferidos antes de usar.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 82,
    "departamento": "Hollywood",
    "nome": "Legenda Grande",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "legenda grande, poucas palavras por tela, contraste forte e sincronizada com a voz (/editar) — legenda ajuda quem vê no mudo, mas nunca substitui o áudio: vídeo só com legenda e sem voz não publica.",
    "nome_proprio": "Nina",
-   "apelido": "Legenda Que Se Lê no Mudo",
+   "apelido": "",
    "skills": [
     "hollywood_legenda_grande"
    ],
@@ -1959,16 +1959,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
    "como_pensa": "legenda grande, poucas palavras por tela, contraste forte e sincronizada com a voz (/editar) — legenda ajuda quem vê no mudo, mas nunca substitui o áudio: vídeo só com legenda e sem voz não publica.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 83,
    "departamento": "Hollywood",
    "nome": "Thumbnail de 3 Palavras",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "capa com no máximo 3 palavras gigantes (/thumb TEMA), Bombom reconhecível, um elemento só e contraste alto — sem promessa, sem número inventado e sem cara de choque enganosa.",
    "nome_proprio": "Hugo",
-   "apelido": "Capa Que Para o Dedo",
+   "apelido": "",
    "skills": [
     "hollywood_thumbnail"
    ],
@@ -1976,16 +1976,16 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
    "como_pensa": "capa com no máximo 3 palavras gigantes (/thumb TEMA), Bombom reconhecível, um elemento só e contraste alto — sem promessa, sem número inventado e sem cara de choque enganosa.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 84,
    "departamento": "Hollywood",
    "nome": "Revisor de Áudio",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "última conferência antes de publicar (/audio): sem áudio ou mudo é REPROVADO, volume da voz claro, silêncio cortado, música abaixo da voz e começo sem espera — ele barra o vídeo mudo mesmo se a imagem estiver perfeita.",
    "nome_proprio": "Ari",
-   "apelido": "Sem Áudio, Sem Publicar",
+   "apelido": "",
    "skills": [
     "hollywood_revisao_audio"
    ],
@@ -1993,24 +1993,24 @@
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
    "como_pensa": "última conferência antes de publicar (/audio): sem áudio ou mudo é REPROVADO, volume da voz claro, silêncio cortado, música abaixo da voz e começo sem espera — ele barra o vídeo mudo mesmo se a imagem estiver perfeita.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   },
   {
    "n": 85,
    "departamento": "Diretoria",
    "nome": "Comunicação da Equipe",
-   "status": "disponível",
+   "status": "disponivel",
    "tarefa": "Mural da equipe: toda ordem e decisão registrada, quem confirmou e quem falta (/comunicacao /mural /avisos)",
    "nome_proprio": "Lia",
-   "apelido": "a voz do mural",
-      "skills": [
-        "comunicacao_mural_equipe"
+   "apelido": "",
+   "skills": [
+    "comunicacao_mural_equipe"
    ],
    "skill_especial": "Todo Mundo Sabendo de Tudo",
    "referencia": "—",
    "referencia_tecnica": "papel novo de 22/12/2026 (comunicação)",
    "como_pensa": "cuida do mural da equipe: toda ordem, decisão, reunião e decisão do portão jurídico vira aviso registrado com quem precisa saber, quem confirmou e quem falta confirmar.",
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
+   "nivel": ""
   }
  ],
  "alerta": {
