@@ -30,12 +30,14 @@
   footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:17px}
 </style>
 </head>
-<body><p><strong>FOTO 21/12 — NÃO É HOJE</strong> · 38 agentes na foto · robô: grade registrada, última execução não provada</p><p>YouTube/cliques: número divergente, reconciliando</p>
+<body>
+<div class="note" style="max-width:1180px;margin:16px auto 0"><strong>Como ler:</strong> 🟢 <strong>AO VIVO (30s)</strong> = motor, agentes e setores no bloco CRM abaixo. ⚠️ <strong>FOTO 21/12/2026 — ATRASADO, NÃO É HOJE</strong> = audiência Instagram/YouTube e cliques da bio. Na foto eram <strong>38 agentes</strong>; ao vivo o motor confere a contagem atual (não somar os dois). Robô Telegram: grade registrada, <strong>última execução não provada</strong> nesta página.</div>
 <header>
   <h1>🏭 Dashboard Executivo</h1>
-  <p class="sub">Indústria de agentes do Christian — foto dos dados conhecidos em <strong>21/12/2026</strong>.<br>
+  <p class="sub">Indústria de agentes do Christian — audiência em <strong>foto de 21/12/2026 (atrasada)</strong>; motor/agentes/setores <strong>ao vivo a cada 30s</strong> no bloco CRM.<br>
   Regra da casa: número sem fonte aparece como <strong>indisponível</strong> — nunca zero inventado.</p>
 </header>
+<div id="crm-vivo" style="max-width:1180px;margin:16px auto;padding:16px 20px;border:3px solid #f5c542;border-radius:16px;font-size:20px">🔄 Conferindo CRM ao vivo… atualiza sozinho a cada 30s, sem clicar.</div>
 <main>
 
   <h2>💰 Dinheiro e funil</h2>
@@ -58,7 +60,7 @@
     <div class="card">
       <div class="label">Cliques no link da bio (30 dias)</div>
       <div class="big gold">5</div>
-      <div class="src">250 visitas ao perfil no mesmo período → taxa visita→clique de <strong>2%</strong> (5 ÷ 250). Fonte: snapshot Instagram, 21/12/2026. É o gargalo número 1.</div>
+      <div class="src">250 visitas ao perfil no mesmo período → taxa visita→clique de <strong>2%</strong> (5 ÷ 250). Fonte: snapshot Instagram, 21/12/2026. É o gargalo número 1. <span class="badge warn">FOTO 21/12 — ATRASADO</span></div>
     </div>
     <div class="card">
       <div class="label">CTR de post / anúncio</div>
@@ -76,17 +78,18 @@
     </div>
   </div>
 
-  <h2>📱 Audiência (medido)</h2>
+  <h2>📱 Audiência — foto 21/12/2026 <span class="badge warn">ATRASADO · NÃO É HOJE</span></h2>
+  <p class="sub">Sem endpoint público já existente e sem login nesta página, Instagram/YouTube não atualizam sozinhos aqui. Não inventamos número novo: vale a foto datada até uma fonte real ser lida.</p>
   <div class="grid">
     <div class="card">
       <div class="label">Instagram @bombomchiquechique</div>
       <div class="big">10.539</div>
-      <div class="src">seguidores · 8.874 views (30 dias, IG+FB) · 102 interações · 250 visitas ao perfil. Fonte: CRM, 21/12/2026. Audiência majoritariamente fora do Brasil — construir público BR que compra é a missão.</div>
+      <div class="src">seguidores · 8.874 views (30 dias, IG+FB) · 102 interações · 250 visitas ao perfil. Fonte: CRM, 21/12/2026. Audiência majoritariamente fora do Brasil — construir público BR que compra é a missão. <span class="badge warn">FOTO 21/12 — ATRASADO</span></div>
     </div>
     <div class="card">
       <div class="label">YouTube @bombomT</div>
       <div class="big">241</div>
-      <div class="src">inscritos · 1.167 vídeos · 20.506 views (soma pública dos vídeos listados). Fonte: CRM, 21/12/2026.</div>
+      <div class="src">inscritos · 1.167 vídeos · 20.506 views (soma pública dos vídeos listados). Fonte: CRM, 21/12/2026. <span class="badge warn">FOTO 21/12 — ATRASADO</span></div>
     </div>
     <div class="card">
       <div class="label">Horas qualificadas YouTube</div>
@@ -105,12 +108,12 @@
     <div class="card">
       <div class="label">Agentes (ao vivo)</div>
       <div class="big gold" id="agentes-vivo">conferindo…</div>
-      <div class="src">6 setores: Diretoria 4 · Marketing 9 · Conteúdo 13 · Análise 7 · Automação 4 · Global 1. Foto de 21/12/2026: 19 com frente ativa, 19 disponíveis. <a href="https://gachris298-cloud.github.io/jarvis-media/escritorio.html">Ver o escritório</a></div>
+      <div class="src"><span id="setores-vivo">Conferindo setores ao vivo…</span><br>Foto antiga de 21/12/2026 (só pra comparar, não é hoje): 38 agentes em 6 setores — Diretoria 4 · Marketing 9 · Conteúdo 13 · Análise 7 · Automação 4 · Global 1; 19 com frente ativa, 19 disponíveis. <a href="https://gachris298-cloud.github.io/jarvis-media/escritorio.html">Ver o escritório</a></div>
     </div>
     <div class="card">
       <div class="label">Robô Telegram</div>
-      <div class="big" style="font-size:38px">Grade registrada <span class="badge">última execução não provada</span></div>
-      <div class="src">Notícias 08h/13h/19h · Top 5 08h30 · cotação 09h/18h (BRT), no GitHub Actions. Atraso de 30–45 min é o normal da plataforma.</div>
+      <div class="big" style="font-size:38px">Grade registrada <span class="badge warn">última execução não provada</span></div>
+      <div class="src">Notícias 08h/13h/19h · Top 5 08h30 · cotação 09h/18h (BRT), no GitHub Actions. Sem prova da última execução nesta página, <strong>não afirmamos “rodando sozinho”</strong>. Atraso de 30–45 min é o normal da plataforma.</div>
     </div>
     <div class="card">
       <div class="label">Grade de conteúdo</div>
@@ -145,14 +148,13 @@
 
 
   <div class="note">
-    <strong>Como ler esta página:</strong> audiência é foto datada (21/12/2026, ATRASADO); motor/agentes/CRM no bloco ao vivo atualizam sozinhos a cada 30s.
+    <strong>Como ler esta página:</strong> audiência/cliques da bio são foto datada (21/12/2026, ATRASADO); motor, agentes, setores e CRM no bloco ao vivo (topo) atualizam sozinhos a cada 30s. Se o motor falhar, o bloco fica vermelho e agentes/setores viram “indisponível agora” — sem número velho fingindo ser ao vivo.
     Página estática no GitHub Pages não lê banco, não recebe webhook e não guarda segredo —
     por isso receita, leads, CTR, tokens e máquina aparecem como indisponíveis até a fonte ser lida.
     Detalhe técnico: <em>00-analise-arquitetura.md</em>.
   </div>
 </main>
-<footer>Indústria interna do Christian — não é produto pra vender. A caixa é a Cakto. · Números ao vivo atualizam a cada 30s; audiência foto 21/12 atrasada até fonte nova. Atualizar foto = regenerar a partir do CRM (crm/RELATORIO.md) e do estado dos agentes (agencia/memoria/estado.json), sempre com fonte e data.</footer>
-<div id="crm-vivo" style="max-width:1180px;margin:16px auto;padding:16px 20px;border:3px solid #f5c542;border-radius:16px;font-size:20px">🔄 Conferindo CRM ao vivo… atualiza sozinho a cada 30s, sem clicar.</div>
+<footer>Indústria interna do Christian — não é produto pra vender. A caixa é a Cakto. · Ao vivo a cada 30s: só motor/agentes/setores/CRM do bloco no topo. Audiência Instagram/YouTube e cliques da bio: foto 21/12/2026 atrasada até fonte real nova ser lida (sem login e sem inventar). Atualizar a foto = regenerar a partir do CRM, sempre com fonte e data.</footer>
 <script>
 (function(){
  var el=document.getElementById("crm-vivo"),ultimaOk=0;
@@ -160,19 +162,23 @@
  function atualizar(){
   var t=Date.now();
   Promise.all([
-   fetch("https://chat-escritorio-bombom.bombomtrader10.workers.dev/health?t="+t,{cache:"no-store"}).then(r=>r.json()),
-   fetch("https://chat-escritorio-bombom.bombomtrader10.workers.dev/eficacia.json?t="+t,{cache:"no-store"}).then(r=>r.json())
+   fetch("https://chat-escritorio-bombom.bombomtrader10.workers.dev/health?t="+t,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("health "+r.status);return r.json();}),
+   fetch("https://chat-escritorio-bombom.bombomtrader10.workers.dev/eficacia.json?t="+t,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("eficacia "+r.status);return r.json();})
   ]).then(function(a){
-   var h=a[0],e=a[1]; if(!h.ok) throw new Error("motor");
+   var h=a[0],e=a[1]; if(!h.ok||typeof h.agentes!=="number"||!e.alcance||!e.tarefas) throw new Error("motor");
    ultimaOk=Date.now();
    document.getElementById("agentes-vivo").textContent=h.agentes;
+   var setores=(e.capacidade&&e.capacidade.setores)||null;
+   document.getElementById("setores-vivo").textContent=setores?("Setores ao vivo: "+Object.keys(setores).map(function(k){return k+" "+setores[k].agentes;}).join(" · ")+" — soma dos setores: "+Object.keys(setores).reduce(function(t,k){return t+(setores[k].agentes||0);},0)+"."):"Setores ao vivo: indisponível nesta conferência (endpoint sem setores).";
    var eq=(e.capacidade&&e.capacidade.equipe_toda)||{};
    el.innerHTML="🟢 <strong>CRM ao vivo</strong> · motor "+h.versao+" · "+h.agentes+" agentes<br>"+
     "Cliques registrados: <strong>"+e.alcance.cliques+"</strong> · views lançadas: <strong>"+e.alcance.views+"</strong> · tarefas: "+e.tarefas.feitas+" feitas / "+e.tarefas.abertas+" abertas / "+e.tarefas.falhas+" falha<br>"+
     "Equipe hoje: "+(eq.hoje_feitas??"?")+"/"+(eq.meta_dia??85)+" feitas · eficácia geral "+e.geral+(e.geral_parcial?" PARCIAL ("+e.setores_com_dado+"/"+e.setores_total+", cobertura "+e.cobertura_pct+"%)":"")+"<br>"+
     "Última atualização: <strong>"+hora()+"</strong> · atualiza sozinho a cada 30s<br>"+
-    "⚠️ Audiência/CRM abaixo segue <strong>foto de 21/12/2026 — ATRASADO</strong>, não é hoje. Sem fonte nova, não inventamos número.";
+    "⚠️ Audiência Instagram/YouTube e cliques da bio seguem <strong>foto de 21/12/2026 — ATRASADO</strong>, não é hoje. Sem endpoint público já existente/fonte nova lida, não inventamos número.";
   }).catch(function(){
+   document.getElementById("agentes-vivo").textContent="indisponível agora";
+   document.getElementById("setores-vivo").textContent="Setores ao vivo: indisponível agora — motor não respondeu; não mostramos número velho como ao vivo.";
    el.innerHTML="🔴 <strong>CRM atrasado</strong> — motor não respondeu agora. Última conferência boa: "+(ultimaOk?new Date(ultimaOk).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT":"nenhuma nesta abertura")+". Tentando de novo em 30s, sem clicar.";
   });
  }
