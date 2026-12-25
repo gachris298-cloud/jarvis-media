@@ -23,7 +23,7 @@
 //
 // Rotas: GET /health · POST /chat {message, history?, sector?, agent?}
 // Header obrigatório no /chat: x-access-code: <código do Christian>
-// Comandos rápidos: /preco /cotacao /medo /gancho /roteiro /legenda /plano /ajuda
+// Comandos rápidos: /ajuda /preco /cotacao /medo /gancho /roteiro /legenda /plano /trafego /ideia /prompt
 
 const DEFAULT_ORIGINS = "https://gachris298-cloud.github.io";
 const MAX_MESSAGE = 2000;
@@ -712,7 +712,7 @@ export async function handle(request, env, fetchImpl = fetch, now = new Date()) 
     return json({
       ok: true,
       servico: "chat-escritorio-bombom",
-      versao: 2,
+      versao: 2, agentes: AGENTES.length,
       comandos: COMANDOS,
       configurado: Boolean(env.CHAT_ACCESS_CODE &&
         (env.GEMINI_API_KEY || env.GROQ_API_KEY)),
