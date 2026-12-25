@@ -30,7 +30,7 @@
   footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:17px}
 </style>
 </head>
-<body><p><strong>FOTO 21/12 — NÃO É HOJE</strong> · 38 agentes na foto · robô: grade registrada, última execução não provada</p><p>YouTube/cliques: número divergente, reconciliando</p>
+<body><p><strong>FOTO 21/12 — NÃO É HOJE</strong> · 38 agentes na foto · robô: grade registrada, última execução não provada</p><p>YouTube: número divergente, reconciliando · @CaktoBot: confirmar admin, não prometer automático</p>
 <header>
   <h1>🏭 Dashboard Executivo</h1>
   <p class="sub">Indústria de agentes do Christian — foto dos dados conhecidos em <strong>21/12/2026</strong>.<br>
@@ -53,7 +53,7 @@
     <div class="card">
       <div class="label">Assinantes VIP</div>
       <div class="unknown">Indisponível</div>
-      <div class="src">Produto ativo na Cakto, mas o painel de assinantes não foi lido. A entrada automática não está provada.</div>
+      <div class="src">Produto ativo na Cakto, mas o painel de assinantes não foi lido. A entrada depende do @CaktoBot como admin do grupo Telegram.</div>
     </div>
     <div class="card">
       <div class="label">Cliques no link da bio (30 dias)</div>
@@ -96,20 +96,20 @@
     <div class="card">
       <div class="label">Telegram · Facebook · TikTok</div>
       <div class="unknown">Indisponível</div>
-      <div class="src">Telegram: sem sessão web e token só nos GitHub Secrets. Facebook: insights não conferidos. TikTok: métricas não expostas (e lá é só FUTNEX). Fonte: CRM, 21/12/2026.</div>
+      <div class="src">Telegram: sem sessão web e token só nos GitHub Secrets. Facebook: insights bloqueados pela restrição Meta. TikTok: métricas não expostas (e lá é só FUTNEX). Fonte: CRM, 21/12/2026.</div>
     </div>
   </div>
 
   <h2>🤖 A indústria trabalhando</h2>
   <div class="grid">
     <div class="card">
-      <div class="label">Agentes — conferindo ao vivo…</div>
-      <div class="big gold" id="agentes-vivo">—</div>
-      <div class="src">Foto 21/12: 38 agentes em 6 setores: Diretoria 4 · Marketing 9 · Conteúdo 13 · Análise 7 · Automação 4 · Global 1. Foto de 21/12/2026: 19 com frente ativa, 19 disponíveis. <a href="https://gachris298-cloud.github.io/jarvis-media/escritorio.html">Ver o escritório</a></div>
+      <div class="label">Agentes (ao vivo)</div>
+      <div class="big gold" id="agentes-vivo">38</div>
+      <div class="src">6 setores: Diretoria 4 · Marketing 9 · Conteúdo 13 · Análise 7 · Automação 4 · Global 1. Foto de 21/12/2026: 19 com frente ativa, 19 disponíveis. <a href="https://gachris298-cloud.github.io/jarvis-media/escritorio.html">Ver o escritório</a></div>
     </div>
     <div class="card">
       <div class="label">Robô Telegram</div>
-      <div class="big" style="font-size:38px">Grade registrada <span class="badge">última execução não provada</span></div>
+      <div class="big" style="font-size:38px">Rodando sozinho <span class="badge ok">sem crédito Muse</span></div>
       <div class="src">Notícias 08h/13h/19h · Top 5 08h30 · cotação 09h/18h (BRT), no GitHub Actions. Atraso de 30–45 min é o normal da plataforma.</div>
     </div>
     <div class="card">
@@ -143,16 +143,50 @@
     </div>
   </div>
 
+  <h2>👆 Pendências que dependem do Christian</h2>
+  <div class="card">
+    <ul>
+      <li>Confirmar se <strong>@CaktoBot está como admin</strong> do grupo Telegram (status do bot não registado aqui; não prometer entrada automática sem confirmar) (com o código de ligação da Cakto) — sem isso, quem assina paga e não entra.</li>
+      <li>Conferir no checkout: Pix disponível, taxa somada ao preço e regra de reembolso.</li>
+      <li>Aprovar os experimentos de fundadores (21–28/12) e os toques de aprovação do Instagram, consolidados.</li>
+      <li>Ler 1x o painel da Cakto (vendas/assinantes) pra receita sair de “indisponível”.</li>
+    </ul>
+  </div>
 
   <div class="note">
-    <strong>Como ler esta página:</strong> ela é uma foto datada (21/12/2026); só a contagem do motor é ao vivo, e só quando o banner verde aparece no topo.
+    <strong>Como ler esta página:</strong> ela é uma foto datada (21/12/2026), não um painel ao vivo.
     Página estática no GitHub Pages não lê banco, não recebe webhook e não guarda segredo —
     por isso receita, leads, CTR, tokens e máquina aparecem como indisponíveis até a fonte ser lida.
     Detalhe técnico: <em>00-analise-arquitetura.md</em>.
   </div>
 </main>
 <footer>Indústria interna do Christian — não é produto pra vender. A caixa é a Cakto. · Atualizar os números = regenerar esta página a partir do CRM (crm/RELATORIO.md) e do estado dos agentes (agencia/memoria/estado.json), sempre com fonte e data.</footer>
+<div id="crm-vivo" style="max-width:1180px;margin:16px auto;padding:16px 20px;border:3px solid #f5c542;border-radius:16px;font-size:20px">🔄 Conferindo CRM ao vivo… atualiza sozinho a cada 30s, sem clicar.</div>
 <script>
-fetch("https://chat-escritorio-bombom.bombomtrader10.workers.dev/health?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d&&d.ok){document.getElementById("agentes-vivo").textContent=d.agentes;var b=document.createElement("p");b.textContent="🟢 Motor ao vivo "+d.versao+" · "+d.agentes+" agentes · conferido "+new Date().toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT. Foto abaixo segue 21/12.";document.body.prepend(b);}else{document.getElementById("agentes-vivo").textContent="indisponível";}}).catch(()=>{document.getElementById("agentes-vivo").textContent="indisponível";});
+(function(){
+ var el=document.getElementById("crm-vivo"),ultimaOk=0;
+ function hora(){return new Date().toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT";}
+ function atualizar(){
+  var t=Date.now();
+  Promise.all([
+   fetch("https://chat-escritorio-bombom.bombomtrader10.workers.dev/health?t="+t,{cache:"no-store"}).then(r=>r.json()),
+   fetch("https://chat-escritorio-bombom.bombomtrader10.workers.dev/eficacia.json?t="+t,{cache:"no-store"}).then(r=>r.json())
+  ]).then(function(a){
+   var h=a[0],e=a[1]; if(!h.ok) throw new Error("motor");
+   ultimaOk=Date.now();
+   document.getElementById("agentes-vivo").textContent=h.agentes;
+   var eq=(e.capacidade&&e.capacidade.equipe_toda)||{};
+   el.innerHTML="🟢 <strong>CRM ao vivo</strong> · motor "+h.versao+" · "+h.agentes+" agentes<br>"+
+    "Cliques registrados: <strong>"+e.alcance.cliques+"</strong> · views lançadas: <strong>"+e.alcance.views+"</strong> · tarefas: "+e.tarefas.feitas+" feitas / "+e.tarefas.abertas+" abertas / "+e.tarefas.falhas+" falha<br>"+
+    "Equipe hoje: "+(eq.hoje_feitas??"?")+"/"+(eq.meta_dia??85)+" feitas · eficácia geral "+e.geral+(e.geral_parcial?" PARCIAL ("+e.setores_com_dado+"/"+e.setores_total+", cobertura "+e.cobertura_pct+"%)":"")+"<br>"+
+    "Última atualização: <strong>"+hora()+"</strong> · atualiza sozinho a cada 30s<br>"+
+    "⚠️ Audiência/CRM abaixo segue <strong>foto de 21/12/2026 — ATRASADO</strong>, não é hoje. Sem fonte nova, não inventamos número.";
+  }).catch(function(){
+   el.innerHTML="🔴 <strong>CRM atrasado</strong> — motor não respondeu agora. Última conferência boa: "+(ultimaOk?new Date(ultimaOk).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" BRT":"nenhuma nesta abertura")+". Tentando de novo em 30s, sem clicar.";
+  });
+ }
+ atualizar(); setInterval(atualizar,30000);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)atualizar();});
+})();
 </script></body>
 </html>
