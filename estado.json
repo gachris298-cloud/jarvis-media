@@ -2015,7 +2015,7 @@
  ],
  "alerta": {
   "ativo": false,
-  "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat",
+  "nivel": "",
   "texto": "",
   "atualizado_em": ""
  },
