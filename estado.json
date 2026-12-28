@@ -2991,7 +2991,7 @@
    "referencia_tecnica": "check local datado + artefato; sem prova vira sem dado",
    "nivel": "apoio local com prova de check; motor a reconciliar",
    "eficacia": "sem-dado",
-   "prova_entrega": "2026-12-28 20:34 BRT: check local PASSOU — como_pensa publico valores=['removido'] agentes=59 (artefato provas-agentes/2026-12-28-60-85/agente-68.md)",
+   "prova_entrega": "2026-12-28 20:34 BRT: check local PASSOU — campo interno removido da vitrine agentes=59 (artefato provas-agentes/2026-12-28-60-85/agente-68.md)",
    "status_cadastro": "disponivel",
    "skills_definidas": [
     "ciberseguranca_defensiva",
