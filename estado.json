@@ -1,7 +1,7 @@
 {
  "schema": "escritorio-estado-publico-v1",
  "atualizado_em": "2026-12-28T20:38:06-03:00",
- "gerado_em_brt": "2026-12-28T20:38:10-03:00",
+ "gerado_em_brt": "2026-12-28T20:47:44-03:00",
  "nota": "85 cadastro local x 85 motor health; status animacao/cadastro, nao prova trabalho; eficacia por agente sem-dado salvo prova_entrega; eficacia geral local em eficacia_resumo (so devida com prova externa, % sempre com cobertura).",
  "eficacia_resumo": {
   "eficacia_pct": 81.8,
@@ -1120,7 +1120,7 @@
    "n": 25,
    "departamento": "Análise",
    "nome": "Competitor Analyst",
-   "status": "sem-prova-de-entrega-recente",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Aguardando próxima rodada de benchmark",
    "nome_proprio": "Felipe",
    "apelido": "Espião ético",
@@ -1143,7 +1143,7 @@
     }
    ],
    "eficacia": "sem-dado",
-   "prova_entrega": null,
+   "prova_entrega": "2026-12-28 20:45 BRT: PASSOU fonte real — dataset concorrentes Telegram cripto BR TGMetrix 28/12/2026 (59 grupos/118,4K; 62 canais/577,3K) + BestCryptoGroups verificado 21/10/2026; preços concorrentes SEM_DADO, nada inventado (artefato testes-skill-uso-real-28-12/frente-resto-3sem/25-felipe.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
     "metrics_to_decision",
@@ -1154,8 +1154,9 @@
     "esp_meta_biblioteca_anuncios"
    ],
    "skills_so_nome": [],
-   "veredito_skill": "DEFINIDA_SEM_PROVA",
-   "nivel_honesto": "SEM_DADO 28/12: sem dataset de concorrentes com nome/números datados no workspace (só menções) — não inventa benchmark"
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:45:00-03:00"
   },
   {
    "n": 26,
@@ -2043,7 +2044,7 @@
    "n": 46,
    "departamento": "Marketing",
    "nome": "Gestor de Parcerias e Collabs",
-   "status": "sem-prova-de-entrega-recente",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Disponível: mapear parceiros e collabs que trazem receita — sem fechar nada sem OK do Christian",
    "nome_proprio": "Priscila",
    "apelido": "Abre-portas de parcerias",
@@ -2071,7 +2072,7 @@
     }
    ],
    "eficacia": "sem-dado",
-   "prova_entrega": null,
+   "prova_entrega": "2026-12-28 20:45 BRT: PASSOU fonte real — programas parceria/afiliado públicos Binance/OKX/MEXC/Ouinex/Bitget com URLs datadas + elegibilidade IG 10.539 (20/12) vs corte Binance 5.000; nada contatado, nenhuma conta criada (artefato testes-skill-uso-real-28-12/frente-resto-3sem/46-priscila.md). Nota lista Tony: frente vende deu SEM_PROVA, veredito conservador do agente = SEM PROVA",
    "status_cadastro": "disponível",
    "skills_definidas": [
     "partnerships_and_collabs_revenue",
@@ -2083,14 +2084,15 @@
     "fact_check_and_single_tap"
    ],
    "skills_so_nome": [],
-   "veredito_skill": "DEFINIDA_SEM_PROVA",
-   "nivel_honesto": "SEM_DADO 28/12: sem lista real de parceiros com contato/audiência — não inventa parceria nem aborda sem OK do Christian"
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:45:00-03:00"
   },
   {
    "n": 47,
    "departamento": "Análise",
    "nome": "Analista de Dados On-chain",
-   "status": "sem-prova-de-entrega-recente",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Disponível: ler fluxo on-chain com fonte e data, separando fato de interpretação",
    "nome_proprio": "Otto",
    "apelido": "Leitor on-chain",
@@ -2113,7 +2115,7 @@
     }
    ],
    "eficacia": "sem-dado",
-   "prova_entrega": null,
+   "prova_entrega": "2026-12-28 20:45 BRT: PASSOU fonte real — brief on-chain BTC 28/12 UTXO Metrics 06:00 UTC + CCStars 28/12 + Santiment via imprensa 28/12, limite de interpretação declarado, não é sinal (artefato testes-skill-uso-real-28-12/frente-resto-3sem/47-otto.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
     "signal_interpretation_causality",
@@ -2124,8 +2126,9 @@
     "rss_news_ranking_pipeline"
    ],
    "skills_so_nome": [],
-   "veredito_skill": "DEFINIDA_SEM_PROVA",
-   "nivel_honesto": "SEM_DADO 28/12: sem dataset on-chain (fluxo/exchange/whale com fonte+data) — sem fonte, sem leitura inventada"
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:45:00-03:00"
   },
   {
    "n": 48,
