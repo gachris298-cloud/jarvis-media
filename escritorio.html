@@ -123,6 +123,7 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
  </div>
  <aside id="panel"><h2>O que tá acontecendo</h2>
   <div class="sub" id="estado-status">Estado embutido de 21/12/2026 + animação simulada. Não é telemetria ao vivo. Conferindo estado.json…</div>
+  <div class="sub" id="heartbeat-status" style="font-size:17px;font-weight:700">🟡 Heartbeat do motor: conferindo fonte real… Bonequinho é desenho; trabalhando só conta com prova recente datada.</div>
   <div id="crm">
   <div class="sub" id="crm-coleta" data-coleta="2026-12-27" style="padding:0">Coleta real do CRM em <b>27/12/2026</b> (crm/RELATORIO.md) — foto do dia, não telemetria ao vivo; conferir CRM antes de usar. Número ausente = fonte indisponível, nunca inventado.</div>
   <div class="tot">
@@ -578,7 +579,8 @@ function showFicha(a){const f=document.getElementById("ficha");f.classList.add("
   document.getElementById("f-task").textContent=a.task;
   document.getElementById("f-act").textContent="Animação (cadastro, não prova): "+ACTION_LABEL[a.action]+".";
   document.getElementById("f-prova").textContent="Prova de entrega: "+(a.provaEntrega||"sem dado")+
-    " · Heartbeat: "+(a.heartbeat||"sem dado")+" · Eficácia: "+(a.eficaciaAgente||"sem-dado");
+    " · Heartbeat cadastro: "+(a.heartbeat||"sem dado")+" · Eficácia: "+(a.eficaciaAgente||"sem-dado")+
+    " · Motor agora: "+(a.hbMotor?("🟢 trabalhando, prova "+horaBRT(a.hbMotor.ultimo)+" BRT"):"⚪ sem prova recente do motor (não conta como trabalhando)");
   document.getElementById("f-perfil").textContent=a.perfil
     ?"⭐ Skill especial: "+a.perfil.skill_especial+"\n🧭 Referência: "+a.perfil.referencia+" — "+a.perfil.referencia_tecnica+"\n📈 Nível: "+a.perfil.nivel:"";
   document.getElementById("f-esp").textContent="Especialização: "+espTexto(a)+
@@ -625,8 +627,9 @@ function buildList(){const q=searchQuery;list.innerHTML="";buttons={};let shown=
     const h=document.createElement("div");h.className="room";h.textContent=s.id+" · "+items.length;list.appendChild(h);
     items.forEach(a=>{const row=document.createElement("div");row.className="agentrow";
       const b=document.createElement("button");b.className="agent";
-      b.innerHTML='<i class="dot'+(a.status==="trabalhando"?"":" off")+'"></i><div><b></b><span></span></div>';
-      b.querySelector("b").textContent=(a.status==="trabalhando"?"🔥 ":"")+a.nomeProprio+" · "+a.name;b.querySelector("span").textContent=(a.perfil?"⭐ "+a.perfil.skill_especial+" · ":"")+a.task;
+      b.innerHTML='<i class="dot'+(a.hbMotor?"":" off")+'"></i><div><b></b><span></span></div>';
+      b.querySelector("b").textContent=(a.hbMotor?"🟢 ":"⚪ ")+a.nomeProprio+" · "+a.name;
+      b.querySelector("span").textContent=(a.hbMotor?("trabalhando agora · prova "+horaBRT(a.hbMotor.ultimo)+" BRT · "):"sem prova recente do motor · ")+(a.perfil?"⭐ "+a.perfil.skill_especial+" · ":"")+a.task;
       b.onclick=()=>focusAgent(a);
       const st=document.createElement("button");st.className="star"+(favs.has(a.n)?" on":"");
       st.textContent=favs.has(a.n)?"★":"☆";st.title="Favoritar os mais trabalhadores";
@@ -784,6 +787,46 @@ async function atualizarEstado(){
 atualizarEstado();
 estadoTimer=setInterval(atualizarEstado,ESTADO_INTERVALO_MS);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)atualizarEstado();});
+
+
+/* ===== Heartbeat individual + telemetria fonte real (28/12/2026) =====
+   Fonte: /eficacia.json do motor (publico, so contagem/nome/setor/hora).
+   Trabalhando = nome em heartbeat.trabalhando (prova <=30min no motor).
+   Bonequinho continua desenho; animacao nao vira prova. Sem fonte = declara. */
+const EFICACIA_URL="https://chat-escritorio-bombom.bombomtrader10.workers.dev/eficacia.json";
+function horaBRT(iso){const d=new Date(iso||"");if(isNaN(d))return "sem hora";
+  return d.toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});}
+let hbHash="";
+async function atualizarHeartbeat(){
+  if(document.hidden)return;
+  const el=document.getElementById("heartbeat-status");
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),8000);
+  try{
+    const r=await fetch(EFICACIA_URL+"?t="+Date.now(),{cache:"no-store",signal:ctrl.signal});
+    clearTimeout(timer);if(!r.ok)throw new Error("HTTP "+r.status);
+    const d=await r.json(),hb=d&&d.heartbeat;
+    if(!hb||!Array.isArray(hb.trabalhando))throw new Error("sem heartbeat");
+    const porNome=new Map(hb.trabalhando.filter(x=>x&&typeof x.nome==="string").map(x=>[x.nome,x]));
+    let casados=0;
+    for(const a of AGENTS){a.hbMotor=porNome.get(a.nomeProprio)||null;if(a.hbMotor)casados++;}
+    const nomes=hb.trabalhando.map(x=>x.nome+" ("+horaBRT(x.ultimo)+" BRT)").join(", ")||"nenhum";
+    const parcial=d.geral_parcial?(" ⚠️ PARCIAL cobertura "+d.cobertura_pct+"% ("+d.setores_com_dado+"/"+d.setores_total+" setores), geral "+d.geral+"% nao e empresa toda."):"";
+    const txt="🟢 Motor ao vivo "+horaBRT(d.atualizado_em)+" BRT: trabalhando agora "+casados+"/"+(hb.total||AGENTS.length)+
+      " com prova recente: "+nomes+". Ociosos/sem prova recente: "+(hb.ociosos!=null?hb.ociosos:(AGENTS.length-casados))+
+      ". Ultima execucao do motor: "+horaBRT(hb.ultima_execucao)+" BRT. Clique "+(d.alcance?d.alcance.cliques:"sem dado")+
+      ", view "+(d.alcance?d.alcance.views:"sem dado")+", tarefas "+(d.tarefas?d.tarefas.feitas:"sem dado")+
+      " (janela ultimas 400, nao historico)."+parcial+" Bonequinho e desenho; selo verde so com prova datada.";
+    if(el)el.textContent=txt;
+    const h=JSON.stringify([hb.trabalhando,hb.ultima_execucao,d.alcance,d.geral]);
+    if(h!==hbHash){hbHash=h;buildList();if(selected)showFicha(selected);}
+    window.__heartbeatMotor={casados,total:hb.total,ultima_execucao:hb.ultima_execucao,atualizado_em:d.atualizado_em};
+  }catch(e){clearTimeout(timer);
+    for(const a of AGENTS)a.hbMotor=null;
+    if(el)el.textContent="🔴 Sem telemetria do motor agora ("+e.message+") — ninguem conta como trabalhando sem prova. Bonequinho e desenho. Tento de novo em 60s.";
+    buildList();if(selected)showFicha(selected);}
+}
+atualizarHeartbeat();setInterval(atualizarHeartbeat,60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)atualizarHeartbeat();});
 
 /* ===== Chat com os agentes (backend seguro, sem chave no navegador) =====
    A página pública guarda só: endereço do Worker + código de acesso do
