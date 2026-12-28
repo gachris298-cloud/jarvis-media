@@ -2,7 +2,7 @@
  "schema": "escritorio-estado-publico-v1",
  "atualizado_em": "2026-12-28 bonequinhos-prova",
  "gerado_em_brt": "2026-12-28T20:22:02-03:00",
- "nota": "59 cadastro local x 85 motor health; status animacao/cadastro, nao prova trabalho; eficacia por agente sem-dado salvo prova_entrega; eficacia geral local em eficacia_resumo (so devida com prova externa, % sempre com cobertura).",
+ "nota": "VITRINE publica: sem campo interno de raciocinio (separado, nao publicado); heartbeat_cadastro e carimbo de cadastro/prova 28/12, nao heartbeat ao vivo individual; trabalhando so com heartbeat recente do motor.",
  "eficacia_resumo": {
   "eficacia_pct": 81.8,
   "barra_pct": 81.8,
@@ -44,10 +44,8 @@
    "skill_especial": "Maestro Hidra",
    "referencia": "Jeff Bezos",
    "referencia_tecnica": "decisão reversível rápido, irreversível devagar",
-   "como_pensa": "removido",
    "nivel": "L5 — orquestra a operação inteira todo dia",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: 59 agentes, 117/117 skills definidas, 44 sem prova na ficha (artefato provas-agentes/2026-12-28/agente-01-jarvis.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -61,7 +59,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 2,
@@ -86,10 +85,8 @@
    "skill_especial": "Radar de Falha Silenciosa",
    "referencia": "Taiichi Ohno",
    "referencia_tecnica": "enxergar desperdício e parar a linha quando algo sai do padrão",
-   "como_pensa": "removido",
    "nivel": "L4 — healthcheck e retomada de agendamento rodando",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: vigia rodou: 23 alertas {'alto': 3, 'medio': 7, 'info': 12, 'critico': 1} (artefato provas-agentes/2026-12-28/agente-02-vicente.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -106,7 +103,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 3,
@@ -129,7 +127,6 @@
    "skill_especial": "Aposta Única",
    "referencia": "Michael Porter",
    "referencia_tecnica": "posicionamento: ser diferente, não só \"melhor\" no mesmo jogo",
-   "como_pensa": "removido",
    "nivel": "L4 — virada pra monetização (VIP/curso) saiu daqui",
    "especializacoes": [
     {
@@ -138,7 +135,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: placar: {'entregue_com_prova': 20, 'falhou': 2, 'incerto': 3} em 25 itens (artefato provas-agentes/2026-12-28/agente-03-otavio.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -153,7 +149,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 4,
@@ -177,7 +174,6 @@
    "skill_especial": "Fato x Boato em Minutos",
    "referencia": "Nate Silver",
    "referencia_tecnica": "dado com incerteza declarada, sem fingir precisão",
-   "como_pensa": "removido",
    "nivel": "L4 — pauta diária e auditorias entregues",
    "especializacoes": [
     {
@@ -190,7 +186,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: radar 2026-12-28T23:05:06.114286+00:00: 6 fontes, 10 itens (artefato provas-agentes/2026-12-28/agente-04-rui.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -206,7 +201,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 5,
@@ -230,7 +226,6 @@
    "skill_especial": "Campanha em Simbiose",
    "referencia": "Seth Godin",
    "referencia_tecnica": "tribo antes de massa",
-   "como_pensa": "removido",
    "nivel": "L3 — grade em simbiose montada, campanha de fundadores a rodar",
    "especializacoes": [
     {
@@ -239,7 +234,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: 8 peças finais; preço base antigo ainda citado 49x (conferir contexto/âncora) (artefato provas-agentes/2026-12-28/agente-05-marcos.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -255,7 +249,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 6,
@@ -279,7 +274,6 @@
    "skill_especial": "Alavanca Barata",
    "referencia": "Sean Ellis",
    "referencia_tecnica": "growth hacking e teste de \"muito decepcionado se acabasse\"",
-   "como_pensa": "removido",
    "nivel": "L3 — Kit Sem Frescura e validação de 7 dias prontos",
    "especializacoes": [
     {
@@ -292,7 +286,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: estoque p/ loop: 17 peças publicadas reaproveitáveis (artefato provas-agentes/2026-12-28/agente-06-leo.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -308,7 +301,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 7,
@@ -329,10 +323,8 @@
    "skill_especial": "Real que Vira Cadastro",
    "referencia": "Perry Marshall",
    "referencia_tecnica": "Google Ads com intenção de busca e conta de margem",
-   "como_pensa": "removido",
    "nivel": "L2 — bloqueado pela restrição de publicidade da Meta; orgânico primeiro",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: auditoria OB feita; Ads R$0 respeitado (artefato provas-agentes/2026-12-28/agente-07-paulo.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -345,7 +337,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 8,
@@ -366,7 +359,6 @@
    "skill_especial": "Título que o Povo Digita",
    "referencia": "Brian Dean",
    "referencia_tecnica": "cauda longa e conteúdo que ranqueia por anos",
-   "como_pensa": "removido",
    "nivel": "L4 — estratégia aplicada nos 56 longos programados",
    "especializacoes": [
     {
@@ -375,7 +367,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: 56 longos, 56 thumbs, sem thumb: 0 (artefato provas-agentes/2026-12-28/agente-08-bruno.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -388,7 +379,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 9,
@@ -412,7 +404,6 @@
    "skill_especial": "Legenda que Segura o Dedo",
    "referencia": "David Ogilvy",
    "referencia_tecnica": "pesquisa antes da frase",
-   "como_pensa": "removido",
    "nivel": "L4 — padrão novo de legenda aprovado pelo Christian",
    "especializacoes": [
     {
@@ -425,7 +416,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: trilíngue PT 42/ES 42/EN 42 de 42; estouram limite: 0 (artefato provas-agentes/2026-12-28/agente-09-rafael.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -441,7 +431,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 10,
@@ -463,10 +454,8 @@
    "skill_especial": "Cara Bombom Reconhecível",
    "referencia": "Marty Neumeier",
    "referencia_tecnica": "marca é o que o público sente, não o logo",
-   "como_pensa": "removido",
    "nivel": "L4 — template de notícia e capas padronizados",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: auditoria de acessibilidade/branding da landing executada (artefato provas-agentes/2026-12-28/agente-10-beatriz.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -480,7 +469,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 11,
@@ -509,7 +499,6 @@
    "skill_especial": "Caminho Curto até o VIP",
    "referencia": "Thiago Finch",
    "referencia_tecnica": "funil de aquisição direto ao ponto: oferta clara, página com um objetivo, sequência curta até a compra — sem hype e sem promessa",
-   "como_pensa": "removido",
    "nivel": "L4 — funil fechado ponta a ponta em 20–21/12",
    "especializacoes": [
     {
@@ -526,7 +515,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: funil: 9 links, 0 com UTM (artefato provas-agentes/2026-12-28/agente-11-thiago.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -547,7 +535,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 12,
@@ -571,7 +560,6 @@
    "skill_especial": "Caça ao Atrito",
    "referencia": "Peep Laja",
    "referencia_tecnica": "pesquisa antes de teste",
-   "como_pensa": "removido",
    "nivel": "L3 — suporte automático pronto; medir com os primeiros assinantes",
    "especializacoes": [
     {
@@ -584,7 +572,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: visita->clique 5/233 (2.15%) (artefato provas-agentes/2026-12-28/agente-12-carla.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -600,7 +587,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 13,
@@ -622,7 +610,6 @@
    "skill_especial": "Grade sem Repetição",
    "referencia": "Joe Pulizzi",
    "referencia_tecnica": "conteúdo como ativo com audiência própria, não post solto",
-   "como_pensa": "removido",
    "nivel": "L5 — grade produzida até 18/01/2027",
    "especializacoes": [
     {
@@ -631,7 +618,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: fila 59 peças {'publicado': 17, 'pauta': 12, 'pronto': 22, 'aprovado': 8}; futuras 22 (artefato provas-agentes/2026-12-28/agente-13-fernanda.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -645,7 +631,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 14,
@@ -667,7 +654,6 @@
    "skill_especial": "Macro no Bolso do Brasileiro",
    "referencia": "Thiago Nigro",
    "referencia_tecnica": "finanças em linguagem simples pra massa brasileira",
-   "como_pensa": "removido",
    "nivel": "L4 — notícia diária 10h30 ligada",
    "especializacoes": [
     {
@@ -680,7 +666,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: notícia 28/12: 8 arquivos; publicados no state: 12 (artefato provas-agentes/2026-12-28/agente-14-lucas.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -694,7 +679,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 15,
@@ -715,7 +701,6 @@
    "skill_especial": "Ponte Luanda",
    "referencia": "Tony Elumelu",
    "referencia_tecnica": "africapitalismo: negócio africano resolvendo problema africano",
-   "como_pensa": "removido",
    "nivel": "L2 — operação desenhada, aguardando tração BR primeiro",
    "especializacoes": [
     {
@@ -724,7 +709,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: auditoria AO: 87 menções, canal próprio inexistente (artefato provas-agentes/2026-12-28/agente-15-nadia.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -737,7 +721,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 16,
@@ -758,7 +743,6 @@
    "skill_especial": "Ponte Lisboa",
    "referencia": "Martin Lewis",
    "referencia_tecnica": "finanças do consumidor com defesa do bolso",
-   "como_pensa": "removido",
    "nivel": "L2 — desenhado, entra após BR/AO provarem",
    "especializacoes": [
     {
@@ -767,7 +751,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: auditoria PT: 14 menções, canal próprio inexistente (artefato provas-agentes/2026-12-28/agente-16-ines.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -780,7 +763,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 17,
@@ -803,10 +787,8 @@
    "skill_especial": "Notícia com Score e Fonte",
    "referencia": "Laura Shin",
    "referencia_tecnica": "entrevista e apuração cripto com profundidade",
-   "como_pensa": "removido",
    "nivel": "L5 — robô v4 rodando sozinho no GitHub Actions",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: radar válido 10/10 itens (artefato provas-agentes/2026-12-28/agente-17-diego.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -821,7 +803,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 18,
@@ -841,10 +824,8 @@
    "skill_especial": "Retenção em 60 Segundos",
    "referencia": "MrBeast",
    "referencia_tecnica": "gancho, loop aberto e revelação cronometrados",
-   "como_pensa": "removido",
    "nivel": "L4 — padrão novo aplicado desde 22/12",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: 2 roteiros, 3119 palavras (artefato provas-agentes/2026-12-28/agente-18-caio.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -856,7 +837,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 19,
@@ -878,7 +860,6 @@
    "skill_especial": "Canal Programado sem Duplicar",
    "referencia": "MrBeast",
    "referencia_tecnica": "CTR + retenção como religião",
-   "como_pensa": "removido",
    "nivel": "L5 — 56 longos programados até 29/04/2027",
    "especializacoes": [
     {
@@ -887,7 +868,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: longos 56, cortes prontos 5 (artefato provas-agentes/2026-12-28/agente-19-gabriel.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -901,7 +881,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 20,
@@ -924,10 +905,8 @@
    "skill_especial": "Capa que Para o Dedo",
    "referencia": "Saul Bass",
    "referencia_tecnica": "uma ideia visual só, impossível de esquecer",
-   "como_pensa": "removido",
    "nivel": "L4 — retrospectivas e carrosséis no padrão novo",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: cards 20, andares 8 (artefato provas-agentes/2026-12-28/agente-20-mariana.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -942,7 +921,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 21,
@@ -964,10 +944,8 @@
    "skill_especial": "Prompt Certo de Primeira",
    "referencia": "Roger Deakins",
    "referencia_tecnica": "luz e composição de cinema: cada quadro conta história",
-   "como_pensa": "removido",
    "nivel": "L3 — capas e artes produzidas; refinar com avatar",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: 12 referências reais, 4 registros de geração (artefato provas-agentes/2026-12-28/agente-21-igor.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -981,7 +959,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 22,
@@ -1004,10 +983,8 @@
    "skill_especial": "Corte que Não é Pulado",
    "referencia": "Ruyter + Andrew Tate (só presença)",
    "referencia_tecnica": "Ruyter: ritmo de corte brasileiro, legenda palavra a palavra, zoom no punchline e loop; Tate: só frase curta, olhar direto e energia de câmera — conteúdo tóxico e imitação, nunca",
-   "como_pensa": "removido",
    "nivel": "L4 — cortes, dicas e lotes volume produzidos; próximo salto:",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: estoque vídeo total 85 mp4 {'futnex-tiktok': 12, 'shopee-afiliados': 12, 'youtube-cortes/prontos': 5, 'youtube-longos': 56} (artefato provas-agentes/2026-12-28/agente-22-ruan.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -1022,7 +999,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 23,
@@ -1050,7 +1028,6 @@
    "skill_especial": "Membro Quieto que Pergunta",
    "referencia": "David Spinks",
    "referencia_tecnica": "comunidade como estratégia de negócio, não suporte disfarçado",
-   "como_pensa": "removido",
    "nivel": "L3 — robô e suporte prontos; presença do Christian é o multiplicador",
    "especializacoes": [
     {
@@ -1067,7 +1044,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: templates 5/5 JSON válidos (artefato provas-agentes/2026-12-28/agente-23-juliana.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -1087,7 +1063,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 24,
@@ -1110,7 +1087,6 @@
    "skill_especial": "Contador da Verdade",
    "referencia": "Hans Rosling",
    "referencia_tecnica": "dado que qualquer pessoa entende em segundos",
-   "como_pensa": "removido",
    "nivel": "L5 — CRM coletando sozinho toda manhã",
    "especializacoes": [
     {
@@ -1123,7 +1099,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: crm.db auditado: 8 tabelas contadas (artefato provas-agentes/2026-12-28/agente-24-andre.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -1138,7 +1113,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 25,
@@ -1159,7 +1135,6 @@
    "skill_especial": "Brecha do Concorrente",
    "referencia": "Michael Porter",
    "referencia_tecnica": "forças competitivas e onde a brecha realmente está",
-   "como_pensa": "removido",
    "nivel": "L3 — playbook de views entregue",
    "especializacoes": [
     {
@@ -1206,7 +1181,6 @@
    "skill_especial": "Detetive do Gargalo",
    "referencia": "Avinash Kaushik",
    "referencia_tecnica": "métrica que importa é a que muda decisão",
-   "como_pensa": "removido",
    "nivel": "L4 — diagnóstico do público mudou a estratégia",
    "especializacoes": [
     {
@@ -1223,7 +1197,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: vendas registradas: 0; entregas {'entregue_com_prova': 20, 'falhou': 2, 'incerto': 3} (artefato provas-agentes/2026-12-28/agente-26-renata.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -1240,7 +1213,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 27,
@@ -1263,7 +1237,6 @@
    "skill_especial": "Caixa na Ponta do Lápis",
    "referencia": "Warren Buffett",
    "referencia_tecnica": "margem de segurança e paciência com caixa",
-   "como_pensa": "removido",
    "nivel": "L4 — Cakto escolhida por conta, não por propaganda",
    "especializacoes": [
     {
@@ -1276,7 +1249,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: CSV financeiros auditados; preços vigentes conferidos (artefato provas-agentes/2026-12-28/agente-27-sergio.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -1291,7 +1263,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 28,
@@ -1315,10 +1288,8 @@
    "skill_especial": "Olho de Tandera",
    "referencia": "W. Edwards Deming",
    "referencia_tecnica": "qualidade é sistema, não inspeção no fim",
-   "como_pensa": "removido",
    "nivel": "L4 — scanner rodado, 32 riscos mapeados com correção",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: Lúcia testada 3 casos; entregas sem prova 3 (artefato provas-agentes/2026-12-28/agente-28-tania.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -1334,7 +1305,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 29,
@@ -1355,10 +1327,8 @@
    "skill_especial": "Robô que Trabalha Dormindo",
    "referencia": "Jan Oberhauser",
    "referencia_tecnica": "automação visual aberta, sem prender o usuário",
-   "como_pensa": "removido",
    "nivel": "L5 — robô v4 provado rodando sozinho",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: 5 scripts do robô compilados/conferidos (artefato provas-agentes/2026-12-28/agente-29-robson.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -1371,7 +1341,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 30,
@@ -1393,7 +1364,6 @@
    "skill_especial": "Fallback pra Toda Fonte",
    "referencia": "Jeff Bezos",
    "referencia_tecnica": "mandato de API: tudo se comunica por interface, sem exceção",
-   "como_pensa": "removido",
    "nivel": "L4 — dashboard e robô com fallback testado",
    "especializacoes": [
     {
@@ -1402,7 +1372,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: publicadores compilam; 5 publicados sem URL (artefato provas-agentes/2026-12-28/agente-30-alice.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -1416,7 +1385,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 31,
@@ -1437,10 +1407,8 @@
    "skill_especial": "Processo que Sobrevive à Falha",
    "referencia": "Eliyahu Goldratt",
    "referencia_tecnica": "gargalo primeiro",
-   "como_pensa": "removido",
    "nivel": "L4 — engenharia de processo e backup entregues",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: duplicados id 0/hash 0; atrasadas 20 (artefato provas-agentes/2026-12-28/agente-31-heitor.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -1453,7 +1421,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 32,
@@ -1476,7 +1445,6 @@
    "skill_especial": "Ferramenta em Horas",
    "referencia": "Linus Torvalds",
    "referencia_tecnica": "código aberto, revisão dura e simplicidade que escala",
-   "como_pensa": "removido",
    "nivel": "L4 — dashboard, escritório, suporte e CRM no ar",
    "especializacoes": [
     {
@@ -1485,7 +1453,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: eficácia recalculada em processo; scripts compilam (artefato provas-agentes/2026-12-28/agente-32-davi.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -1500,7 +1467,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 33,
@@ -1523,7 +1491,6 @@
    "skill_especial": "Olho do Mundo Poliglota",
    "referencia": "Ray Dalio",
    "referencia_tecnica": "a máquina econômica: dívida, juros e ciclo explicam o resto",
-   "como_pensa": "removido",
    "nivel": "L2 — contratado em 21/12/2026 a pedido de Christian; sobe pra L3/L4",
    "especializacoes": [
     {
@@ -1536,7 +1503,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: fontes BR 2 x internacionais 4 (artefato provas-agentes/2026-12-28/agente-33-gael.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -1551,7 +1517,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 34,
@@ -1572,10 +1539,8 @@
    "skill_especial": "Cirurgia da Timeline",
    "referencia": "Ruyter / montagem de retenção",
    "referencia_tecnica": "ritmo, legenda palavra por palavra e mudança de imagem constante pra segurar até o fim",
-   "como_pensa": "removido",
    "nivel": "L3 — montador em produção no Actions; sobe com retenção medida",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: legendas vtt 10, cortes prontos 5 (artefato provas-agentes/2026-12-28/agente-34-enzo.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -1588,7 +1553,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 35,
@@ -1610,10 +1576,8 @@
    "skill_especial": "Roteiro na Boca do Christian",
    "referencia": "Aaron Sorkin",
    "referencia_tecnica": "diálogo que anda: cada fala empurra a história",
-   "como_pensa": "removido",
    "nivel": "L2 — contratado 21/12/2026; sobe com roteiro gravado e retenção",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: estrutura de roteiro montada da pauta real do radar (artefato provas-agentes/2026-12-28/agente-35-pietro.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -1627,7 +1591,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 36,
@@ -1650,7 +1615,6 @@
    "skill_especial": "Calendário que Vende",
    "referencia": "David Ogilvy",
    "referencia_tecnica": "campanha com ideia grande e respeito pela inteligência do público",
-   "como_pensa": "removido",
    "nivel": "L3 — calendário 2027 pronto desde 07/12; sobe com campanha executada e medida",
    "especializacoes": [
     {
@@ -1659,7 +1623,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: calendário auditado; meses citados 2 (artefato provas-agentes/2026-12-28/agente-36-camila.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -1674,7 +1637,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 37,
@@ -1698,7 +1662,6 @@
    "skill_especial": "Farejador de Bolso",
    "referencia": "Clayton Christensen",
    "referencia_tecnica": "jobs to be done: o trabalho que o cliente contrata o produto pra fazer",
-   "como_pensa": "removido",
    "nivel": "L3 — diagnóstico de 20/12 entregue; sobe com teste que vira venda",
    "especializacoes": [
     {
@@ -1711,7 +1674,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: preços conferidos; aulas 15 arquivos (artefato provas-agentes/2026-12-28/agente-37-breno.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -1727,7 +1689,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 38,
@@ -1749,7 +1712,6 @@
    "skill_especial": "Juiz do Placar",
    "referencia": "Avinash Kaushik",
    "referencia_tecnica": "métrica com contexto e ação, nunca número solto",
-   "como_pensa": "removido",
    "nivel": "L3 — relatório semanal e CRM rodando; sobe com decisão medida depois",
    "especializacoes": [
     {
@@ -1762,7 +1724,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: placar CRM: 24 células sem dado (artefato provas-agentes/2026-12-28/agente-38-pablo.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -1776,7 +1737,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 39,
@@ -1798,10 +1760,8 @@
    "skill_especial": "Alerta só com Fonte",
    "referencia": "Nate Silver / leitura de sinal",
    "referencia_tecnica": "separar sinal de ruído antes de alertar",
-   "como_pensa": "removido",
    "nivel": "L2 — ferramenta de mercado testada; falta histórico de alertas medido",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: itens preço/BTC 7/10 no radar fresco (artefato provas-agentes/2026-12-28/agente-39-sandro.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -1815,7 +1775,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 40,
@@ -1836,7 +1797,6 @@
    "skill_especial": "Clique sem Origem Zero",
    "referencia": "Avinash Kaushik (analytics)",
    "referencia_tecnica": "medir o que importa: origem de cada clique",
-   "como_pensa": "removido",
    "nivel": "L2 — utm.py testado; falta aplicar em 100% das peças",
    "especializacoes": [
     {
@@ -1845,7 +1805,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: auditoria UTM executada nas 3 fontes (artefato provas-agentes/2026-12-28/agente-40-ubiratan.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -1858,7 +1817,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 41,
@@ -1881,7 +1841,6 @@
    "skill_especial": "Linha de Volume Vertical",
    "referencia": "Ruyter + Andrew Tate (só presença)",
    "referencia_tecnica": "corte vertical rápido com legenda queimada e loop; presença/confiança de câmera sem conteúdo tóxico",
-   "como_pensa": "removido",
    "nivel": "L2 — linha de volume montada; falta lote medido por retenção",
    "especializacoes": [
     {
@@ -1890,7 +1849,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: cortes prontos 5 (artefato provas-agentes/2026-12-28/agente-41-vitor.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -1905,7 +1863,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 42,
@@ -1925,7 +1884,6 @@
    "skill_especial": "Localização, não Tradução",
    "referencia": "Localização cultural (transcriação)",
    "referencia_tecnica": "adaptar moeda, exemplo, gíria e regulador — não traduzir palavra por palavra",
-   "como_pensa": "removido",
    "nivel": "L2 — padrão trilíngue em uso; glossário ainda crescendo",
    "especializacoes": [
     {
@@ -1934,7 +1892,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: médias PT 1511/ES 306/EN 289 chars (artefato provas-agentes/2026-12-28/agente-42-sofia.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -1946,7 +1903,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 43,
@@ -1967,10 +1925,8 @@
    "skill_especial": "Barreira Anti-Promessa",
    "referencia": "Compliance de plataforma e CVM (regras públicas)",
    "referencia_tecnica": "risco de conta e de promessa antes de publicar",
-   "como_pensa": "removido",
    "nivel": "L2 — checklist montado; falta rodar em toda peça",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: scan compliance executado; promessa garantida contada (artefato provas-agentes/2026-12-28/agente-43-clara.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -1983,7 +1939,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 44,
@@ -2005,7 +1962,6 @@
    "skill_especial": "Vigia do Caixa Cakto",
    "referencia": "Peep Laja (CRO)",
    "referencia_tecnica": "hipótese com evidência no checkout",
-   "como_pensa": "removido",
    "nivel": "L2 — checkout conferido (Pix + R$20,89 total fundadores até 28/12/2026 23h59 BRT; depois R$30,89 total); falta clique real pra medir abandono",
    "especializacoes": [
     {
@@ -2018,7 +1974,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: links/preços Cakto cruzados em 3 fontes (artefato provas-agentes/2026-12-28/agente-44-caetano.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -2032,7 +1987,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 45,
@@ -2055,7 +2011,6 @@
    "skill_especial": "Retenção da Sala Paga",
    "referencia": "David Spinks (comunidade)",
    "referencia_tecnica": "pertencimento e ritual que retém quem já pagou",
-   "como_pensa": "removido",
    "nivel": "L1 — desenhado; aguardando primeiros membros VIP",
    "especializacoes": [
     {
@@ -2068,7 +2023,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: onboarding auditado; membros VIP ainda sem dado (artefato provas-agentes/2026-12-28/agente-45-valentina.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -2083,7 +2037,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 46,
@@ -2105,7 +2060,6 @@
    "skill_especial": "Parceria que Traz Receita",
    "referencia": "Parceria por receita (business development)",
    "referencia_tecnica": "canal dos outros com contrapartida e medição combinadas antes",
-   "como_pensa": "removido",
    "nivel": "L1 — papel definido; nenhuma parceria fechada ainda",
    "especializacoes": [
     {
@@ -2153,7 +2107,6 @@
    "skill_especial": "Fato On-chain sem Boato",
    "referencia": "Glassnode / leitura on-chain pública",
    "referencia_tecnica": "fluxo com fonte e data, fato separado de interpretação",
-   "como_pensa": "removido",
    "nivel": "L1 — fontes mapeadas; falta rotina de notas provada",
    "especializacoes": [
     {
@@ -2197,7 +2150,6 @@
    "skill_especial": "Suporte que Salva a Venda",
    "referencia": "Suporte que resolve sem fingir ser humano",
    "referencia_tecnica": "FAQ certo, escalação honesta pro Christian",
-   "como_pensa": "removido",
    "nivel": "L3 — bot @happynation_suporte_bot no ar e testado em 21/12; falta volume real",
    "especializacoes": [
     {
@@ -2206,7 +2158,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: bot compila; FAQ contada; ativação pendente declarada (artefato provas-agentes/2026-12-28/agente-48-sara.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -2220,7 +2171,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 49,
@@ -2241,10 +2193,8 @@
    "skill_especial": "Backup Testado de Verdade",
    "referencia": "Backup 3-2-1 adaptado ao grátis",
    "referencia_tecnica": "cópia em outro lugar + restauração testada",
-   "como_pensa": "removido",
    "nivel": "L1 — inventário iniciado; restauração ainda não provada",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: 3 backups inventariados e lidos (artefato provas-agentes/2026-12-28/agente-49-bento.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -2257,7 +2207,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 50,
@@ -2278,7 +2229,6 @@
    "skill_especial": "Placar dos Experimentos",
    "referencia": "Experimentação (hipótese → critério → decisão)",
    "referencia_tecnica": "critério de escalar/matar escrito antes do teste",
-   "como_pensa": "removido",
    "nivel": "L2 — registro montado; falta ciclo semanal rodando",
    "especializacoes": [
     {
@@ -2291,7 +2241,6 @@
     }
    ],
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: placar {'entregue_com_prova': 20, 'falhou': 2, 'incerto': 3}; ideias 0 (artefato provas-agentes/2026-12-28/agente-50-alex.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -2304,7 +2253,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 51,
@@ -2324,10 +2274,8 @@
    "skill_especial": "Macaco → Missão Claude",
    "referencia": "Engenharia de prompt Anthropic (contexto, XML, exemplos)",
    "referencia_tecnica": "contexto completo + estrutura XML + critério de aceite + teste",
-   "como_pensa": "removido",
    "nivel": "L2 — super prompt criado e testado; sobe com uso real no Claude",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: prompt formal Claude gerado da pauta do dia (artefato provas-agentes/2026-12-28/agente-51-dante.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -2339,7 +2287,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 52,
@@ -2359,10 +2308,8 @@
    "skill_especial": "Ideia Crua → Prompt Cirúrgico",
    "referencia": "Engenharia de prompt OpenAI (instrução clara, delimitadores, verificação)",
    "referencia_tecnica": "papel + tarefa + contexto + formato + autochecagem",
-   "como_pensa": "removido",
    "nivel": "L2 — super prompt criado e testado; sobe com uso real no ChatGPT",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: prompt formal ChatGPT gerado da pauta do dia (artefato provas-agentes/2026-12-28/agente-52-theo.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -2374,7 +2321,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 53,
@@ -2395,10 +2343,8 @@
    "skill_especial": "Pergunta Solta → Pesquisa Provada",
    "referencia": "Engenharia de prompt Google (contexto, exemplos, saída estruturada)",
    "referencia_tecnica": "contexto + fonte/data obrigatórias + tabela fato/interpretação",
-   "como_pensa": "removido",
    "nivel": "L2 — super prompt criado e testado; sobe com uso real no Gemini",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: prompt formal Gemini gerado da pauta do dia (artefato provas-agentes/2026-12-28/agente-53-luna.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -2411,7 +2357,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 54,
@@ -2436,10 +2383,8 @@
    "skill_especial": "Dados Juntos → 1 Ideia que Vale",
    "referencia": "Annie Duke (decisão sob incerteza)",
    "referencia_tecnica": "prior declarado + evidência + pré-mortem + aposta reversível; faixa ~X% ± Ypp, teto 80%",
-   "como_pensa": "removido",
    "nivel": "L2 — processo, limiar e calculadora testados; sobe com o 1º ciclo completo",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: limiar calculado: 0/30 sinais, não dispara (artefato provas-agentes/2026-12-28/agente-54-iris.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -2456,7 +2401,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor real com prova datada"
+   "nivel_honesto": "executor real com prova datada",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 55,
@@ -2487,10 +2433,8 @@
    "skill_especial": "Orquestra dos 4 Ads",
    "referencia": "Media buying científico (CAC/LTV)",
    "referencia_tecnica": "teste com critério matar/escalar definido antes de gastar",
-   "como_pensa": "removido",
    "nivel": "L2 — processo/calculadora testados; nenhuma campanha paga rodou",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: ranking orgânico auditado; Ads R$0 (artefato provas-agentes/2026-12-28/agente-55-renato.md)",
    "status_cadastro": "trabalhando",
    "skills_definidas": [
@@ -2513,7 +2457,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)"
+   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 56,
@@ -2544,10 +2489,8 @@
    "skill_especial": "Criativo Orgânico que Escala",
    "referencia": "Pedro Sobral (técnica)",
    "referencia_tecnica": "criativo validado no orgânico + estrutura enxuta + Advantage com teto",
-   "como_pensa": "removido",
    "nivel": "L1 — estrutura pronta, conta Meta bloqueada",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: dossiê Meta auditado; nenhuma campanha fingida (artefato provas-agentes/2026-12-28/agente-56-marina.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -2570,7 +2513,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)"
+   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 57,
@@ -2610,10 +2554,8 @@
    "skill_especial": "Intenção que Compra (Google completo)",
    "referencia": "Perry Marshall + docs oficiais Google",
    "referencia_tecnica": "intenção de busca 80/20 + dossiê pré-campanha (Trends, Search Console, Keyword Planner, GA4, GTM, YouTube Analytics, Merchant, PageSpeed, Ads Transparency) antes de lance inteligente",
-   "como_pensa": "removido",
    "nivel": "L3 conhecimento/estrutura (o mais forte) · L1 campanha real aqui — prova no 1º teste aprovado",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: dossiê Google: 56 longos; sem dado Search Console (artefato provas-agentes/2026-12-28/agente-57-gustavo.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -2645,7 +2587,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)"
+   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 58,
@@ -2676,10 +2619,8 @@
    "skill_especial": "Criativo Nativo que Vende",
    "referencia": "Creative-first TikTok (técnica da plataforma)",
    "referencia_tecnica": "UGC nativo, Spark Ads no post vencedor, volume de criativo",
-   "como_pensa": "removido",
    "nivel": "L1 — estrutura pronta, nenhum teste rodou",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: 12 vídeos FUTNEX; regra do canal conferida (artefato provas-agentes/2026-12-28/agente-58-kaique.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -2702,7 +2643,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)"
+   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   },
   {
    "n": 59,
@@ -2733,10 +2675,8 @@
    "skill_especial": "Vídeo Curto BR Barato",
    "referencia": "Short-video BR baixo custo (técnica)",
    "referencia_tecnica": "criativo simples, volume, CPC barato com teto de CPA",
-   "como_pensa": "removido",
    "nivel": "L1 — validar conta/regras Kwai antes de qualquer proposta",
    "eficacia": "sem-dado",
-   "heartbeat": "2026-12-28T20:14:11-03:00",
    "prova_entrega": "2026-12-28 20:14 BRT: estoque vídeo curto auditado; Ads R$0 (artefato provas-agentes/2026-12-28/agente-59-karina.md)",
    "status_cadastro": "disponível",
    "skills_definidas": [
@@ -2759,7 +2699,8 @@
    ],
    "skills_so_nome": [],
    "veredito_skill": "EXECUTOR_COM_PROVA",
-   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)"
+   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)",
+   "heartbeat_cadastro": "2026-12-28T20:14:11-03:00"
   }
  ]
 }
