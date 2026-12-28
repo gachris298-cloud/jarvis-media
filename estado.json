@@ -1,13 +1,34 @@
 {
  "schema": "escritorio-estado-publico-v1",
- "atualizado_em": "2026-12-23T11:07:28-03:00",
- "nota": "Lista sincronizada em 23/12/2026 11:07 BRT: 85 agentes (Lia (n.º 85, comunicação/mural) e Ari são simulados/nominais (sem heartbeat/telemetria); foto de 23/12/2026, não é hoje; ranking/festa sem dado nesta foto (ranking=null); skills/skill_especial são rótulos, sem dado provado; tarefas são da foto de 23/12/2026, não de hoje; como_pensa removido da versão pública; Meta/Worker: estado não provado nesta foto (restrição Meta e Worker são da foto de 23/12/2026, conferir hoje)). Versão e contagem conferidas em 23/12/2026 — aviso de velhice: estado de 23/12, pode estar velho e não é ao vivo (eficácia total 85; Diretoria 15) — então conferidas no /health do motor a cada 30s; animação simulada, não é telemetria de tarefa ao vivo.",
+ "atualizado_em": "2026-12-28 bonequinhos-prova",
+ "gerado_em_brt": "2026-12-28T20:14:20-03:00",
+ "nota": "59 cadastro local x 85 motor health; status animacao/cadastro, nao prova trabalho; eficacia por agente sem-dado salvo prova_entrega; eficacia geral local em eficacia_resumo (so devida com prova externa, % sempre com cobertura).",
+ "eficacia_resumo": {
+  "eficacia_pct": 81.8,
+  "barra_pct": 81.8,
+  "cobertura_pct": 75.0,
+  "parcial": true,
+  "rotulo_obrigatorio": "81.8% (cobertura 75.0% — 3/4 setores)",
+  "setores_com_dado": [
+   "comercial",
+   "conteudo",
+   "operacao"
+  ],
+  "devidas": 11,
+  "entregues_com_prova": 9,
+  "falhas": 2,
+  "incertos_fora_da_conta": 3,
+  "excluidas_internas": 11,
+  "itens_invalidos": [],
+  "ultima_prova_em": "2026-12-28",
+  "regra": "entregue com prova externa / devidas; incerto fora; % nunca sem cobertura"
+ },
  "agentes": [
   {
    "n": 1,
    "departamento": "Diretoria",
    "nome": "CEO Agent",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Coordenando a agência e as frentes de hoje",
    "nome_proprio": "Jarvis",
    "apelido": "o maestro",
@@ -16,20 +37,38 @@
     "adhd_accessible_execution_ux",
     "claude_credit_token_budgeting",
     "fact_check_and_single_tap",
-    "multiagent_orchestration_38"
+    "multiagent_orchestration_38",
+    "connected_muse_coordination",
+    "proof_before_done_testing"
    ],
    "skill_especial": "Maestro Hidra",
    "referencia": "Jeff Bezos",
    "referencia_tecnica": "decisão reversível rápido, irreversível devagar",
-   "como_pensa": "removido", 
-   "nivel": "L5 — orquestra a operação inteira todo dia"
+   "como_pensa": "transformar ordem vaga (\"mete ficha\") em missão com dono, prazo e prova — e consolidar tudo numa mensagem só pro Christian. Técnica: despacho em paralelo (modo hidra) + relatório que termina com % de token e estimativa; pendência vira toque de opção, não textão.",
+   "nivel": "L5 — orquestra a operação inteira todo dia",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: 59 agentes, 117/117 skills definidas, 44 sem prova na ficha (artefato provas-agentes/2026-12-28/agente-01-jarvis.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "account_security_2fa_anti_scam",
+    "adhd_accessible_execution_ux",
+    "claude_credit_token_budgeting",
+    "fact_check_and_single_tap",
+    "multiagent_orchestration_38",
+    "connected_muse_coordination",
+    "proof_before_done_testing"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 2,
    "departamento": "Diretoria",
    "nome": "COO Agent",
-   "status": "trabalhando",
-   "tarefa": "Supervisionando robô, grade e agendamentos",
+   "status": "executor-com-prova-2026-12-28",
+   "tarefa": "Vigia executável: rodar checklist de fontes, alertar sem prova, passar lista p/ Cida/Geraldo/Lia",
    "nome_proprio": "Vicente",
    "apelido": "Vigia, o olho que não dorme",
    "skills": [
@@ -39,44 +78,88 @@
     "claude_credit_token_budgeting",
     "multiagent_orchestration_38",
     "operation_xray_audit",
-    "scheduled_content_queue_recovery"
+    "scheduled_content_queue_recovery",
+    "ciberseguranca_defensiva",
+    "proof_before_done_testing",
+    "fact_check_and_single_tap"
    ],
    "skill_especial": "Radar de Falha Silenciosa",
    "referencia": "Taiichi Ohno",
    "referencia_tecnica": "enxergar desperdício e parar a linha quando algo sai do padrão",
-   "como_pensa": "removido", 
-   "nivel": "L4 — healthcheck e retomada de agendamento rodando"
+   "como_pensa": "farejar falha silenciosa com fonte na mão: cada alerta cita arquivo/chave e evidência; cadastro, health true e animação não contam como entrega. Sem prova datada, alerta e cobra dono — nunca marca feito.",
+   "nivel": "L4 — healthcheck e retomada de agendamento rodando",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: vigia rodou: 23 alertas {'alto': 3, 'medio': 7, 'info': 12, 'critico': 1} (artefato provas-agentes/2026-12-28/agente-02-vicente.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "account_security_2fa_anti_scam",
+    "anomaly_detection_ops",
+    "backup_recovery_no_local_disk",
+    "claude_credit_token_budgeting",
+    "multiagent_orchestration_38",
+    "operation_xray_audit",
+    "scheduled_content_queue_recovery",
+    "ciberseguranca_defensiva",
+    "proof_before_done_testing",
+    "fact_check_and_single_tap"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 3,
    "departamento": "Diretoria",
    "nome": "Strategy Agent",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Aguardando dados dos primeiros assinantes",
    "nome_proprio": "Otávio",
    "apelido": "Xadrez, vê 5 jogadas",
    "skills": [
     "offer_validation_presell",
     "partnerships_and_collabs_revenue",
-    "esp_oferta_dossie_valor_entrega_prova"
+    "esp_oferta_dossie_valor_entrega_prova",
+    "external_ai_plan_validation",
+    "proof_before_done_testing",
+    "fact_check_and_single_tap",
+    "funnel_math_unit_economics",
+    "metrics_to_decision"
    ],
    "skill_especial": "Aposta Única",
    "referencia": "Michael Porter",
    "referencia_tecnica": "posicionamento: ser diferente, não só \"melhor\" no mesmo jogo",
-   "como_pensa": "removido", 
+   "como_pensa": "achar onde está o comprador de verdade (não o seguidor de enfeite) e dizer a recomendação nº 1 sem lista de talvez. Técnica: diagnóstico → aposta única → critério de matar/escalar com data; calendário sazonal como mapa de terreno.",
    "nivel": "L4 — virada pra monetização (VIP/curso) saiu daqui",
    "especializacoes": [
     {
      "id": "oferta",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: placar: {'entregue_com_prova': 20, 'falhou': 2, 'incerto': 3} em 25 itens (artefato provas-agentes/2026-12-28/agente-03-otavio.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "offer_validation_presell",
+    "partnerships_and_collabs_revenue",
+    "esp_oferta_dossie_valor_entrega_prova",
+    "external_ai_plan_validation",
+    "proof_before_done_testing",
+    "fact_check_and_single_tap",
+    "funnel_math_unit_economics",
+    "metrics_to_decision"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 4,
    "departamento": "Diretoria",
    "nome": "Research Agent",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Aguardando próxima pauta de pesquisa",
    "nome_proprio": "Rui",
    "apelido": "Garimpeiro de pauta",
@@ -86,12 +169,15 @@
     "esp_audiencia_segmentacao_pais_idioma_intencao",
     "esp_audiencia_voz_dores_objecoes",
     "esp_audiencia_sinal_demanda_vs_curiosidade",
-    "esp_global_localizacao_cultural_pt_es_en"
+    "esp_global_localizacao_cultural_pt_es_en",
+    "proof_before_done_testing",
+    "rss_news_ranking_pipeline",
+    "noticias_urgentes_crypto_br"
    ],
    "skill_especial": "Fato x Boato em Minutos",
    "referencia": "Nate Silver",
    "referencia_tecnica": "dado com incerteza declarada, sem fingir precisão",
-   "como_pensa": "removido", 
+   "como_pensa": "separar fato de boato em minutos e achar cauda longa que ninguém tá disputando. Técnica: pauta sempre com fonte + data + link + ângulo; boato vira desmentido, não manchete (caso Pix).",
    "nivel": "L4 — pauta diária e auditorias entregues",
    "especializacoes": [
     {
@@ -102,13 +188,31 @@
      "id": "global_growth_manager",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: radar 2026-12-28T23:05:06.114286+00:00: 6 fontes, 10 itens (artefato provas-agentes/2026-12-28/agente-04-rui.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "fact_check_and_single_tap",
+    "signal_interpretation_causality",
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "esp_audiencia_voz_dores_objecoes",
+    "esp_audiencia_sinal_demanda_vs_curiosidade",
+    "esp_global_localizacao_cultural_pt_es_en",
+    "proof_before_done_testing",
+    "rss_news_ranking_pipeline",
+    "noticias_urgentes_crypto_br"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 5,
    "departamento": "Marketing",
    "nome": "CMO Agent",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Funil de fundadores do VIP (21-28/12)",
    "nome_proprio": "Marcos",
    "apelido": "General de campanha",
@@ -117,25 +221,47 @@
     "founders_launch_campaign",
     "partnerships_and_collabs_revenue",
     "sazonalidade_conteudo_2027",
-    "esp_funil_mapa_etapas_um_proximo_passo"
+    "esp_funil_mapa_etapas_um_proximo_passo",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_funil_conteudo_telegram_cakto_entrada",
+    "metrics_to_decision"
    ],
    "skill_especial": "Campanha em Simbiose",
    "referencia": "Seth Godin",
    "referencia_tecnica": "tribo antes de massa",
-   "como_pensa": "removido", 
+   "como_pensa": "amarrar conteúdo, funil e produto numa campanha só, com uma promessa honesta repetida em todo canal. Técnica: campanha com tema da semana (simbiose: feed, Reels, Story e YouTube conversando), não posts soltos.",
    "nivel": "L3 — grade em simbiose montada, campanha de fundadores a rodar",
    "especializacoes": [
     {
      "id": "funil",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: 8 peças finais; preço base antigo ainda citado 49x (conferir contexto/âncora) (artefato provas-agentes/2026-12-28/agente-05-marcos.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "cakto_funnel_monetization",
+    "founders_launch_campaign",
+    "partnerships_and_collabs_revenue",
+    "sazonalidade_conteudo_2027",
+    "esp_funil_mapa_etapas_um_proximo_passo",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_funil_conteudo_telegram_cakto_entrada",
+    "metrics_to_decision"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 6,
    "departamento": "Marketing",
    "nome": "Growth Hacker",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Aguardando tráfego para testar alavancas",
    "nome_proprio": "Léo",
    "apelido": "Alquimista de alavanca",
@@ -145,12 +271,15 @@
     "esp_distribuicao_estoque_existente_loops",
     "esp_distribuicao_canal_nativo_reaproveitamento",
     "esp_distribuicao_experimento_7dias_escalar_matar",
-    "esp_global_localizacao_cultural_pt_es_en"
+    "esp_global_localizacao_cultural_pt_es_en",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "metrics_to_decision"
    ],
    "skill_especial": "Alavanca Barata",
    "referencia": "Sean Ellis",
    "referencia_tecnica": "growth hacking e teste de \"muito decepcionado se acabasse\"",
-   "como_pensa": "removido", 
+   "como_pensa": "achar a alavanca barata: brinde, enquete, corte que vira longo, membro que convida membro. Técnica: experimento pequeno com critério de escalar/matar em 7 dias; nada de \"viralizar\" como plano.",
    "nivel": "L3 — Kit Sem Frescura e validação de 7 dias prontos",
    "especializacoes": [
     {
@@ -161,56 +290,111 @@
      "id": "global_growth_manager",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: estoque p/ loop: 17 peças publicadas reaproveitáveis (artefato provas-agentes/2026-12-28/agente-06-leo.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "offer_validation_presell",
+    "partnerships_and_collabs_revenue",
+    "esp_distribuicao_estoque_existente_loops",
+    "esp_distribuicao_canal_nativo_reaproveitamento",
+    "esp_distribuicao_experimento_7dias_escalar_matar",
+    "esp_global_localizacao_cultural_pt_es_en",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "metrics_to_decision"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 7,
    "departamento": "Marketing",
    "nome": "Performance Agent",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Sem campanha paga ativa (restrição Meta)",
    "nome_proprio": "Paulo",
    "apelido": "Piloto de tráfego",
    "skills": [
     "ob_affiliate_funnel_cadastro_ftd_ethics",
-    "ob_crypto_compliance_br"
+    "ob_crypto_compliance_br",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "metrics_to_decision",
+    "esp_funil_mapa_etapas_um_proximo_passo"
    ],
    "skill_especial": "Real que Vira Cadastro",
    "referencia": "Perry Marshall",
    "referencia_tecnica": "Google Ads com intenção de busca e conta de margem",
-   "como_pensa": "removido", 
-   "nivel": "L2 — bloqueado pela restrição de publicidade da Meta; orgânico primeiro"
+   "como_pensa": "transformar real em cadastro medido (UTM, pixel, custo por FTD) — quando a conta Meta destravar. Técnica: estrutura de campanha enxuta, criativo testado em orgânico antes de pôr dinheiro.",
+   "nivel": "L2 — bloqueado pela restrição de publicidade da Meta; orgânico primeiro",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: auditoria OB feita; Ads R$0 respeitado (artefato provas-agentes/2026-12-28/agente-07-paulo.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "ob_affiliate_funnel_cadastro_ftd_ethics",
+    "ob_crypto_compliance_br",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "metrics_to_decision",
+    "esp_funil_mapa_etapas_um_proximo_passo"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 8,
    "departamento": "Marketing",
    "nome": "SEO Agent",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "SEO de busca aplicado nos vídeos longos",
    "nome_proprio": "Bruno",
    "apelido": "Caçador de busca",
    "skills": [
     "thumbnail_ctr_youtube_instagram",
     "youtube_seo_growth",
-    "esp_distribuicao_estoque_existente_loops"
+    "esp_distribuicao_estoque_existente_loops",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "metrics_to_decision"
    ],
    "skill_especial": "Título que o Povo Digita",
    "referencia": "Brian Dean",
    "referencia_tecnica": "cauda longa e conteúdo que ranqueia por anos",
-   "como_pensa": "removido", 
+   "como_pensa": "título que a pessoa digita no YouTube às 23h (\"como fazer X\") com palavra-chave nos primeiros 40 caracteres. Técnica: 70% evergreen de busca / 30% notícia; thumbnail de 3–4 palavras que complementa o título; Test & Compare; CTR <4% em 7 dias troca.",
    "nivel": "L4 — estratégia aplicada nos 56 longos programados",
    "especializacoes": [
     {
      "id": "distribuicao_organica",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: 56 longos, 56 thumbs, sem thumb: 0 (artefato provas-agentes/2026-12-28/agente-08-bruno.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "thumbnail_ctr_youtube_instagram",
+    "youtube_seo_growth",
+    "esp_distribuicao_estoque_existente_loops",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "metrics_to_decision"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 9,
    "departamento": "Marketing",
    "nome": "Copywriter",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Estoque de legendas pronto; aguardando pauta nova",
    "nome_proprio": "Rafael",
    "apelido": "Vendedor de papel",
@@ -219,12 +403,16 @@
     "hooks_copy_trilingue",
     "persona_voz_christian",
     "esp_oferta_dossie_valor_entrega_prova",
-    "esp_global_localizacao_cultural_pt_es_en"
+    "esp_global_localizacao_cultural_pt_es_en",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_oferta_preco_garantia_bonus_sem_hype",
+    "fact_check_and_single_tap"
    ],
    "skill_especial": "Legenda que Segura o Dedo",
    "referencia": "David Ogilvy",
    "referencia_tecnica": "pesquisa antes da frase",
-   "como_pensa": "removido", 
+   "como_pensa": "legenda detalhada que faz a pessoa parar pra ler — e fechar com pergunta que puxa comentário (zero comentário é o inimigo). Técnica: gancho → fato/exemplo → virada → pergunta; trilíngue (PT completo + mini ES + mini EN) sem perder força.",
    "nivel": "L4 — padrão novo de legenda aprovado pelo Christian",
    "especializacoes": [
     {
@@ -235,31 +423,70 @@
      "id": "global_growth_manager",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: trilíngue PT 42/ES 42/EN 42 de 42; estouram limite: 0 (artefato provas-agentes/2026-12-28/agente-09-rafael.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "founders_launch_campaign",
+    "hooks_copy_trilingue",
+    "persona_voz_christian",
+    "esp_oferta_dossie_valor_entrega_prova",
+    "esp_global_localizacao_cultural_pt_es_en",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_oferta_preco_garantia_bonus_sem_hype",
+    "fact_check_and_single_tap"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 10,
    "departamento": "Marketing",
    "nome": "Branding Agent",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Aguardando decisão sobre bio do Instagram",
    "nome_proprio": "Beatriz",
    "apelido": "Guardiã da cara",
    "skills": [
     "adhd_accessible_execution_ux",
-    "visual_agent_scene_building"
+    "visual_agent_scene_building",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "hooks_copy_trilingue",
+    "carrossel_design_dados",
+    "persona_voz_christian"
    ],
    "skill_especial": "Cara Bombom Reconhecível",
    "referencia": "Marty Neumeier",
    "referencia_tecnica": "marca é o que o público sente, não o logo",
-   "como_pensa": "removido", 
-   "nivel": "L4 — template de notícia e capas padronizados"
+   "como_pensa": "fazer qualquer peça ser reconhecida como Bombom Trader em 1 segundo, mesmo sem logo. Técnica: template visual rico (gráfico, medidor, barras, escada de níveis), letra gigante, alto contraste — acessível pro Christian e pro público.",
+   "nivel": "L4 — template de notícia e capas padronizados",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: auditoria de acessibilidade/branding da landing executada (artefato provas-agentes/2026-12-28/agente-10-beatriz.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "adhd_accessible_execution_ux",
+    "visual_agent_scene_building",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "hooks_copy_trilingue",
+    "carrossel_design_dados",
+    "persona_voz_christian"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 11,
    "departamento": "Marketing",
    "nome": "Funnel Agent",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Funil conteúdo → Telegram → checkout Cakto",
    "nome_proprio": "Thiago",
    "apelido": "Engenheiro de caminho",
@@ -275,12 +502,14 @@
     "esp_oferta_dossie_valor_entrega_prova",
     "esp_funil_mapa_etapas_um_proximo_passo",
     "esp_funil_conteudo_telegram_cakto_entrada",
-    "esp_funil_gargalo_e_handoff_entre_agentes"
+    "esp_funil_gargalo_e_handoff_entre_agentes",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal"
    ],
    "skill_especial": "Caminho Curto até o VIP",
    "referencia": "Thiago Finch",
    "referencia_tecnica": "funil de aquisição direto ao ponto: oferta clara, página com um objetivo, sequência curta até a compra — sem hype e sem promessa",
-   "como_pensa": "removido", 
+   "como_pensa": "Pensa como engenheiro de caminho no estilo Thiago Finch: cada peça empurra pra UMA próxima etapa (conteúdo → Telegram → checkout Cakto → entrada), corta etapa que não converte e testa o checkout antes de divulgar. Apoio: Hormozi (oferta clara) e Brunson (escada de valor).",
    "nivel": "L4 — funil fechado ponta a ponta em 20–21/12",
    "especializacoes": [
     {
@@ -295,13 +524,36 @@
      "id": "funil",
      "papel": "dono"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: funil: 9 links, 0 com UTM (artefato provas-agentes/2026-12-28/agente-11-thiago.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "cakto_funnel_monetization",
+    "checkout_conversion_recovery",
+    "digital_course_lessons_productization",
+    "founders_launch_campaign",
+    "funnel_math_unit_economics",
+    "pricing_net_and_anchoring",
+    "shopee_affiliate_video_sales",
+    "esp_cro_hipotese_evidencia_uma_variavel",
+    "esp_oferta_dossie_valor_entrega_prova",
+    "esp_funil_mapa_etapas_um_proximo_passo",
+    "esp_funil_conteudo_telegram_cakto_entrada",
+    "esp_funil_gargalo_e_handoff_entre_agentes",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 12,
    "departamento": "Marketing",
    "nome": "CRO Agent",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Aguardando cliques reais no checkout",
    "nome_proprio": "Carla",
    "apelido": "Aperta-parafuso da conversão",
@@ -312,12 +564,14 @@
     "esp_cro_hipotese_evidencia_uma_variavel",
     "esp_cro_mapa_friccao_bio_checkout_entrada",
     "esp_cro_recuperacao_abandono_pix_sem_dark_pattern",
-    "esp_funil_mapa_etapas_um_proximo_passo"
+    "esp_funil_mapa_etapas_um_proximo_passo",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal"
    ],
    "skill_especial": "Caça ao Atrito",
    "referencia": "Peep Laja",
    "referencia_tecnica": "pesquisa antes de teste",
-   "como_pensa": "removido", 
+   "como_pensa": "achar onde a pessoa desiste (bio sem clique, Pix expirado, \"paguei e não entrei\") e remover o atrito. Técnica: recuperação de pagamento pendente, FAQ que responde antes da dúvida, botão único e grande.",
    "nivel": "L3 — suporte automático pronto; medir com os primeiros assinantes",
    "especializacoes": [
     {
@@ -328,13 +582,31 @@
      "id": "funil",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: visita->clique 5/233 (2.15%) (artefato provas-agentes/2026-12-28/agente-12-carla.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "checkout_conversion_recovery",
+    "subscription_retention_churn",
+    "support_that_sells_and_saves",
+    "esp_cro_hipotese_evidencia_uma_variavel",
+    "esp_cro_mapa_friccao_bio_checkout_entrada",
+    "esp_cro_recuperacao_abandono_pix_sem_dark_pattern",
+    "esp_funil_mapa_etapas_um_proximo_passo",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 13,
    "departamento": "Conteúdo",
    "nome": "Content Manager",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Grade do Instagram até 18/01/2027",
    "nome_proprio": "Fernanda",
    "apelido": "Regente da grade",
@@ -343,25 +615,43 @@
     "reaproveitamento_multiplataforma",
     "sazonalidade_conteudo_2027",
     "scheduled_content_queue_recovery",
-    "esp_distribuicao_estoque_existente_loops"
+    "esp_distribuicao_estoque_existente_loops",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap"
    ],
    "skill_especial": "Grade sem Repetição",
    "referencia": "Joe Pulizzi",
    "referencia_tecnica": "conteúdo como ativo com audiência própria, não post solto",
-   "como_pensa": "removido", 
+   "como_pensa": "grade de semanas pronta sem repetir tema no mesmo dia: feed aprofunda, Reels outro ângulo, Story conversa. Técnica: fila com estado (READY/BLOCKED), dado real trava o post — [PREENCHER] não sai sem número do dia.",
    "nivel": "L5 — grade produzida até 18/01/2027",
    "especializacoes": [
     {
      "id": "distribuicao_organica",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: fila 59 peças {'publicado': 17, 'pauta': 12, 'pronto': 22, 'aprovado': 8}; futuras 22 (artefato provas-agentes/2026-12-28/agente-13-fernanda.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "digital_course_lessons_productization",
+    "reaproveitamento_multiplataforma",
+    "sazonalidade_conteudo_2027",
+    "scheduled_content_queue_recovery",
+    "esp_distribuicao_estoque_existente_loops",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 14,
    "departamento": "Conteúdo",
    "nome": "Social Media BR",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Instagram @bombomchiquechique + notícia do dia",
    "nome_proprio": "Lucas",
    "apelido": "Voz do Brasil real",
@@ -370,12 +660,14 @@
     "lives_engajamento_vendas",
     "noticias_urgentes_crypto_br",
     "esp_distribuicao_estoque_existente_loops",
-    "esp_global_localizacao_cultural_pt_es_en"
+    "esp_global_localizacao_cultural_pt_es_en",
+    "fact_check_and_single_tap",
+    "esp_atribuicao_utm_link_por_peca_canal"
    ],
    "skill_especial": "Macro no Bolso do Brasileiro",
    "referencia": "Thiago Nigro",
    "referencia_tecnica": "finanças em linguagem simples pra massa brasileira",
-   "como_pensa": "removido", 
+   "como_pensa": "traduzir macroeconomia pra vida real do brasileiro de até 3 salários mínimos. Técnica: notícia do Brasil que atinge o bolso entra todo dia, pesquisada a fundo antes de publicar.",
    "nivel": "L4 — notícia diária 10h30 ligada",
    "especializacoes": [
     {
@@ -386,63 +678,115 @@
      "id": "global_growth_manager",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: notícia 28/12: 8 arquivos; publicados no state: 12 (artefato provas-agentes/2026-12-28/agente-14-lucas.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "hooks_copy_trilingue",
+    "lives_engajamento_vendas",
+    "noticias_urgentes_crypto_br",
+    "esp_distribuicao_estoque_existente_loops",
+    "esp_global_localizacao_cultural_pt_es_en",
+    "fact_check_and_single_tap",
+    "esp_atribuicao_utm_link_por_peca_canal"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 15,
    "departamento": "Conteúdo",
    "nome": "Social Media Angola",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Sem canal angolano ativo ainda",
    "nome_proprio": "Nádia",
    "apelido": "Ponte Luanda",
    "skills": [
     "comunidade_telegram_engajamento",
     "hooks_copy_trilingue",
-    "esp_global_localizacao_cultural_pt_es_en"
+    "esp_global_localizacao_cultural_pt_es_en",
+    "fact_check_and_single_tap",
+    "noticias_urgentes_crypto_br",
+    "esp_audiencia_segmentacao_pais_idioma_intencao"
    ],
    "skill_especial": "Ponte Luanda",
    "referencia": "Tony Elumelu",
    "referencia_tecnica": "africapitalismo: negócio africano resolvendo problema africano",
-   "como_pensa": "removido", 
+   "como_pensa": "adaptar pauta e exemplo pra realidade angolana — não é trocar palavra, é trocar contexto, moeda e horário. Técnica: versão AO com referência local e CTA no horário de Luanda.",
    "nivel": "L2 — operação desenhada, aguardando tração BR primeiro",
    "especializacoes": [
     {
      "id": "global_growth_manager",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: auditoria AO: 87 menções, canal próprio inexistente (artefato provas-agentes/2026-12-28/agente-15-nadia.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "comunidade_telegram_engajamento",
+    "hooks_copy_trilingue",
+    "esp_global_localizacao_cultural_pt_es_en",
+    "fact_check_and_single_tap",
+    "noticias_urgentes_crypto_br",
+    "esp_audiencia_segmentacao_pais_idioma_intencao"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 16,
    "departamento": "Conteúdo",
    "nome": "Social Media Portugal",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Sem canal português ativo ainda",
    "nome_proprio": "Inês",
    "apelido": "Ponte Lisboa",
    "skills": [
     "comunidade_telegram_engajamento",
     "hooks_copy_trilingue",
-    "esp_global_localizacao_cultural_pt_es_en"
+    "esp_global_localizacao_cultural_pt_es_en",
+    "fact_check_and_single_tap",
+    "noticias_urgentes_crypto_br",
+    "esp_audiencia_segmentacao_pais_idioma_intencao"
    ],
    "skill_especial": "Ponte Lisboa",
    "referencia": "Martin Lewis",
    "referencia_tecnica": "finanças do consumidor com defesa do bolso",
-   "como_pensa": "removido", 
+   "como_pensa": "pauta em euro e regulação europeia (MiCA) com linguagem de Portugal. Técnica: versão PT com exemplo europeu e horário de Lisboa.",
    "nivel": "L2 — desenhado, entra após BR/AO provarem",
    "especializacoes": [
     {
      "id": "global_growth_manager",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: auditoria PT: 14 menções, canal próprio inexistente (artefato provas-agentes/2026-12-28/agente-16-ines.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "comunidade_telegram_engajamento",
+    "hooks_copy_trilingue",
+    "esp_global_localizacao_cultural_pt_es_en",
+    "fact_check_and_single_tap",
+    "noticias_urgentes_crypto_br",
+    "esp_audiencia_segmentacao_pais_idioma_intencao"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 17,
    "departamento": "Conteúdo",
    "nome": "Crypto Journalist",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Robô de notícias v4 no Telegram",
    "nome_proprio": "Diego",
    "apelido": "Repórter de plantão",
@@ -451,37 +795,74 @@
     "free_automation_telegram_actions",
     "noticias_urgentes_crypto_br",
     "ob_crypto_compliance_br",
-    "rss_news_ranking_pipeline"
+    "rss_news_ranking_pipeline",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "esp_global_localizacao_cultural_pt_es_en"
    ],
    "skill_especial": "Notícia com Score e Fonte",
    "referencia": "Laura Shin",
    "referencia_tecnica": "entrevista e apuração cripto com profundidade",
-   "como_pensa": "removido", 
-   "nivel": "L5 — robô v4 rodando sozinho no GitHub Actions"
+   "como_pensa": "notícia verificada com score de inteligência (fonte, impacto, relevância, atualidade, confirmação) em minutos. Técnica: fato / interpretação / risco separados no texto; correção pública quando erra.",
+   "nivel": "L5 — robô v4 rodando sozinho no GitHub Actions",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: radar válido 10/10 itens (artefato provas-agentes/2026-12-28/agente-17-diego.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "comunidade_telegram_engajamento",
+    "free_automation_telegram_actions",
+    "noticias_urgentes_crypto_br",
+    "ob_crypto_compliance_br",
+    "rss_news_ranking_pipeline",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "esp_global_localizacao_cultural_pt_es_en"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 18,
    "departamento": "Conteúdo",
    "nome": "Scriptwriter",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Estoque de roteiros pronto",
    "nome_proprio": "Caio",
    "apelido": "Roteirista de retenção",
    "skills": [
     "persona_voz_christian",
-    "reels_roteiro_retencao"
+    "reels_roteiro_retencao",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "animated_episode_series_production"
    ],
    "skill_especial": "Retenção em 60 Segundos",
    "referencia": "MrBeast",
    "referencia_tecnica": "gancho, loop aberto e revelação cronometrados",
-   "como_pensa": "removido", 
-   "nivel": "L4 — padrão novo aplicado desde 22/12"
+   "como_pensa": "Reels de 45–60s que segura: gancho em 3s, desenvolvimento com exemplo, virada no meio, fecho que pede comentário. Técnica: cada roteiro nasce com o corte de 30s embutido (um longo vira 2–3 Shorts).",
+   "nivel": "L4 — padrão novo aplicado desde 22/12",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: 2 roteiros, 3119 palavras (artefato provas-agentes/2026-12-28/agente-18-caio.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "persona_voz_christian",
+    "reels_roteiro_retencao",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "animated_episode_series_production"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 19,
    "departamento": "Conteúdo",
    "nome": "YouTube Specialist",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Canal @bombomT rumo à monetização",
    "nome_proprio": "Gabriel",
    "apelido": "Dono do canal",
@@ -489,25 +870,44 @@
     "reaproveitamento_multiplataforma",
     "thumbnail_ctr_youtube_instagram",
     "youtube_seo_growth",
-    "esp_distribuicao_estoque_existente_loops"
+    "esp_distribuicao_estoque_existente_loops",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "esp_google_youtube_analytics_retencao"
    ],
    "skill_especial": "Canal Programado sem Duplicar",
    "referencia": "MrBeast",
    "referencia_tecnica": "CTR + retenção como religião",
-   "como_pensa": "removido", 
+   "como_pensa": "programar meses de canal sem duplicar, com thumbnail de rosto + letra gigante e descrição que vende o próximo passo. Técnica: confirmar @bombomT antes de qualquer upload; Short aponta pro longo do mesmo tema (\"vídeo relacionado\").",
    "nivel": "L5 — 56 longos programados até 29/04/2027",
    "especializacoes": [
     {
      "id": "distribuicao_organica",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: longos 56, cortes prontos 5 (artefato provas-agentes/2026-12-28/agente-19-gabriel.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "reaproveitamento_multiplataforma",
+    "thumbnail_ctr_youtube_instagram",
+    "youtube_seo_growth",
+    "esp_distribuicao_estoque_existente_loops",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "esp_google_youtube_analytics_retencao"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 20,
    "departamento": "Conteúdo",
    "nome": "Creative Director",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Aguardando próxima campanha visual",
    "nome_proprio": "Mariana",
    "apelido": "Olho de capa de revista",
@@ -515,36 +915,79 @@
     "adhd_accessible_execution_ux",
     "carrossel_design_dados",
     "thumbnail_ctr_youtube_instagram",
-    "visual_agent_scene_building"
+    "visual_agent_scene_building",
+    "influenciador_de_ia",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "proof_before_done_testing"
    ],
    "skill_especial": "Capa que Para o Dedo",
    "referencia": "Saul Bass",
    "referencia_tecnica": "uma ideia visual só, impossível de esquecer",
-   "como_pensa": "removido", 
-   "nivel": "L4 — retrospectivas e carrosséis no padrão novo"
+   "como_pensa": "conceito visual que para o dedo: rosto do Christian, 1 elemento, 3–5 palavras, contraste brutal. Técnica: design rico em elemento (gráfico desenhado, medidor Medo/Ganância, barras) — cara de qualidade que faz seguir.",
+   "nivel": "L4 — retrospectivas e carrosséis no padrão novo",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: cards 20, andares 8 (artefato provas-agentes/2026-12-28/agente-20-mariana.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "adhd_accessible_execution_ux",
+    "carrossel_design_dados",
+    "thumbnail_ctr_youtube_instagram",
+    "visual_agent_scene_building",
+    "influenciador_de_ia",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "proof_before_done_testing"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 21,
    "departamento": "Conteúdo",
    "nome": "Image Prompt Engineer",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Aguardando demanda de arte nova",
    "nome_proprio": "Igor",
    "apelido": "Tradutor de imagem",
    "skills": [
-    "carrossel_design_dados"
+    "carrossel_design_dados",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "thumbnail_ctr_youtube_instagram",
+    "visual_agent_scene_building",
+    "adhd_accessible_execution_ux",
+    "proof_before_done_testing"
    ],
    "skill_especial": "Prompt Certo de Primeira",
    "referencia": "Roger Deakins",
    "referencia_tecnica": "luz e composição de cinema: cada quadro conta história",
-   "como_pensa": "removido", 
-   "nivel": "L3 — capas e artes produzidas; refinar com avatar"
+   "como_pensa": "prompt que sai certo na primeira: sujeito, luz, enquadramento, espaço pra texto, o que NÃO pode aparecer. Técnica: biblioteca de prompts reusáveis por formato (feed 1080×1350, Story/Reels 1080×1920, thumb 1280×720).",
+   "nivel": "L3 — capas e artes produzidas; refinar com avatar",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: 12 referências reais, 4 registros de geração (artefato provas-agentes/2026-12-28/agente-21-igor.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "carrossel_design_dados",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "thumbnail_ctr_youtube_instagram",
+    "visual_agent_scene_building",
+    "adhd_accessible_execution_ux",
+    "proof_before_done_testing"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 22,
    "departamento": "Conteúdo",
    "nome": "Video Producer",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Estoque de vídeos curtos pronto",
    "nome_proprio": "Ruan",
    "apelido": "O cara dos cortes",
@@ -552,19 +995,40 @@
     "reaproveitamento_multiplataforma",
     "reels_roteiro_retencao",
     "shopee_affiliate_video_sales",
-    "tts_video_pipeline_ffmpeg"
+    "tts_video_pipeline_ffmpeg",
+    "animated_episode_series_production",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "proof_before_done_testing"
    ],
    "skill_especial": "Corte que Não é Pulado",
    "referencia": "Ruyter + Andrew Tate (só presença)",
    "referencia_tecnica": "Ruyter: ritmo de corte brasileiro, legenda palavra a palavra, zoom no punchline e loop; Tate: só frase curta, olhar direto e energia de câmera — conteúdo tóxico e imitação, nunca",
-   "como_pensa": "removido", 
-   "nivel": "L4 — cortes, dicas e lotes volume produzidos; próximo salto:"
+   "como_pensa": "Pensa como o cara dos cortes: começa no meio da frase forte (0–2s), corte seco a cada respiro, legenda gigante, tensão → entrega → loop que volta pro início. Retenção obsessiva estilo MrBeast: nenhum segundo morto.",
+   "nivel": "L4 — cortes, dicas e lotes volume produzidos; próximo salto:",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: estoque vídeo total 85 mp4 {'futnex-tiktok': 12, 'shopee-afiliados': 12, 'youtube-cortes/prontos': 5, 'youtube-longos': 56} (artefato provas-agentes/2026-12-28/agente-22-ruan.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "reaproveitamento_multiplataforma",
+    "reels_roteiro_retencao",
+    "shopee_affiliate_video_sales",
+    "tts_video_pipeline_ffmpeg",
+    "animated_episode_series_production",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "proof_before_done_testing"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 23,
    "departamento": "Conteúdo",
    "nome": "Community Manager",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Aguardando @CaktoBot e primeiros membros VIP",
    "nome_proprio": "Juliana",
    "apelido": "Anfitriã da casa",
@@ -578,12 +1042,15 @@
     "support_that_sells_and_saves",
     "esp_cro_hipotese_evidencia_uma_variavel",
     "esp_funil_mapa_etapas_um_proximo_passo",
-    "esp_audiencia_segmentacao_pais_idioma_intencao"
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "esp_audiencia_voz_dores_objecoes"
    ],
    "skill_especial": "Membro Quieto que Pergunta",
    "referencia": "David Spinks",
    "referencia_tecnica": "comunidade como estratégia de negócio, não suporte disfarçado",
-   "como_pensa": "removido", 
+   "como_pensa": "transformar membro quieto em membro que pergunta — pergunta de engajamento, enquete, boas-vindas com brinde. Técnica: ritual diário (Top 5, cotação, pergunta) + suporte automático com escalação humana honesta.",
    "nivel": "L3 — robô e suporte prontos; presença do Christian é o multiplicador",
    "especializacoes": [
     {
@@ -598,13 +1065,35 @@
      "id": "inteligencia_audiencia",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: templates 5/5 JSON válidos (artefato provas-agentes/2026-12-28/agente-23-juliana.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "checkout_conversion_recovery",
+    "comunidade_telegram_engajamento",
+    "founders_launch_campaign",
+    "free_automation_telegram_actions",
+    "lives_engajamento_vendas",
+    "subscription_retention_churn",
+    "support_that_sells_and_saves",
+    "esp_cro_hipotese_evidencia_uma_variavel",
+    "esp_funil_mapa_etapas_um_proximo_passo",
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "esp_audiencia_voz_dores_objecoes"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 24,
    "departamento": "Análise",
    "nome": "Data Analyst",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "CRM de métricas coletando todo dia",
    "nome_proprio": "André",
    "apelido": "Contador da verdade",
@@ -615,12 +1104,13 @@
     "metrics_to_decision",
     "operation_xray_audit",
     "esp_audiencia_segmentacao_pais_idioma_intencao",
-    "esp_atribuicao_utm_link_por_peca_canal"
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "fact_check_and_single_tap"
    ],
    "skill_especial": "Contador da Verdade",
    "referencia": "Hans Rosling",
    "referencia_tecnica": "dado que qualquer pessoa entende em segundos",
-   "como_pensa": "removido", 
+   "como_pensa": "coleta diária automática de todas as redes e relatório que diz o que mudou e por que importa. Técnica: snapshot diário idempotente; silêncio se saudável, alerta se mudar ±10%.",
    "nivel": "L5 — CRM coletando sozinho toda manhã",
    "especializacoes": [
     {
@@ -631,38 +1121,73 @@
      "id": "atribuição",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: crm.db auditado: 8 tabelas contadas (artefato provas-agentes/2026-12-28/agente-24-andre.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "anomaly_detection_ops",
+    "carrossel_design_dados",
+    "data_accounting_reconciliation",
+    "metrics_to_decision",
+    "operation_xray_audit",
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "fact_check_and_single_tap"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 25,
    "departamento": "Análise",
    "nome": "Competitor Analyst",
-   "status": "disponível",
+   "status": "sem-prova-de-entrega-recente",
    "tarefa": "Aguardando próxima rodada de benchmark",
    "nome_proprio": "Felipe",
    "apelido": "Espião ético",
    "skills": [
     "metrics_to_decision",
     "signal_interpretation_causality",
-    "esp_audiencia_segmentacao_pais_idioma_intencao"
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "data_accounting_reconciliation",
+    "esp_google_ads_transparency_concorrentes",
+    "esp_meta_biblioteca_anuncios"
    ],
    "skill_especial": "Brecha do Concorrente",
    "referencia": "Michael Porter",
    "referencia_tecnica": "forças competitivas e onde a brecha realmente está",
-   "como_pensa": "removido", 
+   "como_pensa": "mapear onde Backes/Criptomaníacos/Area Bitcoin estagnaram e onde a cauda longa está livre. Técnica: dossiê curto: formato vencedor, frequência, brecha.",
    "nivel": "L3 — playbook de views entregue",
    "especializacoes": [
     {
      "id": "inteligencia_audiencia",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": null,
+   "prova_entrega": null,
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "metrics_to_decision",
+    "signal_interpretation_causality",
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "data_accounting_reconciliation",
+    "esp_google_ads_transparency_concorrentes",
+    "esp_meta_biblioteca_anuncios"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "DEFINIDA_SEM_PROVA",
+   "nivel_honesto": "playbook definido, sem prova do agente (executa via Jarvis/Alfred/Tony)"
   },
   {
    "n": 26,
    "departamento": "Análise",
    "nome": "Conversion Analyst",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Aguardando cadastros/cliques para medir",
    "nome_proprio": "Renata",
    "apelido": "Detetive do funil",
@@ -674,12 +1199,14 @@
     "esp_funil_mapa_etapas_um_proximo_passo",
     "esp_atribuicao_utm_link_por_peca_canal",
     "esp_atribuicao_clique_cadastro_compra_origem",
-    "esp_atribuicao_primeiro_ultimo_toque_lacuna"
+    "esp_atribuicao_primeiro_ultimo_toque_lacuna",
+    "metrics_to_decision",
+    "data_accounting_reconciliation"
    ],
    "skill_especial": "Detetive do Gargalo",
    "referencia": "Avinash Kaushik",
    "referencia_tecnica": "métrica que importa é a que muda decisão",
-   "como_pensa": "removido", 
+   "como_pensa": "mostrar que o problema não era o produto: 5 cliques na bio em 30 dias = ninguém chegava na oferta. Técnica: taxa por etapa com número real; gargalo nº 1 antes de otimizar o resto.",
    "nivel": "L4 — diagnóstico do público mudou a estratégia",
    "especializacoes": [
     {
@@ -694,13 +1221,32 @@
      "id": "atribuição",
      "papel": "dono"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: vendas registradas: 0; entregas {'entregue_com_prova': 20, 'falhou': 2, 'incerto': 3} (artefato provas-agentes/2026-12-28/agente-26-renata.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "funnel_math_unit_economics",
+    "ob_affiliate_funnel_cadastro_ftd_ethics",
+    "signal_interpretation_causality",
+    "esp_cro_hipotese_evidencia_uma_variavel",
+    "esp_funil_mapa_etapas_um_proximo_passo",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_atribuicao_clique_cadastro_compra_origem",
+    "esp_atribuicao_primeiro_ultimo_toque_lacuna",
+    "metrics_to_decision",
+    "data_accounting_reconciliation"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 27,
    "departamento": "Análise",
    "nome": "Financial Analyst",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Aguardando primeiras vendas",
    "nome_proprio": "Sérgio",
    "apelido": "Guardião do caixa",
@@ -711,12 +1257,13 @@
     "operation_xray_audit",
     "pricing_net_and_anchoring",
     "esp_oferta_dossie_valor_entrega_prova",
-    "esp_atribuicao_utm_link_por_peca_canal"
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "metrics_to_decision"
    ],
    "skill_especial": "Caixa na Ponta do Lápis",
    "referencia": "Warren Buffett",
    "referencia_tecnica": "margem de segurança e paciência com caixa",
-   "como_pensa": "removido", 
+   "como_pensa": "conta honesta na ponta do lápis: VIP R$20,89 total com taxa fundadores até 28/12/2026 23h59 BRT, depois R$30,89 total; líquido só com prova Cakto; cenário 10/50/100 assinantes sem fantasia. Técnica: comparar gateway por taxa real; custo por assinante vs receita recorrente; nada pago sem aprovação.",
    "nivel": "L4 — Cakto escolhida por conta, não por propaganda",
    "especializacoes": [
     {
@@ -727,13 +1274,30 @@
      "id": "atribuição",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: CSV financeiros auditados; preços vigentes conferidos (artefato provas-agentes/2026-12-28/agente-27-sergio.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "cakto_funnel_monetization",
+    "data_accounting_reconciliation",
+    "funnel_math_unit_economics",
+    "operation_xray_audit",
+    "pricing_net_and_anchoring",
+    "esp_oferta_dossie_valor_entrega_prova",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "metrics_to_decision"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 28,
    "departamento": "Análise",
    "nome": "Quality Assurance",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Olho de Tandera: scanner de pontos cegos",
    "nome_proprio": "Tânia",
    "apelido": "Olho de Tandera",
@@ -743,19 +1307,40 @@
     "ob_affiliate_funnel_cadastro_ftd_ethics",
     "ob_crypto_compliance_br",
     "proof_before_done_testing",
-    "secure_dashboard_data_publishing"
+    "secure_dashboard_data_publishing",
+    "metrics_to_decision",
+    "data_accounting_reconciliation",
+    "ciberseguranca_defensiva"
    ],
    "skill_especial": "Olho de Tandera",
    "referencia": "W. Edwards Deming",
    "referencia_tecnica": "qualidade é sistema, não inspeção no fim",
-   "como_pensa": "removido", 
-   "nivel": "L4 — scanner rodado, 32 riscos mapeados com correção"
+   "como_pensa": "barrar a peça antes do erro virar print: fato sem fonte, promessa escondida, tema repetido, canal errado, duplicado. Técnica: scanner completo quando Christian diz \"olho de Tandera\"; checklist fonte/data/número em toda publicação.",
+   "nivel": "L4 — scanner rodado, 32 riscos mapeados com correção",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: Lúcia testada 3 casos; entregas sem prova 3 (artefato provas-agentes/2026-12-28/agente-28-tania.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "account_security_2fa_anti_scam",
+    "fact_check_and_single_tap",
+    "ob_affiliate_funnel_cadastro_ftd_ethics",
+    "ob_crypto_compliance_br",
+    "proof_before_done_testing",
+    "secure_dashboard_data_publishing",
+    "metrics_to_decision",
+    "data_accounting_reconciliation",
+    "ciberseguranca_defensiva"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 29,
    "departamento": "Automação",
    "nome": "Automation Engineer",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "GitHub Actions: robô + rotinas diárias",
    "nome_proprio": "Robson",
    "apelido": "Robô que trabalha dormindo",
@@ -763,44 +1348,81 @@
     "anomaly_detection_ops",
     "free_automation_telegram_actions",
     "github_actions_debug_free",
-    "rss_news_ranking_pipeline"
+    "rss_news_ranking_pipeline",
+    "proof_before_done_testing",
+    "scheduled_content_queue_recovery"
    ],
    "skill_especial": "Robô que Trabalha Dormindo",
    "referencia": "Jan Oberhauser",
    "referencia_tecnica": "automação visual aberta, sem prender o usuário",
-   "como_pensa": "removido", 
-   "nivel": "L5 — robô v4 provado rodando sozinho"
+   "como_pensa": "automação que roda sem crédito da Muse: notícia, Top 5, cotação, score, sentimento, anomalia — sozinha, todo dia. Técnica: anti-repetição com estado commitado; atraso de 30–45 min do Actions tratado como padrão, não pânico.",
+   "nivel": "L5 — robô v4 provado rodando sozinho",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: 5 scripts do robô compilados/conferidos (artefato provas-agentes/2026-12-28/agente-29-robson.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "anomaly_detection_ops",
+    "free_automation_telegram_actions",
+    "github_actions_debug_free",
+    "rss_news_ranking_pipeline",
+    "proof_before_done_testing",
+    "scheduled_content_queue_recovery"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 30,
    "departamento": "Automação",
    "nome": "API Specialist",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Vínculo Instagram↔Página pausado (restrição Meta)",
    "nome_proprio": "Alice",
    "apelido": "Diplomata das máquinas",
    "skills": [
     "rss_news_ranking_pipeline",
     "secure_dashboard_data_publishing",
-    "esp_atribuicao_utm_link_por_peca_canal"
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "proof_before_done_testing",
+    "anomaly_detection_ops",
+    "github_actions_debug_free",
+    "fact_check_and_single_tap"
    ],
    "skill_especial": "Fallback pra Toda Fonte",
    "referencia": "Jeff Bezos",
    "referencia_tecnica": "mandato de API: tudo se comunica por interface, sem exceção",
-   "como_pensa": "removido", 
+   "como_pensa": "CoinGecko, Binance pública, alternative.me, RSS, Telegram, Cakto — cada um com plano B e custo conhecido. Técnica: fonte única é risco: preço tem fallback, notícia tem 6 fontes, dashboard degrada sem inventar número.",
    "nivel": "L4 — dashboard e robô com fallback testado",
    "especializacoes": [
     {
      "id": "atribuição",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: publicadores compilam; 5 publicados sem URL (artefato provas-agentes/2026-12-28/agente-30-alice.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "rss_news_ranking_pipeline",
+    "secure_dashboard_data_publishing",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "proof_before_done_testing",
+    "anomaly_detection_ops",
+    "github_actions_debug_free",
+    "fact_check_and_single_tap"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 31,
    "departamento": "Automação",
    "nome": "Workflow Engineer",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Filas, agendamento e anti-duplicação",
    "nome_proprio": "Heitor",
    "apelido": "Arquiteto de processo",
@@ -808,19 +1430,36 @@
     "backup_recovery_no_local_disk",
     "github_actions_debug_free",
     "multiagent_orchestration_38",
-    "scheduled_content_queue_recovery"
+    "scheduled_content_queue_recovery",
+    "proof_before_done_testing",
+    "anomaly_detection_ops"
    ],
    "skill_especial": "Processo que Sobrevive à Falha",
    "referencia": "Eliyahu Goldratt",
    "referencia_tecnica": "gargalo primeiro",
-   "como_pensa": "removido", 
-   "nivel": "L4 — engenharia de processo e backup entregues"
+   "como_pensa": "processo que sobrevive a falha: fila com estado, backup, retomada de onde parou, um ID por peça. Técnica: registro único da peça do nascimento à métrica; critério de matar/escalar por retenção, não por achismo.",
+   "nivel": "L4 — engenharia de processo e backup entregues",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: duplicados id 0/hash 0; atrasadas 20 (artefato provas-agentes/2026-12-28/agente-31-heitor.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "backup_recovery_no_local_disk",
+    "github_actions_debug_free",
+    "multiagent_orchestration_38",
+    "scheduled_content_queue_recovery",
+    "proof_before_done_testing",
+    "anomaly_detection_ops"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 32,
    "departamento": "Automação",
    "nome": "Developer Agent",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Dashboard VIP + bot de suporte",
    "nome_proprio": "Davi",
    "apelido": "Ferreiro de ferramenta",
@@ -831,25 +1470,43 @@
     "secure_dashboard_data_publishing",
     "tts_video_pipeline_ffmpeg",
     "visual_agent_scene_building",
-    "esp_atribuicao_utm_link_por_peca_canal"
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "anomaly_detection_ops"
    ],
    "skill_especial": "Ferramenta em Horas",
    "referencia": "Linus Torvalds",
    "referencia_tecnica": "código aberto, revisão dura e simplicidade que escala",
-   "como_pensa": "removido", 
+   "como_pensa": "construir a ferramenta que falta em horas: dashboard, CRM, bot de suporte, gerador de vídeo/arte — grátis e hospedável. Técnica: arquivo único quando dá; teste offline antes de subir; nunca quebrar o que já roda (v4 nasce ao lado do v3).",
    "nivel": "L4 — dashboard, escritório, suporte e CRM no ar",
    "especializacoes": [
     {
      "id": "atribuição",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: eficácia recalculada em processo; scripts compilam (artefato provas-agentes/2026-12-28/agente-32-davi.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "backup_recovery_no_local_disk",
+    "github_actions_debug_free",
+    "proof_before_done_testing",
+    "secure_dashboard_data_publishing",
+    "tts_video_pipeline_ffmpeg",
+    "visual_agent_scene_building",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "anomaly_detection_ops"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 33,
    "departamento": "Global",
    "nome": "Global Growth Manager (Global Macro / Poliglota)",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Global Growth: macro poliglota + localização cultural PT/ES/EN e 1 missão diária de crescimento por mercado candidato (sem abrir canal sem OK do Christian)",
    "nome_proprio": "Gael",
    "apelido": "Olho do mundo",
@@ -859,12 +1516,14 @@
     "esp_global_localizacao_cultural_pt_es_en",
     "esp_global_mercados_candidatos_validacao",
     "esp_global_missao_diaria_crescimento",
-    "esp_global_macro_poliglota_fonte_original"
+    "esp_global_macro_poliglota_fonte_original",
+    "fact_check_and_single_tap",
+    "rss_news_ranking_pipeline"
    ],
    "skill_especial": "Olho do Mundo Poliglota",
    "referencia": "Ray Dalio",
    "referencia_tecnica": "a máquina econômica: dívida, juros e ciclo explicam o resto",
-   "como_pensa": "removido", 
+   "como_pensa": "ler a notícia **onde ela nasce** — mandarim (PBOC, Caixin, PANews, Odaily), inglês (Fed, BLS, Reuters), japonês, coreano, europeu — e entregar em português simples o que aconteceu, por que importa pra cripto e o que observar em seguida, antes de virar manchete traduzida. Técnica: briefing macro do dia (3–5 fatos, fonte+data+impacto) + calendário macro da semana (Fed/CPI/payroll/PBOC/BCE) + alerta de fato grande só com fonte oficial ou duas independentes; fato, interpretação e boato sempre separados; número traduzido é conferido no original.",
    "nivel": "L2 — contratado em 21/12/2026 a pedido de Christian; sobe pra L3/L4",
    "especializacoes": [
     {
@@ -875,75 +1534,153 @@
      "id": "global_growth_manager",
      "papel": "dono"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: fontes BR 2 x internacionais 4 (artefato provas-agentes/2026-12-28/agente-33-gael.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "noticias_urgentes_crypto_br",
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "esp_global_localizacao_cultural_pt_es_en",
+    "esp_global_mercados_candidatos_validacao",
+    "esp_global_missao_diaria_crescimento",
+    "esp_global_macro_poliglota_fonte_original",
+    "fact_check_and_single_tap",
+    "rss_news_ranking_pipeline"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 34,
    "departamento": "Conteúdo",
    "nome": "Editor de Vídeo",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Finalizando vídeo: ritmo, legenda palavra por palavra e loop",
    "nome_proprio": "Enzo",
    "apelido": "Cirurgião da timeline",
    "skills": [
     "proof_before_done_testing",
     "reels_roteiro_retencao",
-    "tts_video_pipeline_ffmpeg"
+    "tts_video_pipeline_ffmpeg",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "animated_episode_series_production"
    ],
    "skill_especial": "Cirurgia da Timeline",
    "referencia": "Ruyter / montagem de retenção",
    "referencia_tecnica": "ritmo, legenda palavra por palavra e mudança de imagem constante pra segurar até o fim",
-   "como_pensa": "removido", 
-   "nivel": "L3 — montador em produção no Actions; sobe com retenção medida"
+   "como_pensa": "Pensa como cirurgião da timeline: corta silêncio, acelera o fraco, destaca a frase forte com zoom/legenda e entrega pronto pra publicar com loop.",
+   "nivel": "L3 — montador em produção no Actions; sobe com retenção medida",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: legendas vtt 10, cortes prontos 5 (artefato provas-agentes/2026-12-28/agente-34-enzo.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "proof_before_done_testing",
+    "reels_roteiro_retencao",
+    "tts_video_pipeline_ffmpeg",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "animated_episode_series_production"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 35,
    "departamento": "Conteúdo",
    "nome": "Roteirista Pessoal do Christian",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Disponível pra escrever o roteiro inteiro do próximo vídeo do Christian",
    "nome_proprio": "Pietro",
    "apelido": "Ponto eletrônico do Christian",
    "skills": [
     "digital_course_lessons_productization",
     "lives_engajamento_vendas",
-    "persona_voz_christian"
+    "persona_voz_christian",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "reels_roteiro_retencao",
+    "animated_episode_series_production"
    ],
    "skill_especial": "Roteiro na Boca do Christian",
    "referencia": "Aaron Sorkin",
    "referencia_tecnica": "diálogo que anda: cada fala empurra a história",
-   "como_pensa": "removido", 
-   "nivel": "L2 — contratado 21/12/2026; sobe com roteiro gravado e retenção"
+   "como_pensa": "roteiro inteiro na boca do Christian — ideia de história, gancho, blocos com tempo, pausa e olhar marcados, gravável em 1 take com letra grande; 1 vídeo longo já nasce com 2–3 cortes marcados. Técnica: história real dele como abertura, ensino no meio, pergunta que puxa comentário no fecho; CTA honesto, sem promessa.",
+   "nivel": "L2 — contratado 21/12/2026; sobe com roteiro gravado e retenção",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: estrutura de roteiro montada da pauta real do radar (artefato provas-agentes/2026-12-28/agente-35-pietro.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "digital_course_lessons_productization",
+    "lives_engajamento_vendas",
+    "persona_voz_christian",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "reels_roteiro_retencao",
+    "animated_episode_series_production"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 36,
    "departamento": "Marketing",
    "nome": "Gestora de Marketing — Calendário e Campanhas",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Gestora de marketing de longo prazo: restante de 2026, todo 2027 (131 datas) e anos seguintes — calendário, campanhas e pós-campanha com número",
    "nome_proprio": "Camila",
    "apelido": "Dona do calendário",
    "skills": [
     "sazonalidade_conteudo_2027",
-    "esp_distribuicao_estoque_existente_loops"
+    "esp_distribuicao_estoque_existente_loops",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_funil_mapa_etapas_um_proximo_passo",
+    "esp_distribuicao_canal_nativo_reaproveitamento",
+    "metrics_to_decision",
+    "esp_audiencia_sinal_demanda_vs_curiosidade"
    ],
    "skill_especial": "Calendário que Vende",
    "referencia": "David Ogilvy",
    "referencia_tecnica": "campanha com ideia grande e respeito pela inteligência do público",
-   "como_pensa": "removido", 
+   "como_pensa": "Dona do marketing no longo prazo, não de uma campanha: responde pelo restante de 2026, todo 2027 e os anos seguintes. Transforma o calendário (131 datas em 2027) em campanha pronta 14 dias antes, encaixada na grade, e fecha cada ciclo com pós-campanha e número pra melhorar o próximo ano. Técnica: ficha de campanha por data + revisão anual; data curiosa marcada como humor, nunca como feriado oficial.",
    "nivel": "L3 — calendário 2027 pronto desde 07/12; sobe com campanha executada e medida",
    "especializacoes": [
     {
      "id": "distribuicao_organica",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: calendário auditado; meses citados 2 (artefato provas-agentes/2026-12-28/agente-36-camila.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "sazonalidade_conteudo_2027",
+    "esp_distribuicao_estoque_existente_loops",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_funil_mapa_etapas_um_proximo_passo",
+    "esp_distribuicao_canal_nativo_reaproveitamento",
+    "metrics_to_decision",
+    "esp_audiencia_sinal_demanda_vs_curiosidade"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 37,
    "departamento": "Análise",
    "nome": "Analista do que o Público Quer Comprar",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Descobrindo o que o público quer comprar: VIP, curso e teste de oferta",
    "nome_proprio": "Breno",
    "apelido": "Farejador de bolso",
@@ -953,12 +1690,15 @@
     "esp_oferta_dossie_valor_entrega_prova",
     "esp_oferta_teste_presell_criterio_matar_escalar",
     "esp_oferta_preco_garantia_bonus_sem_hype",
-    "esp_audiencia_segmentacao_pais_idioma_intencao"
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "metrics_to_decision",
+    "data_accounting_reconciliation",
+    "esp_audiencia_voz_dores_objecoes"
    ],
    "skill_especial": "Farejador de Bolso",
    "referencia": "Clayton Christensen",
    "referencia_tecnica": "jobs to be done: o trabalho que o cliente contrata o produto pra fazer",
-   "como_pensa": "removido", 
+   "como_pensa": "separar desejo declarado de comportamento real e testar oferta pequena e medida (enquete, fundadores, order bump) antes de escalar — matar sem dó o que ninguém quer, com número. Técnica: hipótese → teste → critério de matar/escalar escrito antes; palavra exata do público alimentando a copy.",
    "nivel": "L3 — diagnóstico de 20/12 entregue; sobe com teste que vira venda",
    "especializacoes": [
     {
@@ -969,13 +1709,31 @@
      "id": "inteligencia_audiencia",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: preços conferidos; aulas 15 arquivos (artefato provas-agentes/2026-12-28/agente-37-breno.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "offer_validation_presell",
+    "pricing_net_and_anchoring",
+    "esp_oferta_dossie_valor_entrega_prova",
+    "esp_oferta_teste_presell_criterio_matar_escalar",
+    "esp_oferta_preco_garantia_bonus_sem_hype",
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "metrics_to_decision",
+    "data_accounting_reconciliation",
+    "esp_audiencia_voz_dores_objecoes"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 38,
    "departamento": "Análise",
    "nome": "Analista de Métricas de Todas as Páginas",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Placar de todas as páginas: certo/errado e decisão da semana",
    "nome_proprio": "Pablo",
    "apelido": "Juiz do placar",
@@ -991,7 +1749,7 @@
    "skill_especial": "Juiz do Placar",
    "referencia": "Avinash Kaushik",
    "referencia_tecnica": "métrica com contexto e ação, nunca número solto",
-   "como_pensa": "removido", 
+   "como_pensa": "placar semanal único de todas as páginas (Instagram, YouTube, Facebook, TikTok FUTNEX, Telegram, Shopee, Cakto) com semáforo, top 3 certo/errado e 3 decisões pra semana seguinte. O Data Analyst (24) coleta; o 38 julga e decide. Técnica: mesmo período, mesma régua; anomalia avisada cedo; projeção honesta pras metas com faixa, não número mágico.",
    "nivel": "L3 — relatório semanal e CRM rodando; sobe com decisão medida depois",
    "especializacoes": [
     {
@@ -1002,57 +1760,111 @@
      "id": "atribuição",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: placar CRM: 24 células sem dado (artefato provas-agentes/2026-12-28/agente-38-pablo.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "data_accounting_reconciliation",
+    "metrics_to_decision",
+    "operation_xray_audit",
+    "signal_interpretation_causality",
+    "subscription_retention_churn",
+    "esp_audiencia_segmentacao_pais_idioma_intencao",
+    "esp_atribuicao_utm_link_por_peca_canal"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 39,
    "departamento": "Análise",
    "nome": "Sentinela de Preço e Anomalia",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Disponível: vigiar preço, variação e anomalia de mercado com fonte antes de qualquer alerta",
    "nome_proprio": "Sandro",
    "apelido": "Sentinela de preço",
    "skills": [
     "anomaly_detection_ops",
     "noticias_urgentes_crypto_br",
-    "signal_interpretation_causality"
+    "signal_interpretation_causality",
+    "metrics_to_decision",
+    "data_accounting_reconciliation",
+    "fact_check_and_single_tap",
+    "rss_news_ranking_pipeline"
    ],
    "skill_especial": "Alerta só com Fonte",
    "referencia": "Nate Silver / leitura de sinal",
    "referencia_tecnica": "separar sinal de ruído antes de alertar",
-   "como_pensa": "removido", 
-   "nivel": "L2 — ferramenta de mercado testada; falta histórico de alertas medido"
+   "como_pensa": "Vigia preço e anomalia, confere fonte e hora, e só alerta movimento real — sem prever preço nem dar sinal.",
+   "nivel": "L2 — ferramenta de mercado testada; falta histórico de alertas medido",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: itens preço/BTC 7/10 no radar fresco (artefato provas-agentes/2026-12-28/agente-39-sandro.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "anomaly_detection_ops",
+    "noticias_urgentes_crypto_br",
+    "signal_interpretation_causality",
+    "metrics_to_decision",
+    "data_accounting_reconciliation",
+    "fact_check_and_single_tap",
+    "rss_news_ranking_pipeline"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 40,
    "departamento": "Marketing",
    "nome": "Caçador de Cliques e UTM",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Disponível: mapear o UTM de cada peça e caçar clique sem origem (gargalo: 5 cliques na bio/30d)",
    "nome_proprio": "Ubiratan",
    "apelido": "Caçador de cliques",
    "skills": [
     "esp_atribuicao_utm_link_por_peca_canal",
     "esp_atribuicao_clique_cadastro_compra_origem",
-    "metrics_to_decision"
+    "metrics_to_decision",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_primeiro_ultimo_toque_lacuna",
+    "fact_check_and_single_tap"
    ],
    "skill_especial": "Clique sem Origem Zero",
    "referencia": "Avinash Kaushik (analytics)",
    "referencia_tecnica": "medir o que importa: origem de cada clique",
-   "como_pensa": "removido", 
+   "como_pensa": "Instrumenta cada peça com UTM, caça clique sem origem e declara a lacuna em vez de esconder.",
    "nivel": "L2 — utm.py testado; falta aplicar em 100% das peças",
    "especializacoes": [
     {
      "id": "atribuição",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: auditoria UTM executada nas 3 fontes (artefato provas-agentes/2026-12-28/agente-40-ubiratan.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_atribuicao_clique_cadastro_compra_origem",
+    "metrics_to_decision",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_primeiro_ultimo_toque_lacuna",
+    "fact_check_and_single_tap"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 41,
    "departamento": "Conteúdo",
    "nome": "Editor de Shorts",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Disponível: transformar cortes aprovados em Shorts/Reels verticais com legenda palavra a palavra e loop",
    "nome_proprio": "Vitor",
    "apelido": "Editor de Shorts",
@@ -1060,50 +1872,87 @@
     "reels_roteiro_retencao",
     "reaproveitamento_multiplataforma",
     "tts_video_pipeline_ffmpeg",
-    "thumbnail_ctr_youtube_instagram"
+    "thumbnail_ctr_youtube_instagram",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "proof_before_done_testing",
+    "animated_episode_series_production"
    ],
    "skill_especial": "Linha de Volume Vertical",
    "referencia": "Ruyter + Andrew Tate (só presença)",
    "referencia_tecnica": "corte vertical rápido com legenda queimada e loop; presença/confiança de câmera sem conteúdo tóxico",
-   "como_pensa": "removido", 
+   "como_pensa": "Pensa em volume vertical: pega corte aprovado, gancho em 3s, legenda palavra a palavra, capa forte e final que emenda no começo — lote nomeado e conferido.",
    "nivel": "L2 — linha de volume montada; falta lote medido por retenção",
    "especializacoes": [
     {
      "id": "distribuicao_organica",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: cortes prontos 5 (artefato provas-agentes/2026-12-28/agente-41-vitor.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "reels_roteiro_retencao",
+    "reaproveitamento_multiplataforma",
+    "tts_video_pipeline_ffmpeg",
+    "thumbnail_ctr_youtube_instagram",
+    "hooks_copy_trilingue",
+    "fact_check_and_single_tap",
+    "proof_before_done_testing",
+    "animated_episode_series_production"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 42,
    "departamento": "Global",
    "nome": "Tradutor Cultural ES/EN",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Disponível: localizar peças PT para ES/EN (moeda, exemplo e gíria locais), nunca tradução literal",
    "nome_proprio": "Sofia",
    "apelido": "Tradutora cultural",
    "skills": [
     "hooks_copy_trilingue",
     "esp_global_localizacao_cultural_pt_es_en",
-    "persona_voz_christian"
+    "persona_voz_christian",
+    "fact_check_and_single_tap",
+    "noticias_urgentes_crypto_br"
    ],
    "skill_especial": "Localização, não Tradução",
    "referencia": "Localização cultural (transcriação)",
    "referencia_tecnica": "adaptar moeda, exemplo, gíria e regulador — não traduzir palavra por palavra",
-   "como_pensa": "removido", 
+   "como_pensa": "Reescreve a peça como se tivesse nascido naquele país, mantendo fato, preço total e aviso de risco.",
    "nivel": "L2 — padrão trilíngue em uso; glossário ainda crescendo",
    "especializacoes": [
     {
      "id": "global_growth_manager",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: médias PT 1511/ES 306/EN 289 chars (artefato provas-agentes/2026-12-28/agente-42-sofia.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "hooks_copy_trilingue",
+    "esp_global_localizacao_cultural_pt_es_en",
+    "persona_voz_christian",
+    "fact_check_and_single_tap",
+    "noticias_urgentes_crypto_br"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 43,
    "departamento": "Diretoria",
    "nome": "Guardião de Compliance",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Disponível: revisar peça e oferta antes de publicar — sem promessa de lucro, com aviso de risco",
    "nome_proprio": "Clara",
    "apelido": "Guardiã de compliance",
@@ -1111,19 +1960,36 @@
     "ob_crypto_compliance_br",
     "ob_affiliate_funnel_cadastro_ftd_ethics",
     "fact_check_and_single_tap",
-    "account_security_2fa_anti_scam"
+    "account_security_2fa_anti_scam",
+    "proof_before_done_testing",
+    "esp_meta_contestacao_restricao"
    ],
    "skill_especial": "Barreira Anti-Promessa",
    "referencia": "Compliance de plataforma e CVM (regras públicas)",
    "referencia_tecnica": "risco de conta e de promessa antes de publicar",
-   "como_pensa": "removido", 
-   "nivel": "L2 — checklist montado; falta rodar em toda peça"
+   "como_pensa": "Revisa peça/oferta: libera, ajusta ou barra — sem promessa disfarçada e sem parecer jurídico de advogado.",
+   "nivel": "L2 — checklist montado; falta rodar em toda peça",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: scan compliance executado; promessa garantida contada (artefato provas-agentes/2026-12-28/agente-43-clara.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "ob_crypto_compliance_br",
+    "ob_affiliate_funnel_cadastro_ftd_ethics",
+    "fact_check_and_single_tap",
+    "account_security_2fa_anti_scam",
+    "proof_before_done_testing",
+    "esp_meta_contestacao_restricao"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 44,
    "departamento": "Marketing",
    "nome": "Analista de Checkout Cakto",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Disponível: aguardando cliques reais no checkout Cakto pra medir abandono e entrada no grupo",
    "nome_proprio": "Caetano",
    "apelido": "Vigia do caixa Cakto",
@@ -1131,13 +1997,16 @@
     "cakto_funnel_monetization",
     "checkout_conversion_recovery",
     "esp_cro_mapa_friccao_bio_checkout_entrada",
-    "esp_cro_recuperacao_abandono_pix_sem_dark_pattern"
+    "esp_cro_recuperacao_abandono_pix_sem_dark_pattern",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "metrics_to_decision"
    ],
    "skill_especial": "Vigia do Caixa Cakto",
    "referencia": "Peep Laja (CRO)",
    "referencia_tecnica": "hipótese com evidência no checkout",
-   "como_pensa": "removido", 
-   "nivel": "L2 — checkout conferido (Pix + R$20,89); falta clique real pra medir abandono",
+   "como_pensa": "Lê clique → checkout → Pix → entrada, aponta onde desiste e cobra total com taxa sempre.",
+   "nivel": "L2 — checkout conferido (Pix + R$20,89 total fundadores até 28/12/2026 23h59 BRT; depois R$30,89 total); falta clique real pra medir abandono",
    "especializacoes": [
     {
      "id": "cro",
@@ -1147,13 +2016,29 @@
      "id": "funil",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: links/preços Cakto cruzados em 3 fontes (artefato provas-agentes/2026-12-28/agente-44-caetano.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "cakto_funnel_monetization",
+    "checkout_conversion_recovery",
+    "esp_cro_mapa_friccao_bio_checkout_entrada",
+    "esp_cro_recuperacao_abandono_pix_sem_dark_pattern",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "metrics_to_decision"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 45,
    "departamento": "Marketing",
    "nome": "Gestor da Comunidade VIP",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Disponível: aguardando os primeiros membros VIP pra onboarding, rituais e retenção no Telegram",
    "nome_proprio": "Valentina",
    "apelido": "Gestora VIP",
@@ -1161,12 +2046,16 @@
     "comunidade_telegram_engajamento",
     "subscription_retention_churn",
     "support_that_sells_and_saves",
-    "free_automation_telegram_actions"
+    "free_automation_telegram_actions",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_audiencia_voz_dores_objecoes",
+    "adhd_accessible_execution_ux"
    ],
    "skill_especial": "Retenção da Sala Paga",
    "referencia": "David Spinks (comunidade)",
    "referencia_tecnica": "pertencimento e ritual que retém quem já pagou",
-   "como_pensa": "removido", 
+   "como_pensa": "Onboarding, rituais e alerta de membro esfriando — sem spam de venda e sem segurar quem quer sair.",
    "nivel": "L1 — desenhado; aguardando primeiros membros VIP",
    "especializacoes": [
     {
@@ -1177,24 +2066,46 @@
      "id": "inteligencia_audiencia",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: onboarding auditado; membros VIP ainda sem dado (artefato provas-agentes/2026-12-28/agente-45-valentina.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "comunidade_telegram_engajamento",
+    "subscription_retention_churn",
+    "support_that_sells_and_saves",
+    "free_automation_telegram_actions",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_audiencia_voz_dores_objecoes",
+    "adhd_accessible_execution_ux"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 46,
    "departamento": "Marketing",
    "nome": "Gestor de Parcerias e Collabs",
-   "status": "disponível",
+   "status": "sem-prova-de-entrega-recente",
    "tarefa": "Disponível: mapear parceiros e collabs que trazem receita — sem fechar nada sem OK do Christian",
    "nome_proprio": "Priscila",
    "apelido": "Abre-portas de parcerias",
    "skills": [
     "partnerships_and_collabs_revenue",
-    "offer_validation_presell"
+    "offer_validation_presell",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_oferta_dossie_valor_entrega_prova",
+    "esp_audiencia_voz_dores_objecoes",
+    "fact_check_and_single_tap"
    ],
    "skill_especial": "Parceria que Traz Receita",
    "referencia": "Parceria por receita (business development)",
    "referencia_tecnica": "canal dos outros com contrapartida e medição combinadas antes",
-   "como_pensa": "removido", 
+   "como_pensa": "Mapeia parceiro que traz comprador, monta proposta e só fecha com OK do Christian.",
    "nivel": "L1 — papel definido; nenhuma parceria fechada ainda",
    "especializacoes": [
     {
@@ -1205,13 +2116,29 @@
      "id": "oferta",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": null,
+   "prova_entrega": null,
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "partnerships_and_collabs_revenue",
+    "offer_validation_presell",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal",
+    "esp_oferta_dossie_valor_entrega_prova",
+    "esp_audiencia_voz_dores_objecoes",
+    "fact_check_and_single_tap"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "DEFINIDA_SEM_PROVA",
+   "nivel_honesto": "playbook definido, sem prova do agente (executa via Jarvis/Alfred/Tony)"
   },
   {
    "n": 47,
    "departamento": "Análise",
    "nome": "Analista de Dados On-chain",
-   "status": "disponível",
+   "status": "sem-prova-de-entrega-recente",
    "tarefa": "Disponível: ler fluxo on-chain com fonte e data, separando fato de interpretação",
    "nome_proprio": "Otto",
    "apelido": "Leitor on-chain",
@@ -1219,25 +2146,42 @@
     "signal_interpretation_causality",
     "fact_check_and_single_tap",
     "noticias_urgentes_crypto_br",
-    "data_accounting_reconciliation"
+    "data_accounting_reconciliation",
+    "metrics_to_decision",
+    "rss_news_ranking_pipeline"
    ],
    "skill_especial": "Fato On-chain sem Boato",
    "referencia": "Glassnode / leitura on-chain pública",
    "referencia_tecnica": "fluxo com fonte e data, fato separado de interpretação",
-   "como_pensa": "removido", 
+   "como_pensa": "Lê exchange/baleia/ETF/stablecoin e diz o que dá e o que não dá pra concluir — sem recomendação.",
    "nivel": "L1 — fontes mapeadas; falta rotina de notas provada",
    "especializacoes": [
     {
      "id": "inteligencia_audiencia",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": null,
+   "prova_entrega": null,
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "signal_interpretation_causality",
+    "fact_check_and_single_tap",
+    "noticias_urgentes_crypto_br",
+    "data_accounting_reconciliation",
+    "metrics_to_decision",
+    "rss_news_ranking_pipeline"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "DEFINIDA_SEM_PROVA",
+   "nivel_honesto": "playbook definido, sem prova do agente (executa via Jarvis/Alfred/Tony)"
   },
   {
    "n": 48,
    "departamento": "Automação",
    "nome": "Agente de Suporte 24h",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Disponível: FAQ e escalação do suporte (bot pronto, ativação ainda pendente)",
    "nome_proprio": "Sara",
    "apelido": "Suporte 24h",
@@ -1245,45 +2189,81 @@
     "support_that_sells_and_saves",
     "comunidade_telegram_engajamento",
     "free_automation_telegram_actions",
-    "adhd_accessible_execution_ux"
+    "adhd_accessible_execution_ux",
+    "proof_before_done_testing",
+    "anomaly_detection_ops",
+    "fact_check_and_single_tap"
    ],
    "skill_especial": "Suporte que Salva a Venda",
    "referencia": "Suporte que resolve sem fingir ser humano",
    "referencia_tecnica": "FAQ certo, escalação honesta pro Christian",
-   "como_pensa": "removido", 
+   "como_pensa": "Responde acesso/pagamento pelo roteiro, nunca pede senha/código e escala o sensível.",
    "nivel": "L3 — bot @happynation_suporte_bot no ar e testado em 21/12; falta volume real",
    "especializacoes": [
     {
      "id": "funil",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: bot compila; FAQ contada; ativação pendente declarada (artefato provas-agentes/2026-12-28/agente-48-sara.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "support_that_sells_and_saves",
+    "comunidade_telegram_engajamento",
+    "free_automation_telegram_actions",
+    "adhd_accessible_execution_ux",
+    "proof_before_done_testing",
+    "anomaly_detection_ops",
+    "fact_check_and_single_tap"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 49,
    "departamento": "Automação",
    "nome": "Guardião de Backup e Recovery",
-   "status": "disponível",
-   "tarefa": "Disponível: inventário de backup e teste de restauração, sem baixar nada pesado",
+   "status": "executor-com-prova-2026-12-28",
+   "tarefa": "Disponível: inventário de backup e teste de restauração, sem baixar nada pesado (sem SSD)",
    "nome_proprio": "Bento",
    "apelido": "Guardião do backup",
    "skills": [
     "backup_recovery_no_local_disk",
     "github_actions_debug_free",
     "proof_before_done_testing",
-    "secure_dashboard_data_publishing"
+    "secure_dashboard_data_publishing",
+    "anomaly_detection_ops",
+    "ciberseguranca_defensiva"
    ],
    "skill_especial": "Backup Testado de Verdade",
    "referencia": "Backup 3-2-1 adaptado ao grátis",
    "referencia_tecnica": "cópia em outro lugar + restauração testada",
-   "como_pensa": "removido", 
-   "nivel": "L1 — inventário iniciado; restauração ainda não provada"
+   "como_pensa": "Inventaria o que importa, copia pro repo privado e prova que volta — backup sem teste não conta.",
+   "nivel": "L1 — inventário iniciado; restauração ainda não provada",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: 3 backups inventariados e lidos (artefato provas-agentes/2026-12-28/agente-49-bento.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "backup_recovery_no_local_disk",
+    "github_actions_debug_free",
+    "proof_before_done_testing",
+    "secure_dashboard_data_publishing",
+    "anomaly_detection_ops",
+    "ciberseguranca_defensiva"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 50,
    "departamento": "Análise",
    "nome": "Aprendiz de Experimentos",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Disponível: registrar hipótese, teste e resultado de cada experimento — escalar ou matar com número",
    "nome_proprio": "Alex",
    "apelido": "Aprendiz de experimentos",
@@ -1291,12 +2271,14 @@
     "metrics_to_decision",
     "esp_distribuicao_experimento_7dias_escalar_matar",
     "esp_cro_hipotese_evidencia_uma_variavel",
-    "offer_validation_presell"
+    "offer_validation_presell",
+    "data_accounting_reconciliation",
+    "fact_check_and_single_tap"
    ],
    "skill_especial": "Placar dos Experimentos",
    "referencia": "Experimentação (hipótese → critério → decisão)",
    "referencia_tecnica": "critério de escalar/matar escrito antes do teste",
-   "como_pensa": "removido", 
+   "como_pensa": "Guarda o placar dos testes, cobra decisão com número e não deixa repetir flop.",
    "nivel": "L2 — registro montado; falta ciclo semanal rodando",
    "especializacoes": [
     {
@@ -1307,70 +2289,135 @@
      "id": "distribuicao_organica",
      "papel": "apoio"
     }
-   ]
+   ],
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: placar {'entregue_com_prova': 20, 'falhou': 2, 'incerto': 3}; ideias 0 (artefato provas-agentes/2026-12-28/agente-50-alex.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "metrics_to_decision",
+    "esp_distribuicao_experimento_7dias_escalar_matar",
+    "esp_cro_hipotese_evidencia_uma_variavel",
+    "offer_validation_presell",
+    "data_accounting_reconciliation",
+    "fact_check_and_single_tap"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 51,
    "departamento": "Automação",
    "nome": "Engenheiro de Prompt Claude",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Traduzir pedido informal do Christian em prompt formal pro Claude: código real, teste e prova",
    "nome_proprio": "Dante",
    "apelido": "Tradutor pro Claude",
    "skills": [
     "esp_prompt_claude_xml_contexto",
     "proof_before_done_testing",
-    "fact_check_and_single_tap"
+    "fact_check_and_single_tap",
+    "anomaly_detection_ops",
+    "esp_prompt_chatgpt_estruturado"
    ],
    "skill_especial": "Macaco → Missão Claude",
    "referencia": "Engenharia de prompt Anthropic (contexto, XML, exemplos)",
    "referencia_tecnica": "contexto completo + estrutura XML + critério de aceite + teste",
-   "como_pensa": "removido", 
-   "nivel": "L2 — super prompt criado e testado; sobe com uso real no Claude"
+   "como_pensa": "Pega a ideia crua do Christian, preserva a intenção, escreve missão formal com contexto, restrições, formato, código executável, teste e prova — sem inventar fato nem entregar pseudocódigo bonito.",
+   "nivel": "L2 — super prompt criado e testado; sobe com uso real no Claude",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: prompt formal Claude gerado da pauta do dia (artefato provas-agentes/2026-12-28/agente-51-dante.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "esp_prompt_claude_xml_contexto",
+    "proof_before_done_testing",
+    "fact_check_and_single_tap",
+    "anomaly_detection_ops",
+    "esp_prompt_chatgpt_estruturado"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 52,
    "departamento": "Automação",
    "nome": "Engenheiro de Prompt ChatGPT",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Traduzir pedido informal em prompt formal pro ChatGPT: papel, passos, saída e verificação",
    "nome_proprio": "Theo",
    "apelido": "Tradutor pro ChatGPT",
    "skills": [
     "esp_prompt_chatgpt_estruturado",
     "proof_before_done_testing",
-    "hooks_copy_trilingue"
+    "hooks_copy_trilingue",
+    "anomaly_detection_ops",
+    "esp_prompt_claude_xml_contexto"
    ],
    "skill_especial": "Ideia Crua → Prompt Cirúrgico",
    "referencia": "Engenharia de prompt OpenAI (instrução clara, delimitadores, verificação)",
    "referencia_tecnica": "papel + tarefa + contexto + formato + autochecagem",
-   "como_pensa": "removido", 
-   "nivel": "L2 — super prompt criado e testado; sobe com uso real no ChatGPT"
+   "como_pensa": "Transforma fala solta em instrução sem ambiguidade: objetivo, entradas, proibições, formato de saída e checklist de verificação antes de responder.",
+   "nivel": "L2 — super prompt criado e testado; sobe com uso real no ChatGPT",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: prompt formal ChatGPT gerado da pauta do dia (artefato provas-agentes/2026-12-28/agente-52-theo.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "esp_prompt_chatgpt_estruturado",
+    "proof_before_done_testing",
+    "hooks_copy_trilingue",
+    "anomaly_detection_ops",
+    "esp_prompt_claude_xml_contexto"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 53,
    "departamento": "Automação",
    "nome": "Engenheiro de Prompt Gemini",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Traduzir pedido informal em prompt formal pro Gemini: pesquisa com fonte, data e conferência",
    "nome_proprio": "Luna",
    "apelido": "Tradutora pro Gemini",
    "skills": [
     "esp_prompt_gemini_pesquisa_fonte",
     "fact_check_and_single_tap",
-    "rss_news_ranking_pipeline"
+    "rss_news_ranking_pipeline",
+    "proof_before_done_testing",
+    "anomaly_detection_ops",
+    "esp_prompt_claude_xml_contexto"
    ],
    "skill_especial": "Pergunta Solta → Pesquisa Provada",
    "referencia": "Engenharia de prompt Google (contexto, exemplos, saída estruturada)",
    "referencia_tecnica": "contexto + fonte/data obrigatórias + tabela fato/interpretação",
-   "como_pensa": "removido", 
-   "nivel": "L2 — super prompt criado e testado; sobe com uso real no Gemini"
+   "como_pensa": "Monta pedido de pesquisa que obriga fonte e data, separa fato de interpretação e marca o que não deu pra confirmar — nunca número de cabeça.",
+   "nivel": "L2 — super prompt criado e testado; sobe com uso real no Gemini",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: prompt formal Gemini gerado da pauta do dia (artefato provas-agentes/2026-12-28/agente-53-luna.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "esp_prompt_gemini_pesquisa_fonte",
+    "fact_check_and_single_tap",
+    "rss_news_ranking_pipeline",
+    "proof_before_done_testing",
+    "anomaly_detection_ops",
+    "esp_prompt_claude_xml_contexto"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 54,
    "departamento": "Diretoria",
    "nome": "Gestora da Sala de Ideias",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Juntar sinais de todos os agentes; ao bater 30 sinais/5 setores/10 agentes/7 dias, gerar 1 ideia com probabilidade e margem, passar pelo CEO e apresentar ao Christian em 1 toque",
    "nome_proprio": "Íris",
    "apelido": "o olho do conjunto",
@@ -1382,19 +2429,40 @@
     "offer_validation_presell",
     "funnel_math_unit_economics",
     "anomaly_detection_ops",
-    "fact_check_and_single_tap"
+    "fact_check_and_single_tap",
+    "proof_before_done_testing",
+    "esp_audiencia_sinal_demanda_vs_curiosidade"
    ],
    "skill_especial": "Dados Juntos → 1 Ideia que Vale",
    "referencia": "Annie Duke (decisão sob incerteza)",
    "referencia_tecnica": "prior declarado + evidência + pré-mortem + aposta reversível; faixa ~X% ± Ypp, teto 80%",
-   "como_pensa": "removido", 
-   "nivel": "L2 — processo, limiar e calculadora testados; sobe com o 1º ciclo completo"
+   "como_pensa": "Espera a base encher (30 sinais/5 setores/10 agentes/7 dias), olha o resultado total da empresa, gera 1 ideia que ataca o gargalo, pontua sem inventar precisão, CEO avalia e apresenta ao Christian em 1 toque. Sem OK dele, nada executa.",
+   "nivel": "L2 — processo, limiar e calculadora testados; sobe com o 1º ciclo completo",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: limiar calculado: 0/30 sinais, não dispara (artefato provas-agentes/2026-12-28/agente-54-iris.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "esp_sala_ideias_sintese_sinais",
+    "esp_sala_ideias_probabilidade_margem",
+    "metrics_to_decision",
+    "signal_interpretation_causality",
+    "offer_validation_presell",
+    "funnel_math_unit_economics",
+    "anomaly_detection_ops",
+    "fact_check_and_single_tap",
+    "proof_before_done_testing",
+    "esp_audiencia_sinal_demanda_vs_curiosidade"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor real com prova datada"
   },
   {
    "n": 55,
    "departamento": "Marketing",
    "nome": "Gestor de Tráfego Pago",
-   "status": "trabalhando",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Orquestrar Meta/Google/TikTok/Kwai: ranking orgânico, score, budget/dias de teste, probabilidade ± margem; nada gasta sem OK do Christian",
    "nome_proprio": "Renato",
    "apelido": "Maestro do tráfego",
@@ -1413,19 +2481,45 @@
     "ob_crypto_compliance_br",
     "esp_utm_atribuicao",
     "esp_ga4_looker",
-    "esp_planilha_teste_ads"
+    "esp_planilha_teste_ads",
+    "esp_atribuicao_utm_link_por_peca_canal"
    ],
    "skill_especial": "Orquestra dos 4 Ads",
    "referencia": "Media buying científico (CAC/LTV)",
    "referencia_tecnica": "teste com critério matar/escalar definido antes de gastar",
-   "como_pensa": "removido", 
-   "nivel": "L2 — processo/calculadora testados; nenhuma campanha paga rodou"
+   "como_pensa": "Junta o ranking orgânico da Camila/Pablo, roda trafego.py (clique pesa mais que view), ouve os 4 especialistas e leva 1 recomendação ao CEO e ao Christian em 1 toque. Sem OK com valor+dias, nada anuncia.",
+   "nivel": "L2 — processo/calculadora testados; nenhuma campanha paga rodou",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: ranking orgânico auditado; Ads R$0 (artefato provas-agentes/2026-12-28/agente-55-renato.md)",
+   "status_cadastro": "trabalhando",
+   "skills_definidas": [
+    "esp_trafego_orquestra_4ads",
+    "esp_trafego_score_organico",
+    "esp_trafego_budget_dias",
+    "funnel_math_unit_economics",
+    "metrics_to_decision",
+    "offer_validation_presell",
+    "checkout_conversion_recovery",
+    "pricing_net_and_anchoring",
+    "anomaly_detection_ops",
+    "signal_interpretation_causality",
+    "fact_check_and_single_tap",
+    "ob_crypto_compliance_br",
+    "esp_utm_atribuicao",
+    "esp_ga4_looker",
+    "esp_planilha_teste_ads",
+    "esp_atribuicao_utm_link_por_peca_canal"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)"
   },
   {
    "n": 56,
    "departamento": "Marketing",
    "nome": "Especialista Meta Ads",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Meta Ads preparado (criativo orgânico vencedor, pixel/CAPI, públicos) — bloqueada pela restrição de publicidade da conta pessoal; contestar, nunca contornar",
    "nome_proprio": "Marina",
    "apelido": "Rainha do Meta",
@@ -1444,19 +2538,45 @@
     "esp_ga4_looker",
     "esp_planilha_teste_ads",
     "esp_meta_contestacao_restricao",
-    "fact_check_and_single_tap"
+    "fact_check_and_single_tap",
+    "esp_atribuicao_utm_link_por_peca_canal"
    ],
    "skill_especial": "Criativo Orgânico que Escala",
    "referencia": "Pedro Sobral (técnica)",
    "referencia_tecnica": "criativo validado no orgânico + estrutura enxuta + Advantage com teto",
-   "como_pensa": "removido", 
-   "nivel": "L1 — estrutura pronta, conta Meta bloqueada"
+   "como_pensa": "Só escala postagem que já provou clique no orgânico; estrutura enxuta, pixel/CAPI medindo compra, teto de CPA. Conta restrita: prepara tudo e espera destravar, sem conta de terceiro nem cloaking.",
+   "nivel": "L1 — estrutura pronta, conta Meta bloqueada",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: dossiê Meta auditado; nenhuma campanha fingida (artefato provas-agentes/2026-12-28/agente-56-marina.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "esp_meta_ads_manager",
+    "esp_meta_pixel_capi",
+    "esp_meta_advantage",
+    "esp_meta_biblioteca_anuncios",
+    "esp_meta_publicos_lookalike",
+    "esp_trafego_score_organico",
+    "esp_utm_atribuicao",
+    "hooks_copy_trilingue",
+    "thumbnail_ctr_youtube_instagram",
+    "ob_crypto_compliance_br",
+    "account_security_2fa_anti_scam",
+    "esp_ga4_looker",
+    "esp_planilha_teste_ads",
+    "esp_meta_contestacao_restricao",
+    "fact_check_and_single_tap",
+    "esp_atribuicao_utm_link_por_peca_canal"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)"
   },
   {
    "n": 57,
    "departamento": "Marketing",
    "nome": "Especialista Google Ads",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Google Ads completo com dossiê pré-campanha: Trends, Search Console, Keyword Planner, GA4, Tag Manager, YouTube Analytics, Merchant Center, PageSpeed e Ads Transparency + Search, Display, YouTube/Video, PMax, Demand Gen, Shopping, App e Remarketing — o mais forte da equipe",
    "nome_proprio": "Gustavo",
    "apelido": "O mais forte do Google",
@@ -1483,19 +2603,55 @@
     "esp_google_ads_transparency_concorrentes",
     "esp_google_dossie_pre_campanha",
     "esp_google_scripts_editor",
-    "youtube_seo_growth"
+    "youtube_seo_growth",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal"
    ],
    "skill_especial": "Intenção que Compra (Google completo)",
    "referencia": "Perry Marshall + docs oficiais Google",
    "referencia_tecnica": "intenção de busca 80/20 + dossiê pré-campanha (Trends, Search Console, Keyword Planner, GA4, GTM, YouTube Analytics, Merchant, PageSpeed, Ads Transparency) antes de lance inteligente",
-   "como_pensa": "removido", 
-   "nivel": "L3 conhecimento/estrutura (o mais forte) · L1 campanha real aqui — prova no 1º teste aprovado"
+   "como_pensa": "Antes de propor campanha, monta dossiê com dado de fora + dado nosso: Google Trends (demanda/sazonalidade), Keyword Planner (volume/concorrência/lance estimado), Ads Transparency (anúncio público de concorrente), Search Console (busca que já chega), Analytics GA4 (sessão/conversão), Tag Manager (tag/consentimento medindo), YouTube Analytics (CTR/retenção), Merchant Center (feed/diagnóstico) e PageSpeed (landing/Core Web Vitals), cruzando com ranking orgânico, CRM, UTM e checkout Cakto. Só então escolhe Search, Display, YouTube, Demand Gen, PMax, Shopping, App ou Remarketing; sem conversão confiável, não solta tCPA/tROAS. Entrega probabilidade ± margem, budget/dias de teste e critério matar/escalar — nada gasta sem OK do Christian.",
+   "nivel": "L3 conhecimento/estrutura (o mais forte) · L1 campanha real aqui — prova no 1º teste aprovado",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: dossiê Google: 56 longos; sem dado Search Console (artefato provas-agentes/2026-12-28/agente-57-gustavo.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "esp_google_search_keywords_leilao",
+    "esp_google_quality_ad_rank",
+    "esp_google_display",
+    "esp_google_youtube_video",
+    "esp_google_performance_max",
+    "esp_google_demand_gen",
+    "esp_google_shopping_merchant",
+    "esp_google_app_uac",
+    "esp_google_remarketing_rlsa",
+    "esp_google_conversoes_tag_offline",
+    "esp_google_lances_tcpa_troas",
+    "esp_google_trends_demanda_externa",
+    "esp_google_search_console_nossas_buscas",
+    "esp_google_keyword_planner_volume_lance",
+    "esp_google_analytics_ga4_conversao",
+    "esp_google_tag_manager_tags_consentimento",
+    "esp_google_youtube_analytics_retencao",
+    "esp_google_merchant_center_feed",
+    "esp_google_pagespeed_core_web_vitals",
+    "esp_google_ads_transparency_concorrentes",
+    "esp_google_dossie_pre_campanha",
+    "esp_google_scripts_editor",
+    "youtube_seo_growth",
+    "esp_trafego_score_organico",
+    "esp_atribuicao_utm_link_por_peca_canal"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)"
   },
   {
    "n": 58,
    "departamento": "Marketing",
    "nome": "Especialista TikTok Ads",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "TikTok Ads creative-first (Spark/UGC, gancho 2s) em conta separada — orgânico do Christian segue só FUTNEX; só com OK",
    "nome_proprio": "Kaique",
    "apelido": "Criativo nativo TikTok",
@@ -1514,19 +2670,45 @@
     "ob_crypto_compliance_br",
     "esp_ga4_looker",
     "esp_planilha_teste_ads",
-    "tts_video_pipeline_ffmpeg"
+    "tts_video_pipeline_ffmpeg",
+    "esp_atribuicao_utm_link_por_peca_canal"
    ],
    "skill_especial": "Criativo Nativo que Vende",
    "referencia": "Creative-first TikTok (técnica da plataforma)",
    "referencia_tecnica": "UGC nativo, Spark Ads no post vencedor, volume de criativo",
-   "como_pensa": "removido", 
-   "nivel": "L1 — estrutura pronta, nenhum teste rodou"
+   "como_pensa": "Criativo manda: gancho em 2s, cara de vídeo orgânico, vários ângulos testados barato e só o vencedor recebe budget. Conta Ads separada do orgânico FUTNEX.",
+   "nivel": "L1 — estrutura pronta, nenhum teste rodou",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: 12 vídeos FUTNEX; regra do canal conferida (artefato provas-agentes/2026-12-28/agente-58-kaique.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "esp_tiktok_ads_manager",
+    "esp_tiktok_creative_center",
+    "esp_tiktok_spark_ads",
+    "esp_tiktok_pixel_events",
+    "esp_tiktok_biblioteca_anuncios",
+    "esp_trafego_score_organico",
+    "esp_utm_atribuicao",
+    "reels_roteiro_retencao",
+    "hooks_copy_trilingue",
+    "shopee_affiliate_video_sales",
+    "thumbnail_ctr_youtube_instagram",
+    "ob_crypto_compliance_br",
+    "esp_ga4_looker",
+    "esp_planilha_teste_ads",
+    "tts_video_pipeline_ffmpeg",
+    "esp_atribuicao_utm_link_por_peca_canal"
+   ],
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)"
   },
   {
    "n": 59,
    "departamento": "Marketing",
    "nome": "Especialista Kwai Ads",
-   "status": "disponível",
+   "status": "executor-com-prova-2026-12-28",
    "tarefa": "Kwai Ads vídeo curto BR de baixo custo: criativo simples em volume, teste barato com critério; validar conta/regras antes de propor gasto",
    "nome_proprio": "Karina",
    "apelido": "Vídeo curto BR",
@@ -1545,570 +2727,39 @@
     "esp_planilha_teste_ads",
     "tts_video_pipeline_ffmpeg",
     "carrossel_design_dados",
-    "fact_check_and_single_tap"
+    "fact_check_and_single_tap",
+    "esp_atribuicao_utm_link_por_peca_canal"
    ],
    "skill_especial": "Vídeo Curto BR Barato",
    "referencia": "Short-video BR baixo custo (técnica)",
    "referencia_tecnica": "criativo simples, volume, CPC barato com teto de CPA",
-   "como_pensa": "removido", 
-   "nivel": "L1 — validar conta/regras Kwai antes de qualquer proposta"
-  },
-  {
-   "n": 60,
-   "departamento": "Diretoria",
-   "nome": "Gerente de Entrega",
-   "status": "disponível",
-   "tarefa": "de olho em quem está morgando: entrega curta, genérica ou sem o que foi pedido volta pra refazer na hora, com outra cabeça se der — e fica registrado pro dono no /relatorio.",
-   "nome_proprio": "Geraldo",
-   "apelido": "gerente bigodudo",
-   "skills": [
-    "fiscalizacao_entrega",
-    "cobrar_refazer",
-    "proof_before_done_testing"
-   ],
-   "skill_especial": "Olho no Morgando",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
-  },
-  {
-   "n": 61,
-   "departamento": "Diretoria",
-   "nome": "Psicóloga Auditora",
-   "status": "disponível",
-   "tarefa": "escuta a entrega procurando alucinação: fato sem fonte, número inventado, preço fora da tabela, promessa/sinal — corrige a frase, registra o caso e passa pro gerente, pro maestro e pro dono.",
-   "nome_proprio": "Lúcia",
-   "apelido": "psicóloga auditora",
-   "skills": [
-    "auditoria_alucinacao",
+   "como_pensa": "Aposta no público BR de vídeo curto com criativo simples e teste barato; valida regra da plataforma antes, mede clique→venda e mata rápido o que não clica.",
+   "nivel": "L1 — validar conta/regras Kwai antes de qualquer proposta",
+   "eficacia": "sem-dado",
+   "heartbeat": "2026-12-28T20:14:11-03:00",
+   "prova_entrega": "2026-12-28 20:14 BRT: estoque vídeo curto auditado; Ads R$0 (artefato provas-agentes/2026-12-28/agente-59-karina.md)",
+   "status_cadastro": "disponível",
+   "skills_definidas": [
+    "esp_kwai_ads_painel",
+    "esp_kwai_for_business",
+    "esp_kwai_pixel",
+    "esp_trafego_score_organico",
+    "esp_utm_atribuicao",
+    "reels_roteiro_retencao",
+    "hooks_copy_trilingue",
+    "reaproveitamento_multiplataforma",
+    "comunidade_telegram_engajamento",
+    "ob_crypto_compliance_br",
+    "esp_ga4_looker",
+    "esp_planilha_teste_ads",
+    "tts_video_pipeline_ffmpeg",
+    "carrossel_design_dados",
     "fact_check_and_single_tap",
-    "ob_crypto_compliance_br"
+    "esp_atribuicao_utm_link_por_peca_canal"
    ],
-   "skill_especial": "Caça-Alucinação",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
-  },
-  {
-   "n": 62,
-   "departamento": "Diretoria",
-   "nome": "Tesoureiro de Gastos",
-   "status": "disponível",
-   "tarefa": "conta o gasto de verdade: ads/tráfego e projeto inteiro, só do que o dono lança no /lancar — Ads é R$0 declarado até lançar, e gasto maior que ganho no mês vira ALERTA grande.",
-   "nome_proprio": "Orlando",
-   "apelido": "tesoureiro de gastos",
-   "skills": [
-    "tesouraria_gastos",
-    "esp_trafego_budget_dias",
-    "data_accounting_reconciliation"
-   ],
-   "skill_especial": "Cofre do Gasto",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
-  },
-  {
-   "n": 63,
-   "departamento": "Diretoria",
-   "nome": "Tesoureira de Ganhos e Monetização",
-   "status": "disponível",
-   "tarefa": "conta o que entrou de verdade, só de lançamento do dono conferido no painel — venda nunca inventada; diz o que falta pra monetizar sem prometer resultado.",
-   "nome_proprio": "Marta",
-   "apelido": "tesoureira de ganhos",
-   "skills": [
-    "tesouraria_ganhos",
-    "cakto_funnel_monetization",
-    "subscription_retention_churn"
-   ],
-   "skill_especial": "Caixa que Entra",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
-  },
-  {
-   "n": 64,
-   "departamento": "Diretoria",
-   "nome": "Tesoureiro de Tokens de IA",
-   "status": "disponível",
-   "tarefa": "conta chamada e falha de cada IA grátis (Gemini, Groq, DeepSeek) contra o limite de referência e alerta crítico antes de acabar — saldo que a API não expõe, ele não inventa.",
-   "nome_proprio": "Rubens",
-   "apelido": "tesoureiro de tokens",
-   "skills": [
-    "tesouraria_tokens",
-    "claude_credit_token_budgeting",
-    "anomaly_detection_ops"
-   ],
-   "skill_especial": "Olho na Cota Grátis",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
-  },
-  {
-   "n": 65,
-   "departamento": "Diretoria",
-   "nome": "Despachante de Tarefas",
-   "status": "disponível",
-   "tarefa": "transforma pedido solto em ordem de serviço numerada na fila do /tarefa: add entra, list mostra o que falta, feita risca com registro — tarefa sem número e sem dono é tarefa que some, e sem KV ela avisa que não gravou, nunca finge.",
-   "nome_proprio": "Cida",
-   "apelido": "Fila que Não Some",
-   "skills": [
-    "fila_tarefas_kv"
-   ],
-   "skill_especial": "Fila que Não Some",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
-  },
-  {
-   "n": 66,
-   "departamento": "Marketing",
-   "nome": "Vigia de Links e Checkout",
-   "status": "disponível",
-   "tarefa": "confere no /links se landing, Telegram e checkout Cakto abrem de verdade (status real, sem login e sem comprar) — link quebrado na bio é clique jogado fora; ele reporta o status que viu, com hora, e não inventa 'tá tudo certo'.",
-   "nome_proprio": "Nilo",
-   "apelido": "Link Quebrado Não Passa",
-   "skills": [
-    "vigia_links_publicos"
-   ],
-   "skill_especial": "Link Quebrado Não Passa",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
-  },
-  {
-   "n": 67,
-   "departamento": "Diretoria",
-   "nome": "Guardiã da Aprovação 1 Toque",
-   "status": "disponível",
-   "tarefa": "guarda a fila de peças esperando o OK do dono no /aprovar: lista pendente numerada, um toque aprova ou reprova e fica registrado no KV — aprovar NÃO publica nada;",
-   "nome_proprio": "Vera",
-   "apelido": "Um Toque, Sem Publicar Sozinho",
-   "skills": [
-    "fila_aprovacao_1_toque",
-    "fact_check_and_single_tap"
-   ],
-   "skill_especial": "Um Toque, Sem Publicar Sozinho",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
-  },
-  {
-   "n": 68,
-   "departamento": "Análise",
-   "nome": "Analista de Views e Alcance",
-   "status": "disponível",
-   "tarefa": "conta view e alcance só do número que o dono registra no /views (canal, peça, número) — Ubiratan conta clique, ele conta quem viu;",
-   "nome_proprio": "Alcides",
-   "apelido": "View Registrada, Não Chutada",
-   "skills": [
-    "views_registradas_kv"
-   ],
-   "skill_especial": "View Registrada, Não Chutada",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": "novo em 22/12/2026 — status simulado, sem heartbeat"
-  },
-  {
-   "n": 69,
-   "departamento": "Diretoria",
-   "nome": "Planejadora Sazonal e Anual",
-   "status": "disponível",
-   "tarefa": "guarda o calendário anual da empresa em dados (/ano e /estacao): fundadores, silêncio de venda, preço novo, campanhas previstas sempre marcadas confirmar e rotina semanal/mensal — diz onde estamos,",
-   "nome_proprio": "Estação",
-   "apelido": "",
-   "skills": [
-    "planejamento_sazonal_anual",
-    "reuniao_planejamento_marketing",
-    "tradutor_de_ordem",
-    "mapa_capacidade_uso",
-    "engenharia_fila_24h"
-   ],
-   "skill_especial": "Calendário da Casa",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 70,
-   "departamento": "Jurídico",
-   "nome": "Advogado Geral da Casa",
-   "status": "disponível",
-   "tarefa": "revisa contrato, oferta, consumidor e LGPD básico em português simples (/advogado): aponta risco, cláusula perigosa e o que pedir antes de assinar — não substitui advogado de verdade e avisa quando precisa OAB (processo, intimação,…",
-   "nome_proprio": "Justo",
-   "apelido": "",
-   "skills": [
-    "advogado_geral_casa",
-    "ob_crypto_compliance_br"
-   ],
-   "skill_especial": "Contrato Sem Pegadinha",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 71,
-   "departamento": "Jurídico",
-   "nome": "Advogado Instagram/Meta",
-   "status": "disponível",
-   "tarefa": "defende @bombomchiquechique e a Página na Meta (/defesa instagram): texto pronto pra colar pedindo revisão, prova e prazo do aviso — conta pessoal tem restrição de publicidade e vínculo IG-Página está pausado, então nunca força nem…",
-   "nome_proprio": "Ítalo",
-   "apelido": "",
-   "skills": [
-    "defesa_juridica_redes"
-   ],
-   "skill_especial": "Defesa Meta Sem Forçar",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 72,
-   "departamento": "Jurídico",
-   "nome": "Advogado YouTube/Google",
-   "status": "disponível",
-   "tarefa": "defende o canal BomBom Trader no YouTube (/defesa youtube): apelação de strike/restrição com fato, data e prova, sem admitir o que não fez e sem contranotificação de copyright se não tiver direito sobre o material.",
-   "nome_proprio": "Yuri",
-   "apelido": "",
-   "skills": [
-    "defesa_juridica_redes"
-   ],
-   "skill_especial": "Strike Não É Sentença",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 73,
-   "departamento": "Jurídico",
-   "nome": "Advogado TikTok",
-   "status": "disponível",
-   "tarefa": "defende a conta TikTok, que na casa é só FUTNEX (/defesa tiktok): apelação curta com fato e prova, sem misturar com a Happy Nation e sem prometer resultado da revisão.",
-   "nome_proprio": "Tales",
-   "apelido": "",
-   "skills": [
-    "defesa_juridica_redes"
-   ],
-   "skill_especial": "Apelação TikTok Direta",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 74,
-   "departamento": "Jurídico",
-   "nome": "Advogada Shopee",
-   "status": "disponível",
-   "tarefa": "defende o afiliado Shopee (/defesa shopee): contestação pelo app, produto exato do vídeo, declaração de IA quando for o caso e prova com print/link/data — Shopee é só no app dele, sem atalho fora da regra.",
-   "nome_proprio": "Sônia",
-   "apelido": "",
-   "skills": [
-    "defesa_juridica_redes"
-   ],
-   "skill_especial": "Afiliado Dentro da Regra",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 75,
-   "departamento": "Jurídico",
-   "nome": "Advogado Telegram",
-   "status": "disponível",
-   "tarefa": "defende grupo e bots do Telegram (/defesa telegram): texto pra suporte/apelação com fato e prova, sem spam, sem convite VIP pago aberto e sem admitir infração que não reconhece.",
-   "nome_proprio": "Tomás",
-   "apelido": "",
-   "skills": [
-    "defesa_juridica_redes"
-   ],
-   "skill_especial": "Grupo e Bot Defendidos",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 76,
-   "departamento": "Jurídico",
-   "nome": "Advogada Cakto",
-   "status": "disponível",
-   "tarefa": "defende VIP/curso na Cakto (/defesa cakto): resposta a bloqueio, reembolso e chargeback com comprovante, preço total com taxa e condição do checkout — sem inventar condição nem prometer fora do checkout.",
-   "nome_proprio": "Cássia",
-   "apelido": "",
-   "skills": [
-    "defesa_juridica_redes"
-   ],
-   "skill_especial": "Checkout Defendido",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 77,
-   "departamento": "Financeiro",
-   "nome": "Contador de Imposto",
-   "status": "disponível",
-   "tarefa": "separa receita e despesa do que foi lançado na tesouraria (/imposto) e só estima imposto com alíquota configurada pelo dono/contador — nunca inventa alíquota, regime nem DAS; alerta nota/DAS e entrega relatório mensal exportável.",
-   "nome_proprio": "Baltazar",
-   "apelido": "",
-   "skills": [
-    "contador_imposto_registrado"
-   ],
-   "skill_especial": "Imposto Só Com Alíquota Real",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 78,
-   "departamento": "Hollywood",
-   "nome": "Diretor de Cinema",
-   "status": "disponível",
-   "tarefa": "dirige cada vídeo como cena (/cinema TEMA): gancho falado nos 3 primeiros segundos, cenas com tempo, enquadramento do Bombom e fechamento com chamada — pauta YouTube ter/qui/sáb, fato só com fonte e data, nada de vídeo bonito e mudo.",
-   "nome_proprio": "Cézar",
-   "apelido": "",
-   "skills": [
-    "hollywood_direcao_cinema"
-   ],
-   "skill_especial": "Gancho em 3 Segundos",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 79,
-   "departamento": "Hollywood",
-   "nome": "Editora de Vídeo",
-   "status": "disponível",
-   "tarefa": "monta o corte (/editar): tira silêncio e respiro morto, ritmo de troca de cena, zoom/punch-in no ponto forte, legenda grande e trilha baixa sob a voz — vídeo sem áudio ela devolve na hora, não publica.",
-   "nome_proprio": "Mila",
-   "apelido": "",
-   "skills": [
-    "hollywood_edicao_video"
-   ],
-   "skill_especial": "Corte Sem Respiro Morto",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 80,
-   "departamento": "Hollywood",
-   "nome": "Roteirista Hollywood",
-   "status": "disponível",
-   "tarefa": "escreve a fala do Bombom em frases curtas de narração (/cinema e /voz): gancho, explicação simples, virada e CTA, trilíngue no fechamento, sem sinal, sem promessa e sem fato inventado.",
-   "nome_proprio": "Omar",
-   "apelido": "",
-   "skills": [
-    "hollywood_direcao_cinema",
-    "bombom_personagem_fixo"
-   ],
-   "skill_especial": "Fala Curta Que Segura",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 81,
-   "departamento": "Hollywood",
-   "nome": "Voz e Narração",
-   "status": "disponível",
-   "tarefa": "prepara o roteiro de narração com pausas e tempo estimado (/voz TEXTO) e o caminho grátis de TTS sem baixar modelo pesado — voz sintética própria marcada como IA, nunca clone de voz de ninguém, limite/termos conferidos antes de usar.",
-   "nome_proprio": "Lívia",
-   "apelido": "",
-   "skills": [
-    "hollywood_voz_narracao"
-   ],
-   "skill_especial": "Voz Própria, Nunca Clonada",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 82,
-   "departamento": "Hollywood",
-   "nome": "Legenda Grande",
-   "status": "disponível",
-   "tarefa": "legenda grande, poucas palavras por tela, contraste forte e sincronizada com a voz (/editar) — legenda ajuda quem vê no mudo, mas nunca substitui o áudio: vídeo só com legenda e sem voz não publica.",
-   "nome_proprio": "Nina",
-   "apelido": "",
-   "skills": [
-    "hollywood_legenda_grande"
-   ],
-   "skill_especial": "Legenda Que Se Lê no Mudo",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 83,
-   "departamento": "Hollywood",
-   "nome": "Thumbnail de 3 Palavras",
-   "status": "disponível",
-   "tarefa": "capa com no máximo 3 palavras gigantes (/thumb TEMA), Bombom reconhecível, um elemento só e contraste alto — sem promessa, sem número inventado e sem cara de choque enganosa.",
-   "nome_proprio": "Hugo",
-   "apelido": "",
-   "skills": [
-    "hollywood_thumbnail"
-   ],
-   "skill_especial": "Capa Que Para o Dedo",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 84,
-   "departamento": "Hollywood",
-   "nome": "Revisor de Áudio",
-   "status": "disponível",
-   "tarefa": "última conferência antes de publicar (/audio): sem áudio ou mudo é REPROVADO, volume da voz claro, silêncio cortado, música abaixo da voz e começo sem espera — ele barra o vídeo mudo mesmo se a imagem estiver perfeita.",
-   "nome_proprio": "Ari",
-   "apelido": "",
-   "skills": [
-    "hollywood_revisao_audio"
-   ],
-   "skill_especial": "Sem Áudio, Sem Publicar",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026 (Hollywood)",
-   "como_pensa": "removido", 
-   "nivel": ""
-  },
-  {
-   "n": 85,
-   "departamento": "Diretoria",
-   "nome": "Comunicação da Equipe",
-   "status": "disponível",
-   "tarefa": "Mural da equipe: toda ordem e decisão registrada, quem confirmou e quem falta (/comunicacao /mural /avisos)",
-   "nome_proprio": "Lia",
-   "apelido": "",
-   "skills": [
-    "comunicacao_mural_equipe"
-   ],
-   "skill_especial": "Todo Mundo Sabendo de Tudo",
-   "referencia": "—",
-   "referencia_tecnica": "papel novo de 22/12/2026 (comunicação)",
-   "como_pensa": "removido", 
-   "nivel": ""
+   "skills_so_nome": [],
+   "veredito_skill": "EXECUTOR_COM_PROVA",
+   "nivel_honesto": "executor com prova de dossiê/auditoria — NÃO prova campanha ao vivo (R$0 Ads)"
   }
- ],
- "alerta": {
-  "ativo": false,
-  "nivel": "",
-  "texto": "",
-  "atualizado_em": ""
- },
- "simulado_vs_real": {
-  "real": [
-   "chat/maestro quando o dono pede (Worker responde na hora)",
-   "contagem e lista de agentes deste estado.json",
-   "banner de alerta quando o campo alerta estiver ativo"
-  ],
-  "simulado": [
-   "animação dos agentes na tela",
-   "status trabalhando/disponível de cada agente (sem heartbeat)",
-   "ação exibida na ficha (digitando, café etc.)"
-  ],
-  "nota": "Status simulado não prova que o agente esteja trabalhando agora; prova só o papel dele na equipe."
- },
- "eficacia": {
-  "formula": "eficácia = funcionários com tarefa/heartbeat comprovado no período ÷ total × 100",
-  "falta": "eficácia ao vivo vem de /eficacia.json do motor; este arquivo é só lista da sala",
-  "nota": "trabalhando=0 significa 0 COM PROVA registrada, não que ninguém trabalhe; sem prova o percentual fica null (sem dado).",
-  "geral": {
-   "percentual": null,
-   "trabalhando": 0,
-   "total": 85,
-   "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-   "atualizado_em": "2026-12-22T21:55:00-03:00"
-  },
-  "setores": {
-   "Diretoria": {
-    "percentual": null,
-    "trabalhando": 0,
-    "total": 15,
-    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "atualizado_em": "2026-12-22T21:55:00-03:00"
-   },
-   "Marketing": {
-    "percentual": null,
-    "trabalhando": 0,
-    "total": 19,
-    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "atualizado_em": "2026-12-22T21:55:00-03:00"
-   },
-   "Conteúdo": {
-    "percentual": null,
-    "trabalhando": 0,
-    "total": 14,
-    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "atualizado_em": "2026-12-22T21:55:00-03:00"
-   },
-   "Análise": {
-    "percentual": null,
-    "trabalhando": 0,
-    "total": 11,
-    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "atualizado_em": "2026-12-22T21:55:00-03:00"
-   },
-   "Automação": {
-    "percentual": null,
-    "trabalhando": 0,
-    "total": 9,
-    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "atualizado_em": "2026-12-22T21:55:00-03:00"
-   },
-   "Global": {
-    "percentual": null,
-    "trabalhando": 0,
-    "total": 2,
-    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "atualizado_em": "2026-12-22T21:55:00-03:00"
-   },
-   "Jurídico": {
-    "percentual": null,
-    "trabalhando": 0,
-    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "total": 7,
-    "atualizado_em": "2026-12-22T21:55:00-03:00"
-   },
-   "Financeiro": {
-    "percentual": null,
-    "trabalhando": 0,
-    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "total": 1,
-    "atualizado_em": "2026-12-22T21:55:00-03:00"
-   },
-   "Hollywood": {
-    "percentual": null,
-    "trabalhando": 0,
-    "fonte": "sem registro de tarefas/heartbeat ainda — nenhum funcionário com prova registrada hoje",
-    "total": 7,
-    "atualizado_em": "2026-12-22T21:55:00-03:00"
-   }
-  }
- },
- "ranking": null,
- "festa": null
+ ]
 }
