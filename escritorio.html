@@ -244,13 +244,13 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
      <button id="chat-send" type="submit">Enviar</button>
    </form>
    <details id="chat-config">
-     <summary>⚙ Ligar o chat (só uma vez)</summary>
-     <p>O chat pode usar IA (Gemini/Groq) por servidor Cloudflare configurado; gratuidade e segurança não provadas nesta página — confira limites/termos e nunca cole senha/código.
-     A chave da IA <b>nunca</b> fica nesta página. Cole aqui só o endereço do
-     servidor e o seu código de acesso. Não cole senha de conta nem dado de cliente.</p>
-     <input id="chat-api" type="url" aria-label="Endereço do servidor do chat" value="https://chat-escritorio-bombom.bombomtrader10.workers.dev" placeholder="Endereço do servidor (https://…workers.dev)">
-     <input id="chat-code" type="password" aria-label="Código de acesso do chat" autocomplete="off" placeholder="Seu código de acesso do chat">
-     <button id="chat-save" type="button">Salvar e testar</button>
+     <summary>⚙ Entrar no chat (código da equipe)</summary>
+     <p>Este chat exige o código da equipe. Entrar com o Google não substitui esse código. O código fica guardado só neste aparelho.
+     Se não tem código, fale com a equipe. Nunca informe a sua senha ou token do Google aqui. O destino do chat já está definido pela equipe; não precisa preencher servidor. Informe só o
+     código da equipe. Não cole dado de cliente.</p>
+     <!-- destino do chat fixo no código; sem campo de servidor -->
+     <input id="chat-code" type="password" aria-label="Código da equipe" autocomplete="off" placeholder="Código da equipe">
+     <button id="chat-save" type="button">Entrar com o código</button>
      <button id="chat-clear" type="button">Apagar conversa</button>
    </details>
   </section>
@@ -1440,7 +1440,7 @@ function chatApiValida(u){try{const x=new URL(u);
   return (x.protocol==="https:"&&/\.workers\.dev$/.test(x.hostname))||
     (x.protocol==="http:"&&(x.hostname==="localhost"||x.hostname==="127.0.0.1"));
 }catch(e){return false;}}
-const chatApi=()=>{const u=(localStorage.getItem("bombom-chat-api")||CHAT_API_PADRAO).replace(/\/+$/,"");
+const chatApi=()=>{const u=CHAT_API_PADRAO;
   return chatApiValida(u)?u:CHAT_API_PADRAO;};
 const chatCode=()=> localStorage.getItem("bombom-chat-code")||"";
 function chatAdd(role,text,save){
@@ -1452,16 +1452,16 @@ function chatAdd(role,text,save){
   return d;
 }
 function chatWaiting(){
-  chatStatus.textContent="⏳ Chat aguardando ligar: falta publicar o servidor grátis na Cloudflare (1 vez). Abre o ⚙ aqui embaixo quando tiver o endereço.";
+  chatStatus.textContent="⏳ Chat indisponível agora. Este chat exige o código da equipe; se não tem código, fale com a equipe.";
 }
 async function chatHealth(){
   if(!chatApi()){chatWaiting();return false;}
   try{
     const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),6000);
     const r=await fetch(chatApi()+"/health",{signal:ctrl.signal});clearTimeout(timer);const d=await r.json();
-    if(d.configurado){chatStatus.textContent=chatCode()?"🟢 Agentes ligados (IA; gratuidade não provada), código salvo neste navegador. Pode pedir — funciona mesmo sem token do Jarvis.":"🟡 Servidor ligado, falta seu código: abre o ⚙ aqui embaixo, cola o código 1 vez e salva.";return true;}
-    chatStatus.textContent="⏳ Servidor achado, mas ainda falta configurar chave/código nele.";return false;
-  }catch(e){chatStatus.textContent="🔴 Não achei o servidor nesse endereço. Confere o ⚙ aqui embaixo.";return false;}
+    if(d.configurado){chatStatus.textContent=chatCode()?"🟢 Agentes ligados (IA; gratuidade não provada), código salvo neste navegador. Pode pedir — funciona mesmo sem token do Jarvis.":"🟡 Falta o código da equipe: abre o ⚙ aqui embaixo e informa o código. Entrar com o Google não substitui esse código. Se não tem código, fale com a equipe.";return true;}
+    chatStatus.textContent="⏳ Chat ainda não está pronto. Fale com a equipe.";return false;
+  }catch(e){chatStatus.textContent="🔴 Chat indisponível agora. Tente de novo mais tarde ou fale com a equipe.";return false;}
 }
 async function chatPost(api,code,message,history,extra){
   const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),35000);
@@ -1481,38 +1481,38 @@ document.getElementById("chat-close").onclick=()=>{chatBox.classList.remove("sho
 document.querySelectorAll("#chat-quick button").forEach(b=>b.onclick=()=>{
   chatInput.value=b.dataset.send||b.textContent.trim();chatInput.focus();
   if(b.dataset.send)document.getElementById("chat-form").requestSubmit();});
-document.getElementById("chat-api").value=chatApi();
+/* destino interno fixo */
 document.getElementById("chat-code").value=chatCode();
 document.getElementById("chat-save").onclick=async()=>{
   const saveBtn=document.getElementById("chat-save");
-  const api=document.getElementById("chat-api").value.trim().replace(/\/+$/,"")||CHAT_API_PADRAO;
+  const api=CHAT_API_PADRAO;
   const code=document.getElementById("chat-code").value.trim();
   if(!chatApiValida(api)){
-    chatAdd("sistema","Endereço não aceito: tem que ser o Worker https://…workers.dev (ou localhost pra teste). Não salvei — seu código nunca vai pra outro domínio.",false);return;}
+    chatAdd("sistema","Chat indisponível agora. Fale com a equipe. Nada foi salvo.",false);return;}
   if(!code){
-    chatAdd("sistema","⚠ Falta o código: cola o código de acesso e clica em Salvar e testar de novo. Nada foi ligado ainda.",false);
-    chatStatus.textContent="🟡 Servidor ligado, falta seu código: abre o ⚙ aqui embaixo, cola o código 1 vez e salva.";return;}
+    chatAdd("sistema","⚠ Falta o código da equipe. Entrar com o Google não substitui esse código. Se não tem código, fale com a equipe. Nunca informe a sua senha ou token do Google aqui.",false);
+    chatStatus.textContent="🟡 Falta o código da equipe: abre o ⚙ aqui embaixo e informa o código. Entrar com o Google não substitui esse código. Se não tem código, fale com a equipe.";return;}
   const msg=chatAdd("sistema","Testando o código com /preco…",false);
   saveBtn.disabled=true;
   try{
     const {r,d}=await chatPost(api,code,"/preco",[]);
     if(r.ok&&d.reply){
-      try{localStorage.setItem("bombom-chat-api",api);localStorage.setItem("bombom-chat-code",code);}catch(e){}
-      document.getElementById("chat-api").value=chatApi();
+      try{/* destino fixo, não guardar servidor */localStorage.setItem("bombom-chat-code",code);}catch(e){}
+      /* destino interno fixo */
       msg.textContent="✅ Código certo e salvo neste navegador. Agentes ligados — pode pedir.";
       chatStatus.textContent="🟢 Agentes ligados (IA; gratuidade não provada), código conferido e salvo neste navegador. Pode pedir — funciona mesmo sem token do Jarvis.";
     }else if(r.status===401){
-      msg.textContent="🔴 Código errado — não salvei esse código. Confere o código e clica em Salvar e testar de novo.";
-      chatStatus.textContent="🔴 Código de acesso errado. Abre o ⚙, confere o código e salva de novo.";
+      msg.textContent="🔴 Código da equipe errado — não salvei esse código. Confira o código da equipe ou fale com a equipe. Entrar com o Google não substitui esse código.";
+      chatStatus.textContent="🔴 Código da equipe errado. Abre o ⚙, confira o código ou fale com a equipe.";
     }else{
       msg.textContent="⚠ O servidor respondeu "+r.status+(d.error?": "+d.error:"")+". Não salvei esse código — tenta de novo em instantes.";
-      chatStatus.textContent="🔴 Servidor não confirmou o código agora. Tenta salvar de novo em instantes.";
+      chatStatus.textContent="🔴 Chat não confirmou o código agora. Tente de novo em instantes ou fale com a equipe.";
     }
   }catch(err){
     msg.textContent=err&&err.name==="AbortError"
       ?"⚠ O teste demorou mais de 35 segundos e foi cancelado. Não salvei esse código — tenta de novo."
-      :"⚠ Não consegui falar com o servidor pra conferir o código. Não salvei — confere a internet/endereço e tenta de novo.";
-    chatStatus.textContent="🔴 Não achei o servidor nesse endereço. Confere o ⚙ aqui embaixo.";
+      :"⚠ Chat indisponível agora para conferir o código. Não salvei — confira a internet ou fale com a equipe.";
+    chatStatus.textContent="🔴 Chat indisponível agora. Tente de novo mais tarde ou fale com a equipe.";
   }
   saveBtn.disabled=false;
 };
@@ -1542,7 +1542,7 @@ document.getElementById("chat-form").addEventListener("submit",async e=>{
   }catch(err){wait.remove();
     chatAdd("sistema",err&&err.name==="AbortError"
       ?"⚠ Os agentes demoraram mais de 35 segundos e o pedido foi cancelado. Tenta de novo — se repetir, pede um comando rápido tipo /preco."
-      :"⚠ Não consegui falar com o servidor. Confere a internet/endereço e tenta de novo.",false);}
+      :"⚠ Chat indisponível agora para conferir o código. Não salvei — confira a internet ou fale com a equipe.",false);}
   chatSend.disabled=false;chatInput.focus();
 });
 window.__bombomChat={open:()=>{chatBox.classList.add("show");document.body.classList.add("chat-open");resize();fit();},health:chatHealth,
