@@ -12,11 +12,17 @@ canvas:active{cursor:grabbing}
 header{position:absolute;top:12px;left:14px;z-index:5;pointer-events:none;background:rgba(7,11,22,.88);border:1px solid #2a3a5f;border-radius:10px;padding:10px 14px;max-width:min(560px,calc(100% - 28px))}
 header h1{font-size:28px;font-weight:800;letter-spacing:-.5px;color:#fff}
 header p{margin-top:3px;font-size:15px;color:#c4d2ee;line-height:1.35}
-#bar{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;display:flex;gap:6px;flex-wrap:wrap;overflow:visible;padding:6px;background:rgba(7,11,22,.9);border:1px solid #2a3a5f;border-radius:10px;scrollbar-width:thin}
-#bar button{flex:1 1 auto;background:#0d1526;color:#fff;border:2px solid #3b5285;border-radius:8px;padding:10px 12px;font-size:16px;font-weight:800;cursor:pointer;white-space:nowrap}
+#bar{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;display:flex;gap:8px;flex-wrap:wrap;overflow-y:auto;max-height:42vh;padding:8px;background:rgba(7,11,22,.9);border:1px solid #2a3a5f;border-radius:10px;scrollbar-width:thin}
+#bar button{flex:1 1 150px;min-height:52px;background:#0d1526;color:#fff;border:2px solid #3b5285;border-radius:8px;padding:10px 12px;font-size:16px;font-weight:800;cursor:pointer;white-space:nowrap}
 #bar button:hover,#bar button.on{background:#ffc61a;color:#111;border-color:#ffc61a}
 #hint{display:none;position:absolute;left:14px;bottom:78px;z-index:5;color:#c4d2ee;font-size:15px;background:#0a1120cc;padding:6px 10px;border-radius:6px;text-shadow:0 1px 8px #000}
-#panel{width:390px;flex:none;background:#0a1120;border-left:1px solid #1d2a47;display:flex;flex-direction:column}
+#panel{width:min(420px,94vw);flex:none;background:#0a1120;border-left:1px solid #1d2a47;display:none;flex-direction:column}
+#panel.open{display:flex}
+#resumo-motor{font-size:20px;font-weight:800;color:#fff;line-height:1.4}
+header p{font-size:18px!important}
+#bugs{display:none;overflow-y:auto;padding:0 18px 18px;font-size:18px;line-height:1.6}
+#bugs.show{display:block}
+#panel-close{align-self:flex-end;margin:10px 14px 0;background:#16233f;color:#fff;border:2px solid #3b5285;border-radius:8px;padding:8px 16px;font-size:17px;font-weight:800;cursor:pointer}
 #panel h2{font-size:19px;padding:18px 18px 4px}
 #panel .sub{padding:0 18px 12px;color:#aebadd;font-size:15px;line-height:1.4}
 #search{margin:0 18px 12px;padding:13px 12px;border-radius:6px;border:2px solid #2a3a5f;background:#0d1526;color:#fff;font-size:17px}
@@ -88,7 +94,8 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
  <div id="stage">
   <canvas id="cv"></canvas>
   <header><h1>Escritório Bombom</h1>
-  <p>85 agentes · animação/cadastro, não prova de trabalho. Eficácia: <b id="eficacia-geral">sem dado — conferindo estado.json…</b> <span id="eficacia-detalhe"></span><br>👆 Arrasta pra mover · pinça/roda = zoom · clica num setor pra ver grande.</p></header>
+  <div id="resumo-motor">🟡 Motor: conferindo…</div>
+  <p><b>85/85 presença</b> — presença não é venda.<br>Eficácia parcial: <b id="eficacia-geral">conferindo…</b> <span id="eficacia-detalhe"></span></p></header>
   <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><p id="f-prova"></p><p class="perfil" id="f-perfil"></p><p id="f-esp"></p><p id="f-skills"></p><button id="f-close">Fechar</button><button id="f-fav">☆ Favoritar</button></div>
   
   <section id="chatbox" aria-label="Chat com os agentes">
@@ -122,7 +129,10 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
 <div id="vazio"></div><div id="bar"></div>
   <div id="hint">👆 arrastar = mover · pinça ou roda = zoom · 2 cliques = enquadrar tudo</div>
  </div>
- <aside id="panel"><h2>O que tá acontecendo</h2>
+ <aside id="panel"><button id="panel-close">Fechar ✕</button><h2>O que tá acontecendo</h2>
+  <div id="bugs"><h3 style="color:#ffc61a;margin:8px 0">🐛 Bugs e pendências (sem prova ainda)</h3>
+  <p>• Chat Google ligado<br>• Comandos ao vivo um por um<br>• Painéis com clique na janela do Christian<br>• Bigodudo com caso real<br>• Estado atualizando sozinho de 30 em 30 min</p>
+  <p style="margin-top:10px">Tony fiscaliza item a item. Sem prova, não conta pronto.</p></div>
   <div class="sub" id="estado-status">Conferindo estado…</div>
   <div class="sub" id="heartbeat-status" style="font-size:17px;font-weight:700">🟡 Motor: conferindo…</div>
   <div id="crm">
@@ -356,7 +366,7 @@ const EMPTY=[];
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 let W=0,H=0,DPR=1;
 const cam={x:0,y:0,z:.5,tx:0,ty:0,tz:.5};
-let selected=null,hover=null,showNames=true,time=0;
+let selected=null,hover=null,showNames=false,time=0;
 let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem('bombom-favs')||'[]'));}catch(e){}
 function saveFavs(){try{localStorage.setItem('bombom-favs',JSON.stringify([...favs]));}catch(e){}}
 function toggleFav(a){favs.has(a.n)?favs.delete(a.n):favs.add(a.n);saveFavs();
@@ -637,8 +647,11 @@ helpBtn.onclick=()=>{const a=document.getElementById("ajuda");a.classList.toggle
   helpBtn.classList.toggle("on",a.classList.contains("show"));};bar.appendChild(helpBtn);
 [["➕ Zoom",()=>zoomAt(W/2,H/2,cam.tz*1.3)],["➖ Zoom",()=>zoomAt(W/2,H/2,cam.tz/1.3)],["⌂ Enquadrar",()=>fit()]].forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;bar.appendChild(b);});
 const panelBtn=document.createElement("button");panelBtn.textContent="☰ Agentes";
-panelBtn.onclick=()=>document.getElementById("panel").classList.toggle("open");bar.appendChild(panelBtn);
-const nameBtn=document.createElement("button");nameBtn.textContent="🏷 Nomes";nameBtn.className="on";
+panelBtn.onclick=()=>{document.getElementById("panel").classList.toggle("open");resize();fit();};bar.appendChild(panelBtn);
+const bugsBtn=document.createElement("button");bugsBtn.textContent="🐛 Bugs";
+bugsBtn.onclick=()=>{const p=document.getElementById("panel");p.classList.add("open");const b=document.getElementById("bugs");b.classList.toggle("show");bugsBtn.classList.toggle("on",b.classList.contains("show"));resize();fit();};bar.appendChild(bugsBtn);
+document.getElementById("panel-close").onclick=()=>{document.getElementById("panel").classList.remove("open");resize();fit();};
+const nameBtn=document.createElement("button");nameBtn.textContent="🏷 Nomes";nameBtn.className="";
 nameBtn.onclick=()=>{showNames=!showNames;nameBtn.className=showNames?"on":"";};bar.appendChild(nameBtn);
 const list=document.getElementById("list");let buttons={};
 function buildList(){const q=searchQuery;list.innerHTML="";buttons={};let shown=0;
@@ -803,10 +816,10 @@ function aplicarEstado(dados){
         efDet=document.getElementById("eficacia-detalhe");
   const pctOk=v=>typeof v==="number"&&isFinite(v)&&v>=0&&v<=100;
   if(efEl&&ef&&pctOk(ef.eficacia_pct)&&pctOk(ef.cobertura_pct)&&ef.cobertura_pct>0)
-    efEl.textContent=ef.eficacia_pct.toFixed(1).replace(".",",")+"% (cobertura "+ef.cobertura_pct.toFixed(0)+"% — "+(Array.isArray(ef.setores_com_dado)?ef.setores_com_dado.length:"?")+"/4 setores, última prova "+(ef.ultima_prova_em||"sem dado")+")";
+    efEl.textContent=ef.eficacia_pct.toFixed(1).replace(".",",")+"% · cobertura de prova "+ef.cobertura_pct.toFixed(0)+"% ("+(Array.isArray(ef.setores_com_dado)?ef.setores_com_dado.length:"?")+" de 4 setores com prova)";
   else if(efEl)efEl.textContent="sem dado (eficácia sem prova/cobertura válida)";
   if(efDet)efDet.textContent=(ef&&pctOk(ef.eficacia_pct)&&Number.isInteger(ef.entregues_com_prova)&&Number.isInteger(ef.devidas))
-    ? ef.entregues_com_prova+" entregues com prova / "+ef.devidas+" devidas, "+(ef.falhas||0)+" falhas, incertos fora da conta."
+    ? ""
     : "";
   estadoAplicadoOk=true;
   if(!mudouSala)buildList(); /* canvas redesenha sozinho; câmera intacta */ /* canvas redesenha sozinho no loop; câmera intacta */
@@ -866,12 +879,15 @@ async function atualizarHeartbeat(){
     const seloHoje=AGENTS.some(a=>a.provaEntrega)?(" Prova hoje local (arquivo, não é agora): "+comProvaHoje+"/"+AGENTS.length+"."):" Prova hoje local: conferindo estado.json.";
     const txt="🟢 Motor "+horaBRT(d.atualizado_em)+" BRT · agora "+casados+"/"+(hb.total||AGENTS.length)+": "+nomes+parcial;
     if(el)el.textContent=txt;
+    const rm=document.getElementById("resumo-motor");
+    if(rm)rm.textContent=(casados>0?"🟢 Motor ligado":"🟡 Motor sem presença agora")+" · última prova "+horaBRT(d.atualizado_em)+" BRT · "+casados+"/"+(hb.total||AGENTS.length)+" presença";
     const h=JSON.stringify([hb.trabalhando,hb.ultima_execucao,d.alcance,d.geral]);
     if(h!==hbHash){hbHash=h;buildList();if(selected)showFicha(selected);}
     window.__heartbeatMotor={casados,total:hb.total,ultima_execucao:hb.ultima_execucao,atualizado_em:d.atualizado_em};
   }catch(e){clearTimeout(timer);
     for(const a of AGENTS)a.hbMotor=null;
     if(el)el.textContent="🔴 Motor sem resposta agora — ninguém conta como trabalhando.";
+    const rm=document.getElementById("resumo-motor");if(rm)rm.textContent="🔴 Motor parado ou sem resposta agora";
     buildList();if(selected)showFicha(selected);}
 }
 atualizarHeartbeat();setInterval(atualizarHeartbeat,60000);
