@@ -124,6 +124,7 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
  <aside id="panel"><h2>O que tá acontecendo</h2>
   <div class="sub" id="estado-status">Estado embutido de 21/12/2026 + animação simulada. Não é telemetria ao vivo. Conferindo estado.json…</div>
   <div class="sub" id="heartbeat-status" style="font-size:17px;font-weight:700">🟡 Heartbeat do motor: conferindo fonte real… Bonequinho é desenho; trabalhando só conta com prova recente datada.</div>
+  <div id="industria-barras" style="font-size:16px;line-height:1.5;margin:8px 0">🏭 Barra da indústria: conferindo fonte real… (entrega conferida pelo Bigodudo, não é venda)</div>
   <div id="crm">
   <div class="sub" id="crm-coleta" data-coleta="2026-12-27" style="padding:0">Coleta real do CRM em <b>27/12/2026</b> (crm/RELATORIO.md) — foto do dia, não telemetria ao vivo; conferir CRM antes de usar. Número ausente = fonte indisponível, nunca inventado.</div>
   <div class="tot">
@@ -826,7 +827,22 @@ async function atualizarHeartbeat(){
       ", view "+(d.alcance?d.alcance.views:"sem dado")+", tarefas "+(d.tarefas?d.tarefas.feitas:"sem dado")+
       " (janela ultimas 400, nao historico)."+parcial+" Bonequinho e desenho; selo verde so com prova datada.";
     if(el)el.textContent=txt;
-    const h=JSON.stringify([hb.trabalhando,hb.ultima_execucao,d.alcance,d.geral]);
+    const barrasEl=document.getElementById("industria-barras");
+    const ind=d.industria||hb.industria;
+    if(barrasEl&&ind&&ind.empresa&&ind.setores){
+      const barra=(rotulo,b)=>{const pct=Math.max(0,Math.min(100,Number(b.pct)||0));
+        return "<div style='margin:3px 0'><b>"+rotulo+"</b> "+b.passaram+"/"+b.total+" ("+String(pct).replace(".",",")+"%)"+
+        "<div style='background:#333;border-radius:6px;height:14px;overflow:hidden'><div style='height:14px;width:"+pct+"%;background:"+(pct>=100?"#35d07f":pct>=50?"#ffc61a":"#f87171")+"'></div></div></div>";};
+      barrasEl.innerHTML="<b>🏭 Barra da indústria — entrega própria por setor conferida pelo Bigodudo (30 min, não é venda/clique):</b>"+
+        barra("Empresa inteira",ind.empresa)+
+        Object.entries(ind.setores).map(([setor,b])=>barra(setor,b)).join("");
+    } else if(barrasEl){
+      // fonte antiga sem industria: calcula da prova recente por setor, sem inventar
+      const setores=hb.setores||{};
+      barrasEl.innerHTML="<b>🏭 Barra da indústria (prova recente por setor, fonte sem barra pronta):</b> "+
+        Object.entries(setores).map(([setor,v])=>setor+" "+v.trabalhando+"/"+v.total).join(" · ");
+    }
+    const h=JSON.stringify([hb.trabalhando,hb.ultima_execucao,d.alcance,d.geral,d.industria]);
     if(h!==hbHash){hbHash=h;buildList();if(selected)showFicha(selected);}
     window.__heartbeatMotor={casados,total:hb.total,ultima_execucao:hb.ultima_execucao,atualizado_em:d.atualizado_em};
   }catch(e){clearTimeout(timer);
