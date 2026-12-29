@@ -92,7 +92,8 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
 .painel-barra button{flex:none;min-width:52px;min-height:44px;font-size:20px;font-weight:900;background:#ffc61a;color:#111;border:0;border-radius:8px;cursor:pointer;padding:6px 12px}
 .painel-minimizado{height:auto!important;max-height:none!important}
 .painel-minimizado>*:not(.painel-barra){display:none!important}
-#panel{position:relative}
+@media(min-width:821px){#panel{position:relative}}
+body.chat-open:has(#chatbox.painel-minimizado) #stage{margin-right:0}
 #panel .painel-barra{border-radius:0}
 #panel.painel-minimizado{width:76px!important}
 #panel.painel-minimizado .painel-titulo,#panel.painel-minimizado .painel-dica{display:none}
@@ -687,6 +688,7 @@ cv.addEventListener("wheel",e=>{e.preventDefault();
   const nz=Math.max(.28,Math.min(2.2,cam.tz*(e.deltaY<0?1.12:.89)));
   cam.tx=mx-(mx-cam.tx)*(nz/cam.tz);cam.ty=my-(my-cam.ty)*(nz/cam.tz);cam.tz=nz;},{passive:false});
 window.addEventListener("resize",()=>{resize();if(!selected)fit();});
+if(window.ResizeObserver)new ResizeObserver(()=>resize()).observe(cv.parentElement);
 resize();fit();cam.x=cam.tx;cam.y=cam.ty;cam.z=cam.tz;buildList();
 /* um único loop, delta limitado, máquina de estados por agente */
 let last=performance.now(),transitions=0;
@@ -835,6 +837,8 @@ async function atualizarHeartbeat(){
     clearTimeout(timer);if(!r.ok)throw new Error("HTTP "+r.status);
     const d=await r.json(),hb=d&&d.heartbeat;
     if(!hb||!Array.isArray(hb.trabalhando))throw new Error("sem heartbeat");
+    const idadeMin=(Date.now()-new Date(hb.ultima_execucao||"").getTime())/60000;
+    if(!(idadeMin<=40&&idadeMin>=-10))throw new Error("motor sem rodada recente, última: "+horaBRT(hb.ultima_execucao));
     const porN=new Map((Array.isArray(hb.agentes)?hb.agentes:hb.trabalhando).filter(x=>x&&x.n).map(x=>[x.n,x]));
     const porNome=new Map(hb.trabalhando.filter(x=>x&&typeof x.nome==="string").map(x=>[x.nome,x]));
     let casados=0;
@@ -852,9 +856,10 @@ async function atualizarHeartbeat(){
     if(el)el.textContent=txt;
     const barrasEl=document.getElementById("industria-barras");
     const ind=d.industria||hb.industria;
+    const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
     if(barrasEl&&ind&&ind.empresa&&ind.setores){
       const barra=(rotulo,b)=>{const pct=Math.max(0,Math.min(100,Number(b.pct)||0));
-        return "<div class='ind-linha'><div class='ind-rotulo'><span><b>"+rotulo+"</b> "+b.passaram+"/"+b.total+"</span>"+
+        return "<div class='ind-linha'><div class='ind-rotulo'><span><b>"+esc(rotulo)+"</b> "+esc(b.passaram)+"/"+esc(b.total)+"</span>"+
         "<span class='ind-pct'>"+String(pct).replace(".",",")+"%</span></div>"+
         "<div class='ind-trilho'><div class='ind-preenche' style='width:"+pct+"%;background:"+(pct>=100?"#35d07f":pct>=50?"#ffc61a":"#f87171")+"'></div></div></div>";};
       barrasEl.innerHTML="<b>🏭 Barra da indústria (cobertura de prova, não eficiência de venda):</b> conta quantos agentes de cada setor entregaram a tarefinha do setor nos últimos 30 min e passaram no Bigodudo, de quantos agentes o setor tem (ex.: 15/15). Quem não entregou fica fora do número de cima, mas continua no total. Sem entrega = sem prova, não vira 100%. Barra cheia não é venda, clique nem view — esses ficam separados acima. Rodada: "+horaBRT(ind.em)+" BRT."+
@@ -864,13 +869,16 @@ async function atualizarHeartbeat(){
       // fonte antiga sem industria: calcula da prova recente por setor, sem inventar
       const setores=hb.setores||{};
       barrasEl.innerHTML="<b>🏭 Barra da indústria (prova recente por setor, fonte sem barra pronta):</b> "+
-        Object.entries(setores).map(([setor,v])=>setor+" "+v.trabalhando+"/"+v.total).join(" · ");
+        Object.entries(setores).map(([setor,v])=>esc(setor)+" "+esc(v.trabalhando)+"/"+esc(v.total)).join(" · ");
     }
     const h=JSON.stringify([hb.trabalhando,hb.ultima_execucao,d.alcance,d.geral,d.industria]);
     if(h!==hbHash){hbHash=h;buildList();if(selected)showFicha(selected);}
     window.__heartbeatMotor={casados,total:hb.total,ultima_execucao:hb.ultima_execucao,atualizado_em:d.atualizado_em};
   }catch(e){clearTimeout(timer);
     for(const a of AGENTS)a.hbMotor=null;
+    hbHash="";delete window.__heartbeatMotor;
+    const barraVelha=document.getElementById("industria-barras");
+    if(barraVelha)barraVelha.textContent="🏭 Barra da indústria: sem prova agora (motor sem resposta ou parado). Número antigo não é mostrado.";
     if(el)el.textContent="🔴 Sem telemetria do motor agora ("+e.message+") — ninguem conta como trabalhando sem prova. Bonequinho e desenho. Tento de novo em 60s.";
     buildList();if(selected)showFicha(selected);}
 }
@@ -899,7 +907,7 @@ function chatAdd(role,text,save){
   return d;
 }
 function chatWaiting(){
-  chatStatus.textContent="⏳ Chat aguardando ligar: falta publicar o servidor grátis na Cloudflare (1 vez). Abre o ⚙ aqui embaixo quando tiver o endereço.";
+  chatStatus.textContent="🔴 Chat desligado: falta ligar o login Google no servidor.";
 }
 async function chatHealth(){
   if(!chatApi()){chatWaiting();return false;}
@@ -907,8 +915,8 @@ async function chatHealth(){
     const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),6000);
     const r=await fetch(chatApi()+"/health",{signal:ctrl.signal});clearTimeout(timer);const d=await r.json();
     if(d.configurado){chatStatus.textContent="🔴 Chat desligado: só volta com Google autorizado, sem código.";return false;}
-    chatStatus.textContent="⏳ Servidor achado, mas ainda falta configurar chave/código nele.";return false;
-  }catch(e){chatStatus.textContent="🔴 Não achei o servidor nesse endereço. Confere o ⚙ aqui embaixo.";return false;}
+    chatStatus.textContent="🔴 Chat desligado: servidor respondeu, mas o login Google ainda não está ligado.";return false;
+  }catch(e){chatStatus.textContent="🔴 Chat desligado: o servidor não respondeu agora.";return false;}
 }
 const chatBtn=document.createElement("button");chatBtn.textContent="💬 Pedir pros agentes";
 chatBtn.style.background="#ffc61a";chatBtn.style.color="#111";chatBtn.style.borderColor="#ffc61a";
@@ -923,8 +931,7 @@ const _cc=document.getElementById("chat-clear");if(_cc)_cc.onclick=()=>{
   try{sessionStorage.removeItem("bombom-chat-history");localStorage.removeItem("bombom-chat-history");}catch(e){}};
 chatHistory.forEach(h=>chatAdd(h.role==="user"?"eu":"agentes",h.content,false));
 if(!chatHistory.length)chatAdd("agentes",
-  "Fala, Christian! Pede aqui ou usa comando: /cotacao /medo /preco /prompt /gancho /roteiro /legenda /plano. "+
-  "Eu entrego o texto pronto. Publicar post/story/vídeo continua precisando do Jarvis com a sua aprovação.",false);
+  "Chat desligado: nada aqui responde ainda. Ele só liga com o login Google do Christian, sem senha ou código.",false);
 document.getElementById("chat-form").addEventListener("submit",e=>{e.preventDefault();chatAdd("sistema","🔴 Chat desligado: só volta com Google autorizado, sem código pra colar.",false);});
 window.__bombomChat={open:()=>{chatBox.classList.add("show");document.body.classList.add("chat-open");resize();fit();},health:chatHealth,
   configured:()=>false};
@@ -970,7 +977,7 @@ function montar(id,titulo,dica,arrastar){
   if(arrastar==="mover"&&typeof st.left==="number"&&typeof st.top==="number"){
     el.style.left=limitar(st.left,0,Math.max(0,window.innerWidth-90))+"px";
     el.style.top=limitar(st.top,0,Math.max(0,window.innerHeight-60))+"px";
-    el.style.right="auto";
+    el.style.right="auto";el.style.bottom="auto";
   }
   var arrastando=null;
   barra.addEventListener("pointerdown",function(ev){
@@ -991,7 +998,7 @@ function montar(id,titulo,dica,arrastar){
       var maxL=Math.max(0,pai.width-90),maxT=Math.max(0,pai.height-56);
       var left=limitar(arrastando.left-pai.left+dx,0,maxL);
       var top=limitar(arrastando.top-pai.top+dy,0,maxT);
-      el.style.left=left+"px";el.style.top=top+"px";el.style.right="auto";
+      el.style.left=left+"px";el.style.top=top+"px";el.style.right="auto";el.style.bottom="auto";
       st.left=left;st.top=top;
     }
     salvo[id]=st;
@@ -999,6 +1006,16 @@ function montar(id,titulo,dica,arrastar){
   function soltar(){if(arrastando){arrastando=null;salvo[id]=st;gravar();}}
   barra.addEventListener("pointerup",soltar);
   barra.addEventListener("pointercancel",soltar);
+  function reencaixar(){
+    if(arrastar!=="mover"||arrastando||!el.style.left||!el.offsetWidth)return;
+    var r=el.getBoundingClientRect();
+    var dx=Math.max(Math.min(0,window.innerWidth-r.right),-r.left);
+    var dy=Math.max(Math.min(0,window.innerHeight-r.bottom),-r.top);
+    if(dx)el.style.left=(parseFloat(el.style.left)||0)+dx+"px";
+    if(dy)el.style.top=(parseFloat(el.style.top)||0)+dy+"px";
+  }
+  window.addEventListener("resize",reencaixar);
+  if(window.ResizeObserver)new ResizeObserver(reencaixar).observe(el);
   paineis[id]={el:el,barra:barra,botao:btn,
     minimizado:function(){return el.classList.contains("painel-minimizado");},
     minimizar:function(){aplicarMin(true);},restaurar:function(){aplicarMin(false);}};
@@ -1015,7 +1032,7 @@ if(bar){
   reset.addEventListener("click",function(){
     salvo={};gravar();
     Object.keys(paineis).forEach(function(id){var p=paineis[id];p.restaurar();
-      p.el.style.left="";p.el.style.top="";p.el.style.right="";p.el.style.width="";});
+      p.el.style.left="";p.el.style.top="";p.el.style.right="";p.el.style.bottom="";p.el.style.width="";});
   });
   bar.appendChild(reset);
 }
