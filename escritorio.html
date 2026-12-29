@@ -12,16 +12,16 @@ canvas:active{cursor:grabbing}
 header{position:absolute;top:12px;left:14px;z-index:5;pointer-events:none;background:rgba(7,11,22,.88);border:1px solid #2a3a5f;border-radius:10px;padding:10px 14px;max-width:min(560px,calc(100% - 28px))}
 header h1{font-size:28px;font-weight:800;letter-spacing:-.5px;color:#fff}
 header p{margin-top:3px;font-size:15px;color:#c4d2ee;line-height:1.35}
-#bar{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:6px;background:rgba(7,11,22,.9);border:1px solid #2a3a5f;border-radius:10px;scrollbar-width:thin}
-#bar button{flex:none;background:#0d1526;color:#fff;border:2px solid #3b5285;border-radius:8px;padding:12px 16px;font-size:17px;font-weight:800;cursor:pointer;white-space:nowrap}
+#bar{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;display:flex;gap:6px;flex-wrap:wrap;overflow:visible;padding:6px;background:rgba(7,11,22,.9);border:1px solid #2a3a5f;border-radius:10px;scrollbar-width:thin}
+#bar button{flex:1 1 auto;background:#0d1526;color:#fff;border:2px solid #3b5285;border-radius:8px;padding:10px 12px;font-size:16px;font-weight:800;cursor:pointer;white-space:nowrap}
 #bar button:hover,#bar button.on{background:#ffc61a;color:#111;border-color:#ffc61a}
-#hint{position:absolute;left:14px;bottom:78px;z-index:5;color:#c4d2ee;font-size:15px;background:#0a1120cc;padding:6px 10px;border-radius:6px;text-shadow:0 1px 8px #000}
+#hint{display:none;position:absolute;left:14px;bottom:78px;z-index:5;color:#c4d2ee;font-size:15px;background:#0a1120cc;padding:6px 10px;border-radius:6px;text-shadow:0 1px 8px #000}
 #panel{width:390px;flex:none;background:#0a1120;border-left:1px solid #1d2a47;display:flex;flex-direction:column}
 #panel h2{font-size:19px;padding:18px 18px 4px}
 #panel .sub{padding:0 18px 12px;color:#aebadd;font-size:15px;line-height:1.4}
 #search{margin:0 18px 12px;padding:13px 12px;border-radius:6px;border:2px solid #2a3a5f;background:#0d1526;color:#fff;font-size:17px}
 #list{overflow-y:auto;padding:0 10px 16px}
-.room{margin:14px 8px 6px;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffc61a}
+.room{margin:16px 8px 6px;font-size:19px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffc61a}
 .agent{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;color:#e7edfb;padding:10px 8px;border-radius:6px;cursor:pointer;font-size:16px}
 .agent:hover,.agent.sel{background:#16233f}
 .dot{width:10px;height:10px;flex:none;margin-top:4px;background:#35d07f}
@@ -123,8 +123,8 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
   <div id="hint">👆 arrastar = mover · pinça ou roda = zoom · 2 cliques = enquadrar tudo</div>
  </div>
  <aside id="panel"><h2>O que tá acontecendo</h2>
-  <div class="sub" id="estado-status">Estado embutido de 21/12/2026 + animação simulada. Não é telemetria ao vivo. Conferindo estado.json…</div>
-  <div class="sub" id="heartbeat-status" style="font-size:17px;font-weight:700">🟡 Heartbeat do motor: conferindo fonte real… Bonequinho é desenho; trabalhando só conta com prova recente datada.</div>
+  <div class="sub" id="estado-status">Conferindo estado…</div>
+  <div class="sub" id="heartbeat-status" style="font-size:17px;font-weight:700">🟡 Motor: conferindo…</div>
   <div id="crm">
   <div class="sub" id="crm-coleta" data-coleta="2026-12-27" style="padding:0">Coleta real do CRM em <b>27/12/2026</b> (crm/RELATORIO.md) — foto do dia, não telemetria ao vivo; conferir CRM antes de usar. Número ausente = fonte indisponível, nunca inventado.</div>
   <div class="tot">
@@ -281,7 +281,7 @@ const SHORT={1:"CEO",2:"COO",3:"Estratégia",4:"Pesquisa",5:"CMO",6:"Growth",7:"
 25:"Concorrência",26:"Conversão",27:"Financeiro",28:"Porteiro · Qualidade",29:"Automação",
 30:"APIs",31:"Workflows",32:"Desenvolvedor",33:"Global Growth",34:"Montador · Editor",
 35:"Roteirista Pessoal",36:"Marketing · Calendário",37:"Aprendiz · Demanda",38:"Métricas",
-39:"Sentinela · Preço",40:"Cliques · UTM",41:"Editor de Shorts",42:"Tradutor ES/EN",43:"Compliance",44:"Checkout Cakto",45:"Comunidade VIP",46:"Parcerias",47:"On-chain",48:"Suporte 24h",49:"Backup",50:"Experimentos",51:"Prompt Claude",52:"Prompt ChatGPT",53:"Prompt Gemini",54:"💡 Sala de Ideias",55:"Gestor Tráfego",56:"Meta Ads",57:"Google Ads",58:"TikTok Ads",59:"Kwai Ads",60:"Qualidade · Bigodudo",61:"Anti-Alucinação",62:"Gastos · Orlando",63:"Ganhos · Marta",64:"Tokens · Rubens",65:"Despachante · Cida",66:"Links · Nilo",67:"Aprovação · Vera",68:"Views · Alcides",69:"Calendário · Estação",70:"Jurídico · Justo",71:"Meta · Ítalo",72:"YouTube · Yuri",73:"TikTok · Tales",74:"Shopee · Sônia",75:"Telegram · Tomás",76:"Cakto · Cássia",77:"Imposto · Baltazar",78:"Cinema · Cézar",79:"Edição · Mila",80:"Roteiro · Omar",81:"Voz · Lívia",82:"Legenda · Nina",83:"Capa · Hugo",84:"Áudio · Ari",85:"Mural · Lia"};
+39:"Sentinela · Preço",40:"Cliques · UTM",41:"Editor de Shorts",42:"Tradutor ES/EN",43:"Compliance",44:"Checkout Cakto",45:"Comunidade VIP",46:"Parcerias",47:"On-chain",48:"Suporte 24h",49:"Backup",50:"Experimentos",51:"Prompt Claude",52:"Prompt ChatGPT",53:"Prompt Gemini",54:"💡 Sala de Ideias",55:"Gestor Tráfego",56:"Meta Ads",57:"Google Ads",58:"TikTok Ads",59:"Kwai Ads",60:"Qualidade",61:"Anti-Alucinação",62:"Gastos · Orlando",63:"Ganhos · Marta",64:"Tokens · Rubens",65:"Despachante",66:"Links",67:"Aprovação",68:"Views",69:"Calendário",70:"Jurídico",71:"Meta",72:"YouTube",73:"TikTok",74:"Shopee",75:"Telegram",76:"Cakto",77:"Imposto",78:"Cinema",79:"Edição",80:"Roteiro",81:"Voz",82:"Legenda",83:"Capa",84:"Áudio",85:"Mural"};
 AGENTS.forEach(a=>a.short=SHORT[a.n]||a.name);
 /* skills por agente sincronizadas com agencia/memoria/estado.json em 21/12/2026
    (inclui as esp_* das especializacoes redistribuidas - industria/03) */
@@ -508,7 +508,7 @@ function label(a){
   const anchor=P(a.cellx+CELLW/2,a.celly+.3,2.55);
   const p=[anchor[0]*cam.z+cam.x,anchor[1]*cam.z+cam.y];
   const hot=a===selected||a===hover;
-  const rotulo=a.nomeProprio+' · '+a.short;
+  const curto=a.short.replace(' · '+a.nomeProprio,'').replace(a.nomeProprio+' · ','');const rotulo=curto&&curto!==a.nomeProprio?a.nomeProprio+' · '+curto:a.nomeProprio;
   ctx.font="800 "+(mode==='all'&&!searchQuery?13:16)+"px system-ui";
   const w=ctx.measureText(rotulo).width+30;
   const stagger=(mode==='all'&&!searchQuery)?(((Math.round(a.cellx/CELLW)+Math.round(a.celly/CELLH)*2)%5)-2)*18:((Math.round(a.cellx/CELLW))%3-1)*30; /* lote22: coluna vizinha em altura diferente = nome visivel (46/59 predio, 14/18 setor no teste) */
@@ -522,9 +522,9 @@ function label(a){
   ctx.beginPath();ctx.arc(lx+12,ly+14.5,5,0,7);ctx.fill();
   ctx.fillStyle=hot?"#111":"#fff";ctx.textAlign="center";
   ctx.fillText(rotulo,p[0]+7,ly+20);
-  ctx.font="700 12.5px system-ui";ctx.fillStyle=shade(sectorOf(a.room).wall,2.6);
+  ctx.font="800 15px system-ui";ctx.fillStyle="#fff";
   ctx.shadowColor="#000";ctx.shadowBlur=4;
-  ctx.fillText(a.room+" · sala "+a.n,p[0],ly+45);ctx.shadowBlur=0;
+  const stxt=a.room+" · sala "+a.n,sw=ctx.measureText(stxt).width+14;ctx.fillStyle="rgba(5,8,15,.88)";ctx.fillRect(p[0]-sw/2,ly+31,sw,21);ctx.fillStyle="#ffd94d";ctx.fillText(stxt,p[0],ly+46);ctx.shadowBlur=0;
 }
 function draw(t){
   ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -649,7 +649,7 @@ function buildList(){const q=searchQuery;list.innerHTML="";buttons={};let shown=
       const b=document.createElement("button");b.className="agent";
       b.innerHTML='<i class="dot'+(a.hbMotor?"":" off")+'"></i><div><b></b><span></span></div>';
       b.querySelector("b").textContent=(a.hbMotor?"🟢 ":"⚪ ")+a.nomeProprio+" · "+a.name;
-      b.querySelector("span").textContent=(a.hbMotor?("🟢 agora ≤30min · prova motor "+horaBRT(a.hbMotor.ultimo)+" BRT · "):"⚪ agora: sem prova recente do motor · ")+provaHojeLocal(a)+" · "+(a.perfil?"⭐ "+a.perfil.skill_especial+" · ":"")+a.task;
+      b.querySelector("span").textContent=(a.hbMotor?"🟢 trabalhando agora":"⚪ sem prova agora")+(a.perfil&&a.perfil.skill_especial?" · ⭐ "+a.perfil.skill_especial:"");
       b.onclick=()=>focusAgent(a);
       const st=document.createElement("button");st.className="star"+(favs.has(a.n)?" on":"");
       st.textContent=favs.has(a.n)?"★":"☆";st.title="Favoritar os mais trabalhadores";
@@ -824,14 +824,14 @@ async function atualizarEstado(){
     const hora=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
     const gerado=window.__estadoGeradoEm||"",idadeH=gerado?(Date.now()-new Date(gerado).getTime())/36e5:NaN;
     const selo=!gerado?" ⚠️ SEM DATA no estado.json — tratar como foto velha.":(idadeH>24||idadeH<-1?" ⚠️ FOTO VELHA: estado gerado há "+Math.floor(idadeH)+"h — não é dado de agora.":"");
-    estadoMsg("Leitura às "+hora+" · estado.json gerado em "+(gerado||"sem data")+" (confere de novo em 60s)."+selo+" Animação simulada — não é telemetria ao vivo.");
+    estadoMsg("Estado: "+(gerado||"sem data")+selo);
   }catch(e){clearTimeout(timer);
     if(estadoAplicadoOk){
-      estadoMsg("⚠️ estado.json não respondeu agora — mostrando o último estado conferido ("+(window.__estadoGeradoEm||"sem data")+"), pode estar velho; tento de novo em 60s. Animação simulada — não é telemetria ao vivo.");
+      estadoMsg("⚠️ Estado não respondeu — mostrando o último conferido.");
     }else{
       const efEl=document.getElementById("eficacia-geral");
       if(efEl)efEl.textContent="sem dado — estado.json não respondeu";
-      estadoMsg("Estado embutido de 21/12/2026 (estado.json ao lado não respondeu agora; tento de novo em 60s). Animação simulada — não é telemetria ao vivo.");
+      estadoMsg("⚠️ Estado não respondeu agora.");
     }
   }
 }
@@ -864,18 +864,14 @@ async function atualizarHeartbeat(){
     const parcial=d.geral_parcial?(" ⚠️ PARCIAL cobertura "+d.cobertura_pct+"% ("+d.setores_com_dado+"/"+d.setores_total+" setores), geral "+d.geral+"% nao e empresa toda."):"";
     const comProvaHoje=AGENTS.filter(a=>provaHojeLocal(a).startsWith("🟡")).length;
     const seloHoje=AGENTS.some(a=>a.provaEntrega)?(" Prova hoje local (arquivo, não é agora): "+comProvaHoje+"/"+AGENTS.length+"."):" Prova hoje local: conferindo estado.json.";
-    const txt="🟢 Motor ao vivo "+horaBRT(d.atualizado_em)+" BRT: agora (≤30 min) "+casados+"/"+(hb.total||AGENTS.length)+
-      " com prova recente: "+nomes+"."+seloHoje+" Ociosos/sem prova recente: "+(hb.ociosos!=null?hb.ociosos:(AGENTS.length-casados))+
-      ". Ultima execucao do motor: "+horaBRT(hb.ultima_execucao)+" BRT. Clique "+(d.alcance?d.alcance.cliques:"sem dado")+
-      ", view "+(d.alcance?d.alcance.views:"sem dado")+", tarefas "+(d.tarefas?d.tarefas.feitas:"sem dado")+
-      " (janela ultimas 400, nao historico)."+parcial+" Bonequinho e desenho; selo verde so com prova datada.";
+    const txt="🟢 Motor "+horaBRT(d.atualizado_em)+" BRT · agora "+casados+"/"+(hb.total||AGENTS.length)+": "+nomes+parcial;
     if(el)el.textContent=txt;
     const h=JSON.stringify([hb.trabalhando,hb.ultima_execucao,d.alcance,d.geral]);
     if(h!==hbHash){hbHash=h;buildList();if(selected)showFicha(selected);}
     window.__heartbeatMotor={casados,total:hb.total,ultima_execucao:hb.ultima_execucao,atualizado_em:d.atualizado_em};
   }catch(e){clearTimeout(timer);
     for(const a of AGENTS)a.hbMotor=null;
-    if(el)el.textContent="🔴 Sem telemetria do motor agora ("+e.message+") — ninguem conta como trabalhando sem prova. Bonequinho e desenho. Tento de novo em 60s.";
+    if(el)el.textContent="🔴 Motor sem resposta agora — ninguém conta como trabalhando.";
     buildList();if(selected)showFicha(selected);}
 }
 atualizarHeartbeat();setInterval(atualizarHeartbeat,60000);
