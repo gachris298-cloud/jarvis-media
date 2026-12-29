@@ -580,7 +580,12 @@ function showFicha(a){const f=document.getElementById("ficha");f.classList.add("
   document.getElementById("f-act").textContent="Animação (cadastro, não prova): "+ACTION_LABEL[a.action]+".";
   document.getElementById("f-prova").textContent="Prova de entrega: "+(a.provaEntrega||"sem dado")+
     " · Heartbeat cadastro: "+(a.heartbeat||"sem dado")+" · Eficácia: "+(a.eficaciaAgente||"sem-dado")+
-    " · Motor agora: "+(a.hbMotor?("🟢 trabalhando, prova "+horaBRT(a.hbMotor.ultimo)+" BRT"):"⚪ sem prova recente do motor (não conta como trabalhando)");
+    " · Motor agora: "+(a.hbMotor?("🟢 trabalhando, prova "+horaBRT(a.hbMotor.ultimo)+" BRT"+
+      (a.hbMotor.tarefa?". Tarefa pequena: "+a.hbMotor.tarefa:"")+
+      (a.hbMotor.entrega?". Entrega: "+a.hbMotor.entrega:"")+
+      (a.hbMotor.bigodudo?". Bigodudo conferiu: "+a.hbMotor.bigodudo+".":""))
+      :("⚪ sem prova recente do motor (não conta como trabalhando)"+
+        (a.hbUltimo?". Última prova: "+horaBRT(a.hbUltimo)+" BRT.":"")));
   document.getElementById("f-perfil").textContent=a.perfil
     ?"⭐ Skill especial: "+a.perfil.skill_especial+"\n🧭 Referência: "+a.perfil.referencia+" — "+a.perfil.referencia_tecnica+"\n📈 Nível: "+a.perfil.nivel:"";
   document.getElementById("f-esp").textContent="Especialização: "+espTexto(a)+
@@ -629,7 +634,7 @@ function buildList(){const q=searchQuery;list.innerHTML="";buttons={};let shown=
       const b=document.createElement("button");b.className="agent";
       b.innerHTML='<i class="dot'+(a.hbMotor?"":" off")+'"></i><div><b></b><span></span></div>';
       b.querySelector("b").textContent=(a.hbMotor?"🟢 ":"⚪ ")+a.nomeProprio+" · "+a.name;
-      b.querySelector("span").textContent=(a.hbMotor?("trabalhando agora · prova "+horaBRT(a.hbMotor.ultimo)+" BRT · "):"sem prova recente do motor · ")+(a.perfil?"⭐ "+a.perfil.skill_especial+" · ":"")+a.task;
+      b.querySelector("span").textContent=(a.hbMotor?("trabalhando agora · prova "+horaBRT(a.hbMotor.ultimo)+" BRT"+(a.hbMotor.tarefa?" · "+a.hbMotor.tarefa:"")+" · "):"sem prova recente do motor · ")+(a.perfil?"⭐ "+a.perfil.skill_especial+" · ":"")+a.task;
       b.onclick=()=>focusAgent(a);
       const st=document.createElement("button");st.className="star"+(favs.has(a.n)?" on":"");
       st.textContent=favs.has(a.n)?"★":"☆";st.title="Favoritar os mais trabalhadores";
@@ -806,13 +811,17 @@ async function atualizarHeartbeat(){
     clearTimeout(timer);if(!r.ok)throw new Error("HTTP "+r.status);
     const d=await r.json(),hb=d&&d.heartbeat;
     if(!hb||!Array.isArray(hb.trabalhando))throw new Error("sem heartbeat");
+    const porN=new Map((Array.isArray(hb.agentes)?hb.agentes:hb.trabalhando).filter(x=>x&&x.n).map(x=>[x.n,x]));
     const porNome=new Map(hb.trabalhando.filter(x=>x&&typeof x.nome==="string").map(x=>[x.nome,x]));
     let casados=0;
-    for(const a of AGENTS){a.hbMotor=porNome.get(a.nomeProprio)||null;if(a.hbMotor)casados++;}
-    const nomes=hb.trabalhando.map(x=>x.nome+" ("+horaBRT(x.ultimo)+" BRT)").join(", ")||"nenhum";
+    for(const a of AGENTS){const r=porN.get(a.n)||null;a.hbUltimo=r?r.ultimo:null;
+      a.hbMotor=(r&&r.recente)?r:(porNome.get(a.nomeProprio)||null);if(a.hbMotor)casados++;}
+    const nomes=hb.trabalhando.length>12
+      ?(hb.rodada_prova85?("rodada das "+horaBRT(hb.rodada_prova85.em)+" BRT, "+hb.rodada_prova85.passaram+"/"+hb.rodada_prova85.total+" passaram no Bigodudo; nome, tarefa e entrega de cada um na lista e na ficha"):"lista e ficha mostram nome, tarefa e entrega de cada um")
+      :(hb.trabalhando.map(x=>x.nome+" ("+horaBRT(x.ultimo)+" BRT)").join(", ")||"nenhum");
     const parcial=d.geral_parcial?(" ⚠️ PARCIAL cobertura "+d.cobertura_pct+"% ("+d.setores_com_dado+"/"+d.setores_total+" setores), geral "+d.geral+"% nao e empresa toda."):"";
     const txt="🟢 Motor ao vivo "+horaBRT(d.atualizado_em)+" BRT: trabalhando agora "+casados+"/"+(hb.total||AGENTS.length)+
-      " com prova recente: "+nomes+". Ociosos/sem prova recente: "+(hb.ociosos!=null?hb.ociosos:(AGENTS.length-casados))+
+      " com prova recente (tarefa pequena conferida pelo Bigodudo, janela 30 min): "+nomes+". Ociosos/sem prova recente: "+(hb.ociosos!=null?hb.ociosos:(AGENTS.length-casados))+
       ". Ultima execucao do motor: "+horaBRT(hb.ultima_execucao)+" BRT. Clique "+(d.alcance?d.alcance.cliques:"sem dado")+
       ", view "+(d.alcance?d.alcance.views:"sem dado")+", tarefas "+(d.tarefas?d.tarefas.feitas:"sem dado")+
       " (janela ultimas 400, nao historico)."+parcial+" Bonequinho e desenho; selo verde so com prova datada.";
