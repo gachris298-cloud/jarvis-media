@@ -130,11 +130,12 @@ body.chat-open:has(#chatbox.painel-minimizado) #stage{margin-right:0}
      <button type="button">/plano vender o VIP</button>
      <button type="button">/prompt claude </button><button type="button">/prompt chatgpt </button><button type="button">/prompt gemini </button><button type="button">/ideia </button><button type="button">/trafego </button><button type="button" data-send="/ajuda">/ajuda</button>
    </div>
+   <div id="chat-google"></div>
    <form id="chat-form">
      <textarea disabled id="chat-input" rows="2" maxlength="2000" placeholder="Pede em português normal, Christian…"></textarea>
-     <button id="chat-send" type="submit" disabled>Desligado</button>
+     <button id="chat-send" type="submit" disabled>Entrar primeiro</button>
    </form>
-   <p id="chat-config">🔴 Chat desligado por enquanto. Ele só volta entrando com o Google autorizado do Christian, sem código pra colar.</p>
+   <p id="chat-config">Chat só com o login Google do Christian, sem senha nem código pra colar.</p>
   </section>
   <div id="ajuda"><h3>Como usar o escritório</h3>
 <p>🏢 <b>Prédio todo</b> vê os 85 agentes. Clique num <b>setor</b> pra ver só ele, grande.</p>
@@ -202,6 +203,7 @@ body.chat-open:has(#chatbox.painel-minimizado) #stage{margin-right:0}
   <div id="list"></div>
  </aside>
 </div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 "use strict";
 /* Escritório Bombom — estilo da referência do Christian (Claude):
@@ -886,8 +888,8 @@ atualizarHeartbeat();setInterval(atualizarHeartbeat,60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)atualizarHeartbeat();});
 
 /* ===== Chat com os agentes (backend seguro, sem chave no navegador) =====
-   A página pública guarda só: endereço do Worker + código de acesso do
-   Christian (sessionStorage, lote7/12). GEMINI/GROQ ficam como Secret no Cloudflare. */
+   Login Google (29/12/2026): token só na memória desta aba, nunca gravado.
+   Endereço do Worker é fixo. Chaves de IA ficam como Secret no Cloudflare. */
 const chatBox=document.getElementById("chatbox"),chatMsgs=document.getElementById("chat-msgs"),
 chatStatus=document.getElementById("chat-status"),chatInput=document.getElementById("chat-input"),
 chatSend=document.getElementById("chat-send");
@@ -906,24 +908,45 @@ function chatAdd(role,text,save){
     try{sessionStorage.setItem("bombom-chat-history",JSON.stringify(chatHistory));}catch(e){}}
   return d;
 }
-function chatWaiting(){
-  chatStatus.textContent="🔴 Chat desligado: falta ligar o login Google no servidor.";
+let chatToken=null; /* só memória, nunca session/localStorage */
+function chatTrava(msg){
+  chatToken=null;chatInput.disabled=true;chatSend.disabled=true;chatSend.textContent="Entrar primeiro";
+  document.querySelectorAll("#chat-quick button").forEach(b=>b.disabled=true);
+  if(msg)chatStatus.textContent=msg;
+}
+function chatLibera(){
+  chatInput.disabled=false;chatSend.disabled=false;chatSend.textContent="Enviar";
+  document.querySelectorAll("#chat-quick button").forEach(b=>b.disabled=false);
+  chatStatus.textContent="🟢 Entrou com o Google. Pode pedir pros agentes.";
 }
 async function chatHealth(){
-  if(!chatApi()){chatWaiting();return false;}
   try{
     const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),6000);
-    const r=await fetch(chatApi()+"/health",{signal:ctrl.signal});clearTimeout(timer);const d=await r.json();
-    if(d.configurado){chatStatus.textContent="🔴 Chat desligado: só volta com Google autorizado, sem código.";return false;}
-    chatStatus.textContent="🔴 Chat desligado: servidor respondeu, mas o login Google ainda não está ligado.";return false;
-  }catch(e){chatStatus.textContent="🔴 Chat desligado: o servidor não respondeu agora.";return false;}
+    const r=await fetch(chatApi()+"/chat-config",{signal:ctrl.signal});clearTimeout(timer);
+    const d=await r.json();
+    if(!d.ligado||!d.client_id){chatTrava("🔴 Chat desligado: falta ligar o login Google no servidor.");return false;}
+    if(chatToken){chatStatus.textContent="🟢 Entrou com o Google. Pode pedir pros agentes.";return true;}
+    chatStatus.textContent="Chat pronto: toca em Entrar com o Google.";
+    const alvo=document.getElementById("chat-google");
+    const montar=()=>{
+      if(!window.google||!google.accounts||!google.accounts.id)return false;
+      google.accounts.id.initialize({client_id:d.client_id,callback:resp=>{
+        if(resp&&resp.credential){chatToken=resp.credential;chatLibera();chatInput.focus();}
+        else chatTrava("🔴 Não entrou. Toca em Entrar com o Google de novo.");
+      }});
+      alvo.innerHTML="";google.accounts.id.renderButton(alvo,{theme:"outline",size:"large",text:"signin_with",locale:"pt-BR"});
+      return true;
+    };
+    if(!montar()){let tentativas=0;const iv=setInterval(()=>{if(montar()||++tentativas>20)clearInterval(iv);},300);}
+    return true;
+  }catch(e){chatTrava("🔴 Chat desligado: o servidor não respondeu agora.");return false;}
 }
 const chatBtn=document.createElement("button");chatBtn.textContent="💬 Pedir pros agentes";
 chatBtn.style.background="#ffc61a";chatBtn.style.color="#111";chatBtn.style.borderColor="#ffc61a";
 chatBtn.onclick=()=>{chatBox.classList.add("show");document.body.classList.add("chat-open");resize();fit();chatHealth();chatInput.focus();};
 bar.appendChild(chatBtn);
 document.getElementById("chat-close").onclick=()=>{chatBox.classList.remove("show");document.body.classList.remove("chat-open");resize();fit();};
-document.querySelectorAll("#chat-quick button").forEach(b=>{b.disabled=true;b.onclick=()=>{
+document.querySelectorAll("#chat-quick button").forEach(b=>{b.disabled=true;b.onclick=()=>{if(!chatToken)return;
   chatInput.value=b.dataset.send||b.textContent.trim();chatInput.focus();
   if(b.dataset.send)document.getElementById("chat-form").requestSubmit();};});
 const _cc=document.getElementById("chat-clear");if(_cc)_cc.onclick=()=>{
@@ -931,10 +954,26 @@ const _cc=document.getElementById("chat-clear");if(_cc)_cc.onclick=()=>{
   try{sessionStorage.removeItem("bombom-chat-history");localStorage.removeItem("bombom-chat-history");}catch(e){}};
 chatHistory.forEach(h=>chatAdd(h.role==="user"?"eu":"agentes",h.content,false));
 if(!chatHistory.length)chatAdd("agentes",
-  "Chat desligado: nada aqui responde ainda. Ele só liga com o login Google do Christian, sem senha ou código.",false);
-document.getElementById("chat-form").addEventListener("submit",e=>{e.preventDefault();chatAdd("sistema","🔴 Chat desligado: só volta com Google autorizado, sem código pra colar.",false);});
+  "Pra falar com os agentes, toca em Entrar com o Google. Sem senha nem código.",false);
+document.getElementById("chat-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const texto=chatInput.value.trim();if(!texto)return;
+  if(!chatToken){chatAdd("sistema","🔴 Entra com o Google primeiro.",false);return;}
+  chatInput.value="";chatAdd("eu",texto,true);chatSend.disabled=true;
+  try{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),35000);
+    const r=await fetch(chatApi()+"/chat",{method:"POST",signal:ctrl.signal,
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+chatToken},
+      body:JSON.stringify({message:texto,history:chatHistory.slice(0,-1)})});
+    clearTimeout(timer);
+    if(r.status===401){chatTrava("🔴 Sessão venceu ou conta não autorizada. Entra com o Google de novo.");chatHealth();return;}
+    const d=await r.json().catch(()=>({}));
+    chatAdd("agentes",d.reply||d.error||"O servidor respondeu sem texto.",true);
+  }catch(err){chatAdd("sistema","🔴 Não consegui falar com o servidor agora. Tenta de novo.",false);}
+  finally{if(chatToken)chatSend.disabled=false;}
+});
 window.__bombomChat={open:()=>{chatBox.classList.add("show");document.body.classList.add("chat-open");resize();fit();},health:chatHealth,
-  configured:()=>false};
+  configured:()=>Boolean(chatToken)};
 
 window.__bombom={AGENTS,SECTORS,ESP_LABEL,espTexto,draw,aplicarEstado,focusAgent,focusSector,fit,setMode,toggleFav,showFicha,get favs(){return favs},
   stats:()=>({agents:AGENTS.length,grid:[COLS,ROWS],empties:EMPTY.map(e=>e.kind),salinhas:visibleAgents.length,visible:visibleAgents.length,mode,cell:[CELLW,CELLH],favs:[...favs],sectors:SECTORS.length,transitions,
