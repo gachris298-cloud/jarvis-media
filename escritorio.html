@@ -781,7 +781,7 @@ function aplicarEstado(dados){
         efDet=document.getElementById("eficacia-detalhe");
   const pctOk=v=>typeof v==="number"&&isFinite(v)&&v>=0&&v<=100;
   if(efEl&&ef&&pctOk(ef.eficacia_pct)&&pctOk(ef.cobertura_pct)&&ef.cobertura_pct>0)
-    efEl.textContent=ef.eficacia_pct.toFixed(1).replace(".",",")+"% (cobertura "+ef.cobertura_pct.toFixed(0)+"% — "+(Array.isArray(ef.setores_com_dado)?ef.setores_com_dado.length:"?")+"/4 setores, última prova "+(ef.ultima_prova_em||"sem dado")+")";
+    efEl.textContent="foto datada "+(window.__estadoGeradoEm||"sem data")+": "+ef.eficacia_pct.toFixed(1).replace(".",",")+"% (cobertura "+ef.cobertura_pct.toFixed(0)+"% — "+(Array.isArray(ef.setores_com_dado)?ef.setores_com_dado.length:"?")+"/4 setores, última prova "+(ef.ultima_prova_em||"sem dado")+")";
   else if(efEl)efEl.textContent="sem dado (eficácia sem prova/cobertura válida)";
   if(efDet)efDet.textContent=(ef&&pctOk(ef.eficacia_pct)&&Number.isInteger(ef.entregues_com_prova)&&Number.isInteger(ef.devidas))
     ? ef.entregues_com_prova+" entregues com prova / "+ef.devidas+" devidas, "+(ef.falhas||0)+" falhas, incertos fora da conta."
@@ -801,7 +801,7 @@ async function atualizarEstado(){
     if(!aplicarEstado(await r.json()))throw new Error("formato inesperado");
     const hora=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
     const gerado=window.__estadoGeradoEm||"",idadeH=gerado?(Date.now()-new Date(gerado).getTime())/36e5:NaN;
-    const selo=!gerado?" ⚠️ SEM DATA no estado.json — tratar como foto velha.":(idadeH>24||idadeH<-1?" ⚠️ FOTO VELHA: estado gerado há "+Math.floor(idadeH)+"h — não é dado de agora.":"");
+    const selo=!gerado?" ⚠️ SEM DATA no estado.json — tratar como foto velha.":(idadeH>2||idadeH<-1?" ⚠️ CADASTRO VELHO: estado.json gerado há "+Math.floor(idadeH)+"h — é foto do cadastro, não é dado de agora; dado de agora é o motor ao vivo abaixo.":"");
     estadoMsg("Leitura às "+hora+" · estado.json gerado em "+(gerado||"sem data")+" (confere de novo em 60s)."+selo+" Animação simulada — não é telemetria ao vivo.");
   }catch(e){clearTimeout(timer);
     if(estadoAplicadoOk){
@@ -847,7 +847,7 @@ async function atualizarHeartbeat(){
     const txt="🟢 Motor ao vivo "+horaBRT(d.atualizado_em)+" BRT: trabalhando agora "+casados+"/"+(hb.total||AGENTS.length)+
       " com prova recente (tarefa pequena conferida pelo Bigodudo, janela 30 min): "+nomes+". Ociosos/sem prova recente: "+(hb.ociosos!=null?hb.ociosos:(AGENTS.length-casados))+
       ". Ultima execucao do motor: "+horaBRT(hb.ultima_execucao)+" BRT. Clique "+(d.alcance?d.alcance.cliques:"sem dado")+
-      ", view "+(d.alcance?d.alcance.views:"sem dado")+", tarefas "+(d.tarefas?d.tarefas.feitas:"sem dado")+
+      ", view "+(d.alcance?d.alcance.views:"sem dado")+", venda "+((d.metas&&d.metas.progresso&&(d.metas.progresso.find(m=>m.id==="venda")||{}).atual)!=null?d.metas.progresso.find(m=>m.id==="venda").atual:"sem dado")+" (clique, view e venda separados, fora da barra)"+", tarefas "+(d.tarefas?d.tarefas.feitas:"sem dado")+
       " (janela ultimas 400, nao historico)."+parcial+" Bonequinho e desenho; selo verde so com prova datada.";
     if(el)el.textContent=txt;
     const barrasEl=document.getElementById("industria-barras");
@@ -857,7 +857,7 @@ async function atualizarHeartbeat(){
         return "<div class='ind-linha'><div class='ind-rotulo'><span><b>"+rotulo+"</b> "+b.passaram+"/"+b.total+"</span>"+
         "<span class='ind-pct'>"+String(pct).replace(".",",")+"%</span></div>"+
         "<div class='ind-trilho'><div class='ind-preenche' style='width:"+pct+"%;background:"+(pct>=100?"#35d07f":pct>=50?"#ffc61a":"#f87171")+"'></div></div></div>";};
-      barrasEl.innerHTML="<b>🏭 Barra da indústria — entrega própria por setor conferida pelo Bigodudo (30 min, não é venda/clique):</b>"+
+      barrasEl.innerHTML="<b>🏭 Barra da indústria (cobertura de prova, não eficiência de venda):</b> conta quantos agentes de cada setor entregaram a tarefinha do setor nos últimos 30 min e passaram no Bigodudo, de quantos agentes o setor tem (ex.: 15/15). Quem não entregou fica fora do número de cima, mas continua no total. Sem entrega = sem prova, não vira 100%. Barra cheia não é venda, clique nem view — esses ficam separados acima. Rodada: "+horaBRT(ind.em)+" BRT."+
         barra("Empresa inteira",ind.empresa)+
         Object.entries(ind.setores).map(([setor,b])=>barra(setor,b)).join("");
     } else if(barrasEl){
