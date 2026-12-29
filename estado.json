@@ -1,8 +1,8 @@
 {
  "schema": "escritorio-estado-publico-v1",
- "atualizado_em": "2026-12-28T20:38:06-03:00",
- "gerado_em_brt": "2026-12-28T20:47:44-03:00",
- "nota": "85 cadastro local x 85 motor health; status animacao/cadastro, nao prova trabalho; eficacia por agente sem-dado salvo prova_entrega; eficacia geral local em eficacia_resumo (so devida com prova externa, % sempre com cobertura).",
+ "atualizado_em": "2026-12-29T11:45:30-03:00",
+ "gerado_em_brt": "2026-12-29T11:45:30-03:00",
+ "nota": "Cadastro/foto local de 2026-12-28T20:47:44-03:00 (agentes e eficacia_resumo, não é dado de agora) + motor_ao_vivo lido do Worker nesta geração. Status animacao/cadastro nao prova trabalho; prova e heartbeat/entrega datada do motor. % sempre com cobertura.",
  "eficacia_resumo": {
   "eficacia_pct": 81.8,
   "barra_pct": 81.8,
@@ -3586,5 +3586,27 @@
    "nivel_honesto": "identidade da fonte pública 23/12 + prova local de check 28/12 — NÃO prova entrega no motor/chat",
    "heartbeat_cadastro": "2026-12-28T20:38:06-03:00"
   }
- ]
+ ],
+ "cadastro_gerado_em_brt": "2026-12-28T20:47:44-03:00",
+ "motor_ao_vivo": {
+  "lido_em_brt": "2026-12-29T11:45:30-03:00",
+  "versao": "v3.17.0-chat-google-preparado",
+  "agentes": 85,
+  "configurado": false,
+  "heartbeat_ultima_execucao": "2026-12-29T14:30:59.000Z",
+  "trabalhando": 85,
+  "ociosos": 0,
+  "total": 85,
+  "eficacia_geral": 87.3,
+  "eficacia_rotulo": "⚠️ PARCIAL cobertura 25% (1/4 setores) — 87.3% nao e eficacia da empresa toda",
+  "cobertura_pct": 25,
+  "cliques": 4,
+  "views": 0,
+  "tarefas": {
+   "abertas": 51,
+   "feitas": 349,
+   "falhas": 0,
+   "janela": "ultimas 400 tarefas da fila (teto KV); total truncado nao e historico completo"
+  }
+ }
 }
