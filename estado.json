@@ -1,7 +1,7 @@
 {
  "schema": "escritorio-estado-publico-v1",
- "atualizado_em": "2026-12-29T14:06:25-03:00",
- "gerado_em_brt": "2026-12-29T14:06:25-03:00",
+ "atualizado_em": "2026-12-29T18:43:54-03:00",
+ "gerado_em_brt": "2026-12-29T18:43:54-03:00",
  "nota": "Cadastro/foto local de 2026-12-28T20:47:44-03:00 (agentes e eficacia_resumo, não é dado de agora) + motor_ao_vivo lido do Worker nesta geração. Status animacao/cadastro nao prova trabalho; prova e heartbeat/entrega datada do motor. % sempre com cobertura.",
  "eficacia_resumo": {
   "eficacia_pct": 81.8,
@@ -3589,22 +3589,22 @@
  ],
  "cadastro_gerado_em_brt": "2026-12-28T20:47:44-03:00",
  "motor_ao_vivo": {
-  "lido_em_brt": "2026-12-29T14:06:25-03:00",
+  "lido_em_brt": "2026-12-29T18:43:54-03:00",
   "versao": "v3.17.0-chat-google-preparado",
   "agentes": 85,
   "configurado": false,
-  "heartbeat_ultima_execucao": "2026-12-29T17:00:59.000Z",
+  "heartbeat_ultima_execucao": "2026-12-29T21:30:59.000Z",
   "trabalhando": 85,
   "ociosos": 0,
   "total": 85,
-  "eficacia_geral": 94.3,
-  "eficacia_rotulo": "⚠️ PARCIAL cobertura 25% (1/4 setores) — 94.3% nao e eficacia da empresa toda",
+  "eficacia_geral": 100,
+  "eficacia_rotulo": "⚠️ PARCIAL cobertura 25% (1/4 setores) — 100% nao e eficacia da empresa toda",
   "cobertura_pct": 25,
   "cliques": 4,
   "views": 0,
   "tarefas": {
-   "abertas": 23,
-   "feitas": 377,
+   "abertas": 0,
+   "feitas": 400,
    "falhas": 0,
    "janela": "ultimas 400 tarefas da fila (teto KV); total truncado nao e historico completo"
   }
