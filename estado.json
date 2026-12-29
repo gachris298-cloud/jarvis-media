@@ -1,7 +1,7 @@
 {
  "schema": "escritorio-estado-publico-v1",
- "atualizado_em": "2026-12-29T18:43:54-03:00",
- "gerado_em_brt": "2026-12-29T18:43:54-03:00",
+ "atualizado_em": "2026-12-29T20:55:40-03:00",
+ "gerado_em_brt": "2026-12-29T20:55:40-03:00",
  "nota": "Cadastro/foto local de 2026-12-28T20:47:44-03:00 (agentes e eficacia_resumo, não é dado de agora) + motor_ao_vivo lido do Worker nesta geração. Status animacao/cadastro nao prova trabalho; prova e heartbeat/entrega datada do motor. % sempre com cobertura.",
  "eficacia_resumo": {
   "eficacia_pct": 81.8,
@@ -3589,11 +3589,11 @@
  ],
  "cadastro_gerado_em_brt": "2026-12-28T20:47:44-03:00",
  "motor_ao_vivo": {
-  "lido_em_brt": "2026-12-29T18:43:54-03:00",
+  "lido_em_brt": "2026-12-29T20:55:40-03:00",
   "versao": "v3.17.0-chat-google-preparado",
   "agentes": 85,
   "configurado": false,
-  "heartbeat_ultima_execucao": "2026-12-29T21:30:59.000Z",
+  "heartbeat_ultima_execucao": "2026-12-29T23:30:59.000Z",
   "trabalhando": 85,
   "ociosos": 0,
   "total": 85,
