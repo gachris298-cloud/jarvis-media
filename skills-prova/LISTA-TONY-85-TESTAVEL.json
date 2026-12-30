@@ -1,0 +1,2290 @@
+{
+ "titulo": "Lista Tony 85 - prova testavel (correcao 30/12/2026)",
+ "placar_atual_conservador_jarvis": {
+  "passou": 82,
+  "falhou": 0,
+  "sem_prova": 3,
+  "total": 85,
+  "sem_prova_quem": [
+   "Italo 71",
+   "Omar 80",
+   "Hugo 83"
+  ]
+ },
+ "placar_historico_28_12": {
+  "passou": 60,
+  "falhou": 11,
+  "sem_prova": 14,
+  "total": 85
+ },
+ "cadeia": "60/11/14 (28/12) -> correcoes-11 11/11 local + sem-prova-14 12P/1F/1S -> 80/1/4 -> correcoes-final Sonia 74 + Karina 59 -> 82/0/3. Italo/Omar/Hugo seguem SEM PROVA ate Tony fiscalizar.",
+ "auditor_ficha_nao_e_uso_real": "auditar_skills_agentes.py 30/12: agentes=85 refs=622 unicas=117 definidas=117 so_nome=0, EXECUTOR_COM_PROVA=85 na ficha. Isso prova playbook+prova_entrega na ficha local, NAO prova uso real nem venda; placar de uso real segue 82/0/3 e Tony testou 0 ate aqui.",
+ "como_tony_usa": [
+  "1. Rodar: python3 verificar_lista_tony.py (nesta pasta; esperado tudo OK, exit 0) - confere 85 itens, placar, campos e ausencia de segredo/local path.",
+  "2. Rodar: python3 reteste_71_80_83.py (esperado 8 OK, exit 0) para Italo/Omar/Hugo.",
+  "3. Item a item: preencher tony_marca com passou/falhou/sem prova. Classe C sem repeticao possivel = sem prova externa.",
+  "4. Placar so muda com a marca do Tony; Jarvis nao auto-aprova."
+ ],
+ "itens": [
+  {
+   "n": 1,
+   "agente": "Jarvis",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "multiagent_orchestration_38 + proof_before_done_testing",
+     "entrada_tarefa": "Conferir coorte Frente B no estado.json: donos únicos, skills definidas",
+     "saida_entrega_registrada": "01-jarvis.md",
+     "prova_registro": "coorte=24 agentes (Diretoria+Jurídico+Clara43+Sara48+Nilo66), números únicos=24; estado atualizado_em=2026-12-28T20:38:06-03:00, agentes total=85; auditar_skills_agentes.py (sem --aplicar): agentes=85 unicas=117 definidas=117 so_nome=0; vereditos 82 com prova / 3 sem prova",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 2,
+   "agente": "Vicente",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "ciberseguranca_defensiva + anomaly_detection_ops",
+     "entrada_tarefa": "Rodar vicente_vigia.py --json (só leitura + heartbeat)",
+     "saida_entrega_registrada": "02-vicente.md",
+     "prova_registro": "rodada=2026-12-28T20:45:12-03:00 contagem={'critico': 1, 'alto': 3, 'medio': 7, 'info': 12} total=23 exit=2 (crítico presente, vigia alertou — não fingiu ok); crítico: agendados pendentes=6 aguardando_aprovacao=5; altos: 3/85 sem prova, reels 2026-12-27 scheduled vencido, GA4_ID vazio; heartbeat agencia/vicente-ultima-vigia.json gravado na rodada",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 3,
+   "agente": "Otávio",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "external_ai_plan_validation + metrics_to_decision",
+     "entrada_tarefa": "Recontar entregas-registro e confrontar com relatório 20h35",
+     "saida_entrega_registrada": "03-otavio.md",
+     "prova_registro": "entregas-registro itens=27 status={'entregue_com_prova': 22, 'falhou': 2, 'incerto': 3}; relatório diz prova 82/3 e skills 117/0 — auditoria local confirma 82/3 e 117/117 definidas; divergência registrada: relatório radar 5/6 (CoinDesk 429) x radar-noticias.json 20h21 BRT 6/6 — não reconciliar sem rodada nova",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 4,
+   "agente": "Rui",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "rss_news_ranking_pipeline + fact_check_and_single_tap",
+     "entrada_tarefa": "Conferir frescura/dedup do radar existente + funções offline (sem rede nova: CoinDesk deu 429 na rodada)",
+     "saida_entrega_registrada": "04-rui.md",
+     "prova_registro": "radar gerado_em=2026-12-28T23:21:53.686740+00:00 idade=0.42h status=OK pauta=10 fontes_ok=6/6; slugs duplicados=0; offline={'safe_link_https': True, 'safe_link_js': True, 'parse_date_ok': True}",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 5,
+   "agente": "Marcos",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "cakto_funnel_monetization",
+     "entrada_tarefa": "Conferir preços/links da landing VIP contra decisão fundadores (R$20,89 até 28/12 23h59; R$30,89 em 29/12)",
+     "saida_entrega_registrada": "preços na landing: Counter(); links checkout distintos: ['[checkout omitido nesta lista; ja consta na lista historica 28/12] '[checkout omitido nesta lista; ja consta na lista historica 28/12] '[checkout omitido nesta lista; ja consta na lista historica 28/12] Ação datada: virada manual 29/12 exige prova do R$30,89 total ANTES da peça 12h52; sem prova, não publica (não executado aqui).",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-05-marcos.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 6,
+   "agente": "Léo",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "esp_distribuicao_estoque_existente_loops",
+     "entrada_tarefa": "Inventariar estoque reaproveitável da fila única por status/formato",
+     "saida_entrega_registrada": "fila-unica: 59 peças; status={'publicado': 17, 'pauta': 12, 'pronto': 22, 'aprovado': 8}; formato={'feed': 42, 'reels': 15, 'video': 1, 'pacote': 1}; prontas p/ loop sem produzir novo: 22",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-06-leo.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 7,
+   "agente": "Paulo",
+   "veredito_historico_28_12": "FALHOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "FALHOU 28/12 -> correcao + reteste local 11/11 (correcoes-11, 28/12 20:52 BRT)",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "esp_atribuicao_utm_link_por_peca_canal",
+     "entrada_tarefa": "Auditar UTM nas legendas da fila IG (atribuição por peça)",
+     "saida_entrega_registrada": "posts fila=42; com utm_ na caption_ig=0; Sem UTM = clique/venda sem origem por peça. Correção proposta (não publicada): utm_source=instagram&utm_medium=organic&utm_campaign=<id-do-post> no link da bio/landing.",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-07-paulo.md",
+     "veredito_na_epoca": "FALHOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 8,
+   "agente": "Bruno",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "youtube_seo_growth",
+     "entrada_tarefa": "Inventariar longos locais e títulos de arquivo p/ SEO (sem Studio, sem inventar view)",
+     "saida_entrega_registrada": "mp4 longos locais=53: ['longo-01-opcoes-binarias-riscos.mp4', 'longo-02-conta-demo-treino.mp4', 'longo-03-erros-que-quebram-iniciante.mp4', 'longo-04-backtest-testar-antes.mp4', 'longo-04-cripto-imposto-de-renda.mp4', 'longo-05-golpes-cripto-brasil.mp4', 'longo-05-horarios-mercado-volatilidade.mp4', 'longo-06-analise-grafica-iniciantes.mp4']; Sem dado de CTR/view local nesta fonte: não afirmo performance.",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-08-bruno.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 9,
+   "agente": "Rafael",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "hooks_copy_trilingue",
+     "entrada_tarefa": "Conferir trilíngue completo nos posts ready da fila",
+     "saida_entrega_registrada": "ready=17; PT+ES+EN completos=17; faltando=[]",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-09-rafael.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 10,
+   "agente": "Beatriz",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "adhd_accessible_execution_ux",
+     "entrada_tarefa": "Auditar acessibilidade/marca da landing: alt em imagens, nome da marca, tamanho de fonte base",
+     "saida_entrega_registrada": "imgs=0 com alt=0; menções Happy Nation=6; Bombom=0; font-size declarados=[]",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-10-beatriz.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 11,
+   "agente": "Thiago",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "cakto_funnel_monetization",
+     "entrada_tarefa": "Mapear funil bio→landing→checkout com fontes locais",
+     "saida_entrega_registrada": "BIO-CTA: 2317 bytes, aplicado/verificado em 21/12 segundo o arquivo (não reconferido ao vivo aqui); landing→checkout: 9 links, 3 produtos distintos; nenhum link p/ sinaismilionarios.shop: True",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-11-thiago.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 12,
+   "agente": "Carla",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "esp_cro_hipotese_evidencia_uma_variavel",
+     "entrada_tarefa": "Formular 1 hipótese CRO de 1 variável a partir da landing (sem testar ao vivo, sem gastar)",
+     "saida_entrega_registrada": "evidência local: 'total' aparece 11x; preços []; Hipótese (1 variável): deixar 'R$30,89 total/mês, com taxa incluída' como único preço do VIP após 29/12 aumenta clique p/ checkout vs. mostrar fundadores vencido. Métrica: cliques bio→checkout (sem dado atual = sem conclusão).",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-12-carla.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 13,
+   "agente": "Fernanda",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "scheduled_content_queue_recovery",
+     "entrada_tarefa": "Recuperar estado da fila IG: status, bloqueados e próximo ready",
+     "saida_entrega_registrada": "fila=42 status={'published': 11, 'blocked': 13, 'scheduled': 1, 'ready': 17}; bloqueados: [('2026-12-09', 'Preencher o bloco [ATUALIZAÇÃO] à noite com a decisão real, '), ('2026-12-11', 'Guardado pelo plano de recuperação 15/12: post datado (seman'), ('2026-12-12', 'Reserva pelo plano de recuperação 15/12: curva elíptica (eve'), ('2026-12-13', 'Guardado pelo plano de recuperação 15/12: Domingo de comunid'), ('2026-12-14', 'Guardado pelo plano de recuperação 15/12: balanço da semana '), ('2026-12-18', 'Preencher na manhã de 18/12: notícia real do dia com fonte e')]; próximos ready: [('2026-12-28', 'Staking explicado: o que é e quais os riscos'), ('2026-12-29', 'NFTs: o que são, além do hype'), ('2026-12-30', 'Como ler um gráfico de candles (básico)')]",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-13-fernanda.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 14,
+   "agente": "Lucas",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "hooks_copy_trilingue",
+     "entrada_tarefa": "Validar próximo post ready ≥29/12: caption_ig ≤2200, CTA/pergunta presente",
+     "saida_entrega_registrada": "próximo: 2026-12-29 NFTs: o que são, além do hype; caption_ig=2188 chars; CTA=Comentar o que quer saber sobre NFTs; a melhor pergunta vira a parte 2.",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-14-lucas.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 15,
+   "agente": "Nádia",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "esp_global_localizacao_cultural_pt_es_en",
+     "entrada_tarefa": "Buscar localização real p/ Angola nas peças da fila",
+     "saida_entrega_registrada": "peças citando Angola: 2 ['2026-12-25', '2027-01-04']; Se zero, skill não exercida p/ Angola; não invento audiência local.",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-15-nadia.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 16,
+   "agente": "Inês",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "esp_global_localizacao_cultural_pt_es_en",
+     "entrada_tarefa": "Buscar localização real p/ Portugal nas peças da fila",
+     "saida_entrega_registrada": "peças citando Portugal: 2 ['2026-12-25', '2027-01-04']; Se zero, skill não exercida p/ Portugal; não invento audiência local.",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-16-ines.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 17,
+   "agente": "Diego",
+   "veredito_historico_28_12": "FALHOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "FALHOU 28/12 -> correcao + reteste local 11/11 (correcoes-11, 28/12 20:52 BRT)",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "noticias_urgentes_crypto_br",
+     "entrada_tarefa": "Conferir radar de notícias local (frescura/fontes) contra relatório 20h35",
+     "saida_entrega_registrada": "radar-noticias.md: Status: **OK** · fontes OK 6/6 · janela 12h; Relatório 28/12 20h35 diz Radar 5/6 (CoinDesk 429); arquivo diz 6/6 às 20:21 BRT. Divergência real registrada — não publicar notícia com base sem reconferir fonte/data.",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-17-diego.md",
+     "veredito_na_epoca": "FALHOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 18,
+   "agente": "Caio",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "reels_roteiro_retencao",
+     "entrada_tarefa": "Inventariar Reels da fila única e status p/ roteiro/retenção",
+     "saida_entrega_registrada": "reels fila=15 status={'aprovado': 4, 'publicado': 11}; títulos=['short-20.mp4', 'short-22.mp4', 'short-23.mp4', 'short-24.mp4', 'reels publicado 2026-12-08']",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-18-caio.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 19,
+   "agente": "Gabriel",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "youtube_seo_growth",
+     "entrada_tarefa": "Inventariar longos+thumbs locais do YouTube (sem Studio)",
+     "saida_entrega_registrada": "longos mp4=53; thumbs=['thumb-01-bollinger.jpg', 'thumb-02-conta.jpg', 'thumb-03-risco.jpg']; Agendados/IDs do Studio: sem prova nesta fonte local.",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-19-gabriel.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 20,
+   "agente": "Mariana",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "carrossel_design_dados",
+     "entrada_tarefa": "Conferir arte existente p/ cada post ready",
+     "saida_entrega_registrada": "artes na pasta=42; ready sem arte=[]",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-20-mariana.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 21,
+   "agente": "Igor",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "carrossel_design_dados",
+     "entrada_tarefa": "Auditar cobertura de arte da fila inteira (prompt/imagem)",
+     "saida_entrega_registrada": "posts=42; ready sem arte=0; artes órfãs/sem post ready=25 (contagem bruta, sem julgar qualidade visual)",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-21-igor.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 22,
+   "agente": "Ruan",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "shopee_affiliate_video_sales",
+     "entrada_tarefa": "Inventariar criativos Shopee locais (só rede Shopee, sem publicar)",
+     "saida_entrega_registrada": "arquivos vídeos/criativos=16: ['01-organizacao-setup.mp4', '02-limpeza-casa.mp4', '03-cozinha-pratica.mp4', '04-iluminacao-led.mp4', '05-celular-acessorio.mp4', '06-organizacao-casa.mp4', '01-chave-catraca-46-pecas.mp4', '02-creatina-dark-lab-300g.mp4', '03-mini-processador-sem-fio.mp4', '04-chinelo-nuvem-masculino.mp4']",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-22-ruan.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 23,
+   "agente": "Juliana",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "comunidade_telegram_engajamento",
+     "entrada_tarefa": "Inventariar cards/peças Telegram locais p/ comunidade",
+     "saida_entrega_registrada": "cards png=20: ['card-bastidor-christian-1080x1080.png', 'card-boas-vindas-1080x1080.png', 'card-cotacao-1080x1080.png', 'card-cotacao-1080x1350.png', 'card-desafio-demo-1080x1080.png', 'card-enquete-dia-1080x1080.png', 'card-faq-grupo-1080x1080.png', 'card-fundadores-v2-a.png']; Nada enviado ao grupo nesta tarefa.",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-23-juliana.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 24,
+   "agente": "André",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "data_accounting_reconciliation",
+     "entrada_tarefa": "Contar agentes por setor e veredito no cadastro local",
+     "saida_entrega_registrada": "24-andré.md",
+     "prova_registro": "estado.json lido e contado neste script (executar_frente_d.py)",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 25,
+   "agente": "Felipe",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "metrics_to_decision",
+     "entrada_tarefa": "Dataset de concorrentes Telegram cripto BR com fonte+data e gap vs nossa oferta",
+     "saida_entrega_registrada": "25-felipe.md",
+     "prova_registro": "busca publica 28/12/2026, URLs e datas citadas acima; precos ausentes marcados SEM_DADO",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 26,
+   "agente": "Renata",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "funnel_math_unit_economics",
+     "entrada_tarefa": "Taxa clique-bio/seguidores com metrica local datada",
+     "saida_entrega_registrada": "26-renata.md",
+     "prova_registro": "metricas_conhecidas em estado.json",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 27,
+   "agente": "Sérgio",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "data_accounting_reconciliation",
+     "entrada_tarefa": "Contar citacoes de preco na agencia (risco preco velho)",
+     "saida_entrega_registrada": "27-sérgio.md",
+     "prova_registro": "grep contagem neste script",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 28,
+   "agente": "Tânia",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "fact_check_and_single_tap",
+     "entrada_tarefa": "Conferir SKILL.md real das skills dos 22 agentes da Frente D",
+     "saida_entrega_registrada": "28-tânia.md",
+     "prova_registro": "os.path.exists em [arquivo local nao publicado: *]/SKILL.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 29,
+   "agente": "Robson",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "github_actions_debug_free",
+     "entrada_tarefa": "Compilar todos os .py da agencia (sintaxe)",
+     "saida_entrega_registrada": "29-robson.md",
+     "prova_registro": "py_compile neste script",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 30,
+   "agente": "Alice",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "rss_news_ranking_pipeline",
+     "entrada_tarefa": "Ler radar-noticias.json: fontes, status, pauta",
+     "saida_entrega_registrada": "30-alice.md",
+     "prova_registro": "radar-noticias.json",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 31,
+   "agente": "Heitor",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "multiagent_orchestration_38",
+     "entrada_tarefa": "Auditar entregas-registro.json",
+     "saida_entrega_registrada": "31-heitor.md",
+     "prova_registro": "entregas-registro.json",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 32,
+   "agente": "Davi",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "proof_before_done_testing",
+     "entrada_tarefa": "Inventario suporte-automatico (sem rodar bot)",
+     "saida_entrega_registrada": "32-davi.md",
+     "prova_registro": "listdir local",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 33,
+   "agente": "Gael",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "esp_global_localizacao_cultural_pt_es_en",
+     "entrada_tarefa": "Mapa global da pauta do radar por fonte",
+     "saida_entrega_registrada": "33-gael.md",
+     "prova_registro": "radar-noticias.json",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 34,
+   "agente": "Enzo",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "tts_video_pipeline_ffmpeg",
+     "entrada_tarefa": "Ler estado local dos Reels (sem renderizar/publicar)",
+     "saida_entrega_registrada": "reels_state.json chaves=['published', 'scheduled', 'incerto_conferir_app']; resumo={'published': {'2026-12-08': '18124001987062437', '2026-12-09': '17962893132017855', '2026-12-10': '18146095930536390', '2026-12-11': '18100372931689399', '2026-12-12': '18065060315796427', '2026-12-13': '17889069297628172', '2026-12-15': '18024111515970368', '2026-12-17': '18095444468306663', '2026",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-34-enzo.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 35,
+   "agente": "Pietro",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "persona_voz_christian",
+     "entrada_tarefa": "Medir voz em 1ª pessoa nas legendas ready (proxy simples, declarado)",
+     "saida_entrega_registrada": "ready com eu/meu/a gente: 6/17 (proxy lexical, não prova de voz aprovada)",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-35-pietro.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 36,
+   "agente": "Camila",
+   "veredito_historico_28_12": "FALHOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "FALHOU 28/12 -> correcao + reteste local 11/11 (correcoes-11, 28/12 20:52 BRT)",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "sazonalidade_conteudo_2027",
+     "entrada_tarefa": "Auditar calendário Camila: cobertura de meses/2027 vs mandato (131 datas, todo 2027)",
+     "saida_entrega_registrada": "calendário=2902 bytes; menções 2027=6; meses citados=['janeiro', 'maio', 'dezembro']; Mandato é todo 2027; arquivo cobre só dez/jan em nomes de mês = entrega incompleta, sem maquiagem.",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-36-camila.md",
+     "veredito_na_epoca": "FALHOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 37,
+   "agente": "Breno",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "offer_validation_presell",
+     "entrada_tarefa": "Hipotese de demanda a partir de metrica real (rotulada hipotese)",
+     "saida_entrega_registrada": "37-breno.md",
+     "prova_registro": "metricas_conhecidas; hipotese rotulada",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 38,
+   "agente": "Pablo",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "metrics_to_decision",
+     "entrada_tarefa": "Tabela unica de metricas conhecidas com data/fonte",
+     "saida_entrega_registrada": "38-pablo.md",
+     "prova_registro": "estado.json metricas_conhecidas",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 39,
+   "agente": "Sandro",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "anomaly_detection_ops",
+     "entrada_tarefa": "Sentinela: preco velho na landing-vip local",
+     "saida_entrega_registrada": "39-sandro.md",
+     "prova_registro": "leitura landing-vip local",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 40,
+   "agente": "Ubiratan",
+   "veredito_historico_28_12": "FALHOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "FALHOU 28/12 -> correcao + reteste local 11/11 (correcoes-11, 28/12 20:52 BRT)",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "esp_atribuicao_utm_link_por_peca_canal",
+     "entrada_tarefa": "Auditar UTM nos links de checkout da landing",
+     "saida_entrega_registrada": "links landing=9; com utm_=0; Sem UTM, venda Cakto não volta p/ peça/canal. Não alterei link de checkout sem OK (risco quebrar pagamento).",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-40-ubiratan.md",
+     "veredito_na_epoca": "FALHOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 41,
+   "agente": "Vitor",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "reels_roteiro_retencao",
+     "entrada_tarefa": "Inventariar cortes/shorts locais prontos",
+     "saida_entrega_registrada": "mp4 cortes=29: ['OOXsji0PCHM.mp4', 'RduSlYMHlFY.mp4', 'SRStA7Aiztk.mp4', '_nFzCLkyQ3M.mp4', 'corte-01-lta-ltb.mp4', 'corte-02-bollinger.mp4', 'corte-03-poder-de-compra.mp4', 'corte-04-tres-tempos.mp4']",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-41-vitor.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 42,
+   "agente": "Sofia",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "hooks_copy_trilingue",
+     "entrada_tarefa": "Mini ES/EN da manchete top do radar (traducao propria rotulada)",
+     "saida_entrega_registrada": "42-sofia.md",
+     "prova_registro": "radar-noticias.json top1",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 43,
+   "agente": "Clara",
+   "veredito_historico_28_12": "FALHOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "FALHOU 28/12 -> correcao + reteste local 11/11 (correcoes-11, 28/12 20:52 BRT)",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "ob_crypto_compliance_br + fact_check_and_single_tap",
+     "entrada_tarefa": "Checklist compliance das 8 peças fundadores *-final.md (só contagem)",
+     "saida_entrega_registrada": "43-clara.md",
+     "prova_registro": "lucro garantido=0 sem risco=0 risco=17 convite=0 landing_ignorada=0; preço base 19,90/29,90: 45 linhas, todas com 'total' (Vicente não alertou copy); FALHA de qualidade: 'educação'/'sem sinais'=0 nas peças finais — risco citado, mas natureza educação/sem-sinal não está na peça; corrigir copy antes de reusar (não publicado nesta frente)",
+     "veredito_na_epoca": "FALHOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 44,
+   "agente": "Caetano",
+   "veredito_historico_28_12": "FALHOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "FALHOU 28/12 -> correcao + reteste local 11/11 (correcoes-11, 28/12 20:52 BRT)",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "cakto_funnel_monetization",
+     "entrada_tarefa": "Cruzar links landing × CAKTO-LINKS.md",
+     "saida_entrega_registrada": "landing distintos=3; presentes no CAKTO-LINKS=2; divergentes=['[checkout omitido nesta lista; ja consta na lista historica 28/12]",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-44-caetano.md",
+     "veredito_na_epoca": "FALHOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 45,
+   "agente": "Valentina",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "comunidade_telegram_engajamento",
+     "entrada_tarefa": "Varredura de promessa arriscada na landing VIP",
+     "saida_entrega_registrada": "ocorrências={'lucro garantido': 0, 'sinal': 6, 'sinais': 0, 'garantido': 0, 'risco': 3}; Venda é estudo/comunidade; nunca sinal/lucro garantido.",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-45-valentina.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 46,
+   "agente": "Priscila",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "SEM PROVA 28/12 -> resolucao frente sem-prova-14 (28/12 20:50 BRT), preparacao/auditoria com limite declarado quando aplicavel",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "partnerships_and_collabs_revenue",
+     "entrada_tarefa": "Buscar lista real de parceiros/collabs no workspace",
+     "saida_entrega_registrada": "arquivos parceir*/collab*: []; Sem lista real com contato/audiência: não invento parceria nem abordo ninguém sem OK do Christian. (Confirma sem-prova do relatório 20h35.)",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-46-priscila.md",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "resto-3sem",
+     "skill": "partnerships_and_collabs_revenue",
+     "entrada_tarefa": "Lista real de programas de parceria/afiliado publicos + elegibilidade nossa, sem contato",
+     "saida_entrega_registrada": "46-priscila.md",
+     "prova_registro": "busca publica 28/12/2026 URLs acima + metricas estado.json",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 47,
+   "agente": "Otto",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "signal_interpretation_causality",
+     "entrada_tarefa": "Brief on-chain BTC 28/12 com 2 fontes datadas e limite de interpretacao",
+     "saida_entrega_registrada": "47-otto.md",
+     "prova_registro": "busca publica 28/12/2026, 3 URLs datadas acima",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 48,
+   "agente": "Sara",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "support_that_sells_and_saves + proof_before_done_testing",
+     "entrada_tarefa": "Testar bot de suporte local (sem enviar nada): testes, preço por data, convite fora do código",
+     "saida_entrega_registrada": "48-sara.md",
+     "prova_registro": "ANTES: test_bot_suporte 5/5, mas preço R$20,89 fixo (não virava dia 29) e convite literal no código/docs (contagem, valor não exposto); CORREÇÃO: precos()/menu()/textos() por data BRT igual worker.js; convite via TELEGRAM_GRUPO_URL (sem env, botão some); docs com placeholder; DEPOIS: test_bot_suporte 7/7, worker 7/7; menu 28/12 R$20,89 total, 29/12 simulado R$30,89 total; sem env botão grupo ausente; varredura pós-correção bot+worker+docs: {'convite': 0, 'bot_token': 0}",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "resto-3sem",
+     "skill": "support_that_sells_and_saves",
+     "entrada_tarefa": "Conferir base de mensagens de suporte local",
+     "saida_entrega_registrada": "48-sara.md",
+     "prova_registro": "suporte-automatico/MENSAGENS.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 49,
+   "agente": "Bento",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "backup_recovery_no_local_disk",
+     "entrada_tarefa": "Inventario de backups locais da agencia",
+     "saida_entrega_registrada": "49-bento.md",
+     "prova_registro": "glob .bak local",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 50,
+   "agente": "Alex",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "SEM PROVA 28/12 -> resolucao frente sem-prova-14 (28/12 20:50 BRT), preparacao/auditoria com limite declarado quando aplicavel",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "esp_distribuicao_experimento_7dias_escalar_matar",
+     "entrada_tarefa": "Experimento 7 dias desenhado com criterio (nao rodado)",
+     "saida_entrega_registrada": "50-alex.md",
+     "prova_registro": "desenho apenas; execucao depende publicacao aprovada",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 51,
+   "agente": "Dante",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "SEM PROVA 28/12 -> resolucao frente sem-prova-14 (28/12 20:50 BRT), preparacao/auditoria com limite declarado quando aplicavel",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "esp_prompt_claude_xml_contexto",
+     "entrada_tarefa": "Prompt estruturado pronto p/ Claude (nao enviado: sem navegador nesta frente)",
+     "saida_entrega_registrada": "51-dante.md",
+     "prova_registro": "prompt escrito; envio nao executado",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 52,
+   "agente": "Theo",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "SEM PROVA 28/12 -> resolucao frente sem-prova-14 (28/12 20:50 BRT), preparacao/auditoria com limite declarado quando aplicavel",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "esp_prompt_chatgpt_estruturado",
+     "entrada_tarefa": "Prompt estruturado pronto p/ ChatGPT (nao enviado: sem navegador nesta frente)",
+     "saida_entrega_registrada": "52-theo.md",
+     "prova_registro": "prompt escrito; envio nao executado",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 53,
+   "agente": "Luna",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "SEM PROVA 28/12 -> resolucao frente sem-prova-14 (28/12 20:50 BRT), preparacao/auditoria com limite declarado quando aplicavel",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "resto-3sem",
+     "skill": "esp_prompt_gemini_pesquisa_fonte",
+     "entrada_tarefa": "Prompt estruturado pronto p/ Gemini (nao enviado: sem navegador nesta frente)",
+     "saida_entrega_registrada": "53-luna.md",
+     "prova_registro": "prompt escrito; envio nao executado",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 54,
+   "agente": "Íris",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "esp_sala_ideias_sintese_sinais",
+     "entrada_tarefa": "Calcular limiar da Sala de Ideias com sinais reais",
+     "saida_entrega_registrada": "54-iris.md",
+     "prova_registro": "sinais=0; limiar 30 sinais/5 setores/10 agentes/7 dias NÃO atingido — nenhuma ideia disparada (correto, sem inventar sinal)",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 55,
+   "agente": "Renato",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "SEM PROVA 28/12 -> resolucao frente sem-prova-14 (28/12 20:50 BRT), preparacao/auditoria com limite declarado quando aplicavel",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "esp_trafego_orquestra_4ads",
+     "entrada_tarefa": "Prontidão 4 Ads no papel: regra R$0 Ads até clique/venda orgânica + fonte local de campanha",
+     "saida_entrega_registrada": "sem conta/campanha/dado ao vivo nesta tarefa; Ads R$0 vigente; landing links=9, UTM=0; Entrega = checklist de bloqueio, não campanha. Skill ao vivo: sem prova (não gastar, não forçar conta restrita Meta).",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-55-renato.md",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 56,
+   "agente": "Marina",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "SEM PROVA 28/12 -> resolucao frente sem-prova-14 (28/12 20:50 BRT), preparacao/auditoria com limite declarado quando aplicavel",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "esp_meta_ads_manager",
+     "entrada_tarefa": "Prontidão Meta no papel: regra R$0 Ads até clique/venda orgânica + fonte local de campanha",
+     "saida_entrega_registrada": "sem conta/campanha/dado ao vivo nesta tarefa; Ads R$0 vigente; landing links=9, UTM=0; Entrega = checklist de bloqueio, não campanha. Skill ao vivo: sem prova (não gastar, não forçar conta restrita Meta).",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-56-marina.md",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 57,
+   "agente": "Gustavo",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "SEM PROVA 28/12 -> resolucao frente sem-prova-14 (28/12 20:50 BRT), preparacao/auditoria com limite declarado quando aplicavel",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "esp_google_search_keywords_leilao",
+     "entrada_tarefa": "Prontidão Google no papel: regra R$0 Ads até clique/venda orgânica + fonte local de campanha",
+     "saida_entrega_registrada": "sem conta/campanha/dado ao vivo nesta tarefa; Ads R$0 vigente; landing links=9, UTM=0; Entrega = checklist de bloqueio, não campanha. Skill ao vivo: sem prova (não gastar, não forçar conta restrita Meta).",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-57-gustavo.md",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 58,
+   "agente": "Kaique",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "esp_tiktok_ads_manager",
+     "entrada_tarefa": "Conferir regra TikTok=FUTNEX only nos vídeos locais (sem Ads, sem publicar)",
+     "saida_entrega_registrada": "vídeos FUTNEX=12: ['fut-01-tecnico-ou-torcedor.mp4', 'fut-02-escalacao.mp4', 'fut-03-dream-team.mp4', 'fut-04-defesa-ganha.mp4', 'fut-05-substituicao.mp4', 'fut-06-formacao.mp4', 'fut-07-classico.mp4', 'fut-08-base.mp4', 'fut-09-virada.mp4', 'fut-10-treino.mp4', 'fut-11-torcida.mp4', 'fut-12-sonho.mp4']; Nenhum nome de arquivo trade/cripto; conteúdo interno não assistido = limite declarado.",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-58-kaique.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 59,
+   "agente": "Karina",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "aberto apos sem-prova-14 -> correcao final + reteste local 5/5 (28/12 noite BRT)",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "esp_kwai_ads_painel",
+     "entrada_tarefa": "Prontidão Kwai no papel: regra R$0 Ads até clique/venda orgânica + fonte local de campanha",
+     "saida_entrega_registrada": "sem conta/campanha/dado ao vivo nesta tarefa; Ads R$0 vigente; landing links=9, UTM=0; Entrega = checklist de bloqueio, não campanha. Skill ao vivo: sem prova (não gastar, não forçar conta restrita Meta).",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-59-karina.md",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 60,
+   "agente": "Geraldo",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "proof_before_done_testing + operation_xray_audit",
+     "entrada_tarefa": "Checklist qualidade do relatório 20h35 (peça existente)",
+     "saida_entrega_registrada": "60-geraldo.md",
+     "prova_registro": "relatório linhas=40; 'sem prova'=6x; preços com total 20,89=1 30,89=1; veredito Geraldo: ACEITA como relatório (declara sem-prova e pendências); REJEITA como prova de tela nova (Pages sem prova fresca, declarado)",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "proof_before_done_testing",
+     "entrada_tarefa": "Cobrar fila: reconciliar entregas-registro e listar quem deve prova",
+     "saida_entrega_registrada": "27 itens {'entregue_com_prova': 22, 'falhou': 2, 'incerto': 3}; sem campo prova=3 -> cobrados, nao marcados feito",
+     "prova_registro": "entregas-registro.json (leitura 28/12 noite)",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 61,
+   "agente": "Lúcia",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "fact_check_and_single_tap + proof_before_done_testing",
+     "entrada_tarefa": "Trava alucinação com casos de bypass (antes/depois)",
+     "saida_entrega_registrada": "61-lucia.md",
+     "prova_registro": "ANTES: 'lucro garantido' e 'sempre sobe' com fonte/data/prova formais = FATO_PROVADO publicável; instagram.com/p/x, arquivo inexistente, 'ok ok ok' também passavam; CORREÇÃO lucia_caca_alucinacao.py: promessa absoluta trava sempre; fonte fraca/inexistente e prova fraca em faltas; docstring ficha 61 atualizada; DEPOIS: python3 lucia_caca_alucinacao.py = Lúcia OK 13/13 + foto_velha (antes 8/8)",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "fact_check_and_single_tap",
+     "entrada_tarefa": "Travar fato sem fonte + placeholder + fato com fonte/data/prova",
+     "saida_entrega_registrada": "vereditos=['ALUCINACAO_RISCO', 'FATO_PROVADO', 'SEM_DADO'] pode_publicar=[False, True, False]",
+     "prova_registro": "lucia_caca_alucinacao.avaliar executado nesta rodada",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 62,
+   "agente": "Orlando",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "SEM PROVA 28/12 -> resolucao frente sem-prova-14 (28/12 20:50 BRT), preparacao/auditoria com limite declarado quando aplicavel",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "data_accounting_reconciliation + esp_trafego_budget_dias",
+     "entrada_tarefa": "Conferir gasto/Ads declarado sem inventar lançamento",
+     "saida_entrega_registrada": "62-orlando.md",
+     "prova_registro": "relatório: R$0 em Ads não é afirmado na peça 20h35 (0 menções 'Ads'); preços citados são de venda, não gasto; sem fonte de gasto nesta frente = SEM_DADO de gasto real; nada lançado, nada gasto no teste (grátis)",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "data_accounting_reconciliation",
+     "entrada_tarefa": "Conferir regra R$0 Ads e conta total com taxa (sem gastar)",
+     "saida_entrega_registrada": "R$0 Ads no status fundadores=True; 19,90+0,99=20.89 29,90+0,99=30.89",
+     "prova_registro": "relatorio-rodada-28-12-2035 + aritmetica",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 63,
+   "agente": "Marta",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "data_accounting_reconciliation + cakto_funnel_monetization",
+     "entrada_tarefa": "Contar venda registrada sem inventar",
+     "saida_entrega_registrada": "63-marta.md",
+     "prova_registro": "entregas-registro itens=27; menções a venda com prova no registro=0; relatório 20h35 não afirma venda nova — correto, zero inventado",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "cakto_funnel_monetization",
+     "entrada_tarefa": "Contar venda provada no registro sem inventar receita",
+     "saida_entrega_registrada": "vendas com prova no registro=0; precos na legenda 20,89=True 30,89=True US$5,98=True -> receita=sem-dado",
+     "prova_registro": "entregas-registro.json + legenda-fundadores-28-12.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 64,
+   "agente": "Rubens",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "SEM PROVA 28/12 -> resolucao frente sem-prova-14 (28/12 20:50 BRT), preparacao/auditoria com limite declarado quando aplicavel",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "claude_credit_token_budgeting",
+     "entrada_tarefa": "Conferir se relatório inventa saldo de token",
+     "saida_entrega_registrada": "64-rubens.md",
+     "prova_registro": "relatório 20h35: 0 menções a token/% — não inventou saldo; saldo fresco do Muse NÃO conferido nesta frente (sem fonte aqui) = sem prova; não citar % velha",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "claude_credit_token_budgeting",
+     "entrada_tarefa": "Auditar relatorio 20h35 por % de token; sem leitura viva nao chutar",
+     "saida_entrega_registrada": "% token no relatorio=False; leitura viva nesta frente=nao feita -> % = sem-dado (nao repetir numero velho)",
+     "prova_registro": "relatorio-rodada-28-12-2035-jarvis.md; falta conferir saldo fresco",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 65,
+   "agente": "Cida",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "multiagent_orchestration_38 + proof_before_done_testing",
+     "entrada_tarefa": "Listar coorte com dono/tarefa/status desta rodada",
+     "saida_entrega_registrada": "65-cida.md",
+     "prova_registro": "registro frente-protege com 24 linhas (agente/skill/tarefa/entrega/veredito/prova) em registro.json + registro.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "multiagent_orchestration_38",
+     "entrada_tarefa": "Listar pendencias do Christian + bugs abertos (fila que nao some)",
+     "saida_entrega_registrada": "pendencias_christian no estado=6; checkboxes abertos lista-bugs=26; pendentes relatorio: rotacionar convite, qtd ceninha Guru",
+     "prova_registro": "memoria/estado.json + lista-bugs-sempre.md + relatorio 20h35",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 66,
+   "agente": "Nilo",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "vende",
+     "skill": "checkout_conversion_recovery",
+     "entrada_tarefa": "Vigia de links: formato, duplicidade e link proibido na landing",
+     "saida_entrega_registrada": "links=9 distintos=3 todos pay.cakto=True; sinaismilionarios presente=False; Clique real no checkout NÃO testado (não abrir pagamento); só leitura local.",
+     "prova_registro": "[arquivo local nao publicado: agencia]/testes-skill-uso-real-28-12/frente-vende/agente-66-nilo.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:45 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "protege",
+     "skill": "checkout_conversion_recovery + proof_before_done_testing",
+     "entrada_tarefa": "Vigia de links local sem comprar/clicar checkout: domínios e preço nas peças",
+     "saida_entrega_registrada": "66-nilo.md",
+     "prova_registro": "fundadores: pay.cakto=79 total20,89=41 total30,89=31 convite=0; landing local: href#=0 19,90=0 GA4_vazio=1 (GA4 vazio = alto do Vicente, medição sem prova); checkout ao vivo NÃO clicado (sem compra) = preço na Cakto segue prova da manhã de 29/12",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "checkout_conversion_recovery",
+     "entrada_tarefa": "Vigiar links/checkout locais da peca (sem abrir checkout, sem clicar comprar)",
+     "saida_entrega_registrada": "3 URLs no status; checkout js5fmbk=True; utm fechamento_2812 expira 23h59 28/12 -> trocar 29/12 (alerta); link vivo=sem prova nesta frente",
+     "prova_registro": "fundadores-status-28-12...md (conferencia local; vivo nao testado)",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 67,
+   "agente": "Vera",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "fact_check_and_single_tap + adhd_accessible_execution_ux",
+     "entrada_tarefa": "Guardiã aprovação: conferir fila incerta e garantir nada publicado nesta frente",
+     "saida_entrega_registrada": "67-vera.md",
+     "prova_registro": "agendados=23 pendentes=6 aguardando_aprovacao=5; esta frente publicou 0 peças, criou 0 contas, gastou R$0 — aprovação do Christian continua sendo a trava",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "fact_check_and_single_tap",
+     "entrada_tarefa": "Separar aprovado/pronto de publicado na fila (aprovar nao publica)",
+     "saida_entrega_registrada": "fila-unica 59 pecas status={'publicado': 17, 'pauta': 12, 'pronto': 22, 'aprovado': 8}; nada publicado por esta frente",
+     "prova_registro": "producao/fila-unica/fila.json",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 68,
+   "agente": "Alcides",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "SEM PROVA 28/12 -> resolucao frente sem-prova-14 (28/12 20:50 BRT), preparacao/auditoria com limite declarado quando aplicavel",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "60-85",
+     "skill": "metrics_to_decision",
+     "entrada_tarefa": "Views: so numero registrado, resto sem-dado",
+     "saida_entrega_registrada": "relatorio 20h35 traz views=False; sem registro datado nesta frente -> views fundadores=sem-dado, nao chutado",
+     "prova_registro": "relatorio 20h35 (sem metrica); falta print/insights datado",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 69,
+   "agente": "Estação",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "sazonalidade_conteudo_2027 + scheduled_content_queue_recovery",
+     "entrada_tarefa": "Conferir calendário e próximo marco datado",
+     "saida_entrega_registrada": "69-estacao.md",
+     "prova_registro": "calendário linhas=55 menções 2027=6; próximo marco do relatório: 2026-12-29 (Tuesday) virada R$30,89 total com prova antes das 12h52 BRT",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "sazonalidade_conteudo_2027",
+     "entrada_tarefa": "Calendario: proxima virada apos 28/12 (preco 29/12, novelinha 30/12 21h)",
+     "saida_entrega_registrada": "calendario mencoes 2027=6; virada 29/12 12h52 no status=True; novelinha 30/12 21h no STATUS=True",
+     "prova_registro": "CALENDARIO-MARKETING-CAMILA + status fundadores/novelinha",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 70,
+   "agente": "Justo",
+   "veredito_historico_28_12": "FALHOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "FALHOU 28/12 -> correcao + reteste local 11/11 (correcoes-11, 28/12 20:52 BRT)",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "ob_crypto_compliance_br + account_security_2fa_anti_scam",
+     "entrada_tarefa": "Checklist jurídico geral das peças fundadores + suporte",
+     "saida_entrega_registrada": "70-justo.md",
+     "prova_registro": "fundadores: risco=17 #publi=0 educação/sem sinais=0 (ver Clara 43); suporte pós-correção declara educação/sem sinais/sem promessa nos textos do bot (testes 7/7); FALHA a corrigir na copy antes de reusar: natureza educação e ausência de sinal explícitas na peça",
+     "veredito_na_epoca": "FALHOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "ob_crypto_compliance_br",
+     "entrada_tarefa": "Revisar legenda fundadores: risco/CVM/sem sinal/sem promessa/prazo/total/trilingue",
+     "saida_entrega_registrada": "checklist={'risco alto': True, 'CVM': True, 'promessa de lucro': True, '23h59': True, 'total, com taxa': True, 'Mini ES': True, 'Mini EN': True, 'sinal negado': True}",
+     "prova_registro": "legenda-fundadores-28-12.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 71,
+   "agente": "Ítalo",
+   "veredito_historico_28_12": "FALHOU",
+   "veredito_atual_conservador_jarvis": "SEM PROVA",
+   "base_do_veredito_atual": "correcao preparada/reteste 8/8 local 29/12; aguardando fiscalizacao do Tony (nao auto-aprovado)",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "A - script publico: baixar reteste_71_80_83.py desta pasta e rodar `python3 reteste_71_80_83.py` (esperado 8 OK, exit 0). Ressalva: o script testa as strings corrigidas nele embutidas, nao prova aplicacao em post/storyboard/capa.",
+   "classe_testabilidade_externa": "A-script-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "esp_meta_contestacao_restricao",
+     "entrada_tarefa": "Conferir dossiê local defesa Meta sem forçar conta",
+     "saida_entrega_registrada": "71-italo.md",
+     "prova_registro": "defesa-meta-restricao-28-12-2026.md existe, linhas=37; conta/Página ao vivo NÃO acessadas nesta frente; vínculo IG-Página segue pausado — sem prova live, não forçar",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "esp_meta_contestacao_restricao",
+     "entrada_tarefa": "Meta/IG: peca comercial propria tem #publi/divulgacao? conta restrita nao forcar",
+     "saida_entrega_registrada": "#publi na legenda=False; divulgacao comercial explicita ausente -> registrar p/ Jarvis/Christian decidir (produto proprio, nao apagar nem republicar); nada forcado na conta",
+     "prova_registro": "legenda-fundadores-28-12.md — achado real, correcao fora desta frente (peca ja publicada)",
+     "veredito_na_epoca": "FALHOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 72,
+   "agente": "Yuri",
+   "veredito_historico_28_12": "FALHOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "FALHOU 28/12 -> correcao + reteste local 11/11 (correcoes-11, 28/12 20:52 BRT)",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "youtube_seo_growth + ob_crypto_compliance_br",
+     "entrada_tarefa": "Inventário local YouTube sem editar nada",
+     "saida_entrega_registrada": "72-yuri.md",
+     "prova_registro": "youtube-longos arquivos=136 youtube-cortes arquivos=180; Studio ao vivo não conferido nesta frente = sem prova de agendamento/descrição; nada editado",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "youtube_seo_growth",
+     "entrada_tarefa": "YouTube: texto fundadores sem landing ignorada, com risco e total",
+     "saida_entrega_registrada": "sinaismilionarios=False risco=True total 20,89/30,89=True CVM=False",
+     "prova_registro": "03-youtube-...-final.md — falta mencao CVM (risco existe); corrigir antes de usar",
+     "veredito_na_epoca": "FALHOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 73,
+   "agente": "Tales",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "reels_roteiro_retencao + ob_crypto_compliance_br",
+     "entrada_tarefa": "Conferir TikTok só FUTNEX no estoque local (nomes de arquivo)",
+     "saida_entrega_registrada": "73-tales.md",
+     "prova_registro": "futnex-tiktok arquivos=15; nomes com trade/cripto/bitcoin/vip=0",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "ob_crypto_compliance_br",
+     "entrada_tarefa": "TikTok: confirmar regra FUTNEX-only e que fundadores nao vai pra la",
+     "saida_entrega_registrada": "regra no estado/memoria local: TikTok FUTNEX; legenda fundadores destino IG/Telegram, TikTok citado=False",
+     "prova_registro": "legenda + regra registrada (USER/MEMORY); nada postado",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 74,
+   "agente": "Sônia",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "aberto apos sem-prova-14 -> correcao final + reteste local 5/5 (28/12 noite BRT)",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "shopee_affiliate_video_sales + ob_crypto_compliance_br",
+     "entrada_tarefa": "Inventário local Shopee sem publicar",
+     "saida_entrega_registrada": "74-sonia.md",
+     "prova_registro": "shopee-afiliados arquivos=20; produto exato/preço ao vivo não conferidos nesta frente = sem prova; nada publicado",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "shopee_affiliate_video_sales",
+     "entrada_tarefa": "Shopee: criativo Shopee so na rede Shopee, sem misturar trade",
+     "saida_entrega_registrada": "nenhuma peca Shopee nesta frente; regra mantida, nada postado fora da rede",
+     "prova_registro": "sem artefato Shopee local conferido nesta rodada — nao fingir revisao",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 75,
+   "agente": "Tomás",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "comunidade_telegram_engajamento + free_automation_telegram_actions",
+     "entrada_tarefa": "Varredura segredo/convite sem mostrar valor: pacote público + suporte",
+     "saida_entrega_registrada": "75-tomas.md",
+     "prova_registro": "pacote público/fechar/estado: arquivos=9 achados={'convite': 0, 'bot_token': 0}; suporte pós-correção: achados={'convite': 0, 'bot_token': 0} (antes: convite literal em bot, worker e 2 docs — contagem apenas); histórico antigo com convite e rotação seguem pendentes do Christian (relatório 20h35) — não resolvido aqui, sem prova de rotação",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "comunidade_telegram_engajamento",
+     "entrada_tarefa": "Telegram: ultima chamada 28/12 nao saiu (QR) — anti-duplicacao",
+     "saida_entrega_registrada": "status diz NAO SAIU=True; ordem: nao reenviar sem confirmar login",
+     "prova_registro": "fundadores-status-28-12...md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 76,
+   "agente": "Cássia",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "cakto_funnel_monetization + pricing_net_and_anchoring",
+     "entrada_tarefa": "Checklist Cakto: total com taxa e prazo nas peças",
+     "saida_entrega_registrada": "76-cassia.md",
+     "prova_registro": "fundadores total20,89=41 total30,89=31 US$5,98=27 curso47,99=1; bot suporte agora vira preço por data (29/12 simulado R$30,89, sem 20,89 no texto de preço); preço dentro da Cakto não conferido aqui — prova obrigatória na manhã de 29/12 antes da peça 12h52",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "cakto_funnel_monetization",
+     "entrada_tarefa": "Cakto: total com taxa + nao prometer renovacao travada",
+     "saida_entrega_registrada": "20,89/30,89 total na legenda; status proibe prometer travada=True; prova checkout 29/12 antes da peca=True",
+     "prova_registro": "legenda + status virada 29/12",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 77,
+   "agente": "Baltazar",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "60-85",
+     "skill": "data_accounting_reconciliation",
+     "entrada_tarefa": "Imposto: aliquota real ou sem-dado (nao inventar)",
+     "saida_entrega_registrada": "matematica-funil diz taxas/impostos nao informados=True; aliquota=sem-dado, teto bruto nao e lucro",
+     "prova_registro": "matematica-funil.md linha 3",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 78,
+   "agente": "Cézar",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "60-85",
+     "skill": "animated_episode_series_production",
+     "entrada_tarefa": "Direcao: storyboard Ep1-3 cenas/gancho/duelo neon sem gerar video",
+     "saida_entrega_registrada": "cenas com timing=14 (esperado 14); duelo neon=True; nada gerado",
+     "prova_registro": "hollywood/storyboard-prologo-ep2-ep3.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 79,
+   "agente": "Mila",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "60-85",
+     "skill": "tts_video_pipeline_ffmpeg",
+     "entrada_tarefa": "Edicao: somar duracoes das cenas do storyboard",
+     "saida_entrega_registrada": "14 cenas x {10}s = 140s total Ep1-3 (40+50+50=140)",
+     "prova_registro": "storyboard (aritmetica local)",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 80,
+   "agente": "Omar",
+   "veredito_historico_28_12": "FALHOU",
+   "veredito_atual_conservador_jarvis": "SEM PROVA",
+   "base_do_veredito_atual": "correcao preparada/reteste 8/8 local 29/12; aguardando fiscalizacao do Tony (nao auto-aprovado)",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "A - script publico: baixar reteste_71_80_83.py desta pasta e rodar `python3 reteste_71_80_83.py` (esperado 8 OK, exit 0). Ressalva: o script testa as strings corrigidas nele embutidas, nao prova aplicacao em post/storyboard/capa.",
+   "classe_testabilidade_externa": "A-script-publico",
+   "testes": [
+    {
+     "frente": "60-85",
+     "skill": "hooks_copy_trilingue",
+     "entrada_tarefa": "Roteiro: falas curtas que seguram (<=14 palavras) no storyboard",
+     "saida_entrega_registrada": "13 falas; longas>14 palavras=1: [22] -> encurtar na geracao, nao gerar assim sem OK",
+     "prova_registro": "storyboard-prologo-ep2-ep3.md — achado real p/ Hollywood",
+     "veredito_na_epoca": "FALHOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 81,
+   "agente": "Lívia",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "60-85",
+     "skill": "persona_voz_christian",
+     "entrada_tarefa": "Voz: Biblia v2 exige boca mexendo + voz PT-BR, nunca clonada/sem cartela",
+     "saida_entrega_registrada": "boca sincronizada=True voz PT-BR=True cartela proibida=True",
+     "prova_registro": "BIBLIA-SKIN-UNICA-v2.md (sem gerar audio)",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 82,
+   "agente": "Nina",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "60-85",
+     "skill": "adhd_accessible_execution_ux",
+     "entrada_tarefa": "Legenda: Biblia manda legenda pequena apoio x skill Legenda Grande — divergencia",
+     "saida_entrega_registrada": "Biblia v2 (28/12, mais nova): legenda pequena no rodape, nunca cartela; skill/funcao diz Legenda Grande -> vale Biblia, registrar divergencia, nao aplicar cartela",
+     "prova_registro": "BIBLIA-SKIN-UNICA-v2.md vs ficha 82 — divergencia registrada",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 83,
+   "agente": "Hugo",
+   "veredito_historico_28_12": "FALHOU",
+   "veredito_atual_conservador_jarvis": "SEM PROVA",
+   "base_do_veredito_atual": "correcao preparada/reteste 8/8 local 29/12; aguardando fiscalizacao do Tony (nao auto-aprovado)",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "A - script publico: baixar reteste_71_80_83.py desta pasta e rodar `python3 reteste_71_80_83.py` (esperado 8 OK, exit 0). Ressalva: o script testa as strings corrigidas nele embutidas, nao prova aplicacao em post/storyboard/capa.",
+   "classe_testabilidade_externa": "A-script-publico",
+   "testes": [
+    {
+     "frente": "60-85",
+     "skill": "thumbnail_ctr_youtube_instagram",
+     "entrada_tarefa": "Thumbnail: titulo capa Ep1 em 3 palavras?",
+     "saida_entrega_registrada": "titulo grade 'O print de R$ 10 mil' = 6 tokens; errata capa v2 existe=True -> titulo nao cumpre 3 palavras, capa v2 e a valida",
+     "prova_registro": "STATUS.md grade + ERRATA-CAPA-V2-28-12.md — achado real",
+     "veredito_na_epoca": "FALHOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 84,
+   "agente": "Ari",
+   "veredito_historico_28_12": "SEM PROVA",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "SEM PROVA 28/12 -> resolucao frente sem-prova-14 (28/12 20:50 BRT), preparacao/auditoria com limite declarado quando aplicavel",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "60-85",
+     "skill": "tts_video_pipeline_ffmpeg",
+     "entrada_tarefa": "Audio: sem audio/sem escuta semantica, sem publicar",
+     "saida_entrega_registrada": "STATUS: escuta semantica NAO feita=True; nivel conferido nao e escuta -> audio Ep1=sem prova semantica",
+     "prova_registro": "novelinha STATUS.md — falta Christian ouvir com som",
+     "veredito_na_epoca": "SEM PROVA",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  },
+  {
+   "n": 85,
+   "agente": "Lia",
+   "veredito_historico_28_12": "PASSOU",
+   "veredito_atual_conservador_jarvis": "PASSOU",
+   "base_do_veredito_atual": "PASSOU na consolidacao 28/12, sem correcao posterior registrada",
+   "criterio": "PASSOU = saida cumpre a entrada sem inventar dado/preco/promessa, com registro datado; FALHOU = criterio da tarefa reprovou na saida; SEM PROVA = faltou fonte ao vivo, OK ou prova repetivel. Tony so marca PASSOU se ele mesmo repetir/conferir; herdar o veredito do Jarvis nao conta.",
+   "como_tony_repete_sem_disco_jarvis": "C - so registro: conferir coerencia entrada x saida x criterio nesta lista publica. Repetir a execucao exige arquivos locais nao publicados; se o Tony nao conseguir repetir, marcar SEM PROVA externa (nao herdar PASSOU).",
+   "classe_testabilidade_externa": "C-so-registro-publico",
+   "testes": [
+    {
+     "frente": "protege",
+     "skill": "connected_muse_coordination + adhd_accessible_execution_ux",
+     "entrada_tarefa": "Mural simples da rodada (rascunho local, não publicado)",
+     "saida_entrega_registrada": "85-lia.md",
+     "prova_registro": "mural: Vicente {'critico': 1, 'alto': 3, 'medio': 7, 'info': 12} alertas; Lúcia 13/13; suporte 7/7+7/7; coorte 24 agentes testados; nada publicado",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28 20:46 BRT",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    },
+    {
+     "frente": "60-85",
+     "skill": "connected_muse_coordination",
+     "entrada_tarefa": "Mural 1 mensagem: pendentes da rodada 20h35 p/ equipe",
+     "saida_entrega_registrada": "MURAL: fundadores IG publicado R$20,89 ate 23h59 28/12; Telegram nao saiu (QR); virada 29/12 R$30,89 so com prova; novelinha nada gerado (qtd ceninha Guru pendente); rotacionar convite=toque Christian",
+     "prova_registro": "relatorio-rodada-28-12-2035-jarvis.md",
+     "veredito_na_epoca": "PASSOU",
+     "data": "2026-12-28",
+     "prova_arquivo_publica": null,
+     "nota_prova": "arquivo de prova original e local (disco Jarvis), nao publicado; Tony nao tem acesso a ele por esta lista"
+    }
+   ],
+   "tony_marca": null
+  }
+ ]
+}
