@@ -156,6 +156,13 @@ header{max-width:min(480px,calc(100% - 28px))}
 #chatbox{width:min(520px,94vw)!important}
 #chat-msgs{min-height:80px}
 .msg{overflow-wrap:anywhere}
+/* janela estreita */
+@media(max-width:820px){
+#bar{position:fixed!important;z-index:30!important}
+#panel.open:not(.painel-minimizado){height:calc(100vh - var(--barra,200px))!important}
+#ajuda:not(.painel-minimizado){bottom:var(--barra,200px)!important;max-height:calc(100vh - var(--barra,200px) - 16px)!important}
+#chatbox:not(.painel-minimizado){top:auto!important;bottom:var(--barra,200px)!important;height:min(520px,calc(100vh - var(--barra,200px) - 16px))!important}
+}
 </style></head><body>
 <div id="app">
  <div id="stage">
@@ -205,6 +212,7 @@ header{max-width:min(480px,calc(100% - 28px))}
   <p style="margin-top:10px">Tony fiscaliza item a item. Sem prova, não conta pronto.</p></div>
   <div class="sub" id="estado-status">Conferindo estado…</div>
   <div class="sub" id="heartbeat-status" style="font-size:17px;font-weight:700">🟡 Motor: conferindo…</div>
+  <div class="sub" id="skills-placar">Skills: conferindo…</div>
   <div id="industria-barras">🏭 Barra da indústria: conferindo fonte real… (entrega conferida pelo Bigodudo, não é venda)</div>
   <div id="crm">
   <div class="sub" id="crm-coleta" data-coleta="2026-12-27" style="padding:0">Coleta real do CRM em <b>27/12/2026</b> (crm/RELATORIO.md) — foto do dia, não telemetria ao vivo; conferir CRM antes de usar. Número ausente = fonte indisponível, nunca inventado.</div>
@@ -1157,4 +1165,5 @@ window.__paineis={paineis:paineis,
 }catch(e){if(window.console)console.warn("paineis:",e&&e.message);}
 })();
 </script>
+<script>(function(){const bar=document.getElementById("bar");const medir=()=>document.documentElement.style.setProperty("--barra",(window.innerHeight-bar.getBoundingClientRect().top+8)+"px");medir();window.addEventListener("resize",medir);if(window.ResizeObserver)new ResizeObserver(medir).observe(bar);const alvo=document.getElementById("skills-placar");const ler=()=>fetch("estado.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{const s=d.skills_uso_real;if(!s||s.por_provar==null)throw 0;alvo.textContent="Skills: "+s.passou+" aprovadas · "+s.por_provar+" por provar (de "+s.total+")";}).catch(()=>{alvo.textContent="Skills: sem dado";});ler();setInterval(ler,60000);})();</script>
 </body></html>

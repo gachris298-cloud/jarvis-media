@@ -3687,18 +3687,16 @@
   "heartbeat_idade_min": 26
  },
  "skills_uso_real": {
-  "passou": 82,
-  "falhou": 0,
-  "sem_prova": 3,
+  "passou": 3,
+  "por_provar": 82,
   "total": 85,
-  "sem_prova_quem": [
-   "Italo 71",
+  "passou_quem": [
+   "Ítalo 71",
    "Omar 80",
    "Hugo 83"
   ],
-  "data": "2026-12-29",
-  "fonte": "skills-prova/RETESTE-71-80-83.md + reteste_71_80_83.py (8/8 OK)",
-  "nota": "nao auto-aprovado: so muda apos Tony fiscalizar; LISTA-TONY-85 e consolidacao historica 28/12 (60/11/14)"
+  "relato_jarvis_passou": 82,
+  "regra": "marca do Tony ou script publico que passa; o script testa texto embutido, nao prova aplicacao na peca"
  },
  "rotina_estado": {
   "workflow_no_repo": false,
