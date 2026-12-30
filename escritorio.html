@@ -116,13 +116,27 @@ body.chat-open:has(#chatbox.painel-minimizado) #stage{margin-right:0}
 #industria-barras .ind-trilho{background:#1d2a47;border:1px solid #2a3a5f;border-radius:8px;height:20px;overflow:hidden;margin-top:3px}
 #industria-barras .ind-preenche{height:20px}
 #chatbox{position:fixed}
+
+/* correcoes visuais 29/12 noite */
+#ficha{top:190px;bottom:120px;max-height:none;z-index:9}
+#ficha h3{overflow-wrap:anywhere}
+#ficha.painel-minimizado{padding:0;width:auto;bottom:auto}
+#ajuda.painel-minimizado,#chatbox.painel-minimizado{padding:0}
+#panel.painel-minimizado{align-self:flex-start;height:auto!important;width:auto!important;min-width:76px}
+#panel{overflow:hidden}
+#list{flex:1;min-height:0;touch-action:pan-y}
+#industria-barras{flex:none;max-height:34vh;overflow-y:auto}
+#chat-quick{display:none}
+#chatbox{max-height:calc(100vh - 140px)}
+.painel-barra .painel-titulo{white-space:normal}
+header{max-width:min(480px,calc(100% - 28px))}
 </style></head><body>
 <div id="app">
  <div id="stage">
   <canvas id="cv"></canvas>
   <header><h1>Escritório Bombom</h1>
   <div id="resumo-motor">🟡 Motor: conferindo…</div>
-  <p><b>85/85 presença</b> — presença não é venda.<br>Eficácia parcial: <b id="eficacia-geral">conferindo…</b> <span id="eficacia-detalhe"></span></p>
+  <p>Presença não é venda.<br>Eficácia parcial: <b id="eficacia-geral">conferindo…</b> <span id="eficacia-detalhe"></span></p>
   <div id="ef-barra"><div id="ef-fill"></div></div>
   <div id="estado-hora">Estado: conferindo data e hora…</div></header>
   <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><p id="f-prova"></p><p class="perfil" id="f-perfil"></p><p id="f-esp"></p><p id="f-skills"></p><button id="f-close">Fechar</button><button id="f-fav">☆ Favoritar</button></div>
@@ -531,7 +545,7 @@ function workstation(a,t){
   box(x+.55,y+1.72,.93,1.0,.34,.05,"#1f2937");           /* teclado */
   box(x+1.68,y+1.66,.93,.34,.42,.04,"#f3f4f6");          /* papel */
   if(a.action!=="cafe")box(x+.14,y+1.7,.93,.22,.22,.26,"#dc2626"); /* caneca */
-  if(a.status==="trabalhando"&&a.action==="reuniao"){   /* balão de fala */
+  if(cam.z>0.9&&a.status==="trabalhando"&&a.action==="reuniao"){   /* balão de fala */
     const bp=P(x+1.9,y+.4,2.6+Math.sin(ph*2)*.06);
     ctx.fillStyle="#fff";ctx.fillRect(bp[0],bp[1],34/cam.z,22/cam.z);
     ctx.fillStyle="#111";ctx.font="800 "+(15/cam.z)+"px system-ui";ctx.textAlign="center";
@@ -681,7 +695,7 @@ helpBtn.onclick=()=>{const a=document.getElementById("ajuda");a.classList.toggle
 const panelBtn=document.createElement("button");panelBtn.textContent="☰ Agentes";
 panelBtn.onclick=()=>{document.getElementById("panel").classList.toggle("open");resize();fit();};bar.appendChild(panelBtn);
 const bugsBtn=document.createElement("button");bugsBtn.textContent="🐛 Bugs";
-bugsBtn.onclick=()=>{const p=document.getElementById("panel");p.classList.add("open");const b=document.getElementById("bugs");b.classList.toggle("show");bugsBtn.classList.toggle("on",b.classList.contains("show"));resize();fit();};bar.appendChild(bugsBtn);
+bugsBtn.onclick=()=>{const p=document.getElementById("panel");p.classList.add("open");p.classList.remove("painel-minimizado");const b=document.getElementById("bugs");const abrir=!b.classList.contains("show");b.classList.toggle("show",abrir);document.getElementById("list").style.display=abrir?"none":"";document.getElementById("search").style.display=abrir?"none":"";bugsBtn.classList.toggle("on",abrir);resize();fit();};bar.appendChild(bugsBtn);
 const maisBtn=document.createElement("button");maisBtn.textContent="••• Mais";
 maisBtn.onclick=()=>{bar.classList.toggle("mais");maisBtn.classList.toggle("on",bar.classList.contains("mais"));};bar.appendChild(maisBtn);
 document.getElementById("panel-close").onclick=()=>{document.getElementById("panel").classList.remove("open");resize();fit();};
