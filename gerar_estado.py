@@ -12,7 +12,7 @@ Honesto por desenho:
 
 Uso: python3 gerar_estado.py [estado.json]   (padrão: ./estado.json)
 """
-import json, os, sys, urllib.error, urllib.request
+import json, os, re, sys, urllib.error, urllib.request
 from datetime import datetime, timezone, timedelta
 
 BRT = timezone(timedelta(hours=-3))
@@ -28,20 +28,42 @@ def baixar(url):
 
 
 def rotina_estado():
-    """Workflow presente no repo != rotina provada; ausente = manual honesto."""
-    try:
-        req = urllib.request.Request(WORKFLOW_RAW, headers={"User-Agent": "gerar-estado/1"})
-        with urllib.request.urlopen(req, timeout=15) as r:
-            if r.status == 200:
-                return {"workflow_no_repo": True,
-                        "rotulo": "workflow presente; automatico so conta com commit de rodada conferido"}
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return {"workflow_no_repo": False,
-                    "rotulo": "SEM rotina automatica: workflow ausente no repo (push 403 sem permissao Workflows do App); estado fresco e geracao manual provada"}
-    except Exception:
-        pass
+    """Workflow presente no repo != rotina provada; ausente = manual honesto.
+    1 retry: erro transitório não apaga o que já se sabe (vira sem dado só
+    depois de 2 falhas)."""
+    for _ in range(2):
+        try:
+            req = urllib.request.Request(WORKFLOW_RAW, headers={"User-Agent": "gerar-estado/1"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                if r.status == 200:
+                    return {"workflow_no_repo": True,
+                            "rotulo": "workflow presente; automatico so conta com commit de rodada conferido"}
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return {"workflow_no_repo": False,
+                        "rotulo": "SEM rotina automatica: workflow ausente no repo (push 403 sem permissao Workflows do App); estado fresco e geracao manual provada"}
+        except Exception:
+            pass
     return {"workflow_no_repo": None, "rotulo": "sem dado da rotina nesta geracao"}
+
+
+SEGREDO_RE = re.compile(
+    r"t\.me/\+[A-Za-z0-9_-]{8,}"          # convite privado Telegram
+    r"|ghp_[A-Za-z0-9]{20,}"              # token GitHub clássico
+    r"|github_pat_[A-Za-z0-9_]{20,}"      # token GitHub fine-grained
+    r"|\b\d{8,}:[A-Za-z0-9_-]{30,}\b")   # token de bot Telegram
+
+
+def varrer_segredos(estado):
+    """Público nunca leva segredo/convite/como_pensa real. Se o cadastro
+    ganhar um desses campos, a rotina FALHA e nada é gravado/commitado —
+    foto velha rotulada é melhor que vazamento novo."""
+    for agente in estado.get("agentes") or []:
+        cp = agente.get("como_pensa")
+        if cp not in (None, "", "removido"):
+            raise SystemExit("como_pensa real no cadastro; nada gravado")
+    if SEGREDO_RE.search(json.dumps(estado, ensure_ascii=False)):
+        raise SystemExit("padrao de segredo/convite no estado; nada gravado")
 
 
 def main():
@@ -93,14 +115,30 @@ def main():
     if idade_min is None or idade_min < 0 or idade_min > 120:
         raise SystemExit(f"heartbeat velho/invalido ({idade_min} min); nada gravado, foto velha segue rotulada")
     # Placar skills uso real: distinto de eficacia 81,8%/75% e da barra industria.
-    estado["skills_uso_real"] = {
-        "passou": 82, "falhou": 0, "sem_prova": 3, "total": 85,
-        "sem_prova_quem": ["Italo 71", "Omar 80", "Hugo 83"],
-        "data": "2026-12-29",
-        "fonte": "skills-prova/RETESTE-71-80-83.md + reteste_71_80_83.py (8/8 OK)",
-        "nota": "nao auto-aprovado: so muda apos Tony fiscalizar; LISTA-TONY-85 e consolidacao historica 28/12 (60/11/14)",
-    }
-    estado["rotina_estado"] = rotina_estado()
+    # Não sobrescreve placar mais novo que o de 29/12 (ex.: Tony fiscalizou).
+    atual = estado.get("skills_uso_real") or {}
+    if str(atual.get("data") or "") <= "2026-12-29":
+        estado["skills_uso_real"] = {
+            "passou": 82, "falhou": 0, "sem_prova": 3, "total": 85,
+            "sem_prova_quem": ["Italo 71", "Omar 80", "Hugo 83"],
+            "data": "2026-12-29",
+            "fonte": "skills-prova/RETESTE-71-80-83.md + reteste_71_80_83.py (8/8 OK)",
+            "nota": "nao auto-aprovado: so muda apos Tony fiscalizar; LISTA-TONY-85 e consolidacao historica 28/12 (60/11/14)",
+        }
+    rotina = rotina_estado()
+    if rotina["workflow_no_repo"] is None:
+        # Checagem inconclusiva (ex.: raw timeout): não apaga o último
+        # conhecido — declara sem dado agora + último valor com a data dele.
+        anterior = estado.get("rotina_estado") or {}
+        if anterior.get("workflow_no_repo") is not None:
+            rotina = {
+                "workflow_no_repo": anterior["workflow_no_repo"],
+                "rotulo": ("sem dado da rotina nesta geracao (checagem falhou); "
+                           f"ultimo conhecido em {estado.get('gerado_em_brt')}: "
+                           f"workflow_no_repo={str(anterior['workflow_no_repo']).lower()} "
+                           "— SEM rotina automatica provada, geracao manual"),
+            }
+    estado["rotina_estado"] = rotina
     estado["gerado_em_brt"] = agora.isoformat(timespec="seconds")
     estado["atualizado_em"] = agora.isoformat(timespec="seconds")
     estado["nota"] = (
@@ -109,6 +147,7 @@ def main():
         "Status animacao/cadastro nao prova trabalho; prova e heartbeat/"
         "entrega datada do motor. % sempre com cobertura."
     )
+    varrer_segredos(estado)
     tmp = caminho + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(estado, f, ensure_ascii=False, indent=1)
