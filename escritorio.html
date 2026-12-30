@@ -763,7 +763,7 @@ function buildList(){const q=searchQuery;list.innerHTML="";buttons={};let shown=
   const grupos=new Map();
   SECTORS.forEach(s=>(byRoom[s.id]||[]).filter(a=>(mode==='all'||mode===s.id||(mode==='favs'&&favs.has(a.n)))&&matchAgent(a,q)).forEach(a=>{const k=a.dep||a.room;if(!grupos.has(k))grupos.set(k,[]);grupos.get(k).push(a);}));
   grupos.forEach((items,dep)=>{shown+=items.length;
-    const h=document.createElement("div");h.className="room";h.textContent=dep+" · "+items.length;list.appendChild(h);
+    const h=document.createElement("div");h.className="room";h.textContent=dep+" · "+items.length+" na sala (cadastro: "+items.length+" "+dep+")";list.appendChild(h);
     items.forEach(a=>{const row=document.createElement("div");row.className="agentrow";
       const b=document.createElement("button");b.className="agent";
       b.innerHTML='<i class="dot'+(a.hbMotor?"":" off")+'"></i><div><b></b><span></span></div>';
@@ -1088,7 +1088,7 @@ async function atualizarHeartbeat(){
     else if(barrasEl&&ind&&ind.empresa&&ind.setores){const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
       const conta=rot=>rot==="Empresa inteira"?AGENTS.length:AGENTS.filter(a=>(a.dep||a.room)===rot).length;
       const barra=(rot,b)=>{const n=conta(rot),difere=Number(b.total)!==n;const pct=Math.max(0,Math.min(100,Number(b.pct)||0));return "<div class='ind-linha'><div class='ind-rotulo'><span><b>"+esc(rot)+"</b></span><span class='ind-pct'>"+esc(b.passaram)+" de "+(difere?esc(b.total):n)+"</span></div>"+(difere?"<div>⚠️ motor conta "+esc(b.total)+", lista conta "+n+"</div>":"")+"<div class='ind-trilho'><div class='ind-preenche' style='width:"+pct+"%;background:"+(pct>=100?"#35d07f":pct>=50?"#ffc61a":"#f87171")+"'></div></div></div>";};
-      barrasEl.innerHTML="<b>🏭 Barra da indústria (cobertura de prova, não venda):</b> rodada "+horaBRT(ind.em)+" BRT."+barra("Empresa inteira",ind.empresa)+Object.entries(ind.setores).map(([setor,b])=>barra(setor,b)).join("");}
+      barrasEl.innerHTML="<b>🏭 Barra da indústria (cobertura de prova, não venda):</b> rodada "+horaBRT(ind.em)+" BRT. A % daqui não é a eficácia do topo: são contas diferentes."+barra("Empresa inteira",ind.empresa)+Object.entries(ind.setores).map(([setor,b])=>barra(setor,b)).join("");}
     const h=JSON.stringify([hb.trabalhando,hb.ultima_execucao,d.alcance,d.geral,d.industria]);
     if(h!==hbHash){hbHash=h;buildList();if(selected)showFicha(selected);}
     window.__heartbeatMotor={casados,total:hb.total,ultima_execucao:hb.ultima_execucao,atualizado_em:d.atualizado_em,velho:!hbFresco,descartados};
@@ -1351,5 +1351,18 @@ window.__paineis={paineis:paineis,
     aj.style.setProperty("max-height",Math.max(120,livre)+"px","important");aj.style.overflowY="auto";};
   document.addEventListener("click",()=>setTimeout(medir,0));window.addEventListener("resize",medir);
 })();
+</script>
+<style>
+#bar.mais button.extra{order:1}
+body #ajuda.painel-minimizado .painel-barra{margin:0!important}
+body #ajuda.painel-minimizado{left:auto!important;right:14px!important;top:auto!important;bottom:calc(var(--barra,150px) + 4px)!important;width:min(230px,calc(100vw - 28px))!important}
+</style>
+<script>
+document.getElementById("bar").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||window.innerWidth>820)return;
+  const aj=document.getElementById("ajuda"),p=document.getElementById("panel");
+  if(/Agentes|Bugs/.test(b.textContent))aj.classList.remove("show");
+  else if(b.textContent.includes("Ajuda")&&aj.classList.contains("show"))p.classList.remove("open");
+});
 </script>
 </body></html>
