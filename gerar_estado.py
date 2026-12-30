@@ -12,17 +12,58 @@ Honesto por desenho:
 
 Uso: python3 gerar_estado.py [estado.json]   (padrão: ./estado.json)
 """
-import json, sys, urllib.request
+import json, os, re, sys, urllib.error, urllib.request
 from datetime import datetime, timezone, timedelta
 
 BRT = timezone(timedelta(hours=-3))
 MOTOR = "https://chat-escritorio-bombom.bombomtrader10.workers.dev"
+WORKFLOW_RAW = ("https://raw.githubusercontent.com/gachris298-cloud/"
+                "jarvis-media/main/.github/workflows/estado-30min.yml")
 
 
 def baixar(url):
     req = urllib.request.Request(url, headers={"User-Agent": "gerar-estado/1"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode())
+
+
+def rotina_estado():
+    """Workflow presente no repo != rotina provada; ausente = manual honesto.
+    1 retry: erro transitório não apaga o que já se sabe (vira sem dado só
+    depois de 2 falhas)."""
+    for _ in range(2):
+        try:
+            req = urllib.request.Request(WORKFLOW_RAW, headers={"User-Agent": "gerar-estado/1"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                if r.status == 200:
+                    return {"workflow_no_repo": True,
+                            "rotulo": "workflow presente; automatico so conta com commit de rodada conferido"}
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return {"workflow_no_repo": False,
+                        "rotulo": "SEM rotina automatica: workflow ausente no repo (push 403 sem permissao Workflows do App); estado fresco e geracao manual provada"}
+        except Exception:
+            pass
+    return {"workflow_no_repo": None, "rotulo": "sem dado da rotina nesta geracao"}
+
+
+SEGREDO_RE = re.compile(
+    r"t\.me/\+[A-Za-z0-9_-]{8,}"          # convite privado Telegram
+    r"|ghp_[A-Za-z0-9]{20,}"              # token GitHub clássico
+    r"|github_pat_[A-Za-z0-9_]{20,}"      # token GitHub fine-grained
+    r"|\b\d{8,}:[A-Za-z0-9_-]{30,}\b")   # token de bot Telegram
+
+
+def varrer_segredos(estado):
+    """Público nunca leva segredo/convite/como_pensa real. Se o cadastro
+    ganhar um desses campos, a rotina FALHA e nada é gravado/commitado —
+    foto velha rotulada é melhor que vazamento novo."""
+    for agente in estado.get("agentes") or []:
+        cp = agente.get("como_pensa")
+        if cp not in (None, "", "removido"):
+            raise SystemExit("como_pensa real no cadastro; nada gravado")
+    if SEGREDO_RE.search(json.dumps(estado, ensure_ascii=False)):
+        raise SystemExit("padrao de segredo/convite no estado; nada gravado")
 
 
 def main():
@@ -34,6 +75,13 @@ def main():
     eficacia = baixar(MOTOR + "/eficacia.json")
     if not health.get("ok") or not eficacia.get("heartbeat"):
         raise SystemExit("motor não respondeu direito; nada gravado")
+    hb0 = eficacia["heartbeat"]
+    if health.get("agentes") != 85 or hb0.get("total") != 85:
+        raise SystemExit(f"motor divergente de 85 agentes ({health.get('agentes')}/{hb0.get('total')}); nada gravado")
+    if not isinstance(hb0.get("trabalhando"), list) or len(hb0["trabalhando"]) > 85:
+        raise SystemExit("heartbeat trabalhando invalido; nada gravado")
+    if len(estado.get("agentes") or []) != 85:
+        raise SystemExit("cadastro local divergente de 85 agentes; nada gravado")
 
     agora = datetime.now(BRT)
     cadastro_em = estado.get("cadastro_gerado_em_brt") or estado.get("gerado_em_brt")
@@ -54,7 +102,34 @@ def main():
         "cliques": (eficacia.get("alcance") or {}).get("cliques"),
         "views": (eficacia.get("alcance") or {}).get("views"),
         "tarefas": eficacia.get("tarefas"),
+        # barra da indústria (cobertura de prova na janela, não venda):
+        # retrato p/ a foto não perder o que a tela lê ao vivo de /eficacia.json
+        "industria": eficacia.get("industria") if isinstance(eficacia.get("industria"), dict) else None,
     }
+    try:
+        hb_em = datetime.fromisoformat(str(hb.get("ultima_execucao")).replace("Z", "+00:00"))
+        idade_min = round((agora - hb_em).total_seconds() / 60)
+    except Exception:
+        idade_min = None
+    estado["motor_ao_vivo"]["heartbeat_idade_min"] = idade_min
+    if idade_min is None or idade_min < 0 or idade_min > 120:
+        raise SystemExit(f"heartbeat velho/invalido ({idade_min} min); nada gravado, foto velha segue rotulada")
+    # Placar skills uso real: distinto de eficacia 81,8%/75% e da barra industria.
+    # Placar de skills: o gerador so preserva o que esta no estado.json; muda apenas com a marca do Tony.
+    rotina = rotina_estado()
+    if rotina["workflow_no_repo"] is None:
+        # Checagem inconclusiva (ex.: raw timeout): não apaga o último
+        # conhecido — declara sem dado agora + último valor com a data dele.
+        anterior = estado.get("rotina_estado") or {}
+        if anterior.get("workflow_no_repo") is not None:
+            rotina = {
+                "workflow_no_repo": anterior["workflow_no_repo"],
+                "rotulo": ("sem dado da rotina nesta geracao (checagem falhou); "
+                           f"ultimo conhecido em {estado.get('gerado_em_brt')}: "
+                           f"workflow_no_repo={str(anterior['workflow_no_repo']).lower()} "
+                           "— SEM rotina automatica provada, geracao manual"),
+            }
+    estado["rotina_estado"] = rotina
     estado["gerado_em_brt"] = agora.isoformat(timespec="seconds")
     estado["atualizado_em"] = agora.isoformat(timespec="seconds")
     estado["nota"] = (
@@ -63,9 +138,12 @@ def main():
         "Status animacao/cadastro nao prova trabalho; prova e heartbeat/"
         "entrega datada do motor. % sempre com cobertura."
     )
-    with open(caminho, "w", encoding="utf-8") as f:
+    varrer_segredos(estado)
+    tmp = caminho + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(estado, f, ensure_ascii=False, indent=1)
         f.write("\n")
+    os.replace(tmp, caminho)
     print("estado regenerado", estado["gerado_em_brt"],
           "motor", health.get("versao"),
           "trabalhando", estado["motor_ao_vivo"]["trabalhando"],
