@@ -146,6 +146,10 @@ header{max-width:min(480px,calc(100% - 28px))}
 #ficha{top:270px!important}
 #panel.bugs-aberto #estado-status,#panel.bugs-aberto #heartbeat-status,#panel.bugs-aberto #industria-barras,#panel.bugs-aberto #list,#panel.bugs-aberto #search{display:none!important}
 #bugs.show{order:2}
+
+#ajuda{bottom:140px!important;max-height:52vh!important}
+#chatbox{bottom:140px!important;top:auto!important;height:min(520px,62vh)!important}
+#crm.show,#ferramentas{scroll-margin-top:80px}
 </style></head><body>
 <div id="app">
  <div id="stage">
@@ -694,11 +698,11 @@ favBtn.onclick=()=>setMode("favs");bar.appendChild(favBtn);
 const crmBtn=document.createElement("button");crmBtn.className="extra";crmBtn.textContent="📊 CRM tudo junto";
 crmBtn.onclick=()=>{document.getElementById("panel").classList.add("open");const c=document.getElementById("crm");c.classList.toggle("show");
   document.getElementById("panel").classList.toggle("wide",c.classList.contains("show"));
-  crmBtn.classList.toggle("on",c.classList.contains("show"));resize();fit();};bar.appendChild(crmBtn);
+  crmBtn.classList.toggle("on",c.classList.contains("show"));if(c.classList.contains("show"))c.scrollIntoView({block:"start"});resize();fit();};bar.appendChild(crmBtn);
 const toolBtn=document.createElement("button");toolBtn.className="extra";toolBtn.textContent="🧰 Ferramentas";toolBtn.dataset.mode="ferramentas";
 toolBtn.onclick=async()=>{document.getElementById("panel").classList.add("open");
   const f=document.getElementById("ferramentas");const show=f.style.display!=="block";
-  f.style.display=show?"block":"none";toolBtn.classList.toggle("on",show);
+  f.style.display=show?"block":"none";if(show)f.scrollIntoView({block:"start"});toolBtn.classList.toggle("on",show);
   if(show){const ok=await chatHealth();
     document.getElementById("status-robos").textContent=ok
       ?"Status: chat IA ligado (Gemini+Groq) · robô Telegram e grade nos horários acima."
@@ -711,7 +715,7 @@ helpBtn.onclick=()=>{const a=document.getElementById("ajuda");a.classList.toggle
 const panelBtn=document.createElement("button");panelBtn.textContent="☰ Agentes";
 panelBtn.onclick=()=>{document.getElementById("panel").classList.toggle("open");resize();fit();};bar.appendChild(panelBtn);
 const bugsBtn=document.createElement("button");bugsBtn.textContent="🐛 Bugs";
-bugsBtn.onclick=()=>{const p=document.getElementById("panel");p.classList.add("open");p.classList.remove("painel-minimizado");const b=document.getElementById("bugs");const abrir=!b.classList.contains("show");b.classList.toggle("show",abrir);p.classList.toggle("bugs-aberto",abrir);document.getElementById("list").style.display=abrir?"none":"";document.getElementById("search").style.display=abrir?"none":"";bugsBtn.classList.toggle("on",abrir);resize();fit();};bar.appendChild(bugsBtn);
+bugsBtn.onclick=()=>{const p=document.getElementById("panel");p.classList.add("open");p.classList.remove("painel-minimizado");const b=document.getElementById("bugs");const abrir=!b.classList.contains("show");b.classList.toggle("show",abrir);p.classList.toggle("bugs-aberto",abrir);document.getElementById("list").style.display=abrir?"none":"";document.getElementById("search").style.display=abrir?"none":"";bugsBtn.classList.toggle("on",abrir);if(abrir){p.scrollTop=0;b.scrollTop=0;}resize();fit();};bar.appendChild(bugsBtn);
 const maisBtn=document.createElement("button");maisBtn.textContent="••• Mais";
 maisBtn.onclick=()=>{bar.classList.toggle("mais");maisBtn.classList.toggle("on",bar.classList.contains("mais"));};bar.appendChild(maisBtn);
 document.getElementById("panel-close").onclick=()=>{document.getElementById("panel").classList.remove("open");resize();fit();};
@@ -1012,9 +1016,9 @@ async function chatHealth(){
 }
 const chatBtn=document.createElement("button");chatBtn.textContent="💬 Pedir pros agentes";
 chatBtn.style.background="#ffc61a";chatBtn.style.color="#111";chatBtn.style.borderColor="#ffc61a";
-chatBtn.onclick=()=>{chatBox.classList.add("show");document.body.classList.add("chat-open");resize();fit();chatHealth();chatInput.focus();};
+chatBtn.onclick=()=>{chatBtn.classList.add("on");chatBox.classList.add("show");document.body.classList.add("chat-open");resize();fit();chatHealth();chatInput.focus();};
 bar.appendChild(chatBtn);
-document.getElementById("chat-close").onclick=()=>{chatBox.classList.remove("show");document.body.classList.remove("chat-open");resize();fit();};
+document.getElementById("chat-close").onclick=()=>{chatBtn.classList.remove("on");chatBox.classList.remove("show");document.body.classList.remove("chat-open");resize();fit();};
 document.querySelectorAll("#chat-quick button").forEach(b=>{b.disabled=true;b.onclick=()=>{
   chatInput.value=b.dataset.send||b.textContent.trim();chatInput.focus();
   if(b.dataset.send)document.getElementById("chat-form").requestSubmit();};});
