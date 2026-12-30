@@ -1,4 +1,17 @@
 {
+ "placar_atual_29_12": {
+  "passou": 82,
+  "falhou": 0,
+  "sem_prova": 3,
+  "total": 85,
+  "sem_prova_quem": [
+   "Italo 71",
+   "Omar 80",
+   "Hugo 83"
+  ],
+  "fonte": "RETESTE-71-80-83.md + reteste_71_80_83.py 8/8 OK",
+  "nota": "nao auto-aprovado; campos historicos 28/12 abaixo (60/11/14) preservados"
+ },
  "data": "2026-12-28",
  "gerado_por": "Jarvis (consolidação subagente, 28/12 noite BRT)",
  "regra_dedup": "1 agente = 1 veredito final conservador: FALHOU se algum teste falhou; senão SEM PROVA se algum ficou sem prova; PASSOU só se todos passaram. Todos os testes registrados item a item.",

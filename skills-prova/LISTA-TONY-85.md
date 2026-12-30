@@ -1,5 +1,11 @@
 # Lista Tony — testes skill uso real 28/12/2026 (85 agentes, deduplicado)
 
+> **⚠️ PLACAR DE HOJE (29/12/2026): 82 PASSOU / 0 FALHOU / 3 SEM PROVA = 85**
+> (Ítalo 71, Omar 80, Hugo 83 — reteste em `RETESTE-71-80-83.md`, rode
+> `python3 reteste_71_80_83.py`, 8/8 OK; não auto-aprovado, só muda após o
+> Tony fiscalizar). **Esta lista abaixo é a consolidação histórica de 28/12
+> (60/11/14, antes das correções/retestes) — não é o placar atual.**
+
 **Contagem única (1 veredito por agente): 60 PASSOU / 11 FALHOU / 14 SEM PROVA = 85 agentes. Faltaram: nenhum — 1 a 85 todos testados.**
 
 Total de testes nas 4 frentes: 105 (vende 33: 23P/5F/5S; protege 24: 17P/2F/5S; 60-85 26: 18P/4F/4S, identidade 26/26; resto-3sem 22: 18P/0F/4S). Duplicados deduplicados: 19 agentes com 2+ testes.
