@@ -1,0 +1,2023 @@
+{
+ "data": "2026-12-28",
+ "gerado_por": "Jarvis (consolidação subagente, 28/12 noite BRT)",
+ "regra_dedup": "1 agente = 1 veredito final conservador: FALHOU se algum teste falhou; senão SEM PROVA se algum ficou sem prova; PASSOU só se todos passaram. Todos os testes registrados item a item.",
+ "frentes": {
+  "vende": {
+   "total": 33,
+   "PASSOU": 23,
+   "FALHOU": 5,
+   "SEM PROVA": 5
+  },
+  "protege": {
+   "total": 24,
+   "PASSOU": 17,
+   "FALHOU": 2,
+   "SEM PROVA": 5
+  },
+  "60-85": {
+   "total": 26,
+   "PASSOU": 18,
+   "SEM PROVA": 4,
+   "FALHOU": 4
+  },
+  "resto-3sem": {
+   "total": 22,
+   "PASSOU": 18,
+   "SEM PROVA": 4
+  }
+ },
+ "total_testes": 105,
+ "contagem_unica_85": {
+  "PASSOU": 60,
+  "FALHOU": 11,
+  "SEM PROVA": 14
+ },
+ "faltaram": [],
+ "duplicados": {
+  "46": [
+   "vende:SEM PROVA",
+   "resto-3sem:PASSOU"
+  ],
+  "48": [
+   "protege:PASSOU",
+   "resto-3sem:PASSOU"
+  ],
+  "60": [
+   "protege:PASSOU",
+   "60-85:PASSOU"
+  ],
+  "61": [
+   "protege:PASSOU",
+   "60-85:PASSOU"
+  ],
+  "62": [
+   "protege:SEM PROVA",
+   "60-85:PASSOU"
+  ],
+  "63": [
+   "protege:PASSOU",
+   "60-85:PASSOU"
+  ],
+  "64": [
+   "protege:SEM PROVA",
+   "60-85:SEM PROVA"
+  ],
+  "65": [
+   "protege:PASSOU",
+   "60-85:PASSOU"
+  ],
+  "66": [
+   "vende:PASSOU",
+   "protege:PASSOU",
+   "60-85:PASSOU"
+  ],
+  "67": [
+   "protege:PASSOU",
+   "60-85:PASSOU"
+  ],
+  "69": [
+   "protege:PASSOU",
+   "60-85:PASSOU"
+  ],
+  "70": [
+   "protege:FALHOU",
+   "60-85:PASSOU"
+  ],
+  "71": [
+   "protege:SEM PROVA",
+   "60-85:FALHOU"
+  ],
+  "72": [
+   "protege:SEM PROVA",
+   "60-85:FALHOU"
+  ],
+  "73": [
+   "protege:PASSOU",
+   "60-85:PASSOU"
+  ],
+  "74": [
+   "protege:SEM PROVA",
+   "60-85:SEM PROVA"
+  ],
+  "75": [
+   "protege:PASSOU",
+   "60-85:PASSOU"
+  ],
+  "76": [
+   "protege:PASSOU",
+   "60-85:PASSOU"
+  ],
+  "85": [
+   "protege:PASSOU",
+   "60-85:PASSOU"
+  ]
+ },
+ "identidade_60_85": "26/26 confirmada na fonte (frente 60-85)",
+ "felipe25_priscila46_otto47": "PASSOU com fonte real na frente resto-3sem; provas aplicadas nas fichas locais 28/12 noite (ver relatório). Priscila segue SEM PROVA no veredito conservador porque a frente vende deu SEM_PROVA.",
+ "auditor_antes_depois": {
+  "antes": "agentes=85 refs_skill=622 unicas=117 definidas=117 so_nome=0; EXECUTOR_COM_PROVA=82 DEFINIDA_SEM_PROVA=3 (25/46/47)",
+  "depois": "agentes=85 refs_skill=622 unicas=117 definidas=117 so_nome=0; EXECUTOR_COM_PROVA=85 (25/46/47 viraram com prova fonte real)",
+  "nota": "EXECUTOR_COM_PROVA do auditor = prova_entrega/heartbeat na ficha; NÃO é o veredito conservador desta lista nem prova de venda/campanha ao vivo."
+ },
+ "bugs_corrigidos": [
+  "Lúcia 61 — promessa absoluta trava sempre em lucia_caca_alucinacao.py (antes 'lucro garantido'/'sempre sobe' com fonte formal passava); depois Lúcia OK 13/13 + foto_velha.",
+  "Sara 48 — convite literal fora do código/docs (via TELEGRAM_GRUPO_URL, sem env botão some) e preço dinâmico por data BRT (R$20,89 até 28/12 23h59, R$30,89 em 29/12); varredura pós-correção convite=0/bot_token=0, testes suporte 7/7. Valor do convite não exposto aqui.",
+  "Sofia 42 — tradução ES/EN da manchete do radar sem mudar número/fonte, rotulada 'tradução minha, conferir antes de postar'.",
+  "Beatriz 10 — critério de veredito explicitado na entrega (PASSOU=entrega+critério ok; FALHOU=critério reprovou; SEM_PROVA=sem fonte ao vivo).",
+  "Justo 70 — critério jurídico explicitado (risco/CVM/sem sinal/sem promessa/prazo/total/trilíngue); checklist da frente 60-85 passou, mas a frente protege reprovou a copy — veredito final conservador segue FALHOU, critério corrigido não apaga a falha aberta."
+ ],
+ "falhas_abertas": [
+  "UTM — Paulo 7: 0/42 posts da fila com utm_ na legenda; Ubiratan 40: 0/9 links da landing com utm_. Correção proposta, não publicada (link de checkout não alterado sem OK).",
+  "Camila 36 calendário — arquivo cobre só dez/jan em nomes de mês (menções 2027=6) vs mandato todo 2027/131 datas: incompleto.",
+  "Caetano 44 link — landing tem 3 checkouts distintos, 2 no CAKTO-LINKS.md, 1 divergente a reconciliar antes de reusar (link não reproduzido aqui além do registro da frente).",
+  "Diego 17 radar divergência — radar-noticias.md diz fontes 6/6 às 20:21 BRT, relatório 20h35 diz 5/6 (CoinDesk 429): reconferir antes de publicar notícia com base nele.",
+  "Clara 43 / Justo 70 copy educação — peças fundadores finais citam risco (17x) mas 'educação'/'sem sinais'=0 e #publi=0: corrigir copy antes de reusar.",
+  "Ítalo 71 publi — peça comercial própria sem #publi/divulgação explícita na legenda; conta restrita, nada forçado — decisão Jarvis/Christian.",
+  "Yuri 72 CVM — texto fundadores YouTube sem menção CVM (risco e total ok, landing ignorada ausente).",
+  "Omar 80 / Hugo 83 storyboard — Omar: 1 de 13 falas >14 palavras (22) a encurtar; Hugo: título da capa Ep.1 com 6 tokens vs critério 3 palavras, capa v2 é a válida."
+ ],
+ "agentes": [
+  {
+   "n": 1,
+   "agente": "Jarvis",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 1,
+     "agente": "Jarvis",
+     "frente": "protege",
+     "skill": "multiagent_orchestration_38 + proof_before_done_testing",
+     "tarefa": "Conferir coorte Frente B no estado.json: donos únicos, skills definidas",
+     "entrega": "01-jarvis.md",
+     "veredito": "PASSOU",
+     "prova_registro": "coorte=24 agentes (Diretoria+Jurídico+Clara43+Sara48+Nilo66), números únicos=24; estado atualizado_em=2026-12-28T20:38:06-03:00, agentes total=85; auditar_skills_agentes.py (sem --aplicar): agentes=85 unicas=117 definidas=117 so_nome=0; vereditos 82 com prova / 3 sem prova",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/01-jarvis.md",
+     "data": "2026-12-28 20:46 BRT"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "agente": "Vicente",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 2,
+     "agente": "Vicente",
+     "frente": "protege",
+     "skill": "ciberseguranca_defensiva + anomaly_detection_ops",
+     "tarefa": "Rodar vicente_vigia.py --json (só leitura + heartbeat)",
+     "entrega": "02-vicente.md",
+     "veredito": "PASSOU",
+     "prova_registro": "rodada=2026-12-28T20:45:12-03:00 contagem={'critico': 1, 'alto': 3, 'medio': 7, 'info': 12} total=23 exit=2 (crítico presente, vigia alertou — não fingiu ok); crítico: agendados pendentes=6 aguardando_aprovacao=5; altos: 3/85 sem prova, reels 2026-12-27 scheduled vencido, GA4_ID vazio; heartbeat agencia/vicente-ultima-vigia.json gravado na rodada",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/02-vicente.md",
+     "data": "2026-12-28 20:46 BRT"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "agente": "Otávio",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 3,
+     "agente": "Otávio",
+     "frente": "protege",
+     "skill": "external_ai_plan_validation + metrics_to_decision",
+     "tarefa": "Recontar entregas-registro e confrontar com relatório 20h35",
+     "entrega": "03-otavio.md",
+     "veredito": "PASSOU",
+     "prova_registro": "entregas-registro itens=27 status={'entregue_com_prova': 22, 'falhou': 2, 'incerto': 3}; relatório diz prova 82/3 e skills 117/0 — auditoria local confirma 82/3 e 117/117 definidas; divergência registrada: relatório radar 5/6 (CoinDesk 429) x radar-noticias.json 20h21 BRT 6/6 — não reconciliar sem rodada nova",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/03-otavio.md",
+     "data": "2026-12-28 20:46 BRT"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "agente": "Rui",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 4,
+     "agente": "Rui",
+     "frente": "protege",
+     "skill": "rss_news_ranking_pipeline + fact_check_and_single_tap",
+     "tarefa": "Conferir frescura/dedup do radar existente + funções offline (sem rede nova: CoinDesk deu 429 na rodada)",
+     "entrega": "04-rui.md",
+     "veredito": "PASSOU",
+     "prova_registro": "radar gerado_em=2026-12-28T23:21:53.686740+00:00 idade=0.42h status=OK pauta=10 fontes_ok=6/6; slugs duplicados=0; offline={'safe_link_https': True, 'safe_link_js': True, 'parse_date_ok': True}",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/04-rui.md",
+     "data": "2026-12-28 20:46 BRT"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "agente": "Marcos",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 5,
+     "agente": "Marcos",
+     "frente": "vende",
+     "skill": "cakto_funnel_monetization",
+     "tarefa": "Conferir preços/links da landing VIP contra decisão fundadores (R$20,89 até 28/12 23h59; R$30,89 em 29/12)",
+     "entrega": "preços na landing: Counter(); links checkout distintos: ['https://pay.cakto.com.br/38et8bj_1515570', 'https://pay.cakto.com.br/js5fmbk_1515560', 'https://pay.cakto.com.br/sxhtdmj_1518787']; Ação datada: virada manual 29/12 exige prova do R$30,89 total ANTES da peça 12h52; sem prova, não publica (não executado aqui).",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-05-marcos.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-05-marcos.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "agente": "Léo",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 6,
+     "agente": "Léo",
+     "frente": "vende",
+     "skill": "esp_distribuicao_estoque_existente_loops",
+     "tarefa": "Inventariar estoque reaproveitável da fila única por status/formato",
+     "entrega": "fila-unica: 59 peças; status={'publicado': 17, 'pauta': 12, 'pronto': 22, 'aprovado': 8}; formato={'feed': 42, 'reels': 15, 'video': 1, 'pacote': 1}; prontas p/ loop sem produzir novo: 22",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-06-leo.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-06-leo.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "agente": "Paulo",
+   "veredito_final_conservador": "FALHOU",
+   "testes": [
+    {
+     "n": 7,
+     "agente": "Paulo",
+     "frente": "vende",
+     "skill": "esp_atribuicao_utm_link_por_peca_canal",
+     "tarefa": "Auditar UTM nas legendas da fila IG (atribuição por peça)",
+     "entrega": "posts fila=42; com utm_ na caption_ig=0; Sem UTM = clique/venda sem origem por peça. Correção proposta (não publicada): utm_source=instagram&utm_medium=organic&utm_campaign=<id-do-post> no link da bio/landing.",
+     "veredito": "FALHOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-07-paulo.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-07-paulo.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "agente": "Bruno",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 8,
+     "agente": "Bruno",
+     "frente": "vende",
+     "skill": "youtube_seo_growth",
+     "tarefa": "Inventariar longos locais e títulos de arquivo p/ SEO (sem Studio, sem inventar view)",
+     "entrega": "mp4 longos locais=53: ['longo-01-opcoes-binarias-riscos.mp4', 'longo-02-conta-demo-treino.mp4', 'longo-03-erros-que-quebram-iniciante.mp4', 'longo-04-backtest-testar-antes.mp4', 'longo-04-cripto-imposto-de-renda.mp4', 'longo-05-golpes-cripto-brasil.mp4', 'longo-05-horarios-mercado-volatilidade.mp4', 'longo-06-analise-grafica-iniciantes.mp4']; Sem dado de CTR/view local nesta fonte: não afirmo performance.",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-08-bruno.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-08-bruno.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "agente": "Rafael",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 9,
+     "agente": "Rafael",
+     "frente": "vende",
+     "skill": "hooks_copy_trilingue",
+     "tarefa": "Conferir trilíngue completo nos posts ready da fila",
+     "entrega": "ready=17; PT+ES+EN completos=17; faltando=[]",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-09-rafael.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-09-rafael.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "agente": "Beatriz",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 10,
+     "agente": "Beatriz",
+     "frente": "vende",
+     "skill": "adhd_accessible_execution_ux",
+     "tarefa": "Auditar acessibilidade/marca da landing: alt em imagens, nome da marca, tamanho de fonte base",
+     "entrega": "imgs=0 com alt=0; menções Happy Nation=6; Bombom=0; font-size declarados=[]",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-10-beatriz.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-10-beatriz.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "agente": "Thiago",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 11,
+     "agente": "Thiago",
+     "frente": "vende",
+     "skill": "cakto_funnel_monetization",
+     "tarefa": "Mapear funil bio→landing→checkout com fontes locais",
+     "entrega": "BIO-CTA: 2317 bytes, aplicado/verificado em 21/12 segundo o arquivo (não reconferido ao vivo aqui); landing→checkout: 9 links, 3 produtos distintos; nenhum link p/ sinaismilionarios.shop: True",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-11-thiago.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-11-thiago.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "agente": "Carla",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 12,
+     "agente": "Carla",
+     "frente": "vende",
+     "skill": "esp_cro_hipotese_evidencia_uma_variavel",
+     "tarefa": "Formular 1 hipótese CRO de 1 variável a partir da landing (sem testar ao vivo, sem gastar)",
+     "entrega": "evidência local: 'total' aparece 11x; preços []; Hipótese (1 variável): deixar 'R$30,89 total/mês, com taxa incluída' como único preço do VIP após 29/12 aumenta clique p/ checkout vs. mostrar fundadores vencido. Métrica: cliques bio→checkout (sem dado atual = sem conclusão).",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-12-carla.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-12-carla.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "agente": "Fernanda",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 13,
+     "agente": "Fernanda",
+     "frente": "vende",
+     "skill": "scheduled_content_queue_recovery",
+     "tarefa": "Recuperar estado da fila IG: status, bloqueados e próximo ready",
+     "entrega": "fila=42 status={'published': 11, 'blocked': 13, 'scheduled': 1, 'ready': 17}; bloqueados: [('2026-12-09', 'Preencher o bloco [ATUALIZAÇÃO] à noite com a decisão real, '), ('2026-12-11', 'Guardado pelo plano de recuperação 15/12: post datado (seman'), ('2026-12-12', 'Reserva pelo plano de recuperação 15/12: curva elíptica (eve'), ('2026-12-13', 'Guardado pelo plano de recuperação 15/12: Domingo de comunid'), ('2026-12-14', 'Guardado pelo plano de recuperação 15/12: balanço da semana '), ('2026-12-18', 'Preencher na manhã de 18/12: notícia real do dia com fonte e')]; próximos ready: [('2026-12-28', 'Staking explicado: o que é e quais os riscos'), ('2026-12-29', 'NFTs: o que são, além do hype'), ('2026-12-30', 'Como ler um gráfico de candles (básico)')]",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-13-fernanda.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-13-fernanda.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "agente": "Lucas",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 14,
+     "agente": "Lucas",
+     "frente": "vende",
+     "skill": "hooks_copy_trilingue",
+     "tarefa": "Validar próximo post ready ≥29/12: caption_ig ≤2200, CTA/pergunta presente",
+     "entrega": "próximo: 2026-12-29 NFTs: o que são, além do hype; caption_ig=2188 chars; CTA=Comentar o que quer saber sobre NFTs; a melhor pergunta vira a parte 2.",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-14-lucas.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-14-lucas.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "agente": "Nádia",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 15,
+     "agente": "Nádia",
+     "frente": "vende",
+     "skill": "esp_global_localizacao_cultural_pt_es_en",
+     "tarefa": "Buscar localização real p/ Angola nas peças da fila",
+     "entrega": "peças citando Angola: 2 ['2026-12-25', '2027-01-04']; Se zero, skill não exercida p/ Angola; não invento audiência local.",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-15-nadia.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-15-nadia.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "agente": "Inês",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 16,
+     "agente": "Inês",
+     "frente": "vende",
+     "skill": "esp_global_localizacao_cultural_pt_es_en",
+     "tarefa": "Buscar localização real p/ Portugal nas peças da fila",
+     "entrega": "peças citando Portugal: 2 ['2026-12-25', '2027-01-04']; Se zero, skill não exercida p/ Portugal; não invento audiência local.",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-16-ines.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-16-ines.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "agente": "Diego",
+   "veredito_final_conservador": "FALHOU",
+   "testes": [
+    {
+     "n": 17,
+     "agente": "Diego",
+     "frente": "vende",
+     "skill": "noticias_urgentes_crypto_br",
+     "tarefa": "Conferir radar de notícias local (frescura/fontes) contra relatório 20h35",
+     "entrega": "radar-noticias.md: Status: **OK** · fontes OK 6/6 · janela 12h; Relatório 28/12 20h35 diz Radar 5/6 (CoinDesk 429); arquivo diz 6/6 às 20:21 BRT. Divergência real registrada — não publicar notícia com base sem reconferir fonte/data.",
+     "veredito": "FALHOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-17-diego.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-17-diego.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "agente": "Caio",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 18,
+     "agente": "Caio",
+     "frente": "vende",
+     "skill": "reels_roteiro_retencao",
+     "tarefa": "Inventariar Reels da fila única e status p/ roteiro/retenção",
+     "entrega": "reels fila=15 status={'aprovado': 4, 'publicado': 11}; títulos=['short-20.mp4', 'short-22.mp4', 'short-23.mp4', 'short-24.mp4', 'reels publicado 2026-12-08']",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-18-caio.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-18-caio.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "agente": "Gabriel",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 19,
+     "agente": "Gabriel",
+     "frente": "vende",
+     "skill": "youtube_seo_growth",
+     "tarefa": "Inventariar longos+thumbs locais do YouTube (sem Studio)",
+     "entrega": "longos mp4=53; thumbs=['thumb-01-bollinger.jpg', 'thumb-02-conta.jpg', 'thumb-03-risco.jpg']; Agendados/IDs do Studio: sem prova nesta fonte local.",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-19-gabriel.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-19-gabriel.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "agente": "Mariana",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 20,
+     "agente": "Mariana",
+     "frente": "vende",
+     "skill": "carrossel_design_dados",
+     "tarefa": "Conferir arte existente p/ cada post ready",
+     "entrega": "artes na pasta=42; ready sem arte=[]",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-20-mariana.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-20-mariana.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "agente": "Igor",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 21,
+     "agente": "Igor",
+     "frente": "vende",
+     "skill": "carrossel_design_dados",
+     "tarefa": "Auditar cobertura de arte da fila inteira (prompt/imagem)",
+     "entrega": "posts=42; ready sem arte=0; artes órfãs/sem post ready=25 (contagem bruta, sem julgar qualidade visual)",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-21-igor.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-21-igor.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "agente": "Ruan",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 22,
+     "agente": "Ruan",
+     "frente": "vende",
+     "skill": "shopee_affiliate_video_sales",
+     "tarefa": "Inventariar criativos Shopee locais (só rede Shopee, sem publicar)",
+     "entrega": "arquivos vídeos/criativos=16: ['01-organizacao-setup.mp4', '02-limpeza-casa.mp4', '03-cozinha-pratica.mp4', '04-iluminacao-led.mp4', '05-celular-acessorio.mp4', '06-organizacao-casa.mp4', '01-chave-catraca-46-pecas.mp4', '02-creatina-dark-lab-300g.mp4', '03-mini-processador-sem-fio.mp4', '04-chinelo-nuvem-masculino.mp4']",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-22-ruan.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-22-ruan.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "agente": "Juliana",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 23,
+     "agente": "Juliana",
+     "frente": "vende",
+     "skill": "comunidade_telegram_engajamento",
+     "tarefa": "Inventariar cards/peças Telegram locais p/ comunidade",
+     "entrega": "cards png=20: ['card-bastidor-christian-1080x1080.png', 'card-boas-vindas-1080x1080.png', 'card-cotacao-1080x1080.png', 'card-cotacao-1080x1350.png', 'card-desafio-demo-1080x1080.png', 'card-enquete-dia-1080x1080.png', 'card-faq-grupo-1080x1080.png', 'card-fundadores-v2-a.png']; Nada enviado ao grupo nesta tarefa.",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-23-juliana.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-23-juliana.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "agente": "André",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 24,
+     "agente": "André",
+     "frente": "resto-3sem",
+     "skill": "data_accounting_reconciliation",
+     "tarefa": "Contar agentes por setor e veredito no cadastro local",
+     "entrega": "24-andré.md",
+     "veredito": "PASSOU",
+     "prova_registro": "estado.json lido e contado neste script (executar_frente_d.py)",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/24-andré.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "agente": "Felipe",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 25,
+     "agente": "Felipe",
+     "frente": "resto-3sem",
+     "skill": "metrics_to_decision",
+     "tarefa": "Dataset de concorrentes Telegram cripto BR com fonte+data e gap vs nossa oferta",
+     "entrega": "25-felipe.md",
+     "veredito": "PASSOU",
+     "prova_registro": "busca publica 28/12/2026, URLs e datas citadas acima; precos ausentes marcados SEM_DADO",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/25-felipe.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "agente": "Renata",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 26,
+     "agente": "Renata",
+     "frente": "resto-3sem",
+     "skill": "funnel_math_unit_economics",
+     "tarefa": "Taxa clique-bio/seguidores com metrica local datada",
+     "entrega": "26-renata.md",
+     "veredito": "PASSOU",
+     "prova_registro": "metricas_conhecidas em estado.json",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/26-renata.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "agente": "Sérgio",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 27,
+     "agente": "Sérgio",
+     "frente": "resto-3sem",
+     "skill": "data_accounting_reconciliation",
+     "tarefa": "Contar citacoes de preco na agencia (risco preco velho)",
+     "entrega": "27-sérgio.md",
+     "veredito": "PASSOU",
+     "prova_registro": "grep contagem neste script",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/27-sérgio.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "agente": "Tânia",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 28,
+     "agente": "Tânia",
+     "frente": "resto-3sem",
+     "skill": "fact_check_and_single_tap",
+     "tarefa": "Conferir SKILL.md real das skills dos 22 agentes da Frente D",
+     "entrega": "28-tânia.md",
+     "veredito": "PASSOU",
+     "prova_registro": "os.path.exists em ~/workspace/custom-skills/*/SKILL.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/28-tânia.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "agente": "Robson",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 29,
+     "agente": "Robson",
+     "frente": "resto-3sem",
+     "skill": "github_actions_debug_free",
+     "tarefa": "Compilar todos os .py da agencia (sintaxe)",
+     "entrega": "29-robson.md",
+     "veredito": "PASSOU",
+     "prova_registro": "py_compile neste script",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/29-robson.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "agente": "Alice",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 30,
+     "agente": "Alice",
+     "frente": "resto-3sem",
+     "skill": "rss_news_ranking_pipeline",
+     "tarefa": "Ler radar-noticias.json: fontes, status, pauta",
+     "entrega": "30-alice.md",
+     "veredito": "PASSOU",
+     "prova_registro": "radar-noticias.json",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/30-alice.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "agente": "Heitor",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 31,
+     "agente": "Heitor",
+     "frente": "resto-3sem",
+     "skill": "multiagent_orchestration_38",
+     "tarefa": "Auditar entregas-registro.json",
+     "entrega": "31-heitor.md",
+     "veredito": "PASSOU",
+     "prova_registro": "entregas-registro.json",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/31-heitor.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "agente": "Davi",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 32,
+     "agente": "Davi",
+     "frente": "resto-3sem",
+     "skill": "proof_before_done_testing",
+     "tarefa": "Inventario suporte-automatico (sem rodar bot)",
+     "entrega": "32-davi.md",
+     "veredito": "PASSOU",
+     "prova_registro": "listdir local",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/32-davi.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "agente": "Gael",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 33,
+     "agente": "Gael",
+     "frente": "resto-3sem",
+     "skill": "esp_global_localizacao_cultural_pt_es_en",
+     "tarefa": "Mapa global da pauta do radar por fonte",
+     "entrega": "33-gael.md",
+     "veredito": "PASSOU",
+     "prova_registro": "radar-noticias.json",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/33-gael.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "agente": "Enzo",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 34,
+     "agente": "Enzo",
+     "frente": "vende",
+     "skill": "tts_video_pipeline_ffmpeg",
+     "tarefa": "Ler estado local dos Reels (sem renderizar/publicar)",
+     "entrega": "reels_state.json chaves=['published', 'scheduled', 'incerto_conferir_app']; resumo={'published': {'2026-12-08': '18124001987062437', '2026-12-09': '17962893132017855', '2026-12-10': '18146095930536390', '2026-12-11': '18100372931689399', '2026-12-12': '18065060315796427', '2026-12-13': '17889069297628172', '2026-12-15': '18024111515970368', '2026-12-17': '18095444468306663', '2026",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-34-enzo.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-34-enzo.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "agente": "Pietro",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 35,
+     "agente": "Pietro",
+     "frente": "vende",
+     "skill": "persona_voz_christian",
+     "tarefa": "Medir voz em 1ª pessoa nas legendas ready (proxy simples, declarado)",
+     "entrega": "ready com eu/meu/a gente: 6/17 (proxy lexical, não prova de voz aprovada)",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-35-pietro.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-35-pietro.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "agente": "Camila",
+   "veredito_final_conservador": "FALHOU",
+   "testes": [
+    {
+     "n": 36,
+     "agente": "Camila",
+     "frente": "vende",
+     "skill": "sazonalidade_conteudo_2027",
+     "tarefa": "Auditar calendário Camila: cobertura de meses/2027 vs mandato (131 datas, todo 2027)",
+     "entrega": "calendário=2902 bytes; menções 2027=6; meses citados=['janeiro', 'maio', 'dezembro']; Mandato é todo 2027; arquivo cobre só dez/jan em nomes de mês = entrega incompleta, sem maquiagem.",
+     "veredito": "FALHOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-36-camila.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-36-camila.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "agente": "Breno",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 37,
+     "agente": "Breno",
+     "frente": "resto-3sem",
+     "skill": "offer_validation_presell",
+     "tarefa": "Hipotese de demanda a partir de metrica real (rotulada hipotese)",
+     "entrega": "37-breno.md",
+     "veredito": "PASSOU",
+     "prova_registro": "metricas_conhecidas; hipotese rotulada",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/37-breno.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "agente": "Pablo",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 38,
+     "agente": "Pablo",
+     "frente": "resto-3sem",
+     "skill": "metrics_to_decision",
+     "tarefa": "Tabela unica de metricas conhecidas com data/fonte",
+     "entrega": "38-pablo.md",
+     "veredito": "PASSOU",
+     "prova_registro": "estado.json metricas_conhecidas",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/38-pablo.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "agente": "Sandro",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 39,
+     "agente": "Sandro",
+     "frente": "resto-3sem",
+     "skill": "anomaly_detection_ops",
+     "tarefa": "Sentinela: preco velho na landing-vip local",
+     "entrega": "39-sandro.md",
+     "veredito": "PASSOU",
+     "prova_registro": "leitura landing-vip local",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/39-sandro.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "agente": "Ubiratan",
+   "veredito_final_conservador": "FALHOU",
+   "testes": [
+    {
+     "n": 40,
+     "agente": "Ubiratan",
+     "frente": "vende",
+     "skill": "esp_atribuicao_utm_link_por_peca_canal",
+     "tarefa": "Auditar UTM nos links de checkout da landing",
+     "entrega": "links landing=9; com utm_=0; Sem UTM, venda Cakto não volta p/ peça/canal. Não alterei link de checkout sem OK (risco quebrar pagamento).",
+     "veredito": "FALHOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-40-ubiratan.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-40-ubiratan.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "agente": "Vitor",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 41,
+     "agente": "Vitor",
+     "frente": "vende",
+     "skill": "reels_roteiro_retencao",
+     "tarefa": "Inventariar cortes/shorts locais prontos",
+     "entrega": "mp4 cortes=29: ['OOXsji0PCHM.mp4', 'RduSlYMHlFY.mp4', 'SRStA7Aiztk.mp4', '_nFzCLkyQ3M.mp4', 'corte-01-lta-ltb.mp4', 'corte-02-bollinger.mp4', 'corte-03-poder-de-compra.mp4', 'corte-04-tres-tempos.mp4']",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-41-vitor.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-41-vitor.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "agente": "Sofia",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 42,
+     "agente": "Sofia",
+     "frente": "resto-3sem",
+     "skill": "hooks_copy_trilingue",
+     "tarefa": "Mini ES/EN da manchete top do radar (traducao propria rotulada)",
+     "entrega": "42-sofia.md",
+     "veredito": "PASSOU",
+     "prova_registro": "radar-noticias.json top1",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/42-sofia.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "agente": "Clara",
+   "veredito_final_conservador": "FALHOU",
+   "testes": [
+    {
+     "n": 43,
+     "agente": "Clara",
+     "frente": "protege",
+     "skill": "ob_crypto_compliance_br + fact_check_and_single_tap",
+     "tarefa": "Checklist compliance das 8 peças fundadores *-final.md (só contagem)",
+     "entrega": "43-clara.md",
+     "veredito": "FALHOU",
+     "prova_registro": "lucro garantido=0 sem risco=0 risco=17 convite=0 landing_ignorada=0; preço base 19,90/29,90: 45 linhas, todas com 'total' (Vicente não alertou copy); FALHA de qualidade: 'educação'/'sem sinais'=0 nas peças finais — risco citado, mas natureza educação/sem-sinal não está na peça; corrigir copy antes de reusar (não publicado nesta frente)",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/43-clara.md",
+     "data": "2026-12-28 20:46 BRT"
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "agente": "Caetano",
+   "veredito_final_conservador": "FALHOU",
+   "testes": [
+    {
+     "n": 44,
+     "agente": "Caetano",
+     "frente": "vende",
+     "skill": "cakto_funnel_monetization",
+     "tarefa": "Cruzar links landing × CAKTO-LINKS.md",
+     "entrega": "landing distintos=3; presentes no CAKTO-LINKS=2; divergentes=['https://pay.cakto.com.br/sxhtdmj_1518787']",
+     "veredito": "FALHOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-44-caetano.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-44-caetano.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "agente": "Valentina",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 45,
+     "agente": "Valentina",
+     "frente": "vende",
+     "skill": "comunidade_telegram_engajamento",
+     "tarefa": "Varredura de promessa arriscada na landing VIP",
+     "entrega": "ocorrências={'lucro garantido': 0, 'sinal': 6, 'sinais': 0, 'garantido': 0, 'risco': 3}; Venda é estudo/comunidade; nunca sinal/lucro garantido.",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-45-valentina.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-45-valentina.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "agente": "Priscila",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 46,
+     "agente": "Priscila",
+     "frente": "vende",
+     "skill": "partnerships_and_collabs_revenue",
+     "tarefa": "Buscar lista real de parceiros/collabs no workspace",
+     "entrega": "arquivos parceir*/collab*: []; Sem lista real com contato/audiência: não invento parceria nem abordo ninguém sem OK do Christian. (Confirma sem-prova do relatório 20h35.)",
+     "veredito": "SEM PROVA",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-46-priscila.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-46-priscila.md",
+     "data": "2026-12-28 20:45 BRT"
+    },
+    {
+     "n": 46,
+     "agente": "Priscila",
+     "frente": "resto-3sem",
+     "skill": "partnerships_and_collabs_revenue",
+     "tarefa": "Lista real de programas de parceria/afiliado publicos + elegibilidade nossa, sem contato",
+     "entrega": "46-priscila.md",
+     "veredito": "PASSOU",
+     "prova_registro": "busca publica 28/12/2026 URLs acima + metricas estado.json",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/46-priscila.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "agente": "Otto",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 47,
+     "agente": "Otto",
+     "frente": "resto-3sem",
+     "skill": "signal_interpretation_causality",
+     "tarefa": "Brief on-chain BTC 28/12 com 2 fontes datadas e limite de interpretacao",
+     "entrega": "47-otto.md",
+     "veredito": "PASSOU",
+     "prova_registro": "busca publica 28/12/2026, 3 URLs datadas acima",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/47-otto.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "agente": "Sara",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 48,
+     "agente": "Sara",
+     "frente": "protege",
+     "skill": "support_that_sells_and_saves + proof_before_done_testing",
+     "tarefa": "Testar bot de suporte local (sem enviar nada): testes, preço por data, convite fora do código",
+     "entrega": "48-sara.md",
+     "veredito": "PASSOU",
+     "prova_registro": "ANTES: test_bot_suporte 5/5, mas preço R$20,89 fixo (não virava dia 29) e convite literal no código/docs (contagem, valor não exposto); CORREÇÃO: precos()/menu()/textos() por data BRT igual worker.js; convite via TELEGRAM_GRUPO_URL (sem env, botão some); docs com placeholder; DEPOIS: test_bot_suporte 7/7, worker 7/7; menu 28/12 R$20,89 total, 29/12 simulado R$30,89 total; sem env botão grupo ausente; varredura pós-correção bot+worker+docs: {'convite': 0, 'bot_token': 0}",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/48-sara.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 48,
+     "agente": "Sara",
+     "frente": "resto-3sem",
+     "skill": "support_that_sells_and_saves",
+     "tarefa": "Conferir base de mensagens de suporte local",
+     "entrega": "48-sara.md",
+     "veredito": "PASSOU",
+     "prova_registro": "suporte-automatico/MENSAGENS.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/48-sara.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "agente": "Bento",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 49,
+     "agente": "Bento",
+     "frente": "resto-3sem",
+     "skill": "backup_recovery_no_local_disk",
+     "tarefa": "Inventario de backups locais da agencia",
+     "entrega": "49-bento.md",
+     "veredito": "PASSOU",
+     "prova_registro": "glob .bak local",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/49-bento.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "agente": "Alex",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 50,
+     "agente": "Alex",
+     "frente": "resto-3sem",
+     "skill": "esp_distribuicao_experimento_7dias_escalar_matar",
+     "tarefa": "Experimento 7 dias desenhado com criterio (nao rodado)",
+     "entrega": "50-alex.md",
+     "veredito": "SEM PROVA",
+     "prova_registro": "desenho apenas; execucao depende publicacao aprovada",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/50-alex.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "agente": "Dante",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 51,
+     "agente": "Dante",
+     "frente": "resto-3sem",
+     "skill": "esp_prompt_claude_xml_contexto",
+     "tarefa": "Prompt estruturado pronto p/ Claude (nao enviado: sem navegador nesta frente)",
+     "entrega": "51-dante.md",
+     "veredito": "SEM PROVA",
+     "prova_registro": "prompt escrito; envio nao executado",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/51-dante.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "agente": "Theo",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 52,
+     "agente": "Theo",
+     "frente": "resto-3sem",
+     "skill": "esp_prompt_chatgpt_estruturado",
+     "tarefa": "Prompt estruturado pronto p/ ChatGPT (nao enviado: sem navegador nesta frente)",
+     "entrega": "52-theo.md",
+     "veredito": "SEM PROVA",
+     "prova_registro": "prompt escrito; envio nao executado",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/52-theo.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "agente": "Luna",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 53,
+     "agente": "Luna",
+     "frente": "resto-3sem",
+     "skill": "esp_prompt_gemini_pesquisa_fonte",
+     "tarefa": "Prompt estruturado pronto p/ Gemini (nao enviado: sem navegador nesta frente)",
+     "entrega": "53-luna.md",
+     "veredito": "SEM PROVA",
+     "prova_registro": "prompt escrito; envio nao executado",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-resto-3sem/53-luna.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "agente": "Íris",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 54,
+     "agente": "Íris",
+     "frente": "protege",
+     "skill": "esp_sala_ideias_sintese_sinais",
+     "tarefa": "Calcular limiar da Sala de Ideias com sinais reais",
+     "entrega": "54-iris.md",
+     "veredito": "PASSOU",
+     "prova_registro": "sinais=0; limiar 30 sinais/5 setores/10 agentes/7 dias NÃO atingido — nenhuma ideia disparada (correto, sem inventar sinal)",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/54-iris.md",
+     "data": "2026-12-28 20:46 BRT"
+    }
+   ]
+  },
+  {
+   "n": 55,
+   "agente": "Renato",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 55,
+     "agente": "Renato",
+     "frente": "vende",
+     "skill": "esp_trafego_orquestra_4ads",
+     "tarefa": "Prontidão 4 Ads no papel: regra R$0 Ads até clique/venda orgânica + fonte local de campanha",
+     "entrega": "sem conta/campanha/dado ao vivo nesta tarefa; Ads R$0 vigente; landing links=9, UTM=0; Entrega = checklist de bloqueio, não campanha. Skill ao vivo: sem prova (não gastar, não forçar conta restrita Meta).",
+     "veredito": "SEM PROVA",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-55-renato.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-55-renato.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 56,
+   "agente": "Marina",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 56,
+     "agente": "Marina",
+     "frente": "vende",
+     "skill": "esp_meta_ads_manager",
+     "tarefa": "Prontidão Meta no papel: regra R$0 Ads até clique/venda orgânica + fonte local de campanha",
+     "entrega": "sem conta/campanha/dado ao vivo nesta tarefa; Ads R$0 vigente; landing links=9, UTM=0; Entrega = checklist de bloqueio, não campanha. Skill ao vivo: sem prova (não gastar, não forçar conta restrita Meta).",
+     "veredito": "SEM PROVA",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-56-marina.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-56-marina.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "agente": "Gustavo",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 57,
+     "agente": "Gustavo",
+     "frente": "vende",
+     "skill": "esp_google_search_keywords_leilao",
+     "tarefa": "Prontidão Google no papel: regra R$0 Ads até clique/venda orgânica + fonte local de campanha",
+     "entrega": "sem conta/campanha/dado ao vivo nesta tarefa; Ads R$0 vigente; landing links=9, UTM=0; Entrega = checklist de bloqueio, não campanha. Skill ao vivo: sem prova (não gastar, não forçar conta restrita Meta).",
+     "veredito": "SEM PROVA",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-57-gustavo.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-57-gustavo.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "agente": "Kaique",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 58,
+     "agente": "Kaique",
+     "frente": "vende",
+     "skill": "esp_tiktok_ads_manager",
+     "tarefa": "Conferir regra TikTok=FUTNEX only nos vídeos locais (sem Ads, sem publicar)",
+     "entrega": "vídeos FUTNEX=12: ['fut-01-tecnico-ou-torcedor.mp4', 'fut-02-escalacao.mp4', 'fut-03-dream-team.mp4', 'fut-04-defesa-ganha.mp4', 'fut-05-substituicao.mp4', 'fut-06-formacao.mp4', 'fut-07-classico.mp4', 'fut-08-base.mp4', 'fut-09-virada.mp4', 'fut-10-treino.mp4', 'fut-11-torcida.mp4', 'fut-12-sonho.mp4']; Nenhum nome de arquivo trade/cripto; conteúdo interno não assistido = limite declarado.",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-58-kaique.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-58-kaique.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "agente": "Karina",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 59,
+     "agente": "Karina",
+     "frente": "vende",
+     "skill": "esp_kwai_ads_painel",
+     "tarefa": "Prontidão Kwai no papel: regra R$0 Ads até clique/venda orgânica + fonte local de campanha",
+     "entrega": "sem conta/campanha/dado ao vivo nesta tarefa; Ads R$0 vigente; landing links=9, UTM=0; Entrega = checklist de bloqueio, não campanha. Skill ao vivo: sem prova (não gastar, não forçar conta restrita Meta).",
+     "veredito": "SEM PROVA",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-59-karina.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-59-karina.md",
+     "data": "2026-12-28 20:45 BRT"
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "agente": "Geraldo",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 60,
+     "agente": "Geraldo",
+     "frente": "protege",
+     "skill": "proof_before_done_testing + operation_xray_audit",
+     "tarefa": "Checklist qualidade do relatório 20h35 (peça existente)",
+     "entrega": "60-geraldo.md",
+     "veredito": "PASSOU",
+     "prova_registro": "relatório linhas=40; 'sem prova'=6x; preços com total 20,89=1 30,89=1; veredito Geraldo: ACEITA como relatório (declara sem-prova e pendências); REJEITA como prova de tela nova (Pages sem prova fresca, declarado)",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/60-geraldo.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 60,
+     "agente": "Geraldo",
+     "frente": "60-85",
+     "skill": "proof_before_done_testing",
+     "tarefa": "Cobrar fila: reconciliar entregas-registro e listar quem deve prova",
+     "entrega": "27 itens {'entregue_com_prova': 22, 'falhou': 2, 'incerto': 3}; sem campo prova=3 -> cobrados, nao marcados feito",
+     "veredito": "PASSOU",
+     "prova_registro": "entregas-registro.json (leitura 28/12 noite)",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-60-geraldo.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "agente": "Lúcia",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 61,
+     "agente": "Lúcia",
+     "frente": "protege",
+     "skill": "fact_check_and_single_tap + proof_before_done_testing",
+     "tarefa": "Trava alucinação com casos de bypass (antes/depois)",
+     "entrega": "61-lucia.md",
+     "veredito": "PASSOU",
+     "prova_registro": "ANTES: 'lucro garantido' e 'sempre sobe' com fonte/data/prova formais = FATO_PROVADO publicável; instagram.com/p/x, arquivo inexistente, 'ok ok ok' também passavam; CORREÇÃO lucia_caca_alucinacao.py: promessa absoluta trava sempre; fonte fraca/inexistente e prova fraca em faltas; docstring ficha 61 atualizada; DEPOIS: python3 lucia_caca_alucinacao.py = Lúcia OK 13/13 + foto_velha (antes 8/8)",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/61-lucia.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 61,
+     "agente": "Lúcia",
+     "frente": "60-85",
+     "skill": "fact_check_and_single_tap",
+     "tarefa": "Travar fato sem fonte + placeholder + fato com fonte/data/prova",
+     "entrega": "vereditos=['ALUCINACAO_RISCO', 'FATO_PROVADO', 'SEM_DADO'] pode_publicar=[False, True, False]",
+     "veredito": "PASSOU",
+     "prova_registro": "lucia_caca_alucinacao.avaliar executado nesta rodada",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-61-lúcia.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 62,
+   "agente": "Orlando",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 62,
+     "agente": "Orlando",
+     "frente": "protege",
+     "skill": "data_accounting_reconciliation + esp_trafego_budget_dias",
+     "tarefa": "Conferir gasto/Ads declarado sem inventar lançamento",
+     "entrega": "62-orlando.md",
+     "veredito": "SEM PROVA",
+     "prova_registro": "relatório: R$0 em Ads não é afirmado na peça 20h35 (0 menções 'Ads'); preços citados são de venda, não gasto; sem fonte de gasto nesta frente = SEM_DADO de gasto real; nada lançado, nada gasto no teste (grátis)",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/62-orlando.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 62,
+     "agente": "Orlando",
+     "frente": "60-85",
+     "skill": "data_accounting_reconciliation",
+     "tarefa": "Conferir regra R$0 Ads e conta total com taxa (sem gastar)",
+     "entrega": "R$0 Ads no status fundadores=True; 19,90+0,99=20.89 29,90+0,99=30.89",
+     "veredito": "PASSOU",
+     "prova_registro": "relatorio-rodada-28-12-2035 + aritmetica",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-62-orlando.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 63,
+   "agente": "Marta",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 63,
+     "agente": "Marta",
+     "frente": "protege",
+     "skill": "data_accounting_reconciliation + cakto_funnel_monetization",
+     "tarefa": "Contar venda registrada sem inventar",
+     "entrega": "63-marta.md",
+     "veredito": "PASSOU",
+     "prova_registro": "entregas-registro itens=27; menções a venda com prova no registro=0; relatório 20h35 não afirma venda nova — correto, zero inventado",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/63-marta.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 63,
+     "agente": "Marta",
+     "frente": "60-85",
+     "skill": "cakto_funnel_monetization",
+     "tarefa": "Contar venda provada no registro sem inventar receita",
+     "entrega": "vendas com prova no registro=0; precos na legenda 20,89=True 30,89=True US$5,98=True -> receita=sem-dado",
+     "veredito": "PASSOU",
+     "prova_registro": "entregas-registro.json + legenda-fundadores-28-12.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-63-marta.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 64,
+   "agente": "Rubens",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 64,
+     "agente": "Rubens",
+     "frente": "protege",
+     "skill": "claude_credit_token_budgeting",
+     "tarefa": "Conferir se relatório inventa saldo de token",
+     "entrega": "64-rubens.md",
+     "veredito": "SEM PROVA",
+     "prova_registro": "relatório 20h35: 0 menções a token/% — não inventou saldo; saldo fresco do Muse NÃO conferido nesta frente (sem fonte aqui) = sem prova; não citar % velha",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/64-rubens.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 64,
+     "agente": "Rubens",
+     "frente": "60-85",
+     "skill": "claude_credit_token_budgeting",
+     "tarefa": "Auditar relatorio 20h35 por % de token; sem leitura viva nao chutar",
+     "entrega": "% token no relatorio=False; leitura viva nesta frente=nao feita -> % = sem-dado (nao repetir numero velho)",
+     "veredito": "SEM PROVA",
+     "prova_registro": "relatorio-rodada-28-12-2035-jarvis.md; falta conferir saldo fresco",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-64-rubens.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 65,
+   "agente": "Cida",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 65,
+     "agente": "Cida",
+     "frente": "protege",
+     "skill": "multiagent_orchestration_38 + proof_before_done_testing",
+     "tarefa": "Listar coorte com dono/tarefa/status desta rodada",
+     "entrega": "65-cida.md",
+     "veredito": "PASSOU",
+     "prova_registro": "registro frente-protege com 24 linhas (agente/skill/tarefa/entrega/veredito/prova) em registro.json + registro.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/65-cida.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 65,
+     "agente": "Cida",
+     "frente": "60-85",
+     "skill": "multiagent_orchestration_38",
+     "tarefa": "Listar pendencias do Christian + bugs abertos (fila que nao some)",
+     "entrega": "pendencias_christian no estado=6; checkboxes abertos lista-bugs=26; pendentes relatorio: rotacionar convite, qtd ceninha Guru",
+     "veredito": "PASSOU",
+     "prova_registro": "memoria/estado.json + lista-bugs-sempre.md + relatorio 20h35",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-65-cida.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 66,
+   "agente": "Nilo",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 66,
+     "agente": "Nilo",
+     "frente": "vende",
+     "skill": "checkout_conversion_recovery",
+     "tarefa": "Vigia de links: formato, duplicidade e link proibido na landing",
+     "entrega": "links=9 distintos=3 todos pay.cakto=True; sinaismilionarios presente=False; Clique real no checkout NÃO testado (não abrir pagamento); só leitura local.",
+     "veredito": "PASSOU",
+     "prova_registro": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-66-nilo.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-vende/agente-66-nilo.md",
+     "data": "2026-12-28 20:45 BRT"
+    },
+    {
+     "n": 66,
+     "agente": "Nilo",
+     "frente": "protege",
+     "skill": "checkout_conversion_recovery + proof_before_done_testing",
+     "tarefa": "Vigia de links local sem comprar/clicar checkout: domínios e preço nas peças",
+     "entrega": "66-nilo.md",
+     "veredito": "PASSOU",
+     "prova_registro": "fundadores: pay.cakto=79 total20,89=41 total30,89=31 convite=0; landing local: href#=0 19,90=0 GA4_vazio=1 (GA4 vazio = alto do Vicente, medição sem prova); checkout ao vivo NÃO clicado (sem compra) = preço na Cakto segue prova da manhã de 29/12",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/66-nilo.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 66,
+     "agente": "Nilo",
+     "frente": "60-85",
+     "skill": "checkout_conversion_recovery",
+     "tarefa": "Vigiar links/checkout locais da peca (sem abrir checkout, sem clicar comprar)",
+     "entrega": "3 URLs no status; checkout js5fmbk=True; utm fechamento_2812 expira 23h59 28/12 -> trocar 29/12 (alerta); link vivo=sem prova nesta frente",
+     "veredito": "PASSOU",
+     "prova_registro": "fundadores-status-28-12...md (conferencia local; vivo nao testado)",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-66-nilo.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 67,
+   "agente": "Vera",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 67,
+     "agente": "Vera",
+     "frente": "protege",
+     "skill": "fact_check_and_single_tap + adhd_accessible_execution_ux",
+     "tarefa": "Guardiã aprovação: conferir fila incerta e garantir nada publicado nesta frente",
+     "entrega": "67-vera.md",
+     "veredito": "PASSOU",
+     "prova_registro": "agendados=23 pendentes=6 aguardando_aprovacao=5; esta frente publicou 0 peças, criou 0 contas, gastou R$0 — aprovação do Christian continua sendo a trava",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/67-vera.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 67,
+     "agente": "Vera",
+     "frente": "60-85",
+     "skill": "fact_check_and_single_tap",
+     "tarefa": "Separar aprovado/pronto de publicado na fila (aprovar nao publica)",
+     "entrega": "fila-unica 59 pecas status={'publicado': 17, 'pauta': 12, 'pronto': 22, 'aprovado': 8}; nada publicado por esta frente",
+     "veredito": "PASSOU",
+     "prova_registro": "producao/fila-unica/fila.json",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-67-vera.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 68,
+   "agente": "Alcides",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 68,
+     "agente": "Alcides",
+     "frente": "60-85",
+     "skill": "metrics_to_decision",
+     "tarefa": "Views: so numero registrado, resto sem-dado",
+     "entrega": "relatorio 20h35 traz views=False; sem registro datado nesta frente -> views fundadores=sem-dado, nao chutado",
+     "veredito": "SEM PROVA",
+     "prova_registro": "relatorio 20h35 (sem metrica); falta print/insights datado",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-68-alcides.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 69,
+   "agente": "Estação",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 69,
+     "agente": "Estação",
+     "frente": "protege",
+     "skill": "sazonalidade_conteudo_2027 + scheduled_content_queue_recovery",
+     "tarefa": "Conferir calendário e próximo marco datado",
+     "entrega": "69-estacao.md",
+     "veredito": "PASSOU",
+     "prova_registro": "calendário linhas=55 menções 2027=6; próximo marco do relatório: 2026-12-29 (Tuesday) virada R$30,89 total com prova antes das 12h52 BRT",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/69-estacao.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 69,
+     "agente": "Estação",
+     "frente": "60-85",
+     "skill": "sazonalidade_conteudo_2027",
+     "tarefa": "Calendario: proxima virada apos 28/12 (preco 29/12, novelinha 30/12 21h)",
+     "entrega": "calendario mencoes 2027=6; virada 29/12 12h52 no status=True; novelinha 30/12 21h no STATUS=True",
+     "veredito": "PASSOU",
+     "prova_registro": "CALENDARIO-MARKETING-CAMILA + status fundadores/novelinha",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-69-estação.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 70,
+   "agente": "Justo",
+   "veredito_final_conservador": "FALHOU",
+   "testes": [
+    {
+     "n": 70,
+     "agente": "Justo",
+     "frente": "protege",
+     "skill": "ob_crypto_compliance_br + account_security_2fa_anti_scam",
+     "tarefa": "Checklist jurídico geral das peças fundadores + suporte",
+     "entrega": "70-justo.md",
+     "veredito": "FALHOU",
+     "prova_registro": "fundadores: risco=17 #publi=0 educação/sem sinais=0 (ver Clara 43); suporte pós-correção declara educação/sem sinais/sem promessa nos textos do bot (testes 7/7); FALHA a corrigir na copy antes de reusar: natureza educação e ausência de sinal explícitas na peça",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/70-justo.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 70,
+     "agente": "Justo",
+     "frente": "60-85",
+     "skill": "ob_crypto_compliance_br",
+     "tarefa": "Revisar legenda fundadores: risco/CVM/sem sinal/sem promessa/prazo/total/trilingue",
+     "entrega": "checklist={'risco alto': True, 'CVM': True, 'promessa de lucro': True, '23h59': True, 'total, com taxa': True, 'Mini ES': True, 'Mini EN': True, 'sinal negado': True}",
+     "veredito": "PASSOU",
+     "prova_registro": "legenda-fundadores-28-12.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-70-justo.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 71,
+   "agente": "Ítalo",
+   "veredito_final_conservador": "FALHOU",
+   "testes": [
+    {
+     "n": 71,
+     "agente": "Ítalo",
+     "frente": "protege",
+     "skill": "esp_meta_contestacao_restricao",
+     "tarefa": "Conferir dossiê local defesa Meta sem forçar conta",
+     "entrega": "71-italo.md",
+     "veredito": "SEM PROVA",
+     "prova_registro": "defesa-meta-restricao-28-12-2026.md existe, linhas=37; conta/Página ao vivo NÃO acessadas nesta frente; vínculo IG-Página segue pausado — sem prova live, não forçar",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/71-italo.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 71,
+     "agente": "Ítalo",
+     "frente": "60-85",
+     "skill": "esp_meta_contestacao_restricao",
+     "tarefa": "Meta/IG: peca comercial propria tem #publi/divulgacao? conta restrita nao forcar",
+     "entrega": "#publi na legenda=False; divulgacao comercial explicita ausente -> registrar p/ Jarvis/Christian decidir (produto proprio, nao apagar nem republicar); nada forcado na conta",
+     "veredito": "FALHOU",
+     "prova_registro": "legenda-fundadores-28-12.md — achado real, correcao fora desta frente (peca ja publicada)",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-71-ítalo.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 72,
+   "agente": "Yuri",
+   "veredito_final_conservador": "FALHOU",
+   "testes": [
+    {
+     "n": 72,
+     "agente": "Yuri",
+     "frente": "protege",
+     "skill": "youtube_seo_growth + ob_crypto_compliance_br",
+     "tarefa": "Inventário local YouTube sem editar nada",
+     "entrega": "72-yuri.md",
+     "veredito": "SEM PROVA",
+     "prova_registro": "youtube-longos arquivos=136 youtube-cortes arquivos=180; Studio ao vivo não conferido nesta frente = sem prova de agendamento/descrição; nada editado",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/72-yuri.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 72,
+     "agente": "Yuri",
+     "frente": "60-85",
+     "skill": "youtube_seo_growth",
+     "tarefa": "YouTube: texto fundadores sem landing ignorada, com risco e total",
+     "entrega": "sinaismilionarios=False risco=True total 20,89/30,89=True CVM=False",
+     "veredito": "FALHOU",
+     "prova_registro": "03-youtube-...-final.md — falta mencao CVM (risco existe); corrigir antes de usar",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-72-yuri.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 73,
+   "agente": "Tales",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 73,
+     "agente": "Tales",
+     "frente": "protege",
+     "skill": "reels_roteiro_retencao + ob_crypto_compliance_br",
+     "tarefa": "Conferir TikTok só FUTNEX no estoque local (nomes de arquivo)",
+     "entrega": "73-tales.md",
+     "veredito": "PASSOU",
+     "prova_registro": "futnex-tiktok arquivos=15; nomes com trade/cripto/bitcoin/vip=0",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/73-tales.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 73,
+     "agente": "Tales",
+     "frente": "60-85",
+     "skill": "ob_crypto_compliance_br",
+     "tarefa": "TikTok: confirmar regra FUTNEX-only e que fundadores nao vai pra la",
+     "entrega": "regra no estado/memoria local: TikTok FUTNEX; legenda fundadores destino IG/Telegram, TikTok citado=False",
+     "veredito": "PASSOU",
+     "prova_registro": "legenda + regra registrada (USER/MEMORY); nada postado",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-73-tales.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 74,
+   "agente": "Sônia",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 74,
+     "agente": "Sônia",
+     "frente": "protege",
+     "skill": "shopee_affiliate_video_sales + ob_crypto_compliance_br",
+     "tarefa": "Inventário local Shopee sem publicar",
+     "entrega": "74-sonia.md",
+     "veredito": "SEM PROVA",
+     "prova_registro": "shopee-afiliados arquivos=20; produto exato/preço ao vivo não conferidos nesta frente = sem prova; nada publicado",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/74-sonia.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 74,
+     "agente": "Sônia",
+     "frente": "60-85",
+     "skill": "shopee_affiliate_video_sales",
+     "tarefa": "Shopee: criativo Shopee so na rede Shopee, sem misturar trade",
+     "entrega": "nenhuma peca Shopee nesta frente; regra mantida, nada postado fora da rede",
+     "veredito": "SEM PROVA",
+     "prova_registro": "sem artefato Shopee local conferido nesta rodada — nao fingir revisao",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-74-sônia.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 75,
+   "agente": "Tomás",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 75,
+     "agente": "Tomás",
+     "frente": "protege",
+     "skill": "comunidade_telegram_engajamento + free_automation_telegram_actions",
+     "tarefa": "Varredura segredo/convite sem mostrar valor: pacote público + suporte",
+     "entrega": "75-tomas.md",
+     "veredito": "PASSOU",
+     "prova_registro": "pacote público/fechar/estado: arquivos=9 achados={'convite': 0, 'bot_token': 0}; suporte pós-correção: achados={'convite': 0, 'bot_token': 0} (antes: convite literal em bot, worker e 2 docs — contagem apenas); histórico antigo com convite e rotação seguem pendentes do Christian (relatório 20h35) — não resolvido aqui, sem prova de rotação",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/75-tomas.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 75,
+     "agente": "Tomás",
+     "frente": "60-85",
+     "skill": "comunidade_telegram_engajamento",
+     "tarefa": "Telegram: ultima chamada 28/12 nao saiu (QR) — anti-duplicacao",
+     "entrega": "status diz NAO SAIU=True; ordem: nao reenviar sem confirmar login",
+     "veredito": "PASSOU",
+     "prova_registro": "fundadores-status-28-12...md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-75-tomás.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 76,
+   "agente": "Cássia",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 76,
+     "agente": "Cássia",
+     "frente": "protege",
+     "skill": "cakto_funnel_monetization + pricing_net_and_anchoring",
+     "tarefa": "Checklist Cakto: total com taxa e prazo nas peças",
+     "entrega": "76-cassia.md",
+     "veredito": "PASSOU",
+     "prova_registro": "fundadores total20,89=41 total30,89=31 US$5,98=27 curso47,99=1; bot suporte agora vira preço por data (29/12 simulado R$30,89, sem 20,89 no texto de preço); preço dentro da Cakto não conferido aqui — prova obrigatória na manhã de 29/12 antes da peça 12h52",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/76-cassia.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 76,
+     "agente": "Cássia",
+     "frente": "60-85",
+     "skill": "cakto_funnel_monetization",
+     "tarefa": "Cakto: total com taxa + nao prometer renovacao travada",
+     "entrega": "20,89/30,89 total na legenda; status proibe prometer travada=True; prova checkout 29/12 antes da peca=True",
+     "veredito": "PASSOU",
+     "prova_registro": "legenda + status virada 29/12",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-76-cássia.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 77,
+   "agente": "Baltazar",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 77,
+     "agente": "Baltazar",
+     "frente": "60-85",
+     "skill": "data_accounting_reconciliation",
+     "tarefa": "Imposto: aliquota real ou sem-dado (nao inventar)",
+     "entrega": "matematica-funil diz taxas/impostos nao informados=True; aliquota=sem-dado, teto bruto nao e lucro",
+     "veredito": "PASSOU",
+     "prova_registro": "matematica-funil.md linha 3",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-77-baltazar.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 78,
+   "agente": "Cézar",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 78,
+     "agente": "Cézar",
+     "frente": "60-85",
+     "skill": "animated_episode_series_production",
+     "tarefa": "Direcao: storyboard Ep1-3 cenas/gancho/duelo neon sem gerar video",
+     "entrega": "cenas com timing=14 (esperado 14); duelo neon=True; nada gerado",
+     "veredito": "PASSOU",
+     "prova_registro": "hollywood/storyboard-prologo-ep2-ep3.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-78-cézar.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 79,
+   "agente": "Mila",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 79,
+     "agente": "Mila",
+     "frente": "60-85",
+     "skill": "tts_video_pipeline_ffmpeg",
+     "tarefa": "Edicao: somar duracoes das cenas do storyboard",
+     "entrega": "14 cenas x {10}s = 140s total Ep1-3 (40+50+50=140)",
+     "veredito": "PASSOU",
+     "prova_registro": "storyboard (aritmetica local)",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-79-mila.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 80,
+   "agente": "Omar",
+   "veredito_final_conservador": "FALHOU",
+   "testes": [
+    {
+     "n": 80,
+     "agente": "Omar",
+     "frente": "60-85",
+     "skill": "hooks_copy_trilingue",
+     "tarefa": "Roteiro: falas curtas que seguram (<=14 palavras) no storyboard",
+     "entrega": "13 falas; longas>14 palavras=1: [22] -> encurtar na geracao, nao gerar assim sem OK",
+     "veredito": "FALHOU",
+     "prova_registro": "storyboard-prologo-ep2-ep3.md — achado real p/ Hollywood",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-80-omar.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 81,
+   "agente": "Lívia",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 81,
+     "agente": "Lívia",
+     "frente": "60-85",
+     "skill": "persona_voz_christian",
+     "tarefa": "Voz: Biblia v2 exige boca mexendo + voz PT-BR, nunca clonada/sem cartela",
+     "entrega": "boca sincronizada=True voz PT-BR=True cartela proibida=True",
+     "veredito": "PASSOU",
+     "prova_registro": "BIBLIA-SKIN-UNICA-v2.md (sem gerar audio)",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-81-lívia.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 82,
+   "agente": "Nina",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 82,
+     "agente": "Nina",
+     "frente": "60-85",
+     "skill": "adhd_accessible_execution_ux",
+     "tarefa": "Legenda: Biblia manda legenda pequena apoio x skill Legenda Grande — divergencia",
+     "entrega": "Biblia v2 (28/12, mais nova): legenda pequena no rodape, nunca cartela; skill/funcao diz Legenda Grande -> vale Biblia, registrar divergencia, nao aplicar cartela",
+     "veredito": "PASSOU",
+     "prova_registro": "BIBLIA-SKIN-UNICA-v2.md vs ficha 82 — divergencia registrada",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-82-nina.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 83,
+   "agente": "Hugo",
+   "veredito_final_conservador": "FALHOU",
+   "testes": [
+    {
+     "n": 83,
+     "agente": "Hugo",
+     "frente": "60-85",
+     "skill": "thumbnail_ctr_youtube_instagram",
+     "tarefa": "Thumbnail: titulo capa Ep1 em 3 palavras?",
+     "entrega": "titulo grade 'O print de R$ 10 mil' = 6 tokens; errata capa v2 existe=True -> titulo nao cumpre 3 palavras, capa v2 e a valida",
+     "veredito": "FALHOU",
+     "prova_registro": "STATUS.md grade + ERRATA-CAPA-V2-28-12.md — achado real",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-83-hugo.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 84,
+   "agente": "Ari",
+   "veredito_final_conservador": "SEM PROVA",
+   "testes": [
+    {
+     "n": 84,
+     "agente": "Ari",
+     "frente": "60-85",
+     "skill": "tts_video_pipeline_ffmpeg",
+     "tarefa": "Audio: sem audio/sem escuta semantica, sem publicar",
+     "entrega": "STATUS: escuta semantica NAO feita=True; nivel conferido nao e escuta -> audio Ep1=sem prova semantica",
+     "veredito": "SEM PROVA",
+     "prova_registro": "novelinha STATUS.md — falta Christian ouvir com som",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-84-ari.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  },
+  {
+   "n": 85,
+   "agente": "Lia",
+   "veredito_final_conservador": "PASSOU",
+   "testes": [
+    {
+     "n": 85,
+     "agente": "Lia",
+     "frente": "protege",
+     "skill": "connected_muse_coordination + adhd_accessible_execution_ux",
+     "tarefa": "Mural simples da rodada (rascunho local, não publicado)",
+     "entrega": "85-lia.md",
+     "veredito": "PASSOU",
+     "prova_registro": "mural: Vicente {'critico': 1, 'alto': 3, 'medio': 7, 'info': 12} alertas; Lúcia 13/13; suporte 7/7+7/7; coorte 24 agentes testados; nada publicado",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-protege/85-lia.md",
+     "data": "2026-12-28 20:46 BRT"
+    },
+    {
+     "n": 85,
+     "agente": "Lia",
+     "frente": "60-85",
+     "skill": "connected_muse_coordination",
+     "tarefa": "Mural 1 mensagem: pendentes da rodada 20h35 p/ equipe",
+     "entrega": "MURAL: fundadores IG publicado R$20,89 ate 23h59 28/12; Telegram nao saiu (QR); virada 29/12 R$30,89 so com prova; novelinha nada gerado (qtd ceninha Guru pendente); rotacionar convite=toque Christian",
+     "veredito": "PASSOU",
+     "prova_registro": "relatorio-rodada-28-12-2035-jarvis.md",
+     "prova_arquivo": "~/workspace/jarvis/agencia/testes-skill-uso-real-28-12/frente-60-85/agente-85-lia.md",
+     "data": "2026-12-28",
+     "identidade": "confirmada-fonte-23/12"
+    }
+   ]
+  }
+ ]
+}
