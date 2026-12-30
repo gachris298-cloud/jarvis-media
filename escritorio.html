@@ -142,6 +142,10 @@ header{max-width:min(480px,calc(100% - 28px))}
 #ficha.painel-minimizado .painel-barra{margin:0!important;border-radius:8px!important}
 #bugs{padding-top:14px!important}
 #bugs h3{margin-top:0!important;position:sticky;top:0;background:#0a1120;padding:8px 0;z-index:2}
+
+#ficha{top:270px!important}
+#panel.bugs-aberto #estado-status,#panel.bugs-aberto #heartbeat-status,#panel.bugs-aberto #industria-barras,#panel.bugs-aberto #list,#panel.bugs-aberto #search{display:none!important}
+#bugs.show{order:2}
 </style></head><body>
 <div id="app">
  <div id="stage">
@@ -707,7 +711,7 @@ helpBtn.onclick=()=>{const a=document.getElementById("ajuda");a.classList.toggle
 const panelBtn=document.createElement("button");panelBtn.textContent="☰ Agentes";
 panelBtn.onclick=()=>{document.getElementById("panel").classList.toggle("open");resize();fit();};bar.appendChild(panelBtn);
 const bugsBtn=document.createElement("button");bugsBtn.textContent="🐛 Bugs";
-bugsBtn.onclick=()=>{const p=document.getElementById("panel");p.classList.add("open");p.classList.remove("painel-minimizado");const b=document.getElementById("bugs");const abrir=!b.classList.contains("show");b.classList.toggle("show",abrir);document.getElementById("list").style.display=abrir?"none":"";document.getElementById("search").style.display=abrir?"none":"";bugsBtn.classList.toggle("on",abrir);resize();fit();};bar.appendChild(bugsBtn);
+bugsBtn.onclick=()=>{const p=document.getElementById("panel");p.classList.add("open");p.classList.remove("painel-minimizado");const b=document.getElementById("bugs");const abrir=!b.classList.contains("show");b.classList.toggle("show",abrir);p.classList.toggle("bugs-aberto",abrir);document.getElementById("list").style.display=abrir?"none":"";document.getElementById("search").style.display=abrir?"none":"";bugsBtn.classList.toggle("on",abrir);resize();fit();};bar.appendChild(bugsBtn);
 const maisBtn=document.createElement("button");maisBtn.textContent="••• Mais";
 maisBtn.onclick=()=>{bar.classList.toggle("mais");maisBtn.classList.toggle("on",bar.classList.contains("mais"));};bar.appendChild(maisBtn);
 document.getElementById("panel-close").onclick=()=>{document.getElementById("panel").classList.remove("open");resize();fit();};
