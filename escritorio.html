@@ -887,13 +887,17 @@ requestAnimationFrame(frame);
 /* ===== Auto-refresh do estado (22/12/2026) =====
    Por que não atualizava sozinho: página estática (GitHub Pages) com os
    agentes embutidos no HTML e nenhum fetch — só mudava republicando o HTML.
-   Agora busca estado.json AO LADO da página (mesma pasta no jarvis-media)
-   a cada 60s e aplica status/tarefa/etc. nos objetos que já existem
+   Agora busca estado.json a cada 60s em DOIS lugares e usa o MAIS NOVO:
+   (1) direto do repo (raw, main) — commit do workflow com GITHUB_TOKEN
+   NÃO dispara build do Pages de branch (docs GitHub), então o arquivo
+   ao lado da página ficaria velho para sempre; (2) ao lado da página
+   (fallback, ex.: raw fora do ar/CORS). Aplica nos objetos que já existem
    (não troca a lista: seleção, favoritos, câmera e animação não quebram).
    Sem estado.json / erro / JSON inválido = fica o embutido, sem quebrar.
-   Honesto: NÃO é telemetria ao vivo — só reflete um estado.json novo quando
-   ele for publicado junto; a animação segue simulada. */
+   Honesto: NÃO é telemetria ao vivo — reflete o último estado.json
+   commitado no repo (ou publicado junto); a animação segue simulada. */
 const ESTADO_URL="estado.json",ESTADO_INTERVALO_MS=60000;
+const ESTADO_REPO_URL="https://raw.githubusercontent.com/gachris298-cloud/jarvis-media/main/estado.json";
 /* lote24: CRM embutido e foto datada; passou de 24h ganha selo na tela,
    nao fica fingindo numero de hoje ate alguem republicar o HTML. */
 (function(){const el=document.getElementById("crm-coleta");if(!el)return;
@@ -985,10 +989,20 @@ async function atualizarEstado(){
   if(document.hidden)return; /* aba escondida não gasta rede; volta e confere */
   const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),8000);
   try{
-    const r=await fetch(ESTADO_URL+"?t="+Date.now(),{cache:"no-store",signal:ctrl.signal});
+    /* corrigirtudo 30/12: repo (raw) + ao lado da pagina; vale o gerado_em
+       mais novo. Uma fonte caindo nao derruba a outra. */
+    const buscar=async url=>{const r=await fetch(url+"?t="+Date.now(),{cache:"no-store",signal:ctrl.signal});
+      if(!r.ok)throw new Error("HTTP "+r.status);return r.json();};
+    const tentativas=await Promise.allSettled([buscar(ESTADO_REPO_URL),buscar(ESTADO_URL)]);
     clearTimeout(timer);
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    if(!aplicarEstado(await r.json()))throw new Error("formato inesperado");
+    const candidatos=tentativas.filter(t=>t.status==="fulfilled"&&t.value&&Array.isArray(t.value.agentes))
+      .map(t=>t.value);
+    if(!candidatos.length)throw new Error("nenhuma fonte de estado respondeu");
+    const tempo=d=>{const t=new Date(d.gerado_em_brt||d.atualizado_em||"").getTime();return isNaN(t)?-Infinity:t;};
+    candidatos.sort((a,b)=>tempo(b)-tempo(a));
+    /* frenteA 30/12: mais novo invalido p/ aplicarEstado (n duplicado,
+       parcial) nao descarta a outra fonte valida — tenta na ordem. */
+    if(!candidatos.some(d=>aplicarEstado(d)))throw new Error("formato inesperado");
     const gerado=window.__estadoGeradoEm||"",tGerado=gerado?new Date(gerado).getTime():NaN;
     const idadeMin=isNaN(tGerado)?NaN:(Date.now()-tGerado)/60000;
     /* rotina e de 30 em 30 min: passou de 60 min (ou data invalida/futura)
