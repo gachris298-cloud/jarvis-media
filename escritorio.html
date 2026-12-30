@@ -144,7 +144,7 @@ header{max-width:min(480px,calc(100% - 28px))}
 #bugs h3{margin-top:0!important;position:sticky;top:0;background:#0a1120;padding:8px 0;z-index:2}
 
 #ficha{top:270px!important;bottom:150px!important}
-#panel.bugs-aberto #estado-status,#panel.bugs-aberto #heartbeat-status,#panel.bugs-aberto #industria-barras,#panel.bugs-aberto #list,#panel.bugs-aberto #search{display:none!important}
+#panel.bugs-aberto #estado-status,#panel.bugs-aberto #heartbeat-status,#panel.bugs-aberto #industria-barras,#panel.bugs-aberto #list,#panel.bugs-aberto #search,#panel.bugs-aberto #skills-placar,#panel.bugs-aberto #crm,#panel.bugs-aberto #ferramentas{display:none!important}
 #bugs.show{order:2}
 
 #ajuda{bottom:140px!important;max-height:52vh!important}
@@ -203,18 +203,18 @@ header{max-width:calc(100vw - 28px)!important}#preco-vip{font-size:18px!importan
    <p id="chat-config">Chat só com o login Google do Christian, sem senha nem código pra colar.</p>
   </section>
   <div id="ajuda"><h3>Como usar o escritório</h3>
-<p>85 agentes no cadastro local (identidades 60–85 da fonte pública de 23/12/2026). Status é animação/cadastro, não prova de trabalho; eficácia só vale com cobertura e prova externa.</p>
+<p>85 agentes, identidades reconciliadas em 28/12/2026. Bonequinho é desenho; trabalho só conta com prova recente do motor (selo e hora). Barra cheia é cobertura de prova em 30 min, não é venda.</p>
 <p>🏢 <b>Prédio todo</b> vê os 85 agentes. Clique num <b>setor</b> pra ver só ele, grande.</p>
 <p>🔎 <b>Buscar</b> filtra a lista <b>e o mapa</b> (nome, skill, referência — ex.: Finch, Ruyter, funil).</p>
 <p>★ <b>Favoritar</b> na estrela; <b>★ Favoritos</b> mostra só os seus.</p>
-<p>💬 <b>Pedir pros agentes</b> abre o chat sem cobrir o mapa. Comandos: /cotacao /medo /preco /prompt /ideia /trafego /gancho /roteiro /legenda /plano. 💡 Sala de Ideias (Íris): 30 sinais de 5 setores/10 agentes em 7 dias geram 1 ideia com probabilidade ± margem, CEO avalia e você decide em 1 toque.</p>
+<p>💬 <b>Chat desligado</b> até o login Google do Christian funcionar — sem código pra colar. Comandos ao vivo ainda sem prova.</p><p>🐛 <b>Bugs</b> mostra só o que falta provar. ❓ <b>Ajuda</b> minimizada volta clicando de novo no botão Ajuda. ↺ <b>Painéis</b> desfaz posição/tamanho guardados.</p>
 <p>Arrastar move o mapa, roda do mouse dá zoom, clicar num agente abre a ficha com skill especial e referência.</p></div>
 <div id="vazio"></div><div id="bar"></div>
   <div id="hint">👆 arrastar = mover · pinça ou roda = zoom · 2 cliques = enquadrar tudo</div>
  </div>
  <aside id="panel"><button id="panel-close">Fechar ✕</button><h2>O que tá acontecendo</h2>
   <div id="bugs"><h3 style="color:#ffc61a;margin:8px 0">🐛 Bugs e pendências (sem prova ainda)</h3>
-  <p>• Chat Google ligado<br>• Comandos ao vivo um por um<br>• Painéis com clique na janela do Christian<br>• Bigodudo com caso real<br>• Estado atualizando sozinho de 30 em 30 min</p>
+  <p>• Chat Google: não ligado ainda<br>• Comandos ao vivo um por um: sem prova<br>• Clique real em janela estreita/celular: sem prova<br>• Bigodudo com caso real de reprovação: sem prova<br>• Estado sozinho de 30 em 30 min: não ligado (permissão)<br>• Suporte ponta a ponta: sem prova<br>• Painel só do Christian: não provado (vitrine pública)</p>
   <p style="margin-top:10px">Tony fiscaliza item a item. Sem prova, não conta pronto.</p></div>
   <div class="sub" id="estado-status">Conferindo estado…</div>
   <div class="sub" id="heartbeat-status" style="font-size:17px;font-weight:700">🟡 Motor: conferindo…</div>
@@ -715,30 +715,29 @@ SECTORS.forEach(s=>{const b=document.createElement("button");b.className="extra"
   b.onclick=()=>setMode(s.id);bar.appendChild(b);});
 const favBtn=document.createElement("button");favBtn.className="extra";favBtn.textContent="★ Favoritos";favBtn.dataset.mode="favs";
 favBtn.onclick=()=>setMode("favs");bar.appendChild(favBtn);
+function limparModosPainel(){const p=document.getElementById("panel");p.classList.remove("bugs-aberto","wide");document.getElementById("bugs").classList.remove("show");document.getElementById("crm").classList.remove("show");document.getElementById("ferramentas").style.display="none";document.getElementById("list").style.display="";document.getElementById("search").style.display="";document.querySelectorAll("#bar button").forEach(b=>{if(["🐛 Bugs","📊 CRM tudo junto","🧰 Ferramentas"].includes(b.textContent))b.classList.remove("on");});}
+function restaurarPainel(id){const q=window.__paineis&&window.__paineis.paineis[id];if(q)q.restaurar();else document.getElementById(id).classList.remove("painel-minimizado");}
 const crmBtn=document.createElement("button");crmBtn.className="extra";crmBtn.textContent="📊 CRM tudo junto";
-crmBtn.onclick=()=>{document.getElementById("panel").classList.add("open");const c=document.getElementById("crm");c.classList.toggle("show");
-  document.getElementById("panel").classList.toggle("wide",c.classList.contains("show"));
-  crmBtn.classList.toggle("on",c.classList.contains("show"));if(c.classList.contains("show"))c.scrollIntoView({block:"start"});resize();fit();};bar.appendChild(crmBtn);
+crmBtn.onclick=()=>{const abrir=!document.getElementById("crm").classList.contains("show");limparModosPainel();const p=document.getElementById("panel");p.classList.add("open");restaurarPainel("panel");if(abrir){const c=document.getElementById("crm");c.classList.add("show");p.classList.add("wide");crmBtn.classList.add("on");c.scrollIntoView({block:"start"});}resize();fit();};bar.appendChild(crmBtn);
 const toolBtn=document.createElement("button");toolBtn.className="extra";toolBtn.textContent="🧰 Ferramentas";toolBtn.dataset.mode="ferramentas";
-toolBtn.onclick=async()=>{document.getElementById("panel").classList.add("open");
-  const f=document.getElementById("ferramentas");const show=f.style.display!=="block";if(show){document.getElementById("crm").classList.remove("show");crmBtn.classList.remove("on");}
+toolBtn.onclick=async()=>{const f=document.getElementById("ferramentas");const show=f.style.display!=="block";limparModosPainel();document.getElementById("panel").classList.add("open");restaurarPainel("panel");
   f.style.display=show?"block":"none";if(show)f.scrollIntoView({block:"start"});toolBtn.classList.toggle("on",show);
   if(show){const ok=await chatHealth();
     document.getElementById("status-robos").textContent=ok
-      ?"Status: chat IA ligado (Gemini+Groq) · robô Telegram e grade nos horários acima."
-      :"Status: chat não confirmado agora — abre o 💬 e confere o código salvo.";}};
+      ?"Status: motor respondeu; chat segue desligado até Google provado."
+      :"Status: chat desligado — só volta com login Google do Christian, sem código pra colar.";}};
 bar.appendChild(toolBtn);
 const helpBtn=document.createElement("button");helpBtn.textContent="❓ Ajuda";
-helpBtn.onclick=()=>{const a=document.getElementById("ajuda");a.classList.toggle("show");
-  helpBtn.classList.toggle("on",a.classList.contains("show"));};bar.appendChild(helpBtn);
+helpBtn.onclick=()=>{const a=document.getElementById("ajuda");const abrir=!a.classList.contains("show")||a.classList.contains("painel-minimizado");a.classList.toggle("show",abrir);if(abrir)restaurarPainel("ajuda");
+  helpBtn.classList.toggle("on",abrir);};bar.appendChild(helpBtn);
 [["➕ Zoom",()=>zoomAt(W/2,H/2,cam.tz*1.3)],["➖ Zoom",()=>zoomAt(W/2,H/2,cam.tz/1.3)],["⌂ Enquadrar",()=>fit()]].forEach(([t,f])=>{const b=document.createElement("button");b.className="extra";b.textContent=t;b.onclick=f;bar.appendChild(b);});
 const panelBtn=document.createElement("button");panelBtn.textContent="☰ Agentes";
-panelBtn.onclick=()=>{const p=document.getElementById("panel");p.classList.remove("painel-minimizado");p.classList.toggle("open");panelBtn.classList.toggle("on",p.classList.contains("open"));if(!p.classList.contains("open")){p.classList.remove("bugs-aberto");document.querySelectorAll("#bar button").forEach(b=>{if(["🐛 Bugs","📊 CRM tudo junto","🧰 Ferramentas"].includes(b.textContent))b.classList.remove("on");});}resize();fit();};bar.appendChild(panelBtn);
+panelBtn.onclick=()=>{const p=document.getElementById("panel");const abrir=!p.classList.contains("open")||p.classList.contains("bugs-aberto")||document.getElementById("crm").classList.contains("show")||document.getElementById("ferramentas").style.display==="block";limparModosPainel();restaurarPainel("panel");p.classList.toggle("open",abrir);panelBtn.classList.toggle("on",abrir);resize();fit();};bar.appendChild(panelBtn);
 const bugsBtn=document.createElement("button");bugsBtn.textContent="🐛 Bugs";
-bugsBtn.onclick=()=>{const p=document.getElementById("panel");p.classList.add("open");p.classList.remove("painel-minimizado");const b=document.getElementById("bugs");const abrir=!b.classList.contains("show");b.classList.toggle("show",abrir);p.classList.toggle("bugs-aberto",abrir);document.getElementById("list").style.display=abrir?"none":"";document.getElementById("search").style.display=abrir?"none":"";bugsBtn.classList.toggle("on",abrir);if(abrir){p.scrollTop=0;b.scrollTop=0;}resize();fit();};bar.appendChild(bugsBtn);
+bugsBtn.onclick=()=>{const p=document.getElementById("panel");const b=document.getElementById("bugs");const abrir=!b.classList.contains("show");limparModosPainel();p.classList.add("open");restaurarPainel("panel");b.classList.toggle("show",abrir);p.classList.toggle("bugs-aberto",abrir);document.getElementById("list").style.display=abrir?"none":"";document.getElementById("search").style.display=abrir?"none":"";bugsBtn.classList.toggle("on",abrir);if(abrir){p.scrollTop=0;b.scrollTop=0;}resize();fit();};bar.appendChild(bugsBtn);
 const maisBtn=document.createElement("button");maisBtn.textContent="••• Mais";
 maisBtn.onclick=()=>{bar.classList.toggle("mais");maisBtn.classList.toggle("on",bar.classList.contains("mais"));};bar.appendChild(maisBtn);
-document.getElementById("panel-close").onclick=()=>{document.getElementById("panel").classList.remove("open","bugs-aberto");document.querySelectorAll("#bar button").forEach(b=>{if(["☰ Agentes","🐛 Bugs","📊 CRM tudo junto","🧰 Ferramentas"].includes(b.textContent))b.classList.remove("on");});resize();fit();};
+document.getElementById("panel-close").onclick=()=>{limparModosPainel();document.getElementById("panel").classList.remove("open");panelBtn.classList.remove("on");resize();fit();};
 const nameBtn=document.createElement("button");nameBtn.textContent="🏷 Nomes";nameBtn.className="";
 nameBtn.onclick=()=>{showNames=!showNames;nameBtn.className=showNames?"on":"";};bar.appendChild(nameBtn);
 const list=document.getElementById("list");let buttons={};
