@@ -724,7 +724,7 @@ const bugsBtn=document.createElement("button");bugsBtn.textContent="🐛 Bugs";
 bugsBtn.onclick=()=>{const p=document.getElementById("panel");p.classList.add("open");p.classList.remove("painel-minimizado");const b=document.getElementById("bugs");const abrir=!b.classList.contains("show");b.classList.toggle("show",abrir);p.classList.toggle("bugs-aberto",abrir);document.getElementById("list").style.display=abrir?"none":"";document.getElementById("search").style.display=abrir?"none":"";bugsBtn.classList.toggle("on",abrir);if(abrir){p.scrollTop=0;b.scrollTop=0;}resize();fit();};bar.appendChild(bugsBtn);
 const maisBtn=document.createElement("button");maisBtn.textContent="••• Mais";
 maisBtn.onclick=()=>{bar.classList.toggle("mais");maisBtn.classList.toggle("on",bar.classList.contains("mais"));};bar.appendChild(maisBtn);
-document.getElementById("panel-close").onclick=()=>{document.getElementById("panel").classList.remove("open");resize();fit();};
+document.getElementById("panel-close").onclick=()=>{document.getElementById("panel").classList.remove("open","bugs-aberto");document.querySelectorAll("#bar button").forEach(b=>{if(["☰ Agentes","🐛 Bugs","📊 CRM tudo junto","🧰 Ferramentas"].includes(b.textContent))b.classList.remove("on");});resize();fit();};
 const nameBtn=document.createElement("button");nameBtn.textContent="🏷 Nomes";nameBtn.className="";
 nameBtn.onclick=()=>{showNames=!showNames;nameBtn.className=showNames?"on":"";};bar.appendChild(nameBtn);
 const list=document.getElementById("list");let buttons={};
