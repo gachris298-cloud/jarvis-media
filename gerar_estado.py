@@ -12,7 +12,7 @@ Honesto por desenho:
 
 Uso: python3 gerar_estado.py [estado.json]   (padrão: ./estado.json)
 """
-import json, os, re, sys, urllib.error, urllib.request
+import http.client, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone, timedelta
 
 BRT = timezone(timedelta(hours=-3))
@@ -22,9 +22,27 @@ WORKFLOW_RAW = ("https://raw.githubusercontent.com/gachris298-cloud/"
 
 
 def baixar(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "gerar-estado/1"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode())
+    # /eficacia.json e grande e a rede corta a leitura as vezes
+    # (IncompleteRead provado 30/12): tenta de novo, falha so no fim.
+    ultimo = None
+    for tentativa in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "gerar-estado/1"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode())
+        except (http.client.IncompleteRead, urllib.error.URLError, TimeoutError) as e:
+            ultimo = e
+            if tentativa < 2:
+                time.sleep(2)
+    # Rede local corta o urllib no arquivo grande; curl baixa inteiro
+    # (provado 30/12: 3/3). Sem curl, o erro original sobe.
+    if shutil.which("curl"):
+        r = subprocess.run(["curl", "-fsS", "--max-time", "30", url],
+                           capture_output=True, timeout=40)
+        if r.returncode == 0:
+            return json.loads(r.stdout.decode())
+        ultimo = RuntimeError("curl falhou: " + r.stderr.decode()[:200])
+    raise ultimo
 
 
 def rotina_estado():
