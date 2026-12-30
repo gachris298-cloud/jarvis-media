@@ -94,6 +94,28 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
 @media(max-width:820px){body.chat-open #stage{margin-right:0}#panel{display:none;position:absolute;z-index:18;right:0;top:0;height:100vh;width:min(360px,92vw);box-shadow:-18px 0 50px #000a}
 #panel.open{display:flex}header h1{font-size:32px}header p{font-size:16px}#hint{display:none}#bar{left:12px;bottom:12px;right:12px}
 #ficha{left:12px;top:118px;width:calc(100% - 24px);max-width:none}}
+.painel-barra{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#16233f;border-bottom:2px solid #ffc61a;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px 8px 0 0}
+.painel-barra:active{cursor:grabbing}
+.painel-barra .painel-titulo{flex:1;font-size:17px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.painel-barra .painel-dica{font-size:13px;color:#aebadd;font-weight:600}
+.painel-barra button{flex:none;min-width:52px;min-height:44px;font-size:20px;font-weight:900;background:#ffc61a;color:#111;border:0;border-radius:8px;cursor:pointer;padding:6px 12px}
+.painel-minimizado{height:auto!important;max-height:none!important}
+.painel-minimizado>*:not(.painel-barra){display:none!important}
+@media(min-width:821px){#panel{position:relative}}
+body.chat-open:has(#chatbox.painel-minimizado) #stage{margin-right:0}
+#panel .painel-barra{border-radius:0}
+#panel.painel-minimizado{width:76px!important}
+#panel.painel-minimizado .painel-titulo,#panel.painel-minimizado .painel-dica{display:none}
+#chatbox .painel-barra{padding-right:58px}
+#ficha .painel-barra{margin:-18px -18px 12px}
+#ajuda .painel-barra{margin:-18px -18px 12px}
+#industria-barras{font-size:17px!important;line-height:1.45!important;margin:10px 14px!important;padding:12px 14px;background:#0d1830;border:1px solid #2a3a5f;border-radius:10px}
+#industria-barras .ind-linha{margin:8px 0}
+#industria-barras .ind-rotulo{display:flex;justify-content:space-between;gap:10px;font-size:17px}
+#industria-barras .ind-pct{font-size:19px;font-weight:900;color:#fff;white-space:nowrap}
+#industria-barras .ind-trilho{background:#1d2a47;border:1px solid #2a3a5f;border-radius:8px;height:20px;overflow:hidden;margin-top:3px}
+#industria-barras .ind-preenche{height:20px}
+#chatbox{position:fixed}
 </style></head><body>
 <div id="app">
  <div id="stage">
@@ -120,11 +142,12 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
      <button type="button">/plano vender o VIP</button>
      <button type="button">/prompt claude </button><button type="button">/prompt chatgpt </button><button type="button">/prompt gemini </button><button type="button">/ideia </button><button type="button">/trafego </button><button type="button" data-send="/ajuda">/ajuda</button>
    </div>
+   <div id="chat-google"></div>
    <form id="chat-form">
      <textarea disabled id="chat-input" rows="2" maxlength="2000" placeholder="Pede em português normal, Christian…"></textarea>
-     <button id="chat-send" type="submit" disabled>Desligado</button>
+     <button id="chat-send" type="submit" disabled>Entrar primeiro</button>
    </form>
-   <p id="chat-config">🔴 Chat desligado por enquanto. Ele só volta entrando com o Google autorizado do Christian, sem código pra colar.</p>
+   <p id="chat-config">Chat só com o login Google do Christian, sem senha nem código pra colar.</p>
   </section>
   <div id="ajuda"><h3>Como usar o escritório</h3>
 <p>85 agentes no cadastro local (identidades 60–85 da fonte pública de 23/12/2026). Status é animação/cadastro, não prova de trabalho; eficácia só vale com cobertura e prova externa.</p>
@@ -142,6 +165,7 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
   <p style="margin-top:10px">Tony fiscaliza item a item. Sem prova, não conta pronto.</p></div>
   <div class="sub" id="estado-status">Conferindo estado…</div>
   <div class="sub" id="heartbeat-status" style="font-size:17px;font-weight:700">🟡 Motor: conferindo…</div>
+  <div id="industria-barras">🏭 Barra da indústria: conferindo fonte real… (entrega conferida pelo Bigodudo, não é venda)</div>
   <div id="crm">
   <div class="sub" id="crm-coleta" data-coleta="2026-12-27" style="padding:0">Coleta real do CRM em <b>27/12/2026</b> (crm/RELATORIO.md) — foto do dia, não telemetria ao vivo; conferir CRM antes de usar. Número ausente = fonte indisponível, nunca inventado.</div>
   <div class="tot">
@@ -195,6 +219,7 @@ body.chat-open #stage{margin-right:min(518px,46vw)}
   <div id="list"></div>
  </aside>
 </div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 "use strict";
 /* Escritório Bombom — estilo da referência do Christian (Claude):
@@ -894,7 +919,11 @@ async function atualizarHeartbeat(){
     if(el)el.textContent=txt;
     const rm=document.getElementById("resumo-motor");
     if(rm)rm.textContent=(casados>0?"🟢 Motor ligado":"🟡 Motor sem presença agora")+" · última prova "+horaBRT(d.atualizado_em)+" BRT · "+casados+"/"+(hb.total||AGENTS.length)+" presença";
-    const h=JSON.stringify([hb.trabalhando,hb.ultima_execucao,d.alcance,d.geral]);
+    const barrasEl=document.getElementById("industria-barras");const ind=d.industria||hb.industria;
+    if(barrasEl&&ind&&ind.empresa&&ind.setores){const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+      const barra=(rot,b)=>{const pct=Math.max(0,Math.min(100,Number(b.pct)||0));return "<div class='ind-linha'><div class='ind-rotulo'><span><b>"+esc(rot)+"</b> "+esc(b.passaram)+"/"+esc(b.total)+"</span><span class='ind-pct'>"+String(pct).replace(".",",")+"%</span></div><div class='ind-trilho'><div class='ind-preenche' style='width:"+pct+"%;background:"+(pct>=100?"#35d07f":pct>=50?"#ffc61a":"#f87171")+"'></div></div></div>";};
+      barrasEl.innerHTML="<b>🏭 Barra da indústria (cobertura de prova, não venda):</b> rodada "+horaBRT(ind.em)+" BRT."+barra("Empresa inteira",ind.empresa)+Object.entries(ind.setores).map(([setor,b])=>barra(setor,b)).join("");}
+    const h=JSON.stringify([hb.trabalhando,hb.ultima_execucao,d.alcance,d.geral,d.industria]);
     if(h!==hbHash){hbHash=h;buildList();if(selected)showFicha(selected);}
     window.__heartbeatMotor={casados,total:hb.total,ultima_execucao:hb.ultima_execucao,atualizado_em:d.atualizado_em};
   }catch(e){clearTimeout(timer);
@@ -930,14 +959,26 @@ function chatAdd(role,text,save){
 function chatWaiting(){
   chatStatus.textContent="⏳ Chat aguardando ligar: falta publicar o servidor grátis na Cloudflare (1 vez). Abre o ⚙ aqui embaixo quando tiver o endereço.";
 }
+let chatToken=null;
+function chatTrava(msg){chatToken=null;chatInput.disabled=true;chatSend.disabled=true;chatSend.textContent="Entrar primeiro";document.querySelectorAll("#chat-quick button").forEach(b=>b.disabled=true);if(msg)chatStatus.textContent=msg;}
+function chatLibera(){chatInput.disabled=false;chatSend.disabled=false;chatSend.textContent="Enviar";document.querySelectorAll("#chat-quick button").forEach(b=>b.disabled=false);chatStatus.textContent="🟢 Entrou com o Google. Pode pedir pros agentes.";}
 async function chatHealth(){
-  if(!chatApi()){chatWaiting();return false;}
   try{
     const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),6000);
-    const r=await fetch(chatApi()+"/health",{signal:ctrl.signal});clearTimeout(timer);const d=await r.json();
-    if(d.configurado){chatStatus.textContent="🔴 Chat desligado: só volta com Google autorizado, sem código.";return false;}
-    chatStatus.textContent="⏳ Servidor achado, mas ainda falta configurar chave/código nele.";return false;
-  }catch(e){chatStatus.textContent="🔴 Não achei o servidor nesse endereço. Confere o ⚙ aqui embaixo.";return false;}
+    const r=await fetch(chatApi()+"/chat-config",{signal:ctrl.signal});clearTimeout(timer);
+    const d=await r.json();
+    if(!d.ligado||!d.client_id){chatTrava("🔴 Chat desligado: falta ligar o login Google no servidor.");return false;}
+    if(chatToken){chatStatus.textContent="🟢 Entrou com o Google. Pode pedir pros agentes.";return true;}
+    chatStatus.textContent="Chat pronto: toca em Entrar com o Google.";
+    const alvo=document.getElementById("chat-google");
+    const montar=()=>{if(!window.google||!google.accounts||!google.accounts.id)return false;
+      google.accounts.id.initialize({client_id:d.client_id,callback:resp=>{
+        if(resp&&resp.credential){chatToken=resp.credential;chatLibera();chatInput.focus();}
+        else chatTrava("🔴 Não entrou. Toca em Entrar com o Google de novo.");}});
+      alvo.innerHTML="";google.accounts.id.renderButton(alvo,{theme:"outline",size:"large",text:"signin_with",locale:"pt-BR"});return true;};
+    if(!montar()){let t=0;const iv=setInterval(()=>{if(montar()||++t>20)clearInterval(iv);},300);}
+    return true;
+  }catch(e){chatTrava("🔴 Chat desligado: o servidor não respondeu agora.");return false;}
 }
 const chatBtn=document.createElement("button");chatBtn.textContent="💬 Pedir pros agentes";
 chatBtn.style.background="#ffc61a";chatBtn.style.color="#111";chatBtn.style.borderColor="#ffc61a";
@@ -954,11 +995,126 @@ chatHistory.forEach(h=>chatAdd(h.role==="user"?"eu":"agentes",h.content,false));
 if(!chatHistory.length)chatAdd("agentes",
   "Fala, Christian! Pede aqui ou usa comando: /cotacao /medo /preco /prompt /gancho /roteiro /legenda /plano. "+
   "Eu entrego o texto pronto. Publicar post/story/vídeo continua precisando do Jarvis com a sua aprovação.",false);
-document.getElementById("chat-form").addEventListener("submit",e=>{e.preventDefault();chatAdd("sistema","🔴 Chat desligado: só volta com Google autorizado, sem código pra colar.",false);});
+document.getElementById("chat-form").addEventListener("submit",async e=>{
+  e.preventDefault();const texto=chatInput.value.trim();if(!texto)return;
+  if(!chatToken){chatAdd("sistema","🔴 Entra com o Google primeiro.",false);return;}
+  chatInput.value="";chatAdd("eu",texto,true);chatSend.disabled=true;
+  try{const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),35000);
+    const r=await fetch(chatApi()+"/chat",{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+chatToken},body:JSON.stringify({message:texto,history:chatHistory.slice(0,-1)})});
+    clearTimeout(timer);
+    if(r.status===401){chatTrava("🔴 Sessão venceu ou conta não autorizada. Entra com o Google de novo.");chatHealth();return;}
+    const d=await r.json().catch(()=>({}));chatAdd("agentes",d.reply||d.error||"O servidor respondeu sem texto.",true);
+  }catch(err){chatAdd("sistema","🔴 Não consegui falar com o servidor agora. Tenta de novo.",false);}
+  finally{if(chatToken)chatSend.disabled=false;}
+});
 window.__bombomChat={open:()=>{chatBox.classList.add("show");document.body.classList.add("chat-open");resize();fit();},health:chatHealth,
   configured:()=>false};
 
 window.__bombom={AGENTS,SECTORS,ESP_LABEL,espTexto,draw,aplicarEstado,focusAgent,focusSector,fit,setMode,toggleFav,showFicha,cam,clampCam,zoomAt,bounds,get favs(){return favs},
   stats:()=>({agents:AGENTS.length,grid:[COLS,ROWS],empties:EMPTY.map(e=>e.kind),salinhas:visibleAgents.length,visible:visibleAgents.length,mode,cell:[CELLW,CELLH],favs:[...favs],sectors:SECTORS.length,transitions,
     actions:[...new Set(AGENTS.map(a=>a.action))],trabalhandoCadastro:AGENTS.filter(a=>a.status==='trabalhando').length,comProva:AGENTS.filter(a=>a.provaEntrega).length,comHeartbeat:AGENTS.filter(a=>a.heartbeat).length,labelsDesenhados:labelRects.length,comEspecializacao:AGENTS.filter(a=>a.especializacoes.length).length,comPerfil:AGENTS.filter(a=>a.perfil&&a.perfil.skill_especial).length,comNome:new Set(AGENTS.map(a=>a.nomeProprio)).size,skillsEspeciaisUnicas:new Set(AGENTS.map(a=>a.perfil&&a.perfil.skill_especial)).size,searchQuery,donos:AGENTS.filter(a=>a.especializacoes.some(e=>e.papel==='dono')).map(a=>a.n),espSkills:[...new Set(AGENTS.flatMap(a=>a.espSkills))].length,agente33:AGENTS.find(a=>a.n===33).name})};
-</script></body></html>
+</script><script>
+/* ===== Paineis minimizar/arrastar (28/12/2026) — bloco isolado:
+   se algo falhar aqui, o escritorio segue igual. Nao mexe em motor/chat. */
+(function(){
+"use strict";
+try{
+var CHAVE="bombom-paineis-v1";
+var salvo={};try{salvo=JSON.parse(localStorage.getItem(CHAVE)||"{}")||{};}catch(e){salvo={};}
+function gravar(){try{localStorage.setItem(CHAVE,JSON.stringify(salvo));}catch(e){}}
+function limitar(v,min,max){return Math.max(min,Math.min(max,v));}
+var paineis={};
+function montar(id,titulo,dica,arrastar){
+  var el=document.getElementById(id);if(!el)return null;
+  var barra=document.createElement("div");barra.className="painel-barra";
+  barra.setAttribute("data-painel",id);
+  var t=document.createElement("span");t.className="painel-titulo";t.textContent=titulo;
+  var d=document.createElement("span");d.className="painel-dica";d.textContent=dica;
+  var btn=document.createElement("button");btn.type="button";btn.textContent="—";
+  btn.setAttribute("aria-label","Minimizar "+titulo);btn.setAttribute("aria-expanded","true");
+  barra.appendChild(t);barra.appendChild(d);barra.appendChild(btn);
+  el.prepend(barra);
+  var st=salvo[id]||{};
+  function aplicarMin(min){
+    el.classList.toggle("painel-minimizado",!!min);
+    btn.textContent=min?"▢":"—";
+    btn.setAttribute("aria-label",(min?"Restaurar ":"Minimizar ")+titulo);
+    btn.setAttribute("aria-expanded",min?"false":"true");
+    st.min=!!min;salvo[id]=st;gravar();
+  }
+  btn.addEventListener("click",function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();
+    aplicarMin(!el.classList.contains("painel-minimizado"));});
+  barra.addEventListener("dblclick",function(){aplicarMin(!el.classList.contains("painel-minimizado"));});
+  if(st.min)aplicarMin(true);
+  if(arrastar==="largura"&&st.largura)el.style.width=limitar(st.largura,260,720)+"px";
+  if(arrastar==="mover"&&typeof st.left==="number"&&typeof st.top==="number"){
+    el.style.left=limitar(st.left,0,Math.max(0,window.innerWidth-90))+"px";
+    el.style.top=limitar(st.top,0,Math.max(0,window.innerHeight-60))+"px";
+    el.style.right="auto";el.style.bottom="auto";
+  }
+  var arrastando=null;
+  barra.addEventListener("pointerdown",function(ev){
+    if(ev.target===btn)return;
+    var r=el.getBoundingClientRect();
+    arrastando={x:ev.clientX,y:ev.clientY,left:r.left,top:r.top,largura:r.width};
+    if(barra.setPointerCapture&&ev.pointerId!=null){try{barra.setPointerCapture(ev.pointerId);}catch(e){}}
+    if(ev.preventDefault)ev.preventDefault();
+  });
+  barra.addEventListener("pointermove",function(ev){
+    if(!arrastando)return;
+    var dx=ev.clientX-arrastando.x,dy=ev.clientY-arrastando.y;
+    if(arrastar==="largura"){
+      var w=limitar(arrastando.largura-dx,260,720);
+      el.style.width=w+"px";st.largura=w;
+    }else{
+      var pai=el.offsetParent?el.offsetParent.getBoundingClientRect():{left:0,top:0,width:window.innerWidth,height:window.innerHeight};
+      var maxL=Math.max(0,pai.width-90),maxT=Math.max(0,pai.height-56);
+      var left=limitar(arrastando.left-pai.left+dx,0,maxL);
+      var top=limitar(arrastando.top-pai.top+dy,0,maxT);
+      el.style.left=left+"px";el.style.top=top+"px";el.style.right="auto";el.style.bottom="auto";
+      st.left=left;st.top=top;
+    }
+    salvo[id]=st;
+  });
+  function soltar(){if(arrastando){arrastando=null;salvo[id]=st;gravar();}}
+  barra.addEventListener("pointerup",soltar);
+  barra.addEventListener("pointercancel",soltar);
+  function reencaixar(){
+    if(arrastar!=="mover"||arrastando||!el.style.left||!el.offsetWidth)return;
+    var r=el.getBoundingClientRect();
+    var dx=Math.max(Math.min(0,window.innerWidth-r.right),-r.left);
+    var dy=Math.max(Math.min(0,window.innerHeight-r.bottom),-r.top);
+    if(dx)el.style.left=(parseFloat(el.style.left)||0)+dx+"px";
+    if(dy)el.style.top=(parseFloat(el.style.top)||0)+dy+"px";
+  }
+  window.addEventListener("resize",reencaixar);
+  if(window.ResizeObserver)new ResizeObserver(reencaixar).observe(el);
+  paineis[id]={el:el,barra:barra,botao:btn,
+    minimizado:function(){return el.classList.contains("painel-minimizado");},
+    minimizar:function(){aplicarMin(true);},restaurar:function(){aplicarMin(false);}};
+  return paineis[id];
+}
+montar("panel","📋 Painel","arraste = largura","largura");
+montar("ficha","🪪 Ficha do agente","arraste pra mover","mover");
+montar("chatbox","💬 Chat","arraste pra mover","mover");
+montar("ajuda","❓ Ajuda","arraste pra mover","mover");
+var bar=document.getElementById("bar");
+if(bar){
+  var reset=document.createElement("button");reset.type="button";reset.textContent="↺ Painéis";
+  reset.setAttribute("aria-label","Restaurar posicao e tamanho dos paineis");
+  reset.addEventListener("click",function(){
+    salvo={};gravar();
+    Object.keys(paineis).forEach(function(id){var p=paineis[id];p.restaurar();
+      p.el.style.left="";p.el.style.top="";p.el.style.right="";p.el.style.bottom="";p.el.style.width="";});
+  });
+  bar.appendChild(reset);
+}
+window.__paineis={paineis:paineis,
+  estado:function(){var o={};Object.keys(paineis).forEach(function(id){
+    o[id]={minimizado:paineis[id].minimizado(),
+      left:paineis[id].el.style.left||"",top:paineis[id].el.style.top||"",
+      largura:paineis[id].el.style.width||""};});return o;}};
+}catch(e){if(window.console)console.warn("paineis:",e&&e.message);}
+})();
+</script>
+</body></html>
