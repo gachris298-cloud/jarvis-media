@@ -163,7 +163,7 @@ header{max-width:min(480px,calc(100% - 28px))}
 #ajuda:not(.painel-minimizado){bottom:var(--barra,200px)!important;max-height:calc(100vh - var(--barra,200px) - 16px)!important}
 #chatbox:not(.painel-minimizado){top:auto!important;bottom:var(--barra,200px)!important;height:min(520px,calc(100vh - var(--barra,200px) - 16px))!important}
 }
-#panel{right:0!important;left:auto!important;transform:none!important;overflow-x:hidden!important}#panel *{overflow-wrap:anywhere;max-width:100%}</style></head><body>
+#panel{right:0!important;left:auto!important;transform:none!important;overflow-x:hidden!important;max-width:calc(100vw - 8px)!important}#panel *{overflow-wrap:anywhere;max-width:100%}</style></head><body>
 <div id="app">
  <div id="stage">
   <canvas id="cv"></canvas>
@@ -1094,8 +1094,10 @@ function montar(id,titulo,dica,arrastar){
     aplicarMin(!el.classList.contains("painel-minimizado"));});
   barra.addEventListener("dblclick",function(){aplicarMin(!el.classList.contains("painel-minimizado"));});
   if(st.min)aplicarMin(true);
-  if(arrastar==="largura"&&st.largura)el.style.width=limitar(st.largura,260,720)+"px";
-  if(arrastar==="mover"&&typeof st.left==="number"&&typeof st.top==="number"){
+  function larguraMax(){return Math.max(240,Math.min(720,window.innerWidth-16));}
+  function aplicarLargura(w){if(!isFinite(w))return;var v=limitar(w,Math.min(260,larguraMax()),larguraMax());el.style.width=v+"px";st.largura=v;salvo[id]=st;}
+  if(arrastar==="largura"&&isFinite(st.largura))aplicarLargura(st.largura);
+  if(arrastar==="mover"&&isFinite(st.left)&&isFinite(st.top)){
     el.style.left=limitar(st.left,0,Math.max(0,window.innerWidth-90))+"px";
     el.style.top=limitar(st.top,0,Math.max(0,window.innerHeight-60))+"px";
     el.style.right="auto";el.style.bottom="auto";
@@ -1112,8 +1114,7 @@ function montar(id,titulo,dica,arrastar){
     if(!arrastando)return;
     var dx=ev.clientX-arrastando.x,dy=ev.clientY-arrastando.y;
     if(arrastar==="largura"){
-      var w=limitar(arrastando.largura-dx,260,720);
-      el.style.width=w+"px";st.largura=w;
+      aplicarLargura(arrastando.largura-dx);
     }else{
       var pai=el.offsetParent?el.offsetParent.getBoundingClientRect():{left:0,top:0,width:window.innerWidth,height:window.innerHeight};
       var maxL=Math.max(0,pai.width-90),maxT=Math.max(0,pai.height-56);
@@ -1128,6 +1129,7 @@ function montar(id,titulo,dica,arrastar){
   barra.addEventListener("pointerup",soltar);
   barra.addEventListener("pointercancel",soltar);
   function reencaixar(){
+    if(arrastar==="largura"){if(el.style.width)aplicarLargura(parseFloat(el.style.width));return;}
     if(arrastar!=="mover"||arrastando||!el.style.left||!el.offsetWidth)return;
     var r=el.getBoundingClientRect();
     var dx=Math.max(Math.min(0,window.innerWidth-r.right),-r.left);
