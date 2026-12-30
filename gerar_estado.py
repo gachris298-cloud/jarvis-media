@@ -54,6 +54,9 @@ def main():
         "cliques": (eficacia.get("alcance") or {}).get("cliques"),
         "views": (eficacia.get("alcance") or {}).get("views"),
         "tarefas": eficacia.get("tarefas"),
+        # barra da indústria (cobertura de prova na janela, não venda):
+        # retrato p/ a foto não perder o que a tela lê ao vivo de /eficacia.json
+        "industria": eficacia.get("industria") if isinstance(eficacia.get("industria"), dict) else None,
     }
     estado["gerado_em_brt"] = agora.isoformat(timespec="seconds")
     estado["atualizado_em"] = agora.isoformat(timespec="seconds")

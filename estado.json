@@ -1,7 +1,7 @@
 {
  "schema": "escritorio-estado-publico-v1",
- "atualizado_em": "2026-12-29T21:00:51-03:00",
- "gerado_em_brt": "2026-12-29T21:00:51-03:00",
+ "atualizado_em": "2026-12-29T21:21:19-03:00",
+ "gerado_em_brt": "2026-12-29T21:21:19-03:00",
  "nota": "Cadastro/foto local de 2026-12-28T20:47:44-03:00 (agentes e eficacia_resumo, não é dado de agora) + motor_ao_vivo lido do Worker nesta geração. Status animacao/cadastro nao prova trabalho; prova e heartbeat/entrega datada do motor. % sempre com cobertura.",
  "eficacia_resumo": {
   "eficacia_pct": 81.8,
@@ -3589,11 +3589,11 @@
  ],
  "cadastro_gerado_em_brt": "2026-12-28T20:47:44-03:00",
  "motor_ao_vivo": {
-  "lido_em_brt": "2026-12-29T21:00:51-03:00",
+  "lido_em_brt": "2026-12-29T21:21:19-03:00",
   "versao": "v3.17.0-chat-google-preparado",
   "agentes": 85,
   "configurado": false,
-  "heartbeat_ultima_execucao": "2026-12-29T23:30:59.000Z",
+  "heartbeat_ultima_execucao": "2026-12-30T00:00:59.000Z",
   "trabalhando": 85,
   "ociosos": 0,
   "total": 85,
@@ -3607,6 +3607,82 @@
    "feitas": 400,
    "falhas": 0,
    "janela": "ultimas 400 tarefas da fila (teto KV); total truncado nao e historico completo"
+  },
+  "industria": {
+   "em": "2026-12-30T00:00:59.000Z",
+   "janela_min": 30,
+   "empresa": {
+    "total": 85,
+    "passaram": 85,
+    "falharam": 0,
+    "pct": 100
+   },
+   "setores": {
+    "Diretoria": {
+     "total": 15,
+     "passaram": 15,
+     "falharam": 0,
+     "pct": 100,
+     "ultima_prova": "2026-12-30T00:00:59.000Z"
+    },
+    "Marketing": {
+     "total": 19,
+     "passaram": 19,
+     "falharam": 0,
+     "pct": 100,
+     "ultima_prova": "2026-12-30T00:00:59.000Z"
+    },
+    "Conteúdo": {
+     "total": 14,
+     "passaram": 14,
+     "falharam": 0,
+     "pct": 100,
+     "ultima_prova": "2026-12-30T00:00:59.000Z"
+    },
+    "Análise": {
+     "total": 11,
+     "passaram": 11,
+     "falharam": 0,
+     "pct": 100,
+     "ultima_prova": "2026-12-30T00:00:59.000Z"
+    },
+    "Automação": {
+     "total": 9,
+     "passaram": 9,
+     "falharam": 0,
+     "pct": 100,
+     "ultima_prova": "2026-12-30T00:00:59.000Z"
+    },
+    "Global": {
+     "total": 2,
+     "passaram": 2,
+     "falharam": 0,
+     "pct": 100,
+     "ultima_prova": "2026-12-30T00:00:59.000Z"
+    },
+    "Jurídico": {
+     "total": 7,
+     "passaram": 7,
+     "falharam": 0,
+     "pct": 100,
+     "ultima_prova": "2026-12-30T00:00:59.000Z"
+    },
+    "Financeiro": {
+     "total": 1,
+     "passaram": 1,
+     "falharam": 0,
+     "pct": 100,
+     "ultima_prova": "2026-12-30T00:00:59.000Z"
+    },
+    "Hollywood": {
+     "total": 7,
+     "passaram": 7,
+     "falharam": 0,
+     "pct": 100,
+     "ultima_prova": "2026-12-30T00:00:59.000Z"
+    }
+   },
+   "significado": "barra = agentes do setor com tarefa propria entregue e conferida pelo Bigodudo nos ultimos 30 min; nao e venda, clique, view nem eficacia comercial; bonequinho e desenho"
   }
  }
 }
