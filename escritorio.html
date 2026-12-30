@@ -143,7 +143,7 @@ header{max-width:min(480px,calc(100% - 28px))}
 #bugs{padding-top:14px!important}
 #bugs h3{margin-top:0!important;position:sticky;top:0;background:#0a1120;padding:8px 0;z-index:2}
 
-#ficha{top:270px!important}
+#ficha{top:270px!important;bottom:150px!important}
 #panel.bugs-aberto #estado-status,#panel.bugs-aberto #heartbeat-status,#panel.bugs-aberto #industria-barras,#panel.bugs-aberto #list,#panel.bugs-aberto #search{display:none!important}
 #bugs.show{order:2}
 
@@ -713,7 +713,7 @@ helpBtn.onclick=()=>{const a=document.getElementById("ajuda");a.classList.toggle
   helpBtn.classList.toggle("on",a.classList.contains("show"));};bar.appendChild(helpBtn);
 [["➕ Zoom",()=>zoomAt(W/2,H/2,cam.tz*1.3)],["➖ Zoom",()=>zoomAt(W/2,H/2,cam.tz/1.3)],["⌂ Enquadrar",()=>fit()]].forEach(([t,f])=>{const b=document.createElement("button");b.className="extra";b.textContent=t;b.onclick=f;bar.appendChild(b);});
 const panelBtn=document.createElement("button");panelBtn.textContent="☰ Agentes";
-panelBtn.onclick=()=>{document.getElementById("panel").classList.toggle("open");resize();fit();};bar.appendChild(panelBtn);
+panelBtn.onclick=()=>{const p=document.getElementById("panel");p.classList.remove("painel-minimizado");p.classList.toggle("open");panelBtn.classList.toggle("on",p.classList.contains("open"));resize();fit();};bar.appendChild(panelBtn);
 const bugsBtn=document.createElement("button");bugsBtn.textContent="🐛 Bugs";
 bugsBtn.onclick=()=>{const p=document.getElementById("panel");p.classList.add("open");p.classList.remove("painel-minimizado");const b=document.getElementById("bugs");const abrir=!b.classList.contains("show");b.classList.toggle("show",abrir);p.classList.toggle("bugs-aberto",abrir);document.getElementById("list").style.display=abrir?"none":"";document.getElementById("search").style.display=abrir?"none":"";bugsBtn.classList.toggle("on",abrir);if(abrir){p.scrollTop=0;b.scrollTop=0;}resize();fit();};bar.appendChild(bugsBtn);
 const maisBtn=document.createElement("button");maisBtn.textContent="••• Mais";
@@ -1016,7 +1016,7 @@ async function chatHealth(){
 }
 const chatBtn=document.createElement("button");chatBtn.textContent="💬 Pedir pros agentes";
 chatBtn.style.background="#ffc61a";chatBtn.style.color="#111";chatBtn.style.borderColor="#ffc61a";
-chatBtn.onclick=()=>{chatBtn.classList.add("on");chatBox.classList.add("show");document.body.classList.add("chat-open");resize();fit();chatHealth();chatInput.focus();};
+chatBtn.onclick=()=>{if(chatBox.classList.contains("show")){chatBtn.classList.remove("on");chatBox.classList.remove("show");document.body.classList.remove("chat-open");resize();fit();return;}chatBtn.classList.add("on");chatBox.classList.add("show");document.body.classList.add("chat-open");resize();fit();chatHealth();chatInput.focus();};
 bar.appendChild(chatBtn);
 document.getElementById("chat-close").onclick=()=>{chatBtn.classList.remove("on");chatBox.classList.remove("show");document.body.classList.remove("chat-open");resize();fit();};
 document.querySelectorAll("#chat-quick button").forEach(b=>{b.disabled=true;b.onclick=()=>{
