@@ -761,7 +761,8 @@ const list=document.getElementById("list");let buttons={};
 function buildList(){const q=searchQuery;list.innerHTML="";buttons={};let shown=0;
   SECTORS.forEach(s=>{const items=(byRoom[s.id]||[]).filter(a=>(mode==='all'||mode===s.id||(mode==='favs'&&favs.has(a.n)))&&matchAgent(a,q));shown+=items.length;
     if(!items.length)return;
-    const h=document.createElement("div");h.className="room";h.textContent=s.id+" · "+items.length;list.appendChild(h);
+    const h=document.createElement("div");h.className="room";const deps={};items.forEach(a=>{const k=a.dep||s.id;deps[k]=(deps[k]||0)+1;});
+    h.textContent=s.id+" · "+items.length+" na sala"+(Object.keys(deps).some(k=>k!==s.id)?" (cadastro: "+Object.entries(deps).map(([k,n])=>n+" "+k).join(" + ")+")":"");list.appendChild(h);
     items.forEach(a=>{const row=document.createElement("div");row.className="agentrow";
       const b=document.createElement("button");b.className="agent";
       b.innerHTML='<i class="dot'+(a.hbMotor?"":" off")+'"></i><div><b></b><span></span></div>';
@@ -928,6 +929,7 @@ function aplicarEstado(dados){
   let mudouSala=false;
   for(const a of AGENTS){const e=porN.get(a.n);if(!e)continue;
     const novoStatus=normStatus(e.status);
+    if(e.departamento)a.dep=e.departamento;
     if(e.departamento&&sectorOf(e.departamento)&&e.departamento!==a.room){a.room=e.departamento;mudouSala=true;}
     if(typeof e.nome==="string"&&e.nome)a.name=e.nome;
     if(typeof e.tarefa==="string"&&e.tarefa)a.task=e.tarefa;
@@ -1084,7 +1086,7 @@ async function atualizarHeartbeat(){
       barrasEl.innerHTML="<b>🏭 Barra da indústria:</b> ⚠️ foto velha de "+horaBRT(ind.em)+" BRT — sem barra de agora (não é 100% de hoje).";}
     else if(barrasEl&&ind&&ind.empresa&&ind.setores){const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
       const barra=(rot,b)=>{const pct=Math.max(0,Math.min(100,Number(b.pct)||0));return "<div class='ind-linha'><div class='ind-rotulo'><span><b>"+esc(rot)+"</b> "+esc(b.passaram)+"/"+esc(b.total)+"</span><span class='ind-pct'>"+String(pct).replace(".",",")+"%</span></div><div class='ind-trilho'><div class='ind-preenche' style='width:"+pct+"%;background:"+(pct>=100?"#35d07f":pct>=50?"#ffc61a":"#f87171")+"'></div></div></div>";};
-      barrasEl.innerHTML="<b>🏭 Barra da indústria (cobertura de prova, não venda):</b> rodada "+horaBRT(ind.em)+" BRT."+barra("Empresa inteira",ind.empresa)+Object.entries(ind.setores).map(([setor,b])=>barra(setor,b)).join("");}
+      barrasEl.innerHTML="<b>🏭 Barra da indústria (cobertura de prova, não venda):</b> rodada "+horaBRT(ind.em)+" BRT. A % daqui não é a eficácia do topo: são contas diferentes."+barra("Empresa inteira",ind.empresa)+Object.entries(ind.setores).map(([setor,b])=>barra(setor,b)).join("");}
     const h=JSON.stringify([hb.trabalhando,hb.ultima_execucao,d.alcance,d.geral,d.industria]);
     if(h!==hbHash){hbHash=h;buildList();if(selected)showFicha(selected);}
     window.__heartbeatMotor={casados,total:hb.total,ultima_execucao:hb.ultima_execucao,atualizado_em:d.atualizado_em,velho:!hbFresco,descartados};
@@ -1333,5 +1335,18 @@ window.__paineis={paineis:paineis,
       largura:paineis[id].el.style.width||""};});return o;}};
 }catch(e){if(window.console)console.warn("paineis:",e&&e.message);}
 })();
+</script>
+<style>
+#bar.mais button.extra{order:1}
+body #ajuda.painel-minimizado .painel-barra{margin:0!important}
+body #ajuda.painel-minimizado{left:auto!important;right:14px!important;top:auto!important;bottom:calc(var(--barra,150px) + 4px)!important;width:min(230px,calc(100vw - 28px))!important}
+</style>
+<script>
+document.getElementById("bar").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||window.innerWidth>820)return;
+  const aj=document.getElementById("ajuda"),p=document.getElementById("panel");
+  if(/Agentes|Bugs/.test(b.textContent))aj.classList.remove("show");
+  else if(b.textContent.includes("Ajuda")&&aj.classList.contains("show"))p.classList.remove("open");
+});
 </script>
 </body></html>
