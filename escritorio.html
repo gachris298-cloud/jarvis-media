@@ -150,6 +150,12 @@ header{max-width:min(480px,calc(100% - 28px))}
 #ajuda{bottom:140px!important;max-height:52vh!important}
 #chatbox{bottom:140px!important;top:auto!important;height:min(520px,62vh)!important}
 #crm.show,#ferramentas{scroll-margin-top:80px}
+
+#ajuda{left:14px!important;bottom:150px!important;width:min(420px,92vw)!important}
+#ajuda.painel-minimizado{height:64px!important;max-height:64px!important;overflow:hidden!important;padding:0!important}
+#chatbox{width:min(520px,94vw)!important}
+#chat-msgs{min-height:80px}
+.msg{overflow-wrap:anywhere}
 </style></head><body>
 <div id="app">
  <div id="stage">
@@ -701,7 +707,7 @@ crmBtn.onclick=()=>{document.getElementById("panel").classList.add("open");const
   crmBtn.classList.toggle("on",c.classList.contains("show"));if(c.classList.contains("show"))c.scrollIntoView({block:"start"});resize();fit();};bar.appendChild(crmBtn);
 const toolBtn=document.createElement("button");toolBtn.className="extra";toolBtn.textContent="🧰 Ferramentas";toolBtn.dataset.mode="ferramentas";
 toolBtn.onclick=async()=>{document.getElementById("panel").classList.add("open");
-  const f=document.getElementById("ferramentas");const show=f.style.display!=="block";
+  const f=document.getElementById("ferramentas");const show=f.style.display!=="block";if(show){document.getElementById("crm").classList.remove("show");crmBtn.classList.remove("on");}
   f.style.display=show?"block":"none";if(show)f.scrollIntoView({block:"start"});toolBtn.classList.toggle("on",show);
   if(show){const ok=await chatHealth();
     document.getElementById("status-robos").textContent=ok
@@ -1015,7 +1021,7 @@ async function chatHealth(){
   }catch(e){chatTrava("🔴 Chat desligado: o servidor não respondeu agora.");return false;}
 }
 const chatBtn=document.createElement("button");chatBtn.textContent="💬 Pedir pros agentes";
-chatBtn.style.background="#ffc61a";chatBtn.style.color="#111";chatBtn.style.borderColor="#ffc61a";
+
 chatBtn.onclick=()=>{if(chatBox.classList.contains("show")){chatBtn.classList.remove("on");chatBox.classList.remove("show");document.body.classList.remove("chat-open");resize();fit();return;}chatBtn.classList.add("on");chatBox.classList.add("show");document.body.classList.add("chat-open");resize();fit();chatHealth();chatInput.focus();};
 bar.appendChild(chatBtn);
 document.getElementById("chat-close").onclick=()=>{chatBtn.classList.remove("on");chatBox.classList.remove("show");document.body.classList.remove("chat-open");resize();fit();};
