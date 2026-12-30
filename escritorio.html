@@ -184,6 +184,7 @@ canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   <div id="resumo-motor">🟡 Motor: conferindo…</div>
   <p><b id="presenca-resumo">Presença: conferindo…</b> — presença não é venda.<br>Eficácia parcial: <b id="eficacia-geral">conferindo…</b> <span id="eficacia-detalhe"></span></p>
   <div id="ef-barra"><div id="ef-fill"></div></div>
+  <div id="placar-topo" style="font-weight:800;color:#fff">Skills: conferindo…</div>
   <div id="estado-hora">Estado: conferindo data e hora…</div></header>
   <div id="ficha"><div class="meta" id="f-meta"></div><h3 id="f-name"></h3><p id="f-task"></p><p id="f-act"></p><p id="f-prova"></p><details id="f-detalhes"><summary>Ver detalhes: perfil, especialização e skills</summary><p class="perfil" id="f-perfil"></p><p id="f-esp"></p><p id="f-skills"></p></details><button id="f-close">Fechar</button><button id="f-fav">☆ Favoritar</button></div>
   
@@ -759,10 +760,10 @@ const nameBtn=document.createElement("button");nameBtn.textContent="🏷 Nomes";
 nameBtn.onclick=()=>{showNames=!showNames;nameBtn.className="extra"+(showNames?" on":"");};bar.appendChild(nameBtn);
 const list=document.getElementById("list");let buttons={};
 function buildList(){const q=searchQuery;list.innerHTML="";buttons={};let shown=0;
-  SECTORS.forEach(s=>{const items=(byRoom[s.id]||[]).filter(a=>(mode==='all'||mode===s.id||(mode==='favs'&&favs.has(a.n)))&&matchAgent(a,q));shown+=items.length;
-    if(!items.length)return;
-    const h=document.createElement("div");h.className="room";const deps={};items.forEach(a=>{const k=a.dep||s.id;deps[k]=(deps[k]||0)+1;});
-    h.textContent=s.id+" · "+items.length+" na sala"+(Object.keys(deps).some(k=>k!==s.id)?" (cadastro: "+Object.entries(deps).map(([k,n])=>n+" "+k).join(" + ")+")":"");list.appendChild(h);
+  const grupos=new Map();
+  SECTORS.forEach(s=>(byRoom[s.id]||[]).filter(a=>(mode==='all'||mode===s.id||(mode==='favs'&&favs.has(a.n)))&&matchAgent(a,q)).forEach(a=>{const k=a.dep||a.room;if(!grupos.has(k))grupos.set(k,[]);grupos.get(k).push(a);}));
+  grupos.forEach((items,dep)=>{shown+=items.length;
+    const h=document.createElement("div");h.className="room";h.textContent=dep+" · "+items.length;list.appendChild(h);
     items.forEach(a=>{const row=document.createElement("div");row.className="agentrow";
       const b=document.createElement("button");b.className="agent";
       b.innerHTML='<i class="dot'+(a.hbMotor?"":" off")+'"></i><div><b></b><span></span></div>';
@@ -1085,8 +1086,9 @@ async function atualizarHeartbeat(){
     if(barrasEl&&ind&&!fresco(ind.em)){
       barrasEl.innerHTML="<b>🏭 Barra da indústria:</b> ⚠️ foto velha de "+horaBRT(ind.em)+" BRT — sem barra de agora (não é 100% de hoje).";}
     else if(barrasEl&&ind&&ind.empresa&&ind.setores){const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-      const barra=(rot,b)=>{const pct=Math.max(0,Math.min(100,Number(b.pct)||0));return "<div class='ind-linha'><div class='ind-rotulo'><span><b>"+esc(rot)+"</b> "+esc(b.passaram)+"/"+esc(b.total)+"</span><span class='ind-pct'>"+String(pct).replace(".",",")+"%</span></div><div class='ind-trilho'><div class='ind-preenche' style='width:"+pct+"%;background:"+(pct>=100?"#35d07f":pct>=50?"#ffc61a":"#f87171")+"'></div></div></div>";};
-      barrasEl.innerHTML="<b>🏭 Barra da indústria (cobertura de prova, não venda):</b> rodada "+horaBRT(ind.em)+" BRT. A % daqui não é a eficácia do topo: são contas diferentes."+barra("Empresa inteira",ind.empresa)+Object.entries(ind.setores).map(([setor,b])=>barra(setor,b)).join("");}
+      const conta=rot=>rot==="Empresa inteira"?AGENTS.length:AGENTS.filter(a=>(a.dep||a.room)===rot).length;
+      const barra=(rot,b)=>{const n=conta(rot),difere=Number(b.total)!==n;const pct=Math.max(0,Math.min(100,Number(b.pct)||0));return "<div class='ind-linha'><div class='ind-rotulo'><span><b>"+esc(rot)+"</b></span><span class='ind-pct'>"+esc(b.passaram)+" de "+(difere?esc(b.total):n)+"</span></div>"+(difere?"<div>⚠️ motor conta "+esc(b.total)+", lista conta "+n+"</div>":"")+"<div class='ind-trilho'><div class='ind-preenche' style='width:"+pct+"%;background:"+(pct>=100?"#35d07f":pct>=50?"#ffc61a":"#f87171")+"'></div></div></div>";};
+      barrasEl.innerHTML="<b>🏭 Barra da indústria (cobertura de prova, não venda):</b> rodada "+horaBRT(ind.em)+" BRT."+barra("Empresa inteira",ind.empresa)+Object.entries(ind.setores).map(([setor,b])=>barra(setor,b)).join("");}
     const h=JSON.stringify([hb.trabalhando,hb.ultima_execucao,d.alcance,d.geral,d.industria]);
     if(h!==hbHash){hbHash=h;buildList();if(selected)showFicha(selected);}
     window.__heartbeatMotor={casados,total:hb.total,ultima_execucao:hb.ultima_execucao,atualizado_em:d.atualizado_em,velho:!hbFresco,descartados};
@@ -1336,17 +1338,18 @@ window.__paineis={paineis:paineis,
 }catch(e){if(window.console)console.warn("paineis:",e&&e.message);}
 })();
 </script>
-<style>
-#bar.mais button.extra{order:1}
-body #ajuda.painel-minimizado .painel-barra{margin:0!important}
-body #ajuda.painel-minimizado{left:auto!important;right:14px!important;top:auto!important;bottom:calc(var(--barra,150px) + 4px)!important;width:min(230px,calc(100vw - 28px))!important}
-</style>
 <script>
-document.getElementById("bar").addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b||window.innerWidth>820)return;
-  const aj=document.getElementById("ajuda"),p=document.getElementById("panel");
-  if(/Agentes|Bugs/.test(b.textContent))aj.classList.remove("show");
-  else if(b.textContent.includes("Ajuda")&&aj.classList.contains("show"))p.classList.remove("open");
-});
+(function(){
+  const alvo=document.getElementById("placar-topo");
+  const ler=()=>fetch("estado.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{const p=d.skills_uso_real;
+    if(!p||p.por_provar==null)throw 0;alvo.textContent="Skills: "+p.passou+" aprovadas · "+p.por_provar+" por provar";})
+    .catch(()=>{alvo.textContent="Skills: sem dado";});
+  ler();setInterval(ler,60000);
+  /* a Ajuda aberta para antes do placar */
+  const medir=()=>{const aj=document.getElementById("ajuda"),bar=document.getElementById("bar");if(!aj.offsetWidth||aj.classList.contains("painel-minimizado")){aj.style.removeProperty("max-height");return;}
+    const livre=aj.getBoundingClientRect().bottom-alvo.getBoundingClientRect().bottom-8;
+    aj.style.setProperty("max-height",Math.max(120,livre)+"px","important");aj.style.overflowY="auto";};
+  document.addEventListener("click",()=>setTimeout(medir,0));window.addEventListener("resize",medir);
+})();
 </script>
 </body></html>
