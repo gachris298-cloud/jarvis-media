@@ -187,6 +187,13 @@ canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #panel.wide{min-width:min(580px,96vw)}
 #panel.painel-minimizado{min-width:76px}
 #crm table{max-width:100%}
+/* ferramentas-fix 31/12: Christian clicava e nao via acontecer nada.
+   Agora abre como os outros modos (classe show), na frente, com titulo
+   explicando onde esta e botao fechar proprio, larga e estreita. */
+#ferramentas{display:none}
+#ferramentas.show{display:block}
+#ferramentas-fechar{background:#ffc61a;color:#111;border:0;border-radius:8px;padding:12px 18px;font-size:18px;font-weight:900;cursor:pointer;margin:6px 0 14px}
+@media(max-width:820px){#panel{z-index:25}}
 #bar{max-height:120px!important;overflow-y:auto!important}table{font-size:13px!important;word-break:break-word}h2{position:static!important}</style></head><body>
 <div id="app">
  <div id="stage">
@@ -229,7 +236,8 @@ canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 <p>⭐ Toca num agente pra abrir a ficha dele.</p>
 <p>⚠️ Animação não é prova de trabalho. Sem prova, não conta pronto.</p>
 <p>💬 Chat desligado até o login Google funcionar. Sem código pra colar.</p>
-<p>📊 <b>CRM</b> rola dentro da lateral; a barra do topo fica fixa. Arrastar a barra muda a largura.</p></div>
+<p>📊 <b>CRM</b> rola dentro da lateral; a barra do topo fica fixa. Arrastar a barra muda a largura.</p>
+<p>🧰 <b>Ferramentas</b> abre na lateral direita: lista as ferramentas da indústria e os links oficiais. Não leva pra outra página. Toca de novo ou em Fechar pra voltar pros agentes.</p></div>
 <div id="vazio"></div><div id="bar"></div>
   
  </div>
@@ -267,8 +275,10 @@ canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   <tr><td>INVESTIMENTO SEM IMPOSTO 2026 · QUOTEX</td><td>501</td></tr></table>
   <div class="sub" style="padding:8px 0">Foto 27/12: views subiram, cliques na bio parados em 5. Gargalo = oferta/link. O motor conta clique no link: outra conta, não somar com esta.</div>
  </div>
- <div id="ferramentas" style="display:none;overflow-y:auto;padding:0 18px 18px;font-size:18px;line-height:1.65">
-<h3 style="color:#ffc61a;margin:8px 0">🧰 Ferramentas da indústria</h3>
+ <div id="ferramentas" style="overflow-y:auto;padding:0 18px 18px;font-size:18px;line-height:1.65">
+<h3 style="color:#ffc61a;margin:8px 0" tabindex="-1" id="ferramentas-titulo">🧰 Ferramentas da indústria</h3>
+<p><b>Você está nas Ferramentas.</b> Aqui ficam as ferramentas que os agentes usam e os links oficiais. Não é outra página e nada aqui gasta dinheiro. Pra voltar pros agentes, toca em Fechar ou no botão Ferramentas de novo.</p>
+<button type="button" id="ferramentas-fechar">Fechar Ferramentas ✕</button>
 <p>💡 <b>Sala de Ideias (Íris, 54):</b> desenho sem prova ao vivo: limiar 30 sinais · 5 setores · 10 agentes · 7 dias → 1 ideia/semana, CEO avalia, Christian aprova/recusa.</p>
 <p><b>sala_ideias.py</b> — limiar e probabilidade honesta<br>
 <b>mercado.py</b> — BTC/ETH, dólar e Medo/Ganância (CoinGecko/Binance/AwesomeAPI)<br>
@@ -747,7 +757,7 @@ favBtn.onclick=()=>setMode("favs");bar.appendChild(favBtn);
 function limparModosPainel(exceto){
   const p=document.getElementById("panel");
   if(exceto!=="crm"){document.getElementById("crm").classList.remove("show");p.classList.remove("wide");crmBtn.classList.remove("on");}
-  if(exceto!=="ferramentas"){document.getElementById("ferramentas").style.display="none";toolBtn.classList.remove("on");}
+  if(exceto!=="ferramentas"){document.getElementById("ferramentas").classList.remove("show");toolBtn.classList.remove("on");toolBtn.setAttribute("aria-expanded","false");}
   if(exceto!=="bugs"){document.getElementById("bugs").classList.remove("show");bugsBtn.classList.remove("on");}
   const modo=!!exceto;
   document.getElementById("list").style.display=modo?"none":"";
@@ -765,15 +775,20 @@ crmBtn.onclick=()=>{abrirPainel();const c=document.getElementById("crm");const a
   document.getElementById("panel").classList.toggle("wide",abrir);
   crmBtn.classList.toggle("on",abrir);resize();};bar.appendChild(crmBtn);
 const toolBtn=document.createElement("button");toolBtn.className="extra";toolBtn.textContent="🧰 Ferramentas";toolBtn.dataset.mode="ferramentas";
-toolBtn.onclick=async()=>{abrirPainel();
-  const f=document.getElementById("ferramentas");const show=f.style.display!=="block";
+toolBtn.title="Abre a lista de ferramentas e links oficiais na lateral";
+toolBtn.setAttribute("aria-expanded","false");toolBtn.setAttribute("aria-controls","ferramentas");
+function fecharFerramentas(){limparModosPainel(null);resize();}
+toolBtn.onclick=()=>{abrirPainel();
+  const f=document.getElementById("ferramentas");const show=!f.classList.contains("show");
   limparModosPainel(show?"ferramentas":null);
-  f.style.display=show?"block":"none";toolBtn.classList.toggle("on",show);
-  if(show){const ok=await chatHealth();
-    document.getElementById("status-robos").textContent=ok
-      ?"Status: login Google do chat configurado. Comando ao vivo só conta com prova um por um."
-      :"Status: chat desligado agora, sem login Google. Sem código pra colar.";}};
+  f.classList.toggle("show",show);toolBtn.classList.toggle("on",show);
+  toolBtn.setAttribute("aria-expanded",show?"true":"false");resize();
+  if(show){f.scrollTop=0;const t=document.getElementById("ferramentas-titulo");if(t)t.focus({preventScroll:true});
+    chatHealth().then(ok=>{document.getElementById("status-robos").textContent=ok
+      ?"Status: login Google do chat configurado. Comando ao vivo só conta com prova um por um. Suporte sem prova ponta a ponta."
+      :"Status: chat desligado agora, sem login Google. Sem código pra colar. Suporte sem prova ponta a ponta.";});}};
 bar.appendChild(toolBtn);
+document.getElementById("ferramentas-fechar").onclick=fecharFerramentas;
 const helpBtn=document.createElement("button");helpBtn.className="extra";helpBtn.textContent="❓ Ajuda";
 helpBtn.onclick=()=>{const a=document.getElementById("ajuda");a.classList.toggle("show");
   if(a.classList.contains("show")&&window.__paineis)window.__paineis.paineis.ajuda.restaurar();
