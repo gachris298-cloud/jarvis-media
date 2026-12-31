@@ -176,7 +176,18 @@ canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 /* frenteC 30/12 autodados: selo idade do dado grande e legivel */
 #estado-hora{font-size:18px;font-weight:800;line-height:1.45;margin-top:6px}
 #panel #estado-status{font-size:18px;font-weight:700;line-height:1.55}
-#ajuda.painel-minimizado{bottom:calc(var(--barra,150px) + 80px)!important}#panel{max-height:calc(100vh - 20px)!important;overflow-y:auto!important}</style></head><body>
+#ajuda.painel-minimizado{bottom:calc(var(--barra,150px) + 80px)!important}#panel{max-height:calc(100vh - 20px)!important;overflow-y:auto!important}
+/* cacador rodada2 31/12: barra/lateral do CRM bugada (Christian).
+   Causas: painel rolava inteiro (barra do topo sumia) + rolagem dupla,
+   largura salva do arrasto matava o CRM largo, industria/status empilhavam
+   acima do CRM. Agora: barra fixa, so o conteudo rola, CRM largo minimo. */
+#panel{overflow:hidden!important;max-height:100vh!important}
+#panel>.painel-barra,#panel-close,#panel>h2,#panel .sub,#industria-barras{flex:none}
+#crm,#bugs,#ferramentas,#list{flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+#panel.wide{min-width:min(580px,96vw)}
+#panel.painel-minimizado{min-width:76px}
+#crm table{max-width:100%}
+</style></head><body>
 <div id="app">
  <div id="stage">
   <canvas id="cv"></canvas>
@@ -217,13 +228,14 @@ canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 <p>🔎 <b>Buscar</b> acha agente ou skill.</p>
 <p>⭐ Toca num agente pra abrir a ficha dele.</p>
 <p>⚠️ Animação não é prova de trabalho. Sem prova, não conta pronto.</p>
-<p>💬 Chat desligado até o login Google funcionar. Sem código pra colar.</p></div>
+<p>💬 Chat desligado até o login Google funcionar. Sem código pra colar.</p>
+<p>📊 <b>CRM</b> rola dentro da lateral; a barra do topo fica fixa. Arrastar a barra muda a largura.</p></div>
 <div id="vazio"></div><div id="bar"></div>
   
  </div>
  <aside id="panel"><button id="panel-close">Fechar ✕</button><h2>O que tá acontecendo</h2>
   <div id="bugs"><h3 style="color:#ffc61a;margin:8px 0">🐛 Bugs e pendências (sem prova ainda)</h3>
-  <p>• Chat Google ligado<br>• Comandos ao vivo um por um<br>• Painéis com clique na janela do Christian<br>• Bigodudo com caso real<br>• Estado atualizando sozinho de 30 em 30 min (2 rodadas agendadas)<br>• Suporte ponta a ponta<br>• Painel só do Christian</p>
+  <p>• Chat Google ligado<br>• Comandos ao vivo um por um<br>• Painéis com clique na janela do Christian<br>• Bigodudo com caso real<br>• Radar sozinho: pauta gerada 2x, falta ver a tela fechada logado<br>• Suporte ponta a ponta<br>• Painel só do Christian</p>
   <p style="margin-top:10px">Tony fiscaliza item a item. Sem prova, não conta pronto.</p></div>
   <div class="sub" id="estado-status">Conferindo estado…</div>
   <div class="sub" id="heartbeat-status" style="font-size:17px;font-weight:700">🟡 Motor: conferindo…</div>
@@ -267,7 +279,7 @@ canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 <p id="status-robos" style="margin-top:10px;color:#ffc61a">Status do chat: conferindo…</p>
 <h3 style="color:#ffc61a;margin:14px 0 6px">🔗 Links oficiais</h3>
 <p>
-<a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://gachris298-cloud.github.io/jarvis-media/">Dashboard VIP</a> ·
+<a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://gachris298-cloud.github.io/jarvis-media/">Dashboard</a> ·
 Dashboard executivo fechado ao público ·
 <a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://gachris298-cloud.github.io/jarvis-media/escritorio.html">Escritório</a><br>
 <a style="color:#7dd3fc" target="_blank" rel="noopener" href="https://github.com/gachris298-cloud/jarvis-autopilot">GitHub robô (privado)</a> ·
@@ -740,6 +752,10 @@ function limparModosPainel(exceto){
   const modo=!!exceto;
   document.getElementById("list").style.display=modo?"none":"";
   document.getElementById("search").style.display=modo?"none":"";
+  /* rodada2: no modo CRM/Ferramentas/Bugs a industria e os status saiam
+     empilhados acima e empurravam o conteudo pra baixo da tela */
+  ["industria-barras","estado-status","heartbeat-status"].forEach(id=>{
+    const e=document.getElementById(id);if(e)e.style.display=modo?"none":"";});
 }
 function abrirPainel(){const p=document.getElementById("panel");p.classList.add("open");
   if(window.__paineis)window.__paineis.paineis.panel.restaurar();}
@@ -781,7 +797,7 @@ function buildList(){const q=searchQuery;list.innerHTML="";buttons={};let shown=
   const grupos=new Map();
   SECTORS.forEach(s=>(byRoom[s.id]||[]).filter(a=>(mode==='all'||mode===s.id||(mode==='favs'&&favs.has(a.n)))&&matchAgent(a,q)).forEach(a=>{const k=a.dep||a.room;if(!grupos.has(k))grupos.set(k,[]);grupos.get(k).push(a);}));
   grupos.forEach((items,dep)=>{shown+=items.length;
-    const h=document.createElement("div");h.className="room";h.textContent=dep+" · "+items.length+" na sala (cadastro: "+items.length+" "+dep+")";list.appendChild(h);
+    const h=document.createElement("div");h.className="room";h.textContent=dep+" · "+items.length+" agente(s)";list.appendChild(h);
     items.forEach(a=>{const row=document.createElement("div");row.className="agentrow";
       const b=document.createElement("button");b.className="agent";
       b.innerHTML='<i class="dot'+(a.hbMotor?"":" off")+'"></i><div><b></b><span></span></div>';
@@ -1028,10 +1044,10 @@ async function atualizarEstado(){
     const idadeMin=isNaN(tGerado)?NaN:(Date.now()-tGerado)/60000;
     /* rotina e de 30 em 30 min: passou de 60 min (ou data invalida/futura)
        ja e foto velha — antes o selo so acendia depois de 24h no painel. */
-    const velha=!isFinite(idadeMin)||idadeMin>60||idadeMin<-5;
+    const velha=!isFinite(idadeMin)||idadeMin>90||idadeMin<-5;
     const quando=isNaN(tGerado)?"sem data válida":new Date(tGerado).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+" BRT";
     estadoUltimoRotulo="dado de "+quando+" ("+idadeTexto(idadeMin)+")"+(velha?" ⚠️ FOTO VELHA, não é de agora":"");
-    estadoMsg("Estado: "+(gerado||"sem data")+" — "+estadoUltimoRotulo+". A página relê a cada 1 min; dado novo vem da rodada de 30 em 30 min.");
+    estadoMsg("Estado: "+(gerado||"sem data")+" — "+estadoUltimoRotulo+". A página relê a cada 1 min; dado novo vem da rodada automática do estado (provada sozinha; ritmo real no GitHub ~1h).");
     const eh=document.getElementById("estado-hora");
     if(eh)eh.textContent=(velha?"⚠️ ":"🟢 ")+estadoUltimoRotulo;
   }catch(e){clearTimeout(timer);
