@@ -1365,4 +1365,28 @@ document.getElementById("bar").addEventListener("click",e=>{
   else if(b.textContent.includes("Ajuda")&&aj.classList.contains("show"))p.classList.remove("open");
 });
 </script>
+<style>
+@media(max-width:820px){
+#bar button{flex:1 1 45%!important;min-height:48px!important;font-size:16px!important;padding:6px!important}
+body.ajuda-aberta header p,body.ajuda-aberta #resumo-motor,body.ajuda-aberta #ef-barra,body.ajuda-aberta #estado-hora{display:none!important}
+}
+</style>
+<script>
+(function(){
+  const aj=document.getElementById("ajuda"),bar=document.getElementById("bar"),placar=document.getElementById("placar-topo");
+  /* a Ajuda ocupa so o espaco entre o placar e os botoes; arrastada ou minimizada fica como esta */
+  function encaixar(){
+    const aberta=aj.classList.contains("show")&&!aj.classList.contains("painel-minimizado")&&!aj.style.top;
+    document.body.classList.toggle("ajuda-aberta",aberta);
+    if(!aberta){aj.style.removeProperty("bottom");return;}
+    const pai=(aj.offsetParent||document.documentElement).getBoundingClientRect(),topoBarra=bar.getBoundingClientRect().top;
+    aj.style.setProperty("bottom",(pai.bottom-topoBarra+8)+"px","important");
+    aj.style.setProperty("max-height",Math.max(120,topoBarra-placar.getBoundingClientRect().bottom-16)+"px","important");
+    aj.style.overflowY="auto";
+  }
+  const depois=()=>setTimeout(encaixar,30);
+  document.addEventListener("click",depois);window.addEventListener("resize",depois);
+  if(window.ResizeObserver)new ResizeObserver(depois).observe(bar);
+})();
+</script>
 </body></html>
