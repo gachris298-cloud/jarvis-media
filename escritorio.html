@@ -289,6 +289,9 @@ button:disabled:hover,button:disabled:focus-visible{transform:none;box-shadow:no
  #bubble{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;max-width:min(640px,94vw);width:fit-content;margin:10px auto 0;display:none;opacity:1}
  #bubble.on{display:block;opacity:1;transform:none!important}
  #bubble::after{display:none}
+ /* ActFloat 01/01 12h32: selo da acao (ex. pegando livro) tambem fora da cena, embaixo do predio; era ele, nao o bubble, que tampava a etiqueta Juridico */
+ #actFloat{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:fit-content;max-width:94vw;margin:8px auto 0;display:none;opacity:1;white-space:normal;text-align:center}
+ #actFloat.on{display:block;opacity:1;animation:none}
 </style></head><body>
 <header><div><h1>Escritório do Bombom</h1><p>9 setores • 85 agentes • VIP R$30,89/mês total com taxa • dado vivo, foto reserva rotulada</p></div><strong id="mode">Tela larga</strong></header>
 <nav class="toolbar" aria-label="Botões do escritório">
@@ -548,7 +551,7 @@ document.getElementById('agentList').addEventListener('click',e=>{
  const POS={'Diretoria':[28,24],'Marketing':[47,19],'Conteúdo':[64,26],'Análise':[16,48],'Automação':[82,46],'Global':[25,69],'Jurídico':[40,84],'Financeiro':[58,82],'Hollywood':[76,74]};
  const stage=document.querySelector('.stage');
  const float=document.createElement('div');float.id='actFloat';float.setAttribute('aria-hidden','true');
- const layer=document.querySelector('.zoom-layer');if(layer)layer.appendChild(float);else if(stage)stage.appendChild(float);
+ if(stage)stage.after(float); // selo da acao embaixo da cena: zero sobreposicao com etiquetas
  function figure(x,shirt){return '<g class="act-figure"><circle cx="'+x+'" cy="62" r="17" fill="#f2c79b"/><path d="M'+(x-17)+' 58a17 17 0 0 1 34 0z" fill="#26324a"/><rect x="'+(x-19)+'" y="80" width="38" height="58" rx="14" fill="'+shirt+'"/><rect class="act-arm" x="'+(x+12)+'" y="86" width="13" height="46" rx="6" fill="'+shirt+'"/><rect class="act-arm2" x="'+(x-25)+'" y="86" width="13" height="46" rx="6" fill="'+shirt+'"/><rect x="'+(x-16)+'" y="136" width="13" height="44" rx="6" fill="#26324a"/><rect x="'+(x+4)+'" y="136" width="13" height="44" rx="6" fill="#26324a"/><ellipse cx="'+(x-10)+'" cy="184" rx="13" ry="5" fill="#111c2e"/><ellipse cx="'+(x+11)+'" cy="184" rx="13" ry="5" fill="#111c2e"/></g>';}
  const floor='<rect x="0" y="186" width="420" height="24" fill="#6b4a2f"/><rect x="0" y="186" width="420" height="5" fill="#ffb84d" opacity=".65"/>';
  const ACTIONS={
