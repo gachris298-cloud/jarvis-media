@@ -429,7 +429,7 @@ document.getElementById('agentSearch').addEventListener('input',()=>{const list=
 document.getElementById('sectorFilter').addEventListener('change',e=>{showSector(e.target.value);status.textContent='Setor: '+e.target.value;if(window.__renderAction)window.__renderAction(e.target.value);});
 document.getElementById('clearSearch').addEventListener('click',()=>{document.getElementById('agentSearch').value='';currentSector='Todos';renderAgents();if(window.__renderAction)window.__renderAction('Todos');status.textContent='Busca limpa: prédio todo, '+AGENTS.length+' agentes';document.getElementById('agentSearch').focus();});
 function syncPanels(openId){document.querySelectorAll('.panelbox').forEach(x=>x.classList.toggle('on',x.id===openId));document.querySelectorAll('[data-panel]').forEach(x=>x.setAttribute('aria-expanded',String(x.dataset.panel===openId)));const tb=document.getElementById('clickBtn');if(tb)tb.setAttribute('aria-expanded',String(openId==='testeBox'));}window.__syncPanels=syncPanels;
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{syncPanels(null);status.textContent='Painel fechado';const opener=b.dataset.close==='testeBox'?document.getElementById('clickBtn'):document.querySelectorAll('[data-panel]').find(x=>x.dataset.panel===b.dataset.close);if(opener)opener.focus();}));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{syncPanels(null);status.textContent='Painel fechado';const opener=b.dataset.close==='testeBox'?document.getElementById('clickBtn'):[...document.querySelectorAll('[data-panel]')].find(x=>x.dataset.panel===b.dataset.close);if(opener)opener.focus();}));
 showSector('Jurídico');
 function mode(){document.getElementById('mode').textContent=innerWidth<=640?'Celular estreito':innerWidth<=1024?'Tela estreita':'Tela larga';}
 addEventListener('resize',mode);mode();
@@ -572,11 +572,12 @@ document.getElementById('agentList').addEventListener('click',e=>{
  function render(){
   countEl.textContent=String(n);
   resEl.textContent=n?'Resultado: clique de teste funcionou ✓ ('+n+') — só equipe, não é dado real':'Resultado: aguardando clique da equipe';
-  const names=[...new Set(WATCH.map(x=>x.replace(/^[⏸▶🌙☀️🧪]\s*/u,'').replace('Retomar movimento','Pausar movimento').replace('Modo dia','Modo noite').replace('Restaurar painel','Minimizar painel').replace('Chat (provar Google)','Chat desligado')))];
-  listEl.innerHTML=names.map(name=>{const ok=[...tested.keys()].some(k=>k.replace(/^[⏸▶🌙☀️🧪]\s*/u,'').replace('Retomar movimento','Pausar movimento').replace('Modo dia','Modo noite').replace('Restaurar painel','Minimizar painel').replace('Chat (provar Google)','Chat desligado')===name);return '<li class="'+(ok?'ok':'')+'">'+(ok?'✓ testado':'○ aguardando')+' — '+name+'</li>';}).join('');
+  const normLabel=x=>x.replace(/^[^A-Za-zÀ-ÿ]+/u,'').replace('Retomar movimento','Pausar movimento').replace('Modo dia','Modo noite').replace('Restaurar painel','Minimizar painel').replace('Chat (provar Google)','Chat desligado');
+  const names=[...new Set(WATCH.map(normLabel))];
+  listEl.innerHTML=names.map(name=>{const ok=[...tested.keys()].some(k=>normLabel(k)===name);return '<li class="'+(ok?'ok':'')+'">'+(ok?'✓ testado':'○ aguardando')+' — '+name+'</li>';}).join('');
   logEl.innerHTML=logs.length?logs.slice(-12).map(esc).join('<br>'):'Nenhum clique registrado ainda.';
  }
- function log(label){logs.push(new Date().toLocaleTimeString('pt-BR')+' — '+label);render();}
+ function log(label){logs.push(new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo'})+' BRT — '+label);render();}
  function openBox(){if(window.__syncPanels)window.__syncPanels('testeBox');else{box.classList.add('on');btn.setAttribute('aria-expanded','true');}box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});}
  btn.addEventListener('click',()=>{const open=box.classList.contains('on');if(open){if(window.__syncPanels)window.__syncPanels(null);else{box.classList.remove('on');btn.setAttribute('aria-expanded','false');}status.textContent='Setor de teste fechado';}else{openBox();status.textContent='🧪 Setor de teste da equipe aberto — não é dado real';}});
  document.getElementById('testeClickBtn').addEventListener('click',()=>{n++;log('Clique de teste +1 = '+n);status.textContent='🧪 Clique de teste da equipe: '+n+' (não é dado real)';});
