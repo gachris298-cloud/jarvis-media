@@ -1,7 +1,7 @@
 {
  "schema": "escritorio-estado-publico-v1",
- "atualizado_em": "2027-01-02T06:40:09-03:00",
- "gerado_em_brt": "2027-01-02T06:40:09-03:00",
+ "atualizado_em": "2027-01-02T07:38:08-03:00",
+ "gerado_em_brt": "2027-01-02T07:38:08-03:00",
  "nota": "Cadastro/foto local de 2026-12-28T20:47:44-03:00 (agentes e eficacia_resumo, não é dado de agora) + motor_ao_vivo lido do Worker nesta geração. Status animacao/cadastro nao prova trabalho; prova e heartbeat/entrega datada do motor. % sempre com cobertura.",
  "eficacia_resumo": {
   "eficacia_pct": 81.8,
@@ -3589,27 +3589,27 @@
  ],
  "cadastro_gerado_em_brt": "2026-12-28T20:47:44-03:00",
  "motor_ao_vivo": {
-  "lido_em_brt": "2027-01-02T06:40:09-03:00",
+  "lido_em_brt": "2027-01-02T07:38:08-03:00",
   "versao": "v3.17.0-chat-google-preparado",
   "agentes": 85,
   "configurado": false,
-  "heartbeat_ultima_execucao": "2027-01-02T09:30:59.000Z",
+  "heartbeat_ultima_execucao": "2027-01-02T10:30:59.000Z",
   "trabalhando": 85,
   "ociosos": 0,
   "total": 85,
-  "eficacia_geral": 80,
-  "eficacia_rotulo": "⚠️ PARCIAL cobertura 25% (1/4 setores) — 80% nao e eficacia da empresa toda",
+  "eficacia_geral": 80.5,
+  "eficacia_rotulo": "⚠️ PARCIAL cobertura 25% (1/4 setores) — 80.5% nao e eficacia da empresa toda",
   "cobertura_pct": 25,
   "cliques": 4,
   "views": 0,
   "tarefas": {
-   "abertas": 67,
-   "feitas": 320,
-   "falhas": 13,
+   "abertas": 56,
+   "feitas": 322,
+   "falhas": 22,
    "janela": "ultimas 400 tarefas da fila (teto KV); total truncado nao e historico completo"
   },
   "industria": {
-   "em": "2027-01-02T09:30:59.000Z",
+   "em": "2027-01-02T10:30:59.000Z",
    "janela_min": 30,
    "empresa": {
     "total": 85,
@@ -3623,68 +3623,68 @@
      "passaram": 15,
      "falharam": 0,
      "pct": 100,
-     "ultima_prova": "2027-01-02T09:30:59.000Z"
+     "ultima_prova": "2027-01-02T10:30:59.000Z"
     },
     "Marketing": {
      "total": 19,
      "passaram": 19,
      "falharam": 0,
      "pct": 100,
-     "ultima_prova": "2027-01-02T09:30:59.000Z"
+     "ultima_prova": "2027-01-02T10:30:59.000Z"
     },
     "Conteúdo": {
      "total": 14,
      "passaram": 14,
      "falharam": 0,
      "pct": 100,
-     "ultima_prova": "2027-01-02T09:30:59.000Z"
+     "ultima_prova": "2027-01-02T10:30:59.000Z"
     },
     "Análise": {
      "total": 11,
      "passaram": 11,
      "falharam": 0,
      "pct": 100,
-     "ultima_prova": "2027-01-02T09:30:59.000Z"
+     "ultima_prova": "2027-01-02T10:30:59.000Z"
     },
     "Automação": {
      "total": 9,
      "passaram": 9,
      "falharam": 0,
      "pct": 100,
-     "ultima_prova": "2027-01-02T09:30:59.000Z"
+     "ultima_prova": "2027-01-02T10:30:59.000Z"
     },
     "Global": {
      "total": 2,
      "passaram": 2,
      "falharam": 0,
      "pct": 100,
-     "ultima_prova": "2027-01-02T09:30:59.000Z"
+     "ultima_prova": "2027-01-02T10:30:59.000Z"
     },
     "Jurídico": {
      "total": 7,
      "passaram": 7,
      "falharam": 0,
      "pct": 100,
-     "ultima_prova": "2027-01-02T09:30:59.000Z"
+     "ultima_prova": "2027-01-02T10:30:59.000Z"
     },
     "Financeiro": {
      "total": 1,
      "passaram": 1,
      "falharam": 0,
      "pct": 100,
-     "ultima_prova": "2027-01-02T09:30:59.000Z"
+     "ultima_prova": "2027-01-02T10:30:59.000Z"
     },
     "Hollywood": {
      "total": 7,
      "passaram": 7,
      "falharam": 0,
      "pct": 100,
-     "ultima_prova": "2027-01-02T09:30:59.000Z"
+     "ultima_prova": "2027-01-02T10:30:59.000Z"
     }
    },
    "significado": "barra = agentes do setor com tarefa propria entregue e conferida pelo Bigodudo nos ultimos 30 min; nao e venda, clique, view nem eficacia comercial; bonequinho e desenho"
   },
-  "heartbeat_idade_min": 9
+  "heartbeat_idade_min": 7
  },
  "skills_uso_real": {
   "passou": 3,
